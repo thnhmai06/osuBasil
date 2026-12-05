@@ -74,7 +74,9 @@ Application and Infrastructure projects already grant `InternalsVisibleTo` to th
 goes under `tests/Hosts/` or `tests/Basil/`.
 
 `tests/Support/` (`Basil.Tests.Support`) is a plain library of shared fixtures, not a test project. It references
-Testcontainers for PostgreSQL and WireMock.Net. Sample content goes in a folder beside the test and never in a real `Data/`.
+`Basil`, `Basil.Tests.Shared.Clients`, Testcontainers for PostgreSQL, WireMock.Net, `Microsoft.AspNetCore.Mvc.Testing`,
+and `Microsoft.Extensions.TimeProvider.Testing` so host tests can start the real server in process with a simulated TLS
+edge (`BasilHost` and `SimulatedEdgeFront`). Sample content goes in a folder beside the test and never in a real `Data/`.
 Every project named `*.Tests` is an xUnit v3 project on Microsoft.Testing.Platform, with `NSubstitute`, `FluentAssertions`,
 `Microsoft.Extensions.TimeProvider.Testing` and `coverlet.MTP` already referenced by `tests/Directory.Build.props`.
 
