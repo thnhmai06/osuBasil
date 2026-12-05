@@ -45,8 +45,11 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 	private readonly ConcurrentDictionary<int, Room> _rooms = new();
 	private volatile bool _closing;
 
-	[GeneratedRegex(@"Created room #(\d+)", RegexOptions.CultureInvariant)]
+	[GeneratedRegex(@"Created room #(\d+) .*?osump://(\d+)/(\S*)", RegexOptions.CultureInvariant)]
 	private static partial Regex CreatedRoomRegex();
+
+	[GeneratedRegex(@"^osump://(\d+)/(.*)$", RegexOptions.CultureInvariant)]
+	private static partial Regex InviteLinkRegex();
 
 	/// <summary>
 	///     Plays one round in the copy's room, opening the room and signing everyone in first when the copy has none or
@@ -366,9 +369,12 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 			if (line is null) return (StepOutcome.Error("mp_make_timeout"), 0);
 
 			var match = CreatedRoomRegex().Match(line.Parameters[^1]);
-			return match.Success && int.TryParse(match.Groups[1].Value, out var id)
-				? (StepOutcome.Ok("mp_make"), id)
-				: (StepOutcome.Error("mp_make_parse"), 0);
+			if (!match.Success || !int.TryParse(match.Groups[1].Value, out var id))
+				return (StepOutcome.Error("mp_make_parse"), 0);
+
+			room.InviteWire = int.Parse(match.Groups[2].Value);
+			room.Password = match.Groups[3].Value;
+			return (StepOutcome.Ok("mp_make"), id);
 		}, ct);
 
 		if (createdId <= 0) return;
@@ -400,6 +406,15 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 			var reply = await client.PostAsync("/v1/rooms", new { name = room.Name, password = "", isPrivate = false },
 				ct);
 			var classified = OutcomeClassifier.FromRest(reply);
+			var invite = reply is { Success: true } && reply.Data.TryGetProperty("inviteLink", out var link)
+				? InviteLinkRegex().Match(link.GetString() ?? string.Empty)
+				: Match.Empty;
+			if (invite.Success)
+			{
+				room.InviteWire = int.Parse(invite.Groups[1].Value);
+				room.Password = invite.Groups[2].Value;
+			}
+
 			var id = reply is { Success: true } && reply.Data.TryGetProperty("room", out var created) &&
 			         created.TryGetProperty("id", out var prop)
 				? prop.GetInt32()
@@ -461,7 +476,8 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 		var login = await workload.LoginStableAsync(client, context, ct, lease: lease);
 		if (login is not { Accepted: true }) return null;
 
-		var joined = await workload.JoinRoomAsync(client, null, room.Name, context, ct);
+		var joined = await workload.JoinRoomAsync(client, room.InviteWire > 0 ? room.InviteWire : null, room.Name, context, ct,
+			room.Password);
 		if (joined is null)
 		{
 			await workload.SignOutQuietAsync(client);
@@ -677,6 +693,11 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 
 		/// <summary>Gets or sets the room number of the osu! packets, learned from the lobby.</summary>
 		public int WireId { get; set; }
+
+		/// <summary>Gets or sets the room number and password of the invite link the server gave when it opened the room.</summary>
+		public int InviteWire { get; set; }
+
+		public string Password { get; set; } = string.Empty;
 
 		public int Round { get; set; }
 

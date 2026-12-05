@@ -158,7 +158,7 @@ public sealed class WorkloadContext(
 	/// </summary>
 	/// <returns>The joined room, or <see langword="null" /> when the client did not get in.</returns>
 	public async Task<MatchJoined?> JoinRoomAsync(StableClient client, int? wireId, string name,
-		IScenarioContext context, CancellationToken ct)
+		IScenarioContext context, CancellationToken ct, string password = "")
 	{
 		var (_, joined) = await StepExecution.RunAsync(Channels.Room, context, outcomes, async () =>
 		{
@@ -173,7 +173,7 @@ public sealed class WorkloadContext(
 				wireId = listed.Room.Id;
 			}
 
-			client.Enqueue(ClientPackets.JoinMatch(wireId.Value));
+			client.Enqueue(ClientPackets.JoinMatch(wireId.Value, password));
 			var answer = await PollUntilAsync<StablePacket>(client,
 				packet => packet is MatchJoined or MatchJoinFailed, WaitTimeout, context, ct);
 			return answer switch
