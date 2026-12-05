@@ -225,7 +225,7 @@ Bảng dưới dùng thống nhất mã nút CFG mục `1.1` và `1.2`, mỗi d�
 | `PP-DU-12` | `TryParse`   | `source`      | `1` / L22        | `3` / L23       | out-use   | `PP-TP-03` - `ProxyProtocolTests.PP_TP_03_TryParse_HeaderOverMaxLength107_ReturnsFalseAndNone`         |
 | `PP-DU-13` | `TryParse`   | `source`      | `1` / L22        | `6` / L26       | out-use   | `PP-TP-05` - `ProxyProtocolTests.PP_TP_05_TryParse_UnexpectedPartCount_ReturnsFalseAndNone`            |
 | `PP-DU-14` | `TryParse`   | `source`      | `1` / L22        | `9` / L38       | out-use   | `PP-TP-07` - `ProxyProtocolTests.PP_TP_07_TryParse_UnsupportedAddressFamily_ReturnsFalseAndNone`       |
-| `PP-DU-15` | `TryParse`   | `source`      | `10` / L40       | `10` / L41      | out-use   | `PP-TP-01` - `ProxyProtocolTests.PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource`               |
+| `PP-DU-15` | `TryParse`   | `source`      | `10` / L40       | thoát hàm / L41 | out-use   | `PP-TP-01` - `ProxyProtocolTests.PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource`               |
 | `PP-DU-16` | `TryParse`   | `parts`       | `4` / L25        | `5c1(T)` / L26a | p-use     | `PP-TP-05` - `ProxyProtocolTests.PP_TP_05_TryParse_UnexpectedPartCount_ReturnsFalseAndNone`            |
 | `PP-DU-17` | `TryParse`   | `parts`       | `4` / L25        | `5c1(F)` / L26a | p-use     | `PP-TP-01` - `ProxyProtocolTests.PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource`               |
 | `PP-DU-18` | `TryParse`   | `parts`       | `4` / L25        | `5c2(T)` / L26b | p-use     | `PP-TP-06` - `ProxyProtocolTests.PP_TP_06_TryParse_WrongProtocolPrefix_ReturnsFalseAndNone`            |
@@ -255,6 +255,7 @@ Bảng dưới dùng thống nhất mã nút CFG mục `1.1` và `1.2`, mỗi d�
 | `PP-DU-42` | `TryParse`   | `parsed`      | `8c2` / L35a     | `10` / L40      | c-use     | `PP-TP-01` - `ProxyProtocolTests.PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource`               |
 | `PP-DU-43` | `TryParse`   | `destination` | `8c4` / L36a     | `8c5(T)` / L36b | p-use     | `PP-TP-11` - `ProxyProtocolTests.PP_TP_11_TryParse_Tcp4WithIpv6DestinationAddress_ReturnsFalseAndNone` |
 | `PP-DU-44` | `TryParse`   | `destination` | `8c4` / L36a     | `8c5(F)` / L36b | p-use     | `PP-TP-01` - `ProxyProtocolTests.PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource`               |
+| `PP-DU-45` | `TryParse`   | `parts`       | `4` / L25        | `7c1(F)` / L28  | p-use     | `PP-TP-02` - `ProxyProtocolTests.PP_TP_02_TryParse_ValidTcp6Header_ReturnsTrueAndSource`               |
 
 ---
 
@@ -580,5 +581,7 @@ flowchart TD
 | `IrcMessage` factory methods                               | Toàn bộ factory `Numeric`, `Privmsg`, `Notice`, `Join`, `Part`, `Topic`, `Quit`, `Ping`, `Pong`, `Kick`, `NickChange`, `Away`, `Error`, `Cap`, `Authenticate`, `Fail`, `ServerNotice`, `ServerPing`, `ServerPong` | `IrcMessageTests.Factories_CreateExpectedCommandsPrefixesAndParameters`                                                                           |
 | `IrcTag.ToString` và `Escape`                           | Value null/rỗng chỉ trả `Key`; escape đủ `;`, khoảng trắng, `\`, `\r`, `\n`, ký tự thường; round-trip `Parse`/`ToString`                                                                                                         | `IrcTagTests.ToString_FormatsAndEscapesAllCharacters`, `IrcTagTests.ToString_ThenParse_RoundTripsSpecialCharacters`                             |
 | `IrcUserPrefix` ctor, `Format` và `override ToString` | Guard `user != null && host == null` ném `ArgumentException`; `ToString()`, `ToString(null, null)` và `(object)prefix` cho 3 dạng prefix                                                                                                     | `IrcUserPrefixTests.Constructor_UserWithoutHost_ThrowsArgumentException`, `IrcUserPrefixTests.ToString_FormatsAllPrefixShapes`                  |
+
+Ghi chú: các số dưới đây do tác giả đo bằng Cobertura và chưa được reviewer chạy lại; project test chưa bật extension coverage nên lệnh `--coverage` mặc định không chạy được.
 
 Kết quả độ phủ Cobertura sau khi bổ sung nhánh còn thiếu đạt **100.0% line** và **100.0% branch** trên cả 4 lớp mục tiêu: `ProxyProtocol.cs` (`18/18`, `28/28`), `IrcMessage.cs` (`107/107`, `78/78`), `IrcTag.cs` (`25/25`, `36/36`), `IrcUserPrefix.cs` (`33/33`, `28/28`).
