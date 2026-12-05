@@ -96,7 +96,7 @@ public sealed class RestClient(Endpoint endpoint, HttpClient http)
 	///     The route of the stream, such as <c>/v1/matches/12</c>, <c>/v1/rooms/12</c> or
 	///     <c>/v1/diagnostics</c>.
 	/// </param>
-	/// <param name="authorize">Whether to send the token; a match report needs none.</param>
+	/// <param name="authorize">Whether to send the token; every stream needs a signed-in client.</param>
 	/// <param name="ct">Stops opening; the stream is stopped through <see cref="SseStream.ReadAsync" />.</param>
 	public async Task<SseStream> OpenStreamAsync(string path, bool authorize, CancellationToken ct)
 	{

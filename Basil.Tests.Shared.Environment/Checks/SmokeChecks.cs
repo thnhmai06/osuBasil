@@ -106,7 +106,7 @@ public sealed class SmokeChecks(
 		// An ended match answers one snapshot event with its whole report, then the stream ends.
 		using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
 		timeout.CancelAfter(TimeSpan.FromSeconds(10));
-		using var stream = await rest.OpenStreamAsync($"/v1/matches/{matchId}", false, timeout.Token);
+		using var stream = await rest.OpenStreamAsync($"/v1/matches/{matchId}", true, timeout.Token);
 		await foreach (var ev in stream.ReadAsync(timeout.Token))
 		{
 			using var document = JsonDocument.Parse(ev.Data);

@@ -41,7 +41,7 @@ public sealed class OverlayViewerPersona(WorkloadContext workload)
 			_viewers[instance] = viewer;
 		}
 
-		if (!watchMatchReport && viewer.Rest.Token is null && !await SignInAsync(viewer, context, ct))
+		if (viewer.Rest.Token is null && !await SignInAsync(viewer, context, ct))
 		{
 			await WorkloadContext.SafeDelayAsync(TimeSpan.FromSeconds(1), ct);
 			return;
@@ -51,7 +51,7 @@ public sealed class OverlayViewerPersona(WorkloadContext workload)
 		using var window = CancellationTokenSource.CreateLinkedTokenSource(ct);
 		window.CancelAfter(workload.RoundDuration);
 
-		var delivered = await SseWatch.WatchAsync(workload, viewer.Rest, path, !watchMatchReport,
+		var delivered = await SseWatch.WatchAsync(workload, viewer.Rest, path, true,
 			() => context, window.Token);
 
 		// One stream per viewing window: a refused or finished stream is not reopened at once.

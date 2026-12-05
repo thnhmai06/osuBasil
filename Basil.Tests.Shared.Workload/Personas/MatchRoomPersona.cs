@@ -633,9 +633,9 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 		var ct = room.StopToken;
 		// A REST referee's own signed-in client watches too; otherwise the viewer has a client of its own.
 		var rest = overlay.Rest ??= room.Rest ?? new RestClient(workload.Endpoint, workload.Http);
-		if (!overlay.MatchReport && rest.Token is null)
+		if (rest.Token is null)
 		{
-			// The room stream needs a signed-in viewer; the match report is public.
+			// Both streams need a signed-in viewer.
 			if (overlay.Lease is null)
 			{
 				if (!workload.Accounts.TryAcquire(AccountRole.Player, out var viewerLease)) return;
@@ -651,7 +651,7 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 		}
 
 		var path = overlay.MatchReport ? $"/v1/matches/{room.RoomId}" : $"/v1/rooms/{room.RoomId}";
-		await SseWatch.WatchAsync(workload, rest, path, !overlay.MatchReport, () => room.Context, ct);
+		await SseWatch.WatchAsync(workload, rest, path, true, () => room.Context, ct);
 	}
 
 	private static int PickTeamSize(Random random, int minPlayers, int maxPlayers)
