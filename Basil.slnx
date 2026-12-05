@@ -61,6 +61,7 @@
 	</Folder>
 	<Folder Name="/Tests/Integration/">
 		<Project Path="tests/Infrastructure/Persistence/Basil.Infrastructure.Persistence.Tests.csproj" />
+		<Project Path="tests/Infrastructure/Servers/Basil.Infrastructure.Servers.Tests.csproj" />
 		<Project Path="tests/Hosts/Rest/Basil.Host.Rest.Tests.csproj" />
 	</Folder>
 	<Folder Name="/Tests/System/">
