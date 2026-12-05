@@ -206,6 +206,19 @@ public sealed class LoginRequestTests
 		act.Should().Throw<FormatException>();
 	}
 
+	[Fact]
+	[Trait("Story", "U5")]
+	[Trait("Technique", "Branch")]
+	[Trait("Source", "LoginRequest")]
+	public void LR_BR_05_ParseString_FingerprintWithoutTrailingColon_ThrowsFormatException()
+	{
+		var body = BuildBody(thirdLine: $"20240102|0|1|{ValidFingerprintText.TrimEnd(':')}|1");
+
+		var act = () => LoginRequest.Parse(body);
+
+		act.Should().Throw<FormatException>();
+	}
+
 	private static string BuildBody(
 		string username = "cmyui",
 		string passwordMd5 = "password-md5",

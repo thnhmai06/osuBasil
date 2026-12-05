@@ -323,6 +323,7 @@ flowchart TD
 | `LoginRequest.Parse(string)` | Biên trên 6 phần tử của `Split('\|', 5)` giữ phần dư ở `fields[4]` | `LoginRequestTests.LR_BR_02_ParseString_ExtraPipeBeyondFiveFields_KeepsFifthFieldWithTrailingSegment` |
 | `LoginRequest.Parse(string)` | `OsuVersionExtensions.Parse(fields[0])` ném `FormatException` | `LoginRequestTests.LR_BR_03_ParseString_InvalidOsuVersionField_ThrowsFormatException` |
 | `LoginRequest.Parse(string)` | `ClientFingerprintExtensions.Parse(fields[3])` ném `FormatException` | `LoginRequestTests.LR_BR_04_ParseString_InvalidFingerprintField_ThrowsFormatException` |
+| `LoginRequest.Parse(string)` | `ClientFingerprintExtensions.Parse(fields[3])` ném `FormatException` khi fingerprint thiếu dấu `:` cuối (bancho.py không đòi dấu này) | `LoginRequestTests.LR_BR_05_ParseString_FingerprintWithoutTrailingColon_ThrowsFormatException` |
 | `ScoreSubmission.Parse` | Biên `fields.Length > 18` đi qua `2c1(F)` và vẫn đọc đúng 18 trường đầu | `ScoreSubmissionTests.SS_BR_01_Parse_MoreThanEighteenFields_ReadsFirstEighteenFields` |
 | `ScoreSubmissionCipher.Decrypt` | Plaintext rỗng `""` giải mã PKCS7 trả về chuỗi rỗng | `ScoreSubmissionCipherTests.SC_BR_01_Decrypt_EmptyPlaintext_ReturnsEmptyString` |
 | `ScoreSubmissionCipher.Decrypt` | Chuỗi `ivBase64` sai chuẩn Base64 ném `FormatException` | `ScoreSubmissionCipherTests.SC_BR_02_Decrypt_InvalidIvBase64_ThrowsFormatException` |
