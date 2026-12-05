@@ -1,14 +1,13 @@
 using System.Net;
 using System.Text.Json;
 using Basil.Application.Servers.Ports;
-using Basil.Infrastructure.Servers;
 using Microsoft.Extensions.DependencyInjection;
-using NSubstitute;
+using Microsoft.Extensions.Options;
 using WireMock.RequestBuilders;
 using WireMock.ResponseBuilders;
 using WireMock.Server;
 
-namespace Basil.Infrastructure.Persistence.Tests;
+namespace Basil.Infrastructure.Servers.Tests;
 
 public sealed class GitHubReleasesTests
 {
@@ -33,8 +32,7 @@ public sealed class GitHubReleasesTests
 				.WithHeader("Content-Type", "application/json")
 				.WithBody("""{"tag_name":"v1.2.3"}"""));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, DefaultSource);
+		await using var provider = BuildServices(new Uri(server.Url!), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var tag = await releases.LatestAsync(ct);
@@ -59,8 +57,7 @@ public sealed class GitHubReleasesTests
 				.WithHeader("Content-Type", "application/json")
 				.WithBody("""{"tag_name":"v2.0.0"}"""));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, "https://github.com/octocat/hello-world/");
+		await using var provider = BuildServices(new Uri(server.Url!), "https://github.com/octocat/hello-world/");
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var tag = await releases.LatestAsync(ct);
@@ -85,8 +82,7 @@ public sealed class GitHubReleasesTests
 				.WithHeader("Content-Type", "application/json")
 				.WithBody("""{"tag_name":null}"""));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, DefaultSource);
+		await using var provider = BuildServices(new Uri(server.Url!), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var tag = await releases.LatestAsync(ct);
@@ -112,13 +108,12 @@ public sealed class GitHubReleasesTests
 			.RespondWith(Response.Create()
 				.WithStatusCode((int)statusCode));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, DefaultSource);
+		await using var provider = BuildServices(new Uri(server.Url!), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var act = async () => await releases.LatestAsync(ct);
 
-		var thrown = await act.Should().ThrowAsync<HttpRequestException>();
+		var thrown = await act.Should().ThrowExactlyAsync<HttpRequestException>();
 		thrown.Which.StatusCode.Should().Be(statusCode);
 	}
 
@@ -138,8 +133,7 @@ public sealed class GitHubReleasesTests
 				.WithStatusCode(200)
 				.WithBody("<html>not json</html>"));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, DefaultSource);
+		await using var provider = BuildServices(new Uri(server.Url!), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var act = async () => await releases.LatestAsync(ct);
@@ -164,13 +158,12 @@ public sealed class GitHubReleasesTests
 				.WithHeader("Content-Type", "application/json")
 				.WithBody("""{"name":"Release 1.0"}"""));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, DefaultSource);
+		await using var provider = BuildServices(new Uri(server.Url!), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var act = async () => await releases.LatestAsync(ct);
 
-		await act.Should().ThrowAsync<KeyNotFoundException>();
+		await act.Should().ThrowExactlyAsync<KeyNotFoundException>();
 	}
 
 	[Fact]
@@ -179,6 +172,7 @@ public sealed class GitHubReleasesTests
 	[Trait("Source", "IReleases.cs")]
 	public async Task GH_07_LatestAsync_HonorsCallerCancellation()
 	{
+		var ct = TestContext.Current.CancellationToken;
 		using var server = WireMockServer.Start();
 		server
 			.Given(Request.Create()
@@ -190,10 +184,10 @@ public sealed class GitHubReleasesTests
 				.WithHeader("Content-Type", "application/json")
 				.WithBody("""{"tag_name":"v1.2.3"}"""));
 
-		using var client = CreateClientFor(new Uri(server.Url!));
-		await using var provider = BuildServices(client, DefaultSource);
+		await using var provider = BuildServices(new Uri(server.Url!), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
-		using var cts = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
+		using var cts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+		cts.CancelAfter(TimeSpan.FromMilliseconds(50));
 
 		var act = async () => await releases.LatestAsync(cts.Token);
 
@@ -207,35 +201,21 @@ public sealed class GitHubReleasesTests
 	public async Task GH_08_LatestAsync_ThrowsHttpRequestExceptionWhenFeedIsUnreachable()
 	{
 		var ct = TestContext.Current.CancellationToken;
-		Uri stoppedServerUrl;
-		using (var server = WireMockServer.Start())
-		{
-			stoppedServerUrl = new Uri(server.Url!);
-			server.Stop();
-		}
-
-		using var client = CreateClientFor(stoppedServerUrl);
-		await using var provider = BuildServices(client, DefaultSource);
+		// Port 1 (tcpmux) is reserved and never listens, so the connection is always refused.
+		await using var provider = BuildServices(new Uri("http://127.0.0.1:1"), DefaultSource);
 		var releases = provider.GetRequiredService<IReleases>();
 
 		var act = async () => await releases.LatestAsync(ct);
 
-		await act.Should().ThrowAsync<HttpRequestException>();
+		await act.Should().ThrowExactlyAsync<HttpRequestException>();
 	}
 
-	private static HttpClient CreateClientFor(Uri serverBaseUrl)
+	private static ServiceProvider BuildServices(Uri serverBaseUrl, string source)
 	{
-		return new HttpClient(new GitHubRedirectHandler(serverBaseUrl), disposeHandler: true);
-	}
-
-	private static ServiceProvider BuildServices(HttpClient client, string source)
-	{
-		var factory = Substitute.For<IHttpClientFactory>();
-		factory.CreateClient(Arg.Any<string>()).Returns(client);
-
 		var services = new ServiceCollection();
 		services.Configure<UpdateOptions>(options => options.Source = source);
-		services.AddSingleton(factory);
+		services.AddHttpClient(Options.DefaultName)
+			.ConfigurePrimaryHttpMessageHandler(() => new GitHubRedirectHandler(serverBaseUrl));
 		services.AddServersInfrastructure();
 		return services.BuildServiceProvider();
 	}

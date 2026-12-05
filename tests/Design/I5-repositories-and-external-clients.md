@@ -19,6 +19,7 @@ Tài liệu thiết kế cho issue **I5: Repository PostgreSQL (`User`, `Session
 - Mọi case trong bảng có ít nhất một test tương ứng, chạy tự động qua `Basil.slnx` bằng:
   - `dotnet build Basil.slnx -c Release`
   - `dotnet test tests/Infrastructure/Persistence -c Release --no-build`
+  - `dotnet test tests/Infrastructure/Servers -c Release --no-build`
 - Tất cả test xanh, trừ test gắn `Finding` (nếu có).
 
 ## 1. `UserRepository` (`tests/Infrastructure/Persistence`)
@@ -46,7 +47,7 @@ Tài liệu thiết kế cho issue **I5: Repository PostgreSQL (`User`, `Session
 | SC-01 | EP | `CreateAsync` một `ScoreData` rồi `GetAsync` theo `Id` | Trả về nguyên vẹn toàn bộ trường điểm, hit counts, combo, `Grade`, `IsPassed`, `Timestamp` (`ScoreRecord.cs`) |
 | SC-02 | EP | `CreateAsync` 1 điểm cho user rồi `ListAsync(new ScoreQuery(user), page)` | Trả về đúng 1 phần tử có `Id` khớp điểm vừa tạo (`IScoreRepository.cs`) |
 
-## 4. `GitHubReleases` (`tests/Infrastructure/Persistence`, WireMock.Net)
+## 4. `GitHubReleases` (`tests/Infrastructure/Servers`, WireMock.Net)
 
 | ID | Technique | Đầu vào | Expected (nguồn) |
 | --- | --- | --- | --- |
@@ -57,4 +58,4 @@ Tài liệu thiết kế cho issue **I5: Repository PostgreSQL (`User`, `Session
 | GH-05 | EP | WireMock trả `200` với thân không phải JSON hợp lệ | Ném `JsonException` (`GitHubReleases.cs`) |
 | GH-06 | EP | WireMock trả `200` với JSON thiếu thuộc tính `tag_name` (`{"name":"Release 1.0"}`) | Ném `KeyNotFoundException` (`GitHubReleases.cs`) |
 | GH-07 | ST | WireMock trì hoãn phản hồi 5s, caller hủy `CancellationToken` sau 50ms | Ném `OperationCanceledException` (`IReleases.cs`) |
-| GH-08 | EP | Endpoint đích đã dừng (không kết nối được) | Ném `HttpRequestException` (`IReleases.cs`) |
+| GH-08 | EP | Endpoint đích không lắng nghe (`127.0.0.1:1`, kết nối bị từ chối) | Ném `HttpRequestException` (`IReleases.cs`) |
