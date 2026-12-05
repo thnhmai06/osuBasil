@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<ProjectReference Include="../../../Basil/Basil.csproj"/>
+		<ProjectReference Include="../../../Basil.Infrastructure.Persistence/Basil.Infrastructure.Persistence.csproj"/>
+		<ProjectReference Include="../../Support/Basil.Tests.Support.csproj"/>
+	</ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- shortcut: no test here yet, so "no tests ran" (exit 8) is not a failure; remove once the first test lands. -->
+	<PropertyGroup>
+		<TestingPlatformCommandLineArguments>--ignore-exit-code 8</TestingPlatformCommandLineArguments>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="../../../Basil/Basil.csproj"/>
+		<ProjectReference Include="../../Support/Basil.Tests.Support.csproj"/>
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing"/>
+	</ItemGroup>
+
+</Project>

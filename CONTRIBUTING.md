@@ -1,237 +1,48 @@
 # Contributing to Basil
 
-<img src="./assets/banner.png" alt="osuBasil Banner" width="727">
+<img src="./assets/github-banner.png" alt="Basil banner" width="727">
 
-Thank you for considering contributing to Basil. Whether you are fixing a typo, improving the documentation, fixing a
-bug, or building a new feature, your contribution is welcome.
+Thank you for considering a contribution. A fixed typo, a better page, a bug fix and a new feature are all welcome. This
+page is the short path from an idea to a merged pull request; the rules themselves live in the documentation.
 
-This page is the entry point for contributors. It explains what to read before changing the code, how to set up a
-development environment, and what a pull request is expected to meet.
+## Before you start
 
-The documentation has three different purposes:
+Read [What Basil is](docs/explanation/servers/what-basil-is.md) first. Basil is deliberately smaller than bancho.py,
+and a feature that bancho.py has is not missing from Basil by accident. For anything larger than a small fix, open an
+issue and agree on the change before you write the code.
 
-* The `README` answers **"What is Basil?"**
-* This page answers **"How do I contribute?"**
-* `docs/` answers **"How does Basil work?"**
+Then set up a working copy with [Make your first change](docs/tutorials/development/make-your-first-change.md) and read
+[Architecture](docs/explanation/development/architecture.md). [`docs/index.md`](docs/index.md) lists every other page.
 
-## Read these first
+## Make the change
 
-Before changing the code, read these documents in order:
+1. Open or pick an issue ([Work with issues](docs/how-to/development/work-with-issues.md)).
+2. Branch from `main` and keep the change to one purpose.
+3. Follow the rules for [C#](docs/how-to/development/write-csharp.md), [application code](docs/how-to/development/design-application-code.md),
+   [tests](docs/how-to/development/write-tests.md) and [documentation](docs/how-to/development/write-documentation.md).
+   Formatting and analyzers come from [`.editorconfig`](.editorconfig).
+4. Update the page that describes the behaviour you changed, in the same pull request.
+5. Commit with [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): imperative summary`.
 
-1. [`docs/for-developers/architecture.md`](docs/for-developers/architecture.md): explains the project structure,
-   dependency direction, layer responsibilities, and major request flows. Read this before making a cross-layer change.
-2. [`docs/for-developers/working-scopes.md`](docs/for-developers/working-scopes.md): defines what Basil supports and
-   what it deliberately does not support. Do not assume a feature missing from Basil was accidentally omitted from
-   bancho.py.
-3. [`docs/for-developers/testing.md`](docs/for-developers/testing.md): defines what tests should protect and how new
-   tests should be written.
-4. [`docs/for-developers/docs-guideline.md`](docs/for-developers/docs-guideline.md): explains how the documentation is
-   organized and maintained.
-5. [`docs/index.md`](docs/index.md): the complete documentation map.
+## Open the pull request
 
-For the complete HTTP API and BasilBot command reference, use the generated documentation at `api.<domain>/docs/` on a
-running instance, or the published copy on [GitHub Pages](https://thnhmai06.github.io/osuBasil/).
+Fill in the [pull request template](.github/pull_request_template.md) and check that:
 
-## Development setup
+- [ ] `dotnet build Basil.slnx -c Release` succeeds.
+- [ ] Every affected test project passes, each run on its own.
+- [ ] New behaviour has tests, and a bug fix has a regression test.
+- [ ] The documentation matches the change.
+- [ ] The change stays inside Basil's scope and architecture.
+- [ ] Nothing unrelated is in the diff.
 
-See [`docs/for-developers/development.md`](docs/for-developers/development.md) for the complete development workflow,
-including:
+CI builds the solution and runs every test project on each push; treat a red check as a real problem.
 
-* setting up the [.NET SDK](https://dotnet.microsoft.com/en-us/download/dotnet)
-* cloning and building Basil
-* running the server locally
-* running the test suite
-* connecting an osu! client
-* working with development dependencies
+## Report a bug
 
-Follow that guide rather than creating an ad-hoc local setup.
-
-## Project structure
-
-```text
-src/
-    the five production projects
-
-tests/
-    one test project per source project,
-    plus integration and architecture tests
-
-docs/
-    documentation split by audience:
-    for-client/
-    for-technicians/
-    for-developers/
-    for-agents/
-```
-
-The five `src/` projects form a layered monolith.
-
-`Basil.Web` sits at the outermost layer, while dependencies point inward toward the domain. The dependency direction is
-enforced by [`tests/Basil.ArchitectureTests`](tests/Basil.ArchitectureTests).
-
-See [`docs/for-developers/architecture.md`](docs/for-developers/architecture.md) for the responsibilities of each
-project and guidance on where new code belongs.
-
-## Coding guidelines
-
-Do not introduce new conventions when an existing project convention already covers the case.
-
-* Formatting and analyzer rules are defined by the repository-level [`.editorconfig`](.editorconfig).
-* Development rules are collected in [`CLAUDE.md`](CLAUDE.md).
-* XML documentation rules, user-visible response strings, and testing conventions are covered by [
-  `CLAUDE.md`](CLAUDE.md).
-* Public members should have XML documentation describing their observable behavior rather than their implementation.
-
-When in doubt, follow the existing architecture and the authoritative developer documentation before introducing a new
-pattern.
-
-## Testing
-
-New behavior should have tests where appropriate.
-
-The basic rule is:
-
-> If a player, client, tournament tool, or another system can observe it, treat it as a contract and test it. Do not pin
-> tests to implementation details unless the implementation itself is the contract.
-
-See [`docs/for-developers/testing.md`](docs/for-developers/testing.md) for the complete testing policy.
-
-The six test projects are:
-
-```text
-Basil.Domain.Tests
-Basil.Protocol.Tests
-Basil.Application.Tests
-Basil.Infrastructure.Tests
-Basil.IntegrationTests
-Basil.ArchitectureTests
-```
-
-During development, run the smallest relevant test project first:
-
-```bash
-dotnet test tests/Basil.Application.Tests
-```
-
-Run the complete suite before opening a pull request:
-
-```bash
-dotnet test
-```
-
-## Documentation
-
-Documentation is part of the change when behavior changes.
-
-Update the relevant documentation when a change affects:
-
-* user-visible behavior
-* HTTP APIs
-* chat commands
-* configuration
-* deployment
-* authentication
-* protocols
-* architecture
-* supported or excluded functionality
-* developer workflows
-
-Follow [`docs/for-developers/docs-guideline.md`](docs/for-developers/docs-guideline.md) when modifying `docs/`.
-
-Do not duplicate generated API or BasilBot command reference material in Markdown. Use the generated OpenAPI
-documentation as the detailed reference and keep Markdown focused on behavior, architecture, and operational guidance.
-
-If a change modifies an authoritative topic, update its authoritative document in the same change.
-
-## Pull request requirements
-
-Use the pull request template when opening a pull request. Complete the relevant sections and remove any sections that
-do not apply.
-
-Before opening a pull request, verify:
-
-- [ ] `dotnet build --configuration Release` succeeds.
-- [ ] `dotnet test` passes.
-- [ ] New behavior has appropriate tests.
-- [ ] Documentation is updated when the change affects documented behavior.
-- [ ] The change respects the project's architecture and scope.
-- [ ] The PR has a focused purpose.
-- [ ] Unrelated changes have been separated into another PR. CI runs restore, build, and test across the solution on
-  every push.
-
-A failing CI check should therefore be treated as a real problem rather than something to ignore.
-
-Keep pull requests small enough to review confidently.
-
-## Commit messages
-
-Basil uses [Conventional Commits](https://www.conventionalcommits.org/).
-
-The subject uses:
-
-```text
-type(scope): imperative summary
-```
-
-For example:
-
-```text
-feat(irc): gate JOIN on referee status
-```
-
-The scope is optional.
-
-Common types are:
-
-```text
-feat:     new feature
-fix:      bug fix
-refactor: behavior-preserving code change
-docs:     documentation
-test:     tests
-perf:     performance
-chore:    maintenance, tooling, dependencies
-build:    build system or packaging
-ci:       CI configuration
-```
-
-Use lowercase types and keep the summary concise.
-
-Append `[skip ci]` to the commit subject when CI should intentionally be skipped:
-
-```text
-chore: fix typos [skip ci]
-```
-
-Use `[skip ci]` only when the change genuinely does not require CI validation.
-
-## Reporting issues
-
-Use the appropriate GitHub issue template when opening an issue. The templates help ensure that reports contain the
-information needed to investigate them.
-
-When reporting a bug, include enough information to reproduce it:
-
-- Basil version or commit
-- operating system
-- steps to reproduce
-- expected behavior
-- actual behavior
-
-For server-side issues, include relevant log lines from `Logs/` when available.
-
-Because Basil can operate fully offline, reports involving osu! clients should also distinguish between the two
-observable sides of the system:
-
-* what the osu! client observed
-* what the Basil HTTP/tournament API reported
-
-This distinction often makes protocol and state-transition bugs significantly easier to diagnose.
-
-Avoid pasting unrelated or sensitive configuration data into an issue.
+Use the matching [issue template](.github/ISSUE_TEMPLATE). Give the Basil version or commit, the steps to reproduce,
+what you expected and what happened, and the relevant lines from `Logs/`. For a problem with an osu! client, say what the
+client showed and what the server answered. Do not paste secrets or unrelated configuration.
 
 ## Code of Conduct
 
-Basil has a [Code of Conduct](CODE_OF_CONDUCT.md).
-
-By participating in the project, you agree to follow its terms.
+By taking part you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
