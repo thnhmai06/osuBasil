@@ -400,7 +400,10 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 			var reply = await client.PostAsync("/v1/rooms", new { name = room.Name, password = "", isPrivate = false },
 				ct);
 			var classified = OutcomeClassifier.FromRest(reply);
-			var id = reply is { Success: true } && reply.Data.TryGetProperty("id", out var prop) ? prop.GetInt32() : 0;
+			var id = reply is { Success: true } && reply.Data.TryGetProperty("room", out var created) &&
+			         created.TryGetProperty("id", out var prop)
+				? prop.GetInt32()
+				: 0;
 			return (id > 0 ? classified : StepOutcome.Error("room_id_missing"), id);
 		}, ct);
 
