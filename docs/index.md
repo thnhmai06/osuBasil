@@ -1,147 +1,108 @@
-# Basil Documentation
+# Basil documentation
 
-Basil's documentation is organized by **audience**. Start with the folder that matches what you are trying to do.
+Basil is an osu! (stable) server built for multiplayer. This documentation is organized by the kind of page first
+(tutorials, how-to guides, reference, explanation) and by the module of the system second. Every page says on its
+second line whether it is written for operators, who run a server and support the people who connect to it, or for
+developers, who change Basil itself. [Write documentation](how-to/development/write-documentation.md) explains the
+layout and the rules.
 
-| Audience                                                   | Documentation                                         | Start here                                                   |
-| ---------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------ |
-| Player or tool using the HTTP API, bancho protocol, or SSE | [`for-client/`](for-client/bancho/getting-started.md) | [`getting-started.md`](for-client/bancho/getting-started.md) |
-| Tournament or server operator                              | [`for-technicians/`](for-technicians/deployment.md)   | [`deployment.md`](for-technicians/deployment.md)             |
-| Contributor working on the codebase                        | [`for-developers/`](for-developers/architecture.md)   | [`architecture.md`](for-developers/architecture.md)          |
-| Agent or automated tooling                                 | [`for-agents/`](for-agents/guidelines.md)             | [`guidelines.md`](for-agents/guidelines.md)                  |
+## Run a server
 
-## Documentation by audience
+If you run Basil for your community or your tournament, start with
+[Run your first server](tutorials/servers/run-your-first-server.md), then
+[Connect the osu! client](tutorials/servers/connect-osu-client.md). After that, the how-to guides cover each task,
+[Configuration](reference/servers/configuration.md) lists every setting, and
+[What Basil is](explanation/servers/what-basil-is.md) tells you what the server does and does not do.
 
-### `for-client/`
+## Develop Basil
 
-Use this section when interacting with a running Basil instance as a client or external tool.
+If you change Basil, start with [Make your first change](tutorials/development/make-your-first-change.md), then read
+[Architecture](explanation/development/architecture.md) and the explanation page of the module you touch. The rules
+for code, tests and documentation are the how-to guides under `development`. Coding agents follow the same pages;
+[`AGENTS.md`](../AGENTS.md) tells them which page to read before touching each area.
 
-It covers:
+## Generated references
 
-* bancho protocol usage
-* HTTP API usage
-* SSE
-* client-facing setup and behavior
+A running server describes its own surfaces on its `api.` host, and the same pages are published on
+[GitHub Pages](https://thnhmai06.github.io/osuBasil/). These pages are not repeated in Markdown.
 
-Start with [`getting-started.md`](for-client/bancho/getting-started.md).
+| Reference | Address |
+| --- | --- |
+| HTTP API | `/docs/api/` |
+| BasilBot commands | `/docs/bot/` |
+| IRC server | `/docs/irc/` |
 
-### `for-technicians/`
+## Tutorials
 
-Use this section when deploying, configuring, or operating a Basil server.
+| Module | Page | Audience |
+| --- | --- | --- |
+| servers | [Run your first server](tutorials/servers/run-your-first-server.md) | Operators |
+| servers | [Connect the osu! client](tutorials/servers/connect-osu-client.md) | Operators |
+| development | [Make your first change](tutorials/development/make-your-first-change.md) | Developers |
 
-It covers:
+## How-to guides
 
-* installation and deployment
-* configuration
-* HTTPS and certificates
-* server operation
-* operational requirements
+| Module | Page | Audience |
+| --- | --- | --- |
+| servers | [Deploy with Docker](how-to/servers/deploy-with-docker.md) | Operators |
+| servers | [Configure HTTPS](how-to/servers/configure-https.md) | Operators |
+| servers | [Update and back up](how-to/servers/update-and-back-up.md) | Operators |
+| servers | [Manage from the console](how-to/servers/manage-from-console.md) | Operators |
+| servers | [Troubleshoot](how-to/servers/troubleshoot.md) | Operators |
+| servers | [Build an API client](how-to/servers/build-an-api-client.md) | Operators |
+| users | [Manage staff privileges](how-to/users/manage-staff-privileges.md) | Operators |
+| users | [Silence a user](how-to/users/silence-a-user.md) | Operators |
+| sessions | [Help players connect](how-to/sessions/help-players-connect.md) | Operators |
+| multiplayer | [Run a tournament room](how-to/multiplayer/run-a-tournament-room.md) | Operators |
+| chat | [Connect an IRC client](how-to/chat/connect-irc-client.md) | Operators |
+| bot | [Use BasilBot](how-to/bot/use-basilbot.md) | Operators |
+| bot | [Reword replies](how-to/bot/reword-replies.md) | Operators |
+| bot | [Add a bot command](how-to/bot/add-a-bot-command.md) | Developers |
+| development | [Write C#](how-to/development/write-csharp.md) | Developers |
+| development | [Design application code](how-to/development/design-application-code.md) | Developers |
+| development | [Add persistence](how-to/development/add-persistence.md) | Developers |
+| development | [Write tests](how-to/development/write-tests.md) | Developers |
+| development | [Write documentation](how-to/development/write-documentation.md) | Developers |
+| development | [Add an endpoint](how-to/development/add-an-endpoint.md) | Developers |
+| development | [Work with issues](how-to/development/work-with-issues.md) | Developers |
 
-Start with [`deployment.md`](for-technicians/deployment.md).
+## Reference
 
-### `for-developers/`
+| Module | Page | Audience |
+| --- | --- | --- |
+| servers | [Configuration](reference/servers/configuration.md) | Operators |
+| servers | [Console commands](reference/servers/console-commands.md) | Operators |
+| servers | [Logs](reference/servers/logs.md) | Operators |
+| servers | [Generated references](reference/servers/generated-references.md) | Operators |
+| servers | [osu! stable wire](reference/servers/osu-stable-wire.md) | Developers |
+| servers | [IRC wire](reference/servers/irc-wire.md) | Developers |
+| servers | [Response envelope](reference/servers/response-envelope.md) | Developers |
+| users | [Privileges](reference/users/privileges.md) | Operators, Developers |
+| development | [Terminology](reference/development/terminology.md) | Developers |
+| development | [Project graph](reference/development/project-graph.md) | Developers |
 
-Use this section when changing Basil itself.
+## Explanation
 
-It covers:
-
-* architecture
-* development workflow
-* testing
-* protocol and application boundaries
-* scope decisions
-* design constraints
-
-Start with [`architecture.md`](for-developers/architecture.md).
-
-### `for-agents/`
-
-Use this section when working on Basil through an automated coding agent or similar tooling.
-
-It contains guidance for navigating the repository, respecting architectural boundaries, and making changes safely.
-
-The authoritative agent instructions remain in [`CLAUDE.md`](../CLAUDE.md). `for-agents/guidelines.md` explains how those instructions relate to the documentation layout.
-
-## API and command reference
-
-The complete machine-readable HTTP API and BasilBot command reference is generated from the running application.
-
-For a running instance, it is available at:
-
-```text
-https://api.<domain>/docs/
-```
-
-A published copy is also available on [GitHub Pages](https://thnhmai06.github.io/osuBasil/).
-
-These generated references are the source for the detailed:
-
-* HTTP routes
-* request and response schemas
-* status codes
-* BasilBot commands
-* protocol reference exposed through the generated documentation
-
-The Markdown documentation does **not** duplicate the generated reference.
-
-Instead, Markdown explains:
-
-* why the system is designed this way
-* how components interact
-* how to operate and develop Basil
-* which behaviors and contracts are authoritative
-* which features are intentionally in or out of scope
-
-When you need to know **what an endpoint or command accepts**, use the generated reference. When you need to know **why it exists or how it fits into Basil**, use the Markdown documentation.
-
-## Authoritative documents
-
-Each important topic has one document that owns the accepted version of the truth.
-
-When two documents disagree, the authoritative document wins.
-
-| Topic                                                  | Authoritative document             |
-| ------------------------------------------------------ | ---------------------------------- |
-| Scope decisions: what exists and what was removed      | [`for-developers/working-scopes.md`](for-developers/working-scopes.md) |
-| Configuration surface, admin key, and data directories | [`for-technicians/configuration.md`](for-technicians/configuration.md) |
-| HTTPS and certificates                                 | [`for-technicians/https.md`](for-technicians/https.md)                 |
-| Privilege flags and their meanings                     | [`for-developers/privileges.md`](for-developers/privileges.md)         |
-| System architecture                                    | [`for-developers/architecture.md`](for-developers/architecture.md)     |
-| Image/asset serving (`assets.<domain>`, ImageSharp.Web) | [`for-developers/assets.md`](for-developers/assets.md)                 |
-
-Other documents may link to or summarize these topics, but they must not silently establish a conflicting definition.
-
-### When changing an authoritative topic
-
-If a code change changes an authoritative contract, update the corresponding document in the same change.
-
-For example:
-
-* adding a configuration option → update [`configuration.md`](for-technicians/configuration.md)
-* changing certificate requirements → update [`https.md`](for-technicians/https.md)
-* changing a privilege flag → update [`privileges.md`](for-developers/privileges.md)
-* changing a dependency boundary → update [`architecture.md`](for-developers/architecture.md)
-* adding or removing a supported feature → update [`working-scopes.md`](for-developers/working-scopes.md)
-
-This keeps the documentation and implementation synchronized.
-
-## Documentation rules
-
-The documentation follows a simple ownership model:
-
-> **One topic, one authoritative source. One audience, one documentation section.**
-
-Avoid creating a second document that independently describes the same contract.
-
-If another page needs the information, link to the authoritative document instead.
-
-This prevents the documentation from developing multiple competing versions of the same behavior.
-
-## See also
-
-* [`for-developers/architecture.md`](for-developers/architecture.md): system architecture and dependency direction
-* [`for-developers/assets.md`](for-developers/assets.md): the `assets.<domain>` host and ImageSharp.Web image serving
-* [`for-developers/working-scopes.md`](for-developers/working-scopes.md): supported and excluded functionality
-* [`for-technicians/configuration.md`](for-technicians/configuration.md): server configuration
-* [`for-technicians/https.md`](for-technicians/https.md): TLS requirements
-* [`for-agents/guidelines.md`](for-agents/guidelines.md): documentation and repository guidance for agents
-* [`CLAUDE.md`](../CLAUDE.md): authoritative instructions for coding agents
+| Module | Page | Audience |
+| --- | --- | --- |
+| servers | [What Basil is](explanation/servers/what-basil-is.md) | Operators, Developers |
+| servers | [Edge and nginx](explanation/servers/edge-and-nginx.md) | Operators |
+| servers | [Edge](explanation/servers/edge.md) | Developers |
+| servers | [Gateway](explanation/servers/gateway.md) | Developers |
+| servers | [Hosts](explanation/servers/hosts.md) | Developers |
+| servers | [Server-Sent Events](explanation/servers/sse.md) | Developers |
+| servers | [Assets](explanation/servers/assets.md) | Developers |
+| servers | [Logging](explanation/servers/logging.md) | Developers |
+| users | [Identity and privileges](explanation/users/identity-and-privileges.md) | Developers |
+| users | [Accounts and staff](explanation/users/accounts-and-staff.md) | Operators |
+| sessions | [Sessions](explanation/sessions/sessions.md) | Developers |
+| anticheat | [Anticheat](explanation/anticheat/anticheat.md) | Developers |
+| beatmaps | [Beatmap ingestion](explanation/beatmaps/beatmap-ingestion.md) | Developers |
+| scores | [Scores](explanation/scores/scores.md) | Developers |
+| multiplayer | [Multiplayer](explanation/multiplayer/multiplayer.md) | Developers |
+| multiplayer | [Rooms and tournaments](explanation/multiplayer/rooms-and-tournaments.md) | Operators |
+| chat | [Chat](explanation/chat/chat.md) | Developers |
+| diagnostics | [Diagnostics](explanation/diagnostics/diagnostics.md) | Developers |
+| bot | [BasilBot](explanation/bot/basilbot.md) | Developers |
+| development | [Architecture](explanation/development/architecture.md) | Developers |
+| development | [Persistence](explanation/development/persistence.md) | Developers |

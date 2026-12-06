@@ -1,0 +1,22 @@
+<Project>
+
+	<Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))"/>
+
+	<!-- Every project named *.Tests is an xUnit v3 test project on Microsoft.Testing.Platform (global.json); tests/Support is a plain library they share. -->
+	<PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+		<OutputType>Exe</OutputType>
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+	</PropertyGroup>
+
+	<ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+		<PackageReference Include="xunit.v3"/>
+		<PackageReference Include="coverlet.MTP"/>
+		<PackageReference Include="NSubstitute"/>
+		<PackageReference Include="FluentAssertions"/>
+		<PackageReference Include="Microsoft.Extensions.TimeProvider.Testing"/>
+		<Using Include="Xunit"/>
+		<Using Include="FluentAssertions"/>
+	</ItemGroup>
+
+</Project>
