@@ -454,18 +454,10 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 	{
 		await StepExecution.RunAsync(Channels.Rest, context, workload.Outcomes, async () =>
 		{
-			// A busy server may take a moment to end the last round; the referee asks again until it has.
-			RestReply reply;
-			for (var attempt = 0;; attempt++)
-			{
-				reply = await room.Rest!.PostAsync($"/v1/rooms/{room.RoomId}/map",
-					new { beatmap = map.Id, mode = WorkloadContext.RestModeName(map.Mode) }, ct);
-				if (reply.ErrorCode != "inProgress" || attempt == 4) break;
-
-				await WorkloadContext.SafeDelayAsync(TimeSpan.FromSeconds(1), ct);
-			}
-
-			return OutcomeClassifier.FromRest(reply);
+			var reply = await room.Rest!.PostAsync($"/v1/rooms/{room.RoomId}/map",
+				new { beatmap = map.Id, mode = WorkloadContext.RestModeName(map.Mode) }, ct);
+			// A round that is still running makes the server refuse the change by rule; that is a refusal, not a fault.
+			return OutcomeClassifier.FromRest(reply, reply.ErrorCode == "inProgress");
 		}, ct);
 	}
 
@@ -474,7 +466,7 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 		return StepExecution.RunAsync(Channels.Rest, context, workload.Outcomes, async () =>
 		{
 			var reply = await room.Rest!.PostAsync($"/v1/rooms/{room.RoomId}/start", new { }, ct);
-			return OutcomeClassifier.FromRest(reply);
+			return OutcomeClassifier.FromRest(reply, reply.ErrorCode == "inProgress");
 		}, ct);
 	}
 
