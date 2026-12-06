@@ -38,6 +38,7 @@ sau 5 lần sai trong 15 phút. Test tua `BasilHost.Clock` tới `mốc - 1 ms` 
 | Story | Test | Kỹ thuật | Input | Expected |
 | --- | --- | --- | --- | --- |
 | `ACC-1` | `ACC_1_Register_From_Client_Grants_Player_And_Supporter` | Scenario | Đăng ký qua form `/users` của osu! client | `200`; quyền `player`, `supporter` |
+| `ACC-1` | `ACC_1_Registration_Is_Refused` | EP | Đăng ký với tên có ký tự cấm, tên đã dùng, mật khẩu 7 ký tự | `400` (`InvalidName`, `NameTaken`, lỗi mật khẩu); không đăng nhập được |
 | `ACC-2` | `ACC_2_Developer_Closes_And_Reopens_Registration` | Scenario | Developer đặt khoá `accounts` = `true` rồi `false` | Khi khoá: đăng ký `400`, lỗi `Locked`; khi mở: `200` |
 | `ACC-2` | `ACC_2_Moderator_Cannot_Close_Registration` | EP | Moderator đặt khoá `accounts` | `403 privilegeDenied`; đăng ký vẫn mở |
 | `ACC-3` | `ACC_3_Staff_Creates_Account_With_Chosen_Privileges` | DT | 7 dòng, bảng dưới | `201` với đúng quyền, hoặc `403 privilegeDenied` |

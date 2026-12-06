@@ -46,6 +46,29 @@ public sealed class AccountTests(PostgresServer server)
 			.Should().BeEquivalentTo("player", "supporter");
 	}
 
+	[Theory]
+	[Trait("Story", "ACC-1")]
+	[Trait("Technique", "EP")]
+	[Trait("Source", Spec + " ACC-1")]
+	[InlineData("acc1/bad", Password, "username", "InvalidName")]
+	[InlineData("acc1_taken", "OtherPass123!", "username", "NameTaken")]
+	[InlineData("acc1_short", "Short1!", "password", null)]
+	public async Task ACC_1_Registration_Is_Refused(string name, string password, string field, string? error)
+	{
+		var ct = TestContext.Current.CancellationToken;
+		await using var host = await BasilHost.StartAsync(server.Postgres, ct);
+		using var http = host.CreateHttpClient();
+		await host.RegisterAsync(http, StableIdentity.Create("acc1_taken", Password), ct);
+
+		var (status, body) = await RegisterAsync(host, http, name, password, ct);
+
+		status.Should().Be(HttpStatusCode.BadRequest);
+		var errors = RegistrationErrors(body, field);
+		if (error is null) errors.Should().NotBeEmpty();
+		else errors.Should().Contain(error);
+		(await host.CreateRestClient(http).SignInAsync(name, password, ct)).Success.Should().BeFalse();
+	}
+
 	[Fact]
 	[Trait("Story", "ACC-2")]
 	[Trait("Technique", "Scenario")]
@@ -328,12 +351,12 @@ public sealed class AccountTests(PostgresServer server)
 		return (response.StatusCode, await response.Content.ReadAsStringAsync(ct));
 	}
 
-	private static IEnumerable<string> RegistrationErrors(string body)
+	private static IEnumerable<string> RegistrationErrors(string body, string field = "username")
 	{
 		using var document = JsonDocument.Parse(body);
 		return
 		[
-			.. document.RootElement.GetProperty("form_error").GetProperty("user").GetProperty("username")
+			.. document.RootElement.GetProperty("form_error").GetProperty("user").GetProperty(field)
 				.EnumerateArray().Select(error => error.GetString()!)
 		];
 	}
