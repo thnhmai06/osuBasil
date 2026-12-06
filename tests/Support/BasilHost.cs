@@ -1,7 +1,7 @@
 using System.Net;
 using Basil.Application.Sessions.Messages;
 using Basil.Application.Sessions.Registry;
-using Basil.Application.Users.Messages;
+using Basil.Host.Cli.Commands;
 using Basil.Domain.Users;
 using Basil.Host.Irc.Clients;
 using Basil.Lifetime;
@@ -171,14 +171,14 @@ public sealed class BasilHost : IAsyncDisposable
 	}
 
 	/// <summary>
-	/// Deletes an account the way the console does (<c>user delete</c>): no privilege is checked.
+	/// Runs a console command (such as <c>users create --username alice</c>) as the operator at the console would.
 	/// </summary>
-	/// <returns>What the server answered.</returns>
-	public async Task<UserActionResult> DeleteAccountAsync(int userId, CancellationToken ct = default)
+	/// <returns>The exit code and everything the command printed.</returns>
+	public async Task<(int ExitCode, string Output)> RunConsoleAsync(string[] args, CancellationToken ct = default)
 	{
-		await using var scope = _app.Services.CreateAsyncScope();
-		var console = await scope.ServiceProvider.GetRequiredService<BotSessions>().OperateAsync(ct);
-		return await scope.ServiceProvider.GetRequiredService<ISender>().Send(new DeleteUser(console, userId), ct);
+		var output = new CollectedOutput();
+		var exitCode = await _app.Services.GetRequiredService<CommandRunner>().RunAsync(args, output, true, null, ct);
+		return (exitCode, output.Text);
 	}
 
 	/// <summary>

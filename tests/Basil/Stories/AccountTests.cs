@@ -152,7 +152,7 @@ public sealed class AccountTests(PostgresServer server)
 		}
 	}
 
-	// The console is exempt from privilege checks: it gives every staff privilege, Owner included, without holding Owner.
+	// The console is exempt from privilege checks: `users create` gives every staff privilege, Owner included.
 	[Fact]
 	[Trait("Story", "ACC-3")]
 	[Trait("Technique", "EP")]
@@ -162,11 +162,12 @@ public sealed class AccountTests(PostgresServer server)
 		var ct = TestContext.Current.CancellationToken;
 		await using var host = await BasilHost.StartAsync(server.Postgres, ct);
 		using var http = host.CreateHttpClient();
-		var owner = StableIdentity.Create("acc3_console", Password);
 
-		await host.CreateAccountAsync(owner, Owner | UserPrivileges.Developer | UserPrivileges.Tournament, ct);
+		var (exitCode, _) = await host.RunConsoleAsync(["users", "create", "--username", "acc3_console",
+			"--password", Password, "--privileges", "player,moderator,owner,developer,tournament"], ct);
 
-		var rest = await SignInAsync(host, http, owner, ct);
+		exitCode.Should().Be(0);
+		var rest = await SignInAsync(host, http, StableIdentity.Create("acc3_console", Password), ct);
 		PrivilegesOf(await rest.GetAsync($"/v1/users/{rest.UserId}", ct))
 			.Should().BeEquivalentTo("player", "moderator", "owner", "developer", "tournament");
 	}
@@ -294,8 +295,9 @@ public sealed class AccountTests(PostgresServer server)
 		var targetId = await host.CreateAccountAsync(StableIdentity.Create("acc9_owner", Password), Owner, ct);
 		var rest = await SignInAsync(host, http, viewer, ct);
 
-		(await host.DeleteAccountAsync(targetId, ct)).Should().Be(UserActionResult.Ok);
+		var (exitCode, _) = await host.RunConsoleAsync(["users", "acc9_owner", "delete"], ct);
 
+		exitCode.Should().Be(0);
 		(await rest.GetAsync($"/v1/users/{targetId}", ct)).Status.Should().Be(HttpStatusCode.NotFound);
 	}
 
