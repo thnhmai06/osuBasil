@@ -11,6 +11,9 @@ namespace Basil.Tests.Shared.Workload.Personas;
 /// <summary>Exercises deliberate business-rule refusals and verifies each gets the expected refusal rather than an error.</summary>
 public sealed class EdgeCasesPersona(WorkloadContext workload)
 {
+	// A little over the one second the server ignores a sign-out after a sign-in (SessionRegistry.IgnoreLogoutWithin).
+	private static readonly TimeSpan SignOutIgnoredFor = TimeSpan.FromMilliseconds(1100);
+
 	/// <summary>Does nothing: every cycle signs itself out, so no session outlives it.</summary>
 	public static Task ShutdownAsync()
 	{
@@ -41,7 +44,9 @@ public sealed class EdgeCasesPersona(WorkloadContext workload)
 			var login = await workload.LoginStableAsync(stable, context, ct, lease: lease);
 			if (login is not { Accepted: true }) return;
 
+			var signedInAt = DateTimeOffset.UtcNow;
 			var rest = new RestClient(workload.Endpoint, workload.Http);
+			RestClient? secondRest = null;
 			try
 			{
 				// 1. MatchJoinFail: attempt to join a non-existent room id.
@@ -100,7 +105,7 @@ public sealed class EdgeCasesPersona(WorkloadContext workload)
 
 				if (restLogin.Outcome == Outcome.Ok)
 				{
-					var secondRest = new RestClient(workload.Endpoint, workload.Http);
+					secondRest = new RestClient(workload.Endpoint, workload.Http);
 					await StepExecution.RunAsync(Channels.Login, context, workload.Outcomes, async () =>
 					{
 						var reply = await secondRest.SignInAsync(lease.Account.Name, lease.Account.Password, ct);
@@ -120,13 +125,16 @@ public sealed class EdgeCasesPersona(WorkloadContext workload)
 						using var stream = await rest.OpenStreamAsync("/v1/diagnostics", true, ct);
 						return Expected(stream.Status, HttpStatusCode.Forbidden);
 					}, ct);
-
-					await workload.LogoutRestAsync(rest, context);
 				}
 			}
 			finally
 			{
+				// The server ignores a sign-out that comes within a second of the sign-in, as the osu! client does.
+				var wait = SignOutIgnoredFor - (DateTimeOffset.UtcNow - signedInAt);
+				if (wait > TimeSpan.Zero) await Task.Delay(wait);
+
 				await workload.LogoutRestAsync(rest, context);
+				if (secondRest is not null) await workload.LogoutRestAsync(secondRest, context);
 				await workload.LogoutStableAsync(stable, context);
 			}
 		}

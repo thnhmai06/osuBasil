@@ -69,26 +69,18 @@ public sealed class Seeder(HttpClient http)
 				throw new InvalidOperationException(
 					$"Could not read rateLimits ({(int)originalLimits.Status}): {originalLimits.Message}");
 
-			var originalCount = 60;
-			var originalWindow = "00:01:00";
-			if (originalLimits.Data.TryGetProperty("rest", out var restNode) &&
-			    restNode.TryGetProperty("mutations", out var mutNode))
-			{
-				if (mutNode.TryGetProperty("count", out var c)) originalCount = c.GetInt32();
-				if (mutNode.TryGetProperty("window", out var w) && w.GetString() is { Length: > 0 } ws)
-					originalWindow = ws;
-			}
-
-			var originalRequests = 120;
-			if (originalLimits.Data.TryGetProperty("admission", out var admissionNode) &&
-			    admissionNode.TryGetProperty("requests", out var r))
-				originalRequests = r.GetInt32();
+			// Account creation meets the Owner's actions allowance and the server-wide registration count.
+			var originalActions = originalLimits.Data.GetProperty("allowances").GetProperty("owner").GetProperty("actions")
+				.GetInt32();
+			var registration = originalLimits.Data.GetProperty("registration").GetProperty("perServer");
+			var originalRegistration = registration.GetProperty("count").GetInt32();
+			var registrationWindow = registration.GetProperty("window").GetString()!;
 
 			var raise = await rest.PatchAsync("/v1/settings/rateLimits",
 				new
 				{
-					rest = new { mutations = new { count = 100_000, window = originalWindow } },
-					admission = new { requests = 100_000 }
+					allowances = new { owner = new { actions = 100_000 } },
+					registration = new { perServer = new { count = 100_000, window = registrationWindow } }
 				}, ct);
 			if (!raise.Success)
 				throw new InvalidOperationException(
@@ -136,19 +128,16 @@ public sealed class Seeder(HttpClient http)
 				var restoreReply = await rest.PatchAsync("/v1/settings/rateLimits",
 					new
 					{
-						rest = new { mutations = new { count = originalCount, window = originalWindow } },
-						admission = new { requests = originalRequests }
+						allowances = new { owner = new { actions = originalActions } },
+						registration = new { perServer = new { count = originalRegistration, window = registrationWindow } }
 					},
 					restoreTimeout.Token);
 				var verify = await rest.GetAsync("/v1/settings/rateLimits", restoreTimeout.Token);
 				restored = restoreReply.Success && verify.Success &&
-				           verify.Data.TryGetProperty("rest", out var vRest) &&
-				           vRest.TryGetProperty("mutations", out var vMut) &&
-				           vMut.TryGetProperty("count", out var vCount) &&
-				           vCount.GetInt32() == originalCount &&
-				           verify.Data.TryGetProperty("admission", out var vAdmission) &&
-				           vAdmission.TryGetProperty("requests", out var vRequests) &&
-				           vRequests.GetInt32() == originalRequests;
+				           verify.Data.GetProperty("allowances").GetProperty("owner").GetProperty("actions").GetInt32() ==
+				           originalActions &&
+				           verify.Data.GetProperty("registration").GetProperty("perServer").GetProperty("count")
+					           .GetInt32() == originalRegistration;
 			}
 
 			if (!restored)
