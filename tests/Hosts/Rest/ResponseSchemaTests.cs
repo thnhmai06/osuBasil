@@ -54,4 +54,40 @@ public sealed class ResponseSchemaTests
 		ResponseSchema.Errors(schema.RootElement, schema.RootElement, actual.RootElement)
 			.Any().Should().Be(!matches);
 	}
+
+	[Theory]
+	[InlineData("{\"id\":1,\"extra\":\"x\"}", true)]
+	[InlineData("{\"id\":1}", true)]
+	[InlineData("{\"id\":1,\"extra\":\"x\",\"undocumented\":true}", false)]
+	[InlineData("{\"id\":1,\"extra\":2}", false)]
+	[Trait("Technique", "EP")]
+	[Trait("Story", "RH-19")]
+	[Trait("Source", "response-envelope.md")]
+	public void RH_19_SchemaComparison_MergesAllOfPropertiesBeforeFlaggingUndeclared(string payload, bool matches)
+	{
+		using var document = JsonDocument.Parse("""
+			{
+			  "components": { "schemas": { "Base": {
+			    "type": "object", "required": ["id"], "properties": { "id": { "type": "integer" } }
+			  } } },
+			  "schema": { "allOf": [ { "$ref": "#/components/schemas/Base" },
+			    { "type": "object", "properties": { "extra": { "type": "string" } } } ] }
+			}
+			""");
+		using var actual = JsonDocument.Parse(payload);
+		ResponseSchema.Errors(document.RootElement, document.RootElement.GetProperty("schema"), actual.RootElement)
+			.Any().Should().Be(!matches);
+	}
+
+	[Fact]
+	[Trait("Technique", "EP")]
+	[Trait("Story", "RH-20")]
+	[Trait("Source", "response-envelope.md")]
+	public void RH_20_SchemaComparison_ReportsUnsupportedReferenceAsError()
+	{
+		using var schema = JsonDocument.Parse("""{ "$ref": "other.json#/Thing" }""");
+		using var actual = JsonDocument.Parse("{}");
+		ResponseSchema.Errors(schema.RootElement, schema.RootElement, actual.RootElement)
+			.Should().ContainSingle().Which.Should().Contain("unsupported or unresolved schema reference");
+	}
 }

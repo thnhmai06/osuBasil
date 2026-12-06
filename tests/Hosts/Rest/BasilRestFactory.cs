@@ -76,6 +76,7 @@ public sealed class BasilRestFactory(TestDatabase database) : WebApplicationFact
 	private DataPaths CreateDataPaths()
 	{
 		// DataPaths snapshots AppContext.BaseDirectory. Override it only during construction, before the host starts.
+		// The override is process-wide: only tests of the non-parallel "postgres" collection may build this factory.
 		// Runtime contract: dotnet/runtime, System.Private.CoreLib/src/System/AppContext.cs, BaseDirectory.
 		lock (PathsGate)
 		{

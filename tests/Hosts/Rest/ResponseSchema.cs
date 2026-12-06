@@ -7,22 +7,24 @@ namespace Basil.Host.Rest.Tests;
 internal static class ResponseSchema
 {
 	internal static IEnumerable<string> Errors(JsonElement document, JsonElement schema, JsonElement value,
-		string path = "$")
+		string path = "$", bool composed = false)
 	{
 		if (schema.TryGetProperty("$ref", out var reference))
 		{
-			var target = document;
 			var pointer = reference.GetString()!;
-			if (!pointer.StartsWith("#/", StringComparison.Ordinal))
-				throw new NotSupportedException($"External schema reference: {pointer}");
-			foreach (var segment in pointer[2..].Split('/'))
-				target = target.GetProperty(segment.Replace("~1", "/").Replace("~0", "~"));
-			foreach (var error in Errors(document, target, value, path)) yield return error;
+			if (!TryResolve(document, pointer, out var target))
+			{
+				yield return $"{path}: unsupported or unresolved schema reference {pointer}";
+				yield break;
+			}
+
+			foreach (var error in Errors(document, target, value, path, composed: true)) yield return error;
 		}
 
+		// Parts of an allOf check only their own keywords; the composing schema decides which properties are undeclared.
 		if (schema.TryGetProperty("allOf", out var all))
 			foreach (var part in all.EnumerateArray())
-				foreach (var error in Errors(document, part, value, path)) yield return error;
+				foreach (var error in Errors(document, part, value, path, composed: true)) yield return error;
 		foreach (var keyword in new[] { "anyOf", "oneOf" })
 		{
 			if (!schema.TryGetProperty(keyword, out var choices)) continue;
@@ -47,6 +49,10 @@ internal static class ResponseSchema
 		    !allowed.EnumerateArray().Any(item => JsonElement.DeepEquals(item, value)))
 			yield return $"{path}: {value} is outside the documented enum";
 
+		var declared = new HashSet<string>(StringComparer.Ordinal);
+		var allowsAdditional = CollectDeclared(document, schema, declared);
+		schema.TryGetProperty("additionalProperties", out var additional);
+
 		if (value.ValueKind == JsonValueKind.Object)
 		{
 			if (schema.TryGetProperty("required", out var required))
@@ -54,20 +60,12 @@ internal static class ResponseSchema
 					if (!value.TryGetProperty(field.GetString()!, out _))
 						yield return $"{path}.{field.GetString()}: required property is missing";
 
-			var allowsAdditional = schema.TryGetProperty("additionalProperties", out var additional) &&
-			                       additional.ValueKind != JsonValueKind.False;
-
 			if (schema.TryGetProperty("properties", out var properties))
 			{
 				foreach (var property in properties.EnumerateObject())
 					if (value.TryGetProperty(property.Name, out var actual))
 						foreach (var error in Errors(document, property.Value, actual, $"{path}.{property.Name}"))
 							yield return error;
-
-				if (!allowsAdditional)
-					foreach (var actual in value.EnumerateObject())
-						if (!properties.TryGetProperty(actual.Name, out _))
-							yield return $"{path}.{actual.Name}: unexpected property not declared in schema";
 			}
 			else if (allowsAdditional && additional.ValueKind == JsonValueKind.Object)
 			{
@@ -76,6 +74,11 @@ internal static class ResponseSchema
 						yield return error;
 			}
 		}
+
+		if (value.ValueKind == JsonValueKind.Object && !composed && !allowsAdditional && declared.Count > 0)
+			foreach (var actual in value.EnumerateObject())
+				if (!declared.Contains(actual.Name))
+					yield return $"{path}.{actual.Name}: unexpected property not declared in schema";
 
 		if (value.ValueKind == JsonValueKind.Array && schema.TryGetProperty("items", out var items))
 		{
@@ -96,6 +99,34 @@ internal static class ResponseSchema
 		}
 	}
 
+	private static bool TryResolve(JsonElement document, string pointer, out JsonElement target)
+	{
+		target = document;
+		if (!pointer.StartsWith("#/", StringComparison.Ordinal)) return false;
+		foreach (var segment in pointer[2..].Split('/'))
+			if (!target.TryGetProperty(segment.Replace("~1", "/").Replace("~0", "~"), out target))
+				return false;
+		return true;
+	}
+
+	// Collects the property names a schema declares itself or through $ref and allOf.
+	// Returns whether any of those schemas permits additional properties.
+	private static bool CollectDeclared(JsonElement document, JsonElement schema, HashSet<string> names)
+	{
+		var open = schema.TryGetProperty("additionalProperties", out var additional) &&
+		           additional.ValueKind != JsonValueKind.False;
+		if (schema.TryGetProperty("properties", out var properties))
+			foreach (var property in properties.EnumerateObject())
+				names.Add(property.Name);
+		if (schema.TryGetProperty("$ref", out var reference) &&
+		    TryResolve(document, reference.GetString()!, out var target))
+			open |= CollectDeclared(document, target, names);
+		if (schema.TryGetProperty("allOf", out var all))
+			foreach (var part in all.EnumerateArray())
+				open |= CollectDeclared(document, part, names);
+		return open;
+	}
+
 	private static bool MatchesType(string? type, JsonElement value)
 	{
 		return type switch
@@ -108,7 +139,7 @@ internal static class ResponseSchema
 			"number" => value.ValueKind == JsonValueKind.Number,
 			"integer" => value.ValueKind == JsonValueKind.Number && value.TryGetDecimal(out var number) &&
 			             decimal.Truncate(number) == number,
-			_ => throw new NotSupportedException($"Schema type: {type}")
+			_ => false
 		};
 	}
 }
