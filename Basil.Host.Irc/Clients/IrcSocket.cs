@@ -31,6 +31,8 @@ internal sealed class IrcSocket(TcpClient tcp, IPAddress address, IrcOptions opt
 
 	private int _queuedCharacters;
 
+	private int _closing;
+
 	public IPAddress Address { get; } = address;
 
 	public string Label { get; } = Guid.NewGuid().ToString("N");
@@ -75,6 +77,12 @@ internal sealed class IrcSocket(TcpClient tcp, IPAddress address, IrcOptions opt
 	}
 
 	public void Send(IrcMessage message)
+	{
+		// After Close the ERROR line is the last one; a later Send must not drop the link before it is written.
+		if (Volatile.Read(ref _closing) == 0) Write(message);
+	}
+
+	private void Write(IrcMessage message)
 	{
 		try
 		{
@@ -139,7 +147,9 @@ internal sealed class IrcSocket(TcpClient tcp, IPAddress address, IrcOptions opt
 
 	public void Close(string reason)
 	{
-		Send(IrcMessage.Error(replies.Text(IrcReply.ClosingLink, new { domain = options.Domain, reason })));
+		if (Interlocked.Exchange(ref _closing, 1) != 0) return;
+
+		Write(IrcMessage.Error(replies.Text(IrcReply.ClosingLink, new { domain = options.Domain, reason })));
 		_lines.Writer.TryComplete();
 	}
 

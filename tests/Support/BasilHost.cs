@@ -1,4 +1,8 @@
 using System.Net;
+using Basil.Application.Sessions.Messages;
+using Basil.Application.Sessions.Registry;
+using Basil.Host.Cli.Commands;
+using Basil.Domain.Users;
 using Basil.Host.Irc.Clients;
 using Basil.Lifetime;
 using Basil.Tests.Shared.Clients;
@@ -6,6 +10,7 @@ using Basil.Tests.Shared.Clients.Irc;
 using Basil.Tests.Shared.Clients.OsuWeb;
 using Basil.Tests.Shared.Clients.Rest;
 using Basil.Tests.Shared.Clients.Stable;
+using Mediator;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
 using Microsoft.Extensions.DependencyInjection;
@@ -144,6 +149,36 @@ public sealed class BasilHost : IAsyncDisposable
 		if (registered.StatusCode != HttpStatusCode.OK)
 			throw new InvalidOperationException(
 				$"Failed to register account '{identity.Name}': HTTP {(int)registered.StatusCode}.");
+	}
+
+	/// <summary>
+	/// Creates an account with the given privileges the way the console does (<c>user create --privileges</c>).
+	/// Registration only grants Player and Supporter, and the console is the only actor that can give the first staff
+	/// privileges, so tests that need a Moderator, Developer, Tournament or Owner account start here.
+	/// </summary>
+	/// <returns>The id of the new account.</returns>
+	public async Task<int> CreateAccountAsync(StableIdentity identity, UserPrivileges privileges,
+		CancellationToken ct = default)
+	{
+		await using var scope = _app.Services.CreateAsyncScope();
+		var console = await scope.ServiceProvider.GetRequiredService<BotSessions>().OperateAsync(ct);
+		var (record, result) = await scope.ServiceProvider.GetRequiredService<ISender>().Send(
+			new CreateAccount(console, new UserData { Name = identity.Name }, identity.Password, privileges), ct);
+		if (result != UserActionResult.Ok || record is null)
+			throw new InvalidOperationException($"Failed to create account '{identity.Name}': {result}.");
+
+		return record.Id;
+	}
+
+	/// <summary>
+	/// Runs a console command (such as <c>users create --username alice</c>) as the operator at the console would.
+	/// </summary>
+	/// <returns>The exit code and everything the command printed.</returns>
+	public async Task<(int ExitCode, string Output)> RunConsoleAsync(string[] args, CancellationToken ct = default)
+	{
+		var output = new CollectedOutput();
+		var exitCode = await _app.Services.GetRequiredService<CommandRunner>().RunAsync(args, output, true, null, ct);
+		return (exitCode, output.Text);
 	}
 
 	/// <summary>
