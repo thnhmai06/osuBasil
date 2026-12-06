@@ -152,6 +152,25 @@ public sealed class AccountTests(PostgresServer server)
 		}
 	}
 
+	// The console is exempt from privilege checks: it gives every staff privilege, Owner included, without holding Owner.
+	[Fact]
+	[Trait("Story", "ACC-3")]
+	[Trait("Technique", "EP")]
+	[Trait("Source", Spec + " ACC-3")]
+	public async Task ACC_3_Console_Creates_Owner_Account_Without_Holding_Owner()
+	{
+		var ct = TestContext.Current.CancellationToken;
+		await using var host = await BasilHost.StartAsync(server.Postgres, ct);
+		using var http = host.CreateHttpClient();
+		var owner = StableIdentity.Create("acc3_console", Password);
+
+		await host.CreateAccountAsync(owner, Owner | UserPrivileges.Developer | UserPrivileges.Tournament, ct);
+
+		var rest = await SignInAsync(host, http, owner, ct);
+		PrivilegesOf(await rest.GetAsync($"/v1/users/{rest.UserId}", ct))
+			.Should().BeEquivalentTo("player", "moderator", "owner", "developer", "tournament");
+	}
+
 	[Fact]
 	[Trait("Story", "ACC-7")]
 	[Trait("Technique", "BVA")]
@@ -258,6 +277,26 @@ public sealed class AccountTests(PostgresServer server)
 		(await client.PollAsync(ct)).Packets.OfType<ServerRestarting>().Should().NotBeEmpty();
 		(await host.CreateStableClient(http, player).LoginAsync(ct)).Accepted.Should().BeFalse();
 		(await RegisterAsync(host, http, player.Name, Password, ct)).Status.Should().Be(HttpStatusCode.OK);
+	}
+
+	// The console deletes any account, an Owner's included, and no one can stop it.
+	[Fact]
+	[Trait("Story", "ACC-9")]
+	[Trait("Technique", "EP")]
+	[Trait("Source", Spec + " ACC-9")]
+	public async Task ACC_9_Console_Deletes_An_Owner_Account()
+	{
+		var ct = TestContext.Current.CancellationToken;
+		await using var host = await BasilHost.StartAsync(server.Postgres, ct);
+		using var http = host.CreateHttpClient();
+		var viewer = StableIdentity.Create("acc9_viewer", Password);
+		await host.CreateAccountAsync(viewer, Moderator, ct);
+		var targetId = await host.CreateAccountAsync(StableIdentity.Create("acc9_owner", Password), Owner, ct);
+		var rest = await SignInAsync(host, http, viewer, ct);
+
+		(await host.DeleteAccountAsync(targetId, ct)).Should().Be(UserActionResult.Ok);
+
+		(await rest.GetAsync($"/v1/users/{targetId}", ct)).Status.Should().Be(HttpStatusCode.NotFound);
 	}
 
 	[Fact]

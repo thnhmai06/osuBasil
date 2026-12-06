@@ -55,11 +55,13 @@ sau 5 lần sai trong 15 phút. Test tua `BasilHost.Clock` tới `mốc - 1 ms` 
 | `ACC-6` | `ACC_6_Every_Api_Sign_In_Is_A_New_Session_And_None_Is_Replaced` | EP | Đăng nhập API lần hai sau 10 s | Hai phiên khác id, cả hai còn dùng được |
 | `ACC-6` | `ACC_6_Api_Session_Expires_After_8_Hours_Silent` | BVA | Gọi ở 7:59:59,999, rồi im lặng 8 h | `200`; rồi `401` |
 | `ACC-6` | `ACC_6_Wrong_Password_Opens_No_Irc_Or_Api_Session` | EP | Sai mật khẩu qua IRC / API | IRC `464`, API `401`; không có phiên sót lại |
+| `ACC-3` | `ACC_3_Console_Creates_Owner_Account_Without_Holding_Owner` | EP | Console tạo tài khoản có `owner`, `developer`, `tournament` | Đăng nhập được; đủ quyền đã yêu cầu |
 | `ACC-7` | `ACC_7_Player_Changes_Password_To_Eight_Characters` | BVA | Mật khẩu mới 8 ký tự, đúng mật khẩu cũ | Thành công; mật khẩu mới vào được, mật khẩu cũ không |
 | `ACC-7` | `ACC_7_Password_Change_Is_Refused` | BVA | Mật khẩu mới 7 ký tự; sai mật khẩu cũ | `422 passwordTooShort`; `403 wrongPassword`; mật khẩu cũ vẫn dùng được |
 | `ACC-8` | `ACC_8_Sign_Out_Everywhere_Closes_Every_Session_Of_The_Account` | Scenario | `DELETE /v1/users/{id}/sessions` với `keepCurrent = false` | osu! client nhận `RestartServer`, IRC nhận `ERROR`, cả hai token API nhận `401` |
 | `ACC-9` | `ACC_9_Staff_Deletes_Account` | DT | 4 dòng, bảng dưới | Xoá được (`GET` thành `404`), hoặc `403` và tài khoản còn |
 | `ACC-9` | `ACC_9_Deleted_Account_Is_Signed_Out_And_Its_Name_Is_Free_Again` | Scenario | Moderator xoá người chơi đang online | Client nhận `RestartServer`, không đăng nhập lại được, tên đăng ký lại được |
+| `ACC-9` | `ACC_9_Console_Deletes_An_Owner_Account` | EP | Console xoá tài khoản Owner | `Ok`; tài khoản không còn (`404`) |
 | `ACC-10` | `ACC_10_Five_Failures_Lock_The_Account_Out_For_15_Minutes` | BVA | 5 lần sai, rồi mật khẩu đúng ở 0 s, 14:59,999 và 15:00 | Bị khoá tới 15:00, rồi vào được |
 | `ACC-10` | `ACC_10_Lockout_Of_One_Account_Leaves_Others_From_The_Same_Address` | EP | Khoá một tài khoản, tài khoản khác cùng địa chỉ | Tài khoản khác vẫn vào được |
 | `ACC-10` | `ACC_10_Repeated_Sign_In_Works_Until_The_Password_Changes` | Scenario | Đăng nhập 2 lần, đổi mật khẩu, thử mật khẩu cũ | Mật khẩu cũ bị từ chối, mật khẩu mới vào được |

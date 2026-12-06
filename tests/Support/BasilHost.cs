@@ -1,6 +1,7 @@
 using System.Net;
 using Basil.Application.Sessions.Messages;
 using Basil.Application.Sessions.Registry;
+using Basil.Application.Users.Messages;
 using Basil.Domain.Users;
 using Basil.Host.Irc.Clients;
 using Basil.Lifetime;
@@ -167,6 +168,17 @@ public sealed class BasilHost : IAsyncDisposable
 			throw new InvalidOperationException($"Failed to create account '{identity.Name}': {result}.");
 
 		return record.Id;
+	}
+
+	/// <summary>
+	/// Deletes an account the way the console does (<c>user delete</c>): no privilege is checked.
+	/// </summary>
+	/// <returns>What the server answered.</returns>
+	public async Task<UserActionResult> DeleteAccountAsync(int userId, CancellationToken ct = default)
+	{
+		await using var scope = _app.Services.CreateAsyncScope();
+		var console = await scope.ServiceProvider.GetRequiredService<BotSessions>().OperateAsync(ct);
+		return await scope.ServiceProvider.GetRequiredService<ISender>().Send(new DeleteUser(console, userId), ct);
 	}
 
 	/// <summary>
