@@ -454,8 +454,17 @@ public sealed partial class MatchRoomPersona(WorkloadContext workload, MatchRoom
 	{
 		await StepExecution.RunAsync(Channels.Rest, context, workload.Outcomes, async () =>
 		{
-			var reply = await room.Rest!.PostAsync($"/v1/rooms/{room.RoomId}/map",
-				new { beatmap = map.Id, mode = WorkloadContext.RestModeName(map.Mode) }, ct);
+			// A busy server may take a moment to end the last round; the referee asks again until it has.
+			RestReply reply;
+			for (var attempt = 0;; attempt++)
+			{
+				reply = await room.Rest!.PostAsync($"/v1/rooms/{room.RoomId}/map",
+					new { beatmap = map.Id, mode = WorkloadContext.RestModeName(map.Mode) }, ct);
+				if (reply.ErrorCode != "inProgress" || attempt == 4) break;
+
+				await WorkloadContext.SafeDelayAsync(TimeSpan.FromSeconds(1), ct);
+			}
+
 			return OutcomeClassifier.FromRest(reply);
 		}, ct);
 	}
