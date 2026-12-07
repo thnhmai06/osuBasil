@@ -32,6 +32,10 @@ provide itself (the osu! wire and IRC). A host translates the wire into the mess
 logic. The Gateway guards each request and does nothing else. The composition root `Basil` is the way to run the
 system.
 
+Read as a network, the parts form two zones. The core (Domain, Application and Infrastructure) only does the business.
+The edge (nginx, the Gateway, the hosts and Protocol) takes traffic in, guards it and translates it, so the core never
+learns which protocol a caller speaks. `Basil` belongs to neither: it is the board the others plug into.
+
 When a rule needs data the core does not receive, the message carries that data in. The rule never moves out to a host.
 A rule the core cannot check at all is not a rule of the system.
 
@@ -47,6 +51,10 @@ The modules form a graph with no cycle. Rulesets and Content sit at the bottom, 
 sits at the top. Between them, Sessions builds on Users, Scores and Multiplayer build on Sessions and Beatmaps, and Chat
 builds on Multiplayer. The exact references are in [Project graph](../../reference/development/project-graph.md). Nothing enforces the graph by a test:
 the compiler enforces what a project reference allows, and review enforces the rest.
+
+The graph decides who may call whom, not when to call. What must be true within the same operation, or belongs to the
+caller, is a direct call. What follows from a change is an event, and events are also the only way between two modules
+that do not depend on each other ([Design application code](../../how-to/development/design-application-code.md)).
 
 ### Domain owns every business rule
 
