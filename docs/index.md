@@ -80,6 +80,7 @@ A running server describes its own surfaces on its `api.` host, and the same pag
 | users | [Privileges](reference/users/privileges.md) | Operators, Developers |
 | development | [Terminology](reference/development/terminology.md) | Developers |
 | development | [Project graph](reference/development/project-graph.md) | Developers |
+| development | [Design patterns](reference/development/design-patterns.md) | Developers |
 
 ## Explanation
 
