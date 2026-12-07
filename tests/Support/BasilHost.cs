@@ -77,6 +77,7 @@ public sealed class BasilHost : IAsyncDisposable
 			app = HostApplication.Create(
 				[
 					"--urls=http://127.0.0.1:0",
+					"--Kestrel:Endpoints:Http:Url=http://127.0.0.1:0",
 					$"--ConnectionStrings:Write={database.ConnectionString}",
 					$"--Basil:Server:Domain={domain}",
 					"--Basil:Server:TrustedProxies:0=127.0.0.1",
