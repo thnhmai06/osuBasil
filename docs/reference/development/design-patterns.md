@@ -9,7 +9,8 @@ The sources are the [Azure cloud design patterns](https://learn.microsoft.com/az
 *Design Patterns* by Gamma et al. (GoF), *Domain-Driven Design* by Evans (DDD), *Patterns of Enterprise Application
 Architecture* by Fowler (PoEAA), *Enterprise Integration Patterns* by Hohpe and Woolf (EIP),
 [Hexagonal architecture](https://alistair.cockburn.us/hexagonal-architecture/) and the
-[object-capability model](https://en.wikipedia.org/wiki/Object-capability_model).
+[object-capability model](https://en.wikipedia.org/wiki/Object-capability_model). Others are *Effective Java* by Bloch,
+*Release It!* by Nygard, and common concurrency idioms.
 
 ## Edge
 
@@ -22,6 +23,7 @@ Architecture* by Fowler (PoEAA), *Enterprise Integration Patterns* by Hohpe and 
 | Command | GoF | [`CommandDef.cs`](../../../Basil.Host.Cli/Commands/CommandDef.cs) | Full |
 | Composition Root | Dependency injection | [`DependencyInjection.cs`](../../../Basil/DependencyInjection.cs) | Full |
 | Decorator | GoF | [`GuardedUploadStream.cs`](../../../Basil.Host.Shared/Http/GuardedUploadStream.cs) | Full |
+| Envelope Wrapper | EIP | [`Api.cs`](../../../Basil.Host.Rest/Http/Api.cs) | Full |
 | Gatekeeper | Azure | [`docker-compose.yml`](../../../docker-compose.yml), [`proxy.conf`](../../../docker/nginx/proxy.conf) | Partial: no separate trust zone |
 | Gateway Offloading | Azure | [`nginx.conf`](../../../docker/nginx/nginx.conf) | Full |
 | Gateway Routing | Azure | [`nginx.conf`](../../../docker/nginx/nginx.conf), [`RestHost.cs`](../../../Basil.Host.Rest/RestHost.cs) | Full |
@@ -38,7 +40,10 @@ Architecture* by Fowler (PoEAA), *Enterprise Integration Patterns* by Hohpe and 
 
 | Pattern | Source | Where | Fit |
 | --- | --- | --- | --- |
+| Adapter | GoF | [`OsuBeatmapCalculator.cs`](../../../Basil.Infrastructure.Rulesets/Adapters/OsuBeatmapCalculator.cs) | Full |
+| Atomic file replace | Idiom | [`FileBeatmapsetStorage.cs`](../../../Basil.Infrastructure.Beatmaps/Storage/FileBeatmapsetStorage.cs) | Full |
 | Cache-Aside | Azure | [`CacheAside.cs`](../../../Basil.Infrastructure.Shared/Registry/CacheAside.cs) | Full |
+| Competing Consumers | Azure | [`CalculationWorker.cs`](../../../Basil.Infrastructure.Rulesets/Workers/CalculationWorker.cs) | Full |
 | CQRS | Azure | [`Messages`](../../../Basil.Application.Beatmaps/Messages/) | Partial: one data store |
 | Data Mapper | PoEAA | [`EfUserRepository.cs`](../../../Basil.Infrastructure.Users/Persistence/EfUserRepository.cs) | Full |
 | Domain Model and Aggregate | PoEAA, DDD | [`Room.cs`](../../../Basil.Domain/Multiplayer/Room/Room.cs) | Full |
@@ -46,14 +51,19 @@ Architecture* by Fowler (PoEAA), *Enterprise Integration Patterns* by Hohpe and 
 | Identity Map | PoEAA | [`UserRegistry.cs`](../../../Basil.Application.Users/Registry/UserRegistry.cs) | Full |
 | Mediator | GoF | [`DependencyInjection.cs`](../../../Basil/DependencyInjection.cs) | Full |
 | Object-capability and Protection Proxy | Object-capability model, GoF | [`User.cs`](../../../Basil.Application.Users/Objects/User.cs) | Full |
+| Per-key lock | Concurrency | [`FileBeatmapsetStorage.cs`](../../../Basil.Infrastructure.Beatmaps/Storage/FileBeatmapsetStorage.cs) | Full |
 | Pipeline behavior | EIP | [`MessageMeasurement.cs`](../../../Basil.Infrastructure.Diagnostics/Pipeline/MessageMeasurement.cs) | Full |
+| Producer-Consumer | Concurrency | [`CommandWorker.cs`](../../../Basil.Infrastructure.Bot/Workers/CommandWorker.cs) | Full |
 | Publisher-Subscriber | Azure | [`EventPublisher.cs`](../../../Basil.Infrastructure.Shared/Events/EventPublisher.cs) | Full |
+| Query Object | PoEAA | [`BeatmapQuery.cs`](../../../Basil.Application.Beatmaps/Persistence/BeatmapQuery.cs) | Full |
 | Queue-Based Load Leveling | Azure | [`EventQueue.cs`](../../../Basil.Infrastructure.Shared/Events/EventQueue.cs) | Partial: in process, not durable |
 | Repository | PoEAA | [`IUserRepository.cs`](../../../Basil.Application.Users/Persistence/IUserRepository.cs), [`EfUserRepository.cs`](../../../Basil.Infrastructure.Users/Persistence/EfUserRepository.cs) | Full |
 | Result type | Functional error handling | [`RoomActionResult.cs`](../../../Basil.Domain/Multiplayer/Room/RoomActionResult.cs) | Full |
 | Retry | Azure | [`DatabaseSession.cs`](../../../Basil.Infrastructure.Shared/Persistence/DatabaseSession.cs) | Full |
 | Sequential Convoy | Azure | [`EventQueue.cs`](../../../Basil.Infrastructure.Shared/Events/EventQueue.cs), [`EventLane.cs`](../../../Basil.Application.Shared/Events/EventLane.cs) | Full |
 | Single-flight | Concurrency | [`SingleFlight.cs`](../../../Basil.Infrastructure.Shared/Registry/SingleFlight.cs) | Full |
+| Static Factory Method | Effective Java | [`BeatmapMetadata.cs`](../../../Basil.Domain/Beatmaps/BeatmapMetadata.cs) | Full |
+| Timeout | Release It! | [`CalculationWorker.cs`](../../../Basil.Infrastructure.Rulesets/Workers/CalculationWorker.cs) | Full |
 | Unit of Work | PoEAA | [`DatabaseSession.cs`](../../../Basil.Infrastructure.Shared/Persistence/DatabaseSession.cs) | Full |
 | Valet Key | Azure | [`User.cs`](../../../Basil.Application.Users/Objects/User.cs) | Partial: in process, no token |
 | Value Object | DDD | [`OsuVersion.cs`](../../../Basil.Domain/Client/OsuVersion.cs) | Full |
