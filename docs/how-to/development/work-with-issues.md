@@ -90,6 +90,9 @@ chore: fix typos [skip ci]
 
 ## Pull requests
 
+The title of a pull request is a natural sentence that says what the change does, such as `Add migration tests for the
+PostgreSQL database`. It is not a commit subject: it has no `type(scope):` prefix and it is not the branch name.
+
 A pull request has a focused purpose and is small enough to review with confidence. Before you open it, the Release build
 succeeds, every affected test project passes, new behaviour has tests, the documentation is updated where it describes the
 change, and the change respects the module graph and the scope. CI builds the solution in Release, checks the nginx
@@ -102,4 +105,5 @@ Participation in the project follows the [Code of Conduct](../../../CODE_OF_COND
 
 - The issue, branch, commits and pull request tell the same story, and the pull request closes or links its issue.
 - The commit subject matches `type(scope): summary` with a type from the table.
+- The pull request title is a natural sentence, not a commit subject.
 - The pull request contains no unrelated change and no file that nobody asked for.
