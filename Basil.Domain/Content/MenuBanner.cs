@@ -18,11 +18,6 @@ public sealed class MenuBanner : IEquatable<MenuBanner>
 
 	/// <summary>The address the banner links to.</summary>
 	/// <exception cref="InvalidAddressException">The value is not an absolute http or https address.</exception>
-	/// <summary>
-	/// The double-resolution copy of <see cref="Image" />, if one is stored.
-	/// </summary>
-	public ContentReference? HighImage { get; init; }
-
 	public required Uri Url
 	{
 		get;

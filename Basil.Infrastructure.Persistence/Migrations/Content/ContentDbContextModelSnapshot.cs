@@ -16,7 +16,7 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261208052328_AddBannerHighImage";
+    public override string LastMigrationId => "20261208053119_RenameDefaultBanner";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -42,11 +42,6 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("timestamp with time zone")
                     .HasColumnName("ends_at");
 
-                b.Property<string>("HighImage")
-                    .HasMaxLength(255)
-                    .HasColumnType("character varying(255)")
-                    .HasColumnName("high_image");
-
                 b.Property<DateTimeOffset?>("StartsAt")
                     .HasColumnType("timestamp with time zone")
                     .HasColumnName("starts_at");
@@ -66,7 +61,6 @@ partial class ContentDbContextModelSnapshot : ModelSnapshot
                     {
                         Image = "Menu/Banners/default-banner.png",
                         CreatedAt = new DateTimeOffset(new DateTime(2026, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                        HighImage = "Menu/Banners/default-banner@2x.png",
                         Url = "https://github.com/thnhmai06/osuBasil"
                     });
             });

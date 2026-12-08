@@ -28,7 +28,7 @@ internal sealed class FileMenuBannerStorage(DataPaths paths) : IMenuBannerStorag
 			Files.Keys.Order(StringComparer.OrdinalIgnoreCase).Select(Files.ReferenceOf));
 	}
 
-	public async Task<(ContentReference Image, ContentReference? HighImage)> SaveAsync(string name, Stream content)
+	public async Task<ContentReference> SaveAsync(string name, Stream content)
 	{
 		var stem = Path.GetFileNameWithoutExtension(name);
 		if (stem.EndsWith("@2x", StringComparison.OrdinalIgnoreCase)) stem = stem[..^3];
@@ -41,11 +41,14 @@ internal sealed class FileMenuBannerStorage(DataPaths paths) : IMenuBannerStorag
 
 		var standard = stem + extension;
 		await Files.SaveAsync(standard, half ?? original, CancellationToken.None);
-		if (half is null) return (Files.ReferenceOf(standard), null);
+		if (half is null) Files.Delete(HighName(standard));
+		else await Files.SaveAsync(HighName(standard), original, CancellationToken.None);
+		return Files.ReferenceOf(standard);
+	}
 
-		var high = stem + "@2x" + extension;
-		await Files.SaveAsync(high, original, CancellationToken.None);
-		return (Files.ReferenceOf(standard), Files.ReferenceOf(high));
+	private static string HighName(string standard)
+	{
+		return Path.GetFileNameWithoutExtension(standard) + "@2x" + Path.GetExtension(standard);
 	}
 
 	private static async Task<MemoryStream?> TryHalveAsync(MemoryStream source)
@@ -78,8 +81,10 @@ internal sealed class FileMenuBannerStorage(DataPaths paths) : IMenuBannerStorag
 
 	public Task DeleteAsync(ContentReference image)
 	{
-		if (Files.TryGetName(image, out var name))
-			Files.Delete(name);
+		if (!Files.TryGetName(image, out var name)) return Task.CompletedTask;
+
+		Files.Delete(name);
+		Files.Delete(HighName(name));
 		return Task.CompletedTask;
 	}
 }

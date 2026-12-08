@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Basil.Infrastructure.Persistence.Migrations.Content;
 
 [DbContext(typeof(ContentDbContext))]
-[Migration("20261208052328_AddBannerHighImage")]
-partial class _20261208052328_AddBannerHighImage
+[Migration("20261208053119_RenameDefaultBanner")]
+partial class _20261208053119_RenameDefaultBanner
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -40,11 +40,6 @@ partial class _20261208052328_AddBannerHighImage
                     .HasColumnType("timestamp with time zone")
                     .HasColumnName("ends_at");
 
-                b.Property<string>("HighImage")
-                    .HasMaxLength(255)
-                    .HasColumnType("character varying(255)")
-                    .HasColumnName("high_image");
-
                 b.Property<DateTimeOffset?>("StartsAt")
                     .HasColumnType("timestamp with time zone")
                     .HasColumnName("starts_at");
@@ -64,7 +59,6 @@ partial class _20261208052328_AddBannerHighImage
                     {
                         Image = "Menu/Banners/default-banner.png",
                         CreatedAt = new DateTimeOffset(new DateTime(2026, 11, 24, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
-                        HighImage = "Menu/Banners/default-banner@2x.png",
                         Url = "https://github.com/thnhmai06/osuBasil"
                     });
             });

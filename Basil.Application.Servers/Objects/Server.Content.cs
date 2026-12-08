@@ -56,13 +56,12 @@ public readonly struct ServerBanners
 	internal async Task<(ServerActionResult Outcome, MenuBanner Banner)> CreateAsync(string name, Stream image, Uri url,
 		DateTimeOffset? startsAt, DateTimeOffset? endsAt)
 	{
-		var (reference, high) = await _server.Context.BannerImages.SaveAsync(name, image);
+		var reference = await _server.Context.BannerImages.SaveAsync(name, image);
 		try
 		{
 			var banner = new MenuBanner
 			{
 				Image = reference,
-				HighImage = high,
 				Url = url,
 				StartsAt = startsAt,
 				EndsAt = endsAt,
@@ -74,7 +73,6 @@ public readonly struct ServerBanners
 		catch
 		{
 			await _server.Context.BannerImages.DeleteAsync(reference);
-				if (high is { } copy) await _server.Context.BannerImages.DeleteAsync(copy);
 			throw;
 		}
 	}
@@ -86,7 +84,6 @@ public readonly struct ServerBanners
 
 		await _server.Context.Banners.DeleteAsync(banner);
 		await _server.Context.BannerImages.DeleteAsync(banner.Image);
-		if (banner.HighImage is { } high) await _server.Context.BannerImages.DeleteAsync(high);
 		return ServerActionResult.Ok;
 	}
 }
