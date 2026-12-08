@@ -104,6 +104,10 @@ Before you open a pull request, run every test project, one after the other. The
 `tests/` and runs it with `dotnet test --no-build --configuration Release`, then fails if any one failed. A project with no
 test yet is configured to ignore the exit code 8 (no tests ran), so an empty project passes.
 
+The job uploads the TRX files as the `test-results` artifact and the merged coverage as `coverage`, and writes the coverage
+summary on the run page. The NBomber job starts by itself on a pull request marked ready only when the repository variable
+`NBOMBER_RUNNER` names the runner of the load test bench.
+
 A project that needs PostgreSQL starts a container through Testcontainers, so Docker must run. When the daemon is not on the
 default socket, point the client at it:
 

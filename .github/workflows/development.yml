@@ -62,12 +62,41 @@ jobs:
         run: |
           status=0
           for project in $(find tests -name '*.Tests.csproj' -o -name '*ArchitectureTests.csproj' | sort); do
-            dotnet test "$project" --no-build --configuration Release || status=1
+            name="$(basename "$project" .csproj)"
+            dotnet test "$project" --no-build --configuration Release \
+              --results-directory "$GITHUB_WORKSPACE/TestResults" \
+              --report-xunit-trx --report-xunit-trx-filename "$name.trx" \
+              --coverlet --coverlet-output-format cobertura --coverlet-file-prefix "$name" || status=1
           done
           exit $status
 
+      - name: Merge coverage
+        if: always()
+        run: |
+          dotnet tool restore
+          dotnet reportgenerator "-reports:TestResults/*cobertura*.xml" -targetdir:coverage/html \
+            "-reporttypes:Html;MarkdownSummaryGithub"
+          cp TestResults/*cobertura*.xml coverage/
+          cat coverage/html/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: TestResults/*.trx
+          retention-days: 14
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage
+          retention-days: 14
+
   deploy-docs:
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -230,17 +259,22 @@ jobs:
         with:
           name: stryker-reports
           path: StrykerOutput
+          retention-days: 14
           if-no-files-found: warn
 
   nbomber:
     if: >-
       (github.event_name == 'workflow_dispatch' && inputs.nbomber) ||
-      (github.event.action == 'ready_for_review' && github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ${{ inputs.nbomber-runner || 'self-hosted' }}
+      (github.event.action == 'ready_for_review' && vars.NBOMBER_RUNNER != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ${{ inputs.nbomber-runner || vars.NBOMBER_RUNNER || 'self-hosted' }}
     timeout-minutes: 480
 
     steps:
       - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
 
       - name: Build the server image
         run: ./docker/loadtests/run-docker.sh build
@@ -255,5 +289,8 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: nbomber-${{ inputs.nbomber-test || 'smoke' }}
-          path: reports
+          path: |
+            reports
+            !reports/**/core.*
+          retention-days: 90
           if-no-files-found: warn
