@@ -66,9 +66,17 @@ jobs:
           done
           exit $status
 
-  openapi-docs:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+  deploy-docs:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -118,36 +126,6 @@ jobs:
           for guide in bot irc; do
             curl -sf -H "Host: api.basil.local" "http://127.0.0.1:5099/docs/$guide/" -o "openapi/$guide.html"
           done
-
-      - name: Upload the OpenAPI document
-        uses: actions/upload-artifact@v7
-        with:
-          name: openapi-documents
-          path: openapi
-
-      - name: Server log
-        if: failure()
-        run: cat server.log
-
-  deploy-docs:
-    needs: [build-and-test, openapi-docs]
-    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Download OpenAPI documents
-        uses: actions/download-artifact@v8
-        with:
-          name: openapi-documents
-          path: openapi
 
       - name: Assemble static docs site
         run: |
@@ -207,6 +185,10 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Server log
+        if: failure()
+        run: cat server.log
 
   stryker:
     if: >-
