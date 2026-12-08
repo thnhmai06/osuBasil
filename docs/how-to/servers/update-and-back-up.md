@@ -43,20 +43,14 @@ hour.
    cannot be undone, so the backup is the only way back.
 2. Read the notes of the release on the [releases page](https://github.com/thnhmai06/osuBasil/releases). A release may
    change `docker-compose.yml` or `docker/nginx/`, and those files must come from the same release as the image.
-3. Get the new version and start it.
+3. Get the files of the new release, pull its images and start it. If you pinned a release, set the tag of the `image:`
+   line in `docker-compose.yml` first (see [Deploy with Docker](deploy-with-docker.md#image-tags)).
 
    ```bash
    git fetch --tags
    git checkout <tag>
-   docker compose up --build -d
-   ```
-
-   If you run the published image, check the tag of the `image:` line in `docker-compose.yml` (see
-   [Deploy with Docker](deploy-with-docker.md#using-a-published-image)) and run:
-
-   ```bash
-   docker compose pull basil
-   docker compose up -d
+   docker compose pull
+   docker compose up -d --no-build
    ```
 
 4. Watch the start in `docker-data/Logs/`, or in the dashboard with `docker compose attach basil`.

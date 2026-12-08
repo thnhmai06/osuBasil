@@ -9,7 +9,7 @@ faces the sun.</i></sub>
 
 **Your own [osu!](https://osu.ppy.sh/) server, built for multiplayer and tournaments.**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/thnhmai06/osuBasil/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/thnhmai06/osuBasil/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/thnhmai06/osuBasil/development.yml?branch=main&label=CI&style=flat-square)](https://github.com/thnhmai06/osuBasil/actions)
 [![CodeFactor](https://www.codefactor.io/repository/github/thnhmai06/osubasil/badge/main?style=flat-square)](https://www.codefactor.io/repository/github/thnhmai06/osubasil/overview/main)
 [![License](https://img.shields.io/github/license/thnhmai06/osuBasil?style=flat-square)](LICENSE.md)
 [![Last commit](https://img.shields.io/github/last-commit/thnhmai06/osuBasil?style=flat-square)](https://github.com/thnhmai06/osuBasil/commits/main)
@@ -49,7 +49,8 @@ osu! lazer support. [What Basil is](docs/explanation/servers/what-basil-is.md) e
 ## Getting started
 
 > [!TIP]
-> You need a Linux machine with [Docker](https://www.docker.com/) and a domain name you control.
+> You need [Docker Engine](https://docs.docker.com/engine/install/) on Linux or [Docker Desktop](https://docs.docker.com/desktop/)
+> on Windows, macOS or Linux, and a domain name you control.
 
 1. Follow [Run your first server](docs/tutorials/servers/run-your-first-server.md) to start Basil with Docker and
    create the first admin account.
@@ -67,7 +68,7 @@ Want to change Basil itself? Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 [Entity Framework Core](https://learn.microsoft.com/ef/core/), the official difficulty and performance calculation of
 [osu!lazer](https://github.com/ppy/osu), [Scalar](https://scalar.com/) for the API reference, and
 [nginx](https://nginx.org/) in front. Images are published on the
-[GitHub Container Registry](https://github.com/thnhmai06/osuBasil/pkgs/container/osubasil).
+[Docker Hub](https://hub.docker.com/r/thnhmai06/osubasil).
 
 ## Credits
 

@@ -63,6 +63,9 @@
 		<Content Include="..\assets\menu-banner.png" Link="Defaults\Data\Menu\Banners\default-banner@2x.png">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>
+		<Content Include="..\assets\menu-banner-standard.png" Link="Defaults\Data\Menu\Banners\default-banner.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
 		<Content Include="..\assets\github-banner.png" Link="Defaults\Data\Menu\Seasonals\github-banner.png">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</Content>

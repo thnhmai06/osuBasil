@@ -8,10 +8,21 @@ is the page to read before you decide whether Basil fits the server you want to 
 
 ## Why Basil exists
 
-Running a tournament on osu! stable needs a server that behaves like the official one for the people playing, and that also
-gives the staff control: a way to open and manage rooms, to see a match as it happens, to collect its result, and to build
-tools around it. A general private server carries a lot besides that, such as ranking ladders, clans, a web front end and
-a public API. Each of those costs upkeep, storage and testing, and none helps a match.
+A tournament played on a LAN still depends on the official server when it uses osu! stable as it ships. When the line to
+the Internet fails or is busy with other traffic, play and operations suffer with it. The official server also offers no
+live feed of the players' input, the current score or the state of a room, so production staff read the game's memory to
+feed the broadcast, and a small compatibility change breaks that chain.
+
+Basil answers these problems with three goals:
+
+1. Run on its own, with no online infrastructure or third-party service, so that the event can be cut off from the
+   Internet.
+2. Give players, at home on that network, an environment and infrastructure as close to the official server as possible.
+3. Feed match data in real time to management tools and overlays, which the official server does not do.
+
+Staff also need control: a way to open and manage rooms, to see a match as it happens, to collect its result, and to
+build tools around it. A general private server carries a lot besides that, such as ranking ladders, clans, a web front
+end and a public API. Each of those costs upkeep, storage and testing, and none helps a match.
 
 Basil keeps only what multiplayer needs. It is built on [bancho.py](https://github.com/osuAkatsuki/bancho.py) and follows
 the way that project talks to the osu! client, but it is not a port of it. A bancho.py feature belongs in Basil only when a match or a tournament needs it.

@@ -43,7 +43,7 @@ changes), a score, a person joining, leaving or removed, a referee or host chang
 reconnecting with the `Last-Event-ID` of its last entry answers `204`, which stops a browser from reconnecting.
 
 A spectate stream follows the player as an osu! client spectating them would: the player's client sees a spectator,
-except when the caller is the player. The caller needs the Player privilege, and a block by the player does not stop it. The stream only
+the player included, because the client sends replay frames only while it is watched. The caller needs the Player privilege, and a block by the player does not stop it. The stream only
 watches and joins no chat channel. It stays on the player it was opened on, whatever the caller's own game client does,
 one connection may hold several streams, and the stream ends when the player goes offline or the spectator stops.
 

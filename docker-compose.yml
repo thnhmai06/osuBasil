@@ -24,7 +24,7 @@ services:
 
   basil:
     # `docker compose pull` fetches the published image; `docker compose up --build` builds it from this checkout instead.
-    image: ghcr.io/thnhmai06/osubasil:latest
+    image: thnhmai06/osubasil:latest
     build: .
     depends_on:
       postgres:

@@ -57,7 +57,7 @@ internal static class MenuRoutes
 			.WithDescription("Lists the banners of the osu! main menu; each says whether it is current.");
 		menu.MapPost("/banners", AddBannerAsync).Admitted(WorkClass.Upload).DisableAntiforgery()
 			.TakesForm(
-				new FormField("image", "The picture of the banner: a PNG, JPEG, GIF or WebP.", true, true),
+				new FormField("image", "The high-resolution picture of the banner: a PNG, JPEG, GIF or WebP.", true, true),
 				new FormField("url", "The HTTP or HTTPS address the banner opens.", true),
 				new FormField("begins", "An ISO 8601 time; the banner shows from then. Without it the banner has no start."),
 				new FormField("expires", "An ISO 8601 time; the banner stops showing then. Without it the banner has no end."))
@@ -76,6 +76,9 @@ internal static class MenuRoutes
 
 			                 **Constraints**
 			                 - The image is a PNG, JPEG, GIF or WebP within the size limit for menu images.
+			                 - Upload the picture at double resolution; the game shows it at half its size, and the server makes the
+			                   standard copy of a PNG or JPEG. A GIF or WebP is kept as uploaded.
+			                 - A `@2x` in the uploaded name is dropped from the banner name.
 			                 """);
 		menu.MapDelete("/banners/{image}", DeleteBannerAsync)
 			.Refuses(ServerActionResult.Denied, ServerActionResult.NotFound)

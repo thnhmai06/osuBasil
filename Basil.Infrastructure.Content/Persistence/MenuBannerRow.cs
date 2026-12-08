@@ -25,7 +25,7 @@ internal sealed class MenuBannerRowConfiguration : IEntityTypeConfiguration<Menu
 		builder.Property(row => row.Image).HasMaxLength(255);
 		builder.HasData(new MenuBannerRow
 		{
-			Image = "Menu/Banners/default-banner@2x.png",
+			Image = "Menu/Banners/default-banner.png",
 			Url = "https://github.com/thnhmai06/osuBasil",
 			CreatedAt = new DateTimeOffset(2026, 11, 24, 0, 0, 0, TimeSpan.Zero)
 		});
