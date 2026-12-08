@@ -1,0 +1,259 @@
+name: Development
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      stryker:
+        description: Run mutation testing (Stryker.NET) on every test project that has a stryker-config.json
+        type: boolean
+        default: false
+      nbomber:
+        description: Run an NBomber suite on the load test bench (needs a self-hosted runner with the bench, see docker/loadtests)
+        type: boolean
+        default: false
+      nbomber-test:
+        description: NBomber suite to run
+        type: choice
+        default: smoke
+        options: [smoke, load, stress, spike, soak, capacity, pilot]
+      nbomber-runner:
+        description: Runner label of the load test bench
+        type: string
+        default: self-hosted
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+
+      - name: Check the nginx configurations
+        shell: bash
+        run: |
+          for real_ip in real-ip.conf cloudflare.conf; do
+            docker run --rm --add-host basil:127.0.0.1 \
+              -v "$PWD/docker/nginx/nginx.conf:/etc/nginx/nginx.conf:ro" \
+              -v "$PWD/docker/nginx/proxy.conf:/etc/nginx/proxy.conf:ro" \
+              -v "$PWD/docker/nginx/$real_ip:/etc/nginx/real-ip.conf:ro" \
+              -v "$PWD/docker/nginx/certs:/etc/nginx/certs:ro" \
+              nginx:stable-alpine nginx -t
+          done
+
+      - name: Test
+        shell: bash
+        run: |
+          status=0
+          for project in $(find tests -name '*.Tests.csproj' -o -name '*ArchitectureTests.csproj' | sort); do
+            dotnet test "$project" --no-build --configuration Release || status=1
+          done
+          exit $status
+
+  deploy-docs:
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: pw
+          POSTGRES_DB: basil
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      ConnectionStrings__Write: Host=127.0.0.1;Port=5432;Username=postgres;Password=pw;Database=basil
+      ConnectionStrings__Read: Host=127.0.0.1;Port=5432;Username=postgres;Password=pw;Database=basil
+      Basil__Server__Domain: basil.local
+      Basil__Server__Irc__Port: "0"
+      Kestrel__Endpoints__Http__Url: http://127.0.0.1:5099
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+
+      - name: Build the server
+        run: dotnet build Basil --configuration Release
+
+      - name: Create the administrator
+        run: >-
+          dotnet Basil/bin/Release/net11.0/Basil.dll
+          users create --username ciadmin --password ciadmin-pass --admin
+
+      - name: Start the server
+        run: |
+          nohup dotnet Basil/bin/Release/net11.0/Basil.dll > server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -sf -H "Host: api.basil.local" http://127.0.0.1:5099/health && exit 0
+            sleep 1
+          done
+          cat server.log
+          exit 1
+
+      - name: Save the OpenAPI document
+        run: |
+          mkdir -p openapi
+          curl -sf -H "Host: api.basil.local" http://127.0.0.1:5099/openapi/v1.json -o openapi/v1.json
+          curl -sf -H "Host: api.basil.local" http://127.0.0.1:5099/docs/ -o openapi/index.html
+          for guide in bot irc; do
+            curl -sf -H "Host: api.basil.local" "http://127.0.0.1:5099/docs/$guide/" -o "openapi/$guide.html"
+          done
+
+      - name: Assemble static docs site
+        run: |
+          set -e
+          SITE=site
+          mkdir -p "$SITE/docs"
+          cp assets/icon.png "$SITE/docs/icon.png"
+          scalar() {
+            mkdir -p "$SITE/docs/$1"
+            cp "openapi/$3" "$SITE/docs/$1/$3"
+            cat > "$SITE/docs/$1/index.html" <<EOF
+          <!doctype html>
+          <html lang="en">
+          <head>
+          	<meta charset="utf-8">
+          	<meta content="width=device-width, initial-scale=1" name="viewport">
+          	<link href="../icon.png" rel="icon" type="image/png">
+          	<title>$2 | Basil Documentation</title>
+          </head>
+          <body>
+          <div id="app"></div>
+          <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+          <script>
+          	Scalar.createApiReference('#app', {
+          		sources: [{title: '$2', url: '$3'}],
+          		hideTestRequestButton: true
+          	})
+          </script>
+          </body>
+          </html>
+          EOF
+          }
+          scalar api "Basil API" v1.json
+          for guide in bot irc; do
+            mkdir -p "$SITE/docs/$guide"
+            sed 's/basil\.local/your-domain/g' "openapi/$guide.html" > "$SITE/docs/$guide/index.html"
+          done
+          cp openapi/index.html "$SITE/docs/index.html"
+          cat > "$SITE/index.html" <<EOF
+          <!doctype html>
+          <html lang="en">
+          <head>
+          	<meta charset="utf-8">
+          	<meta http-equiv="refresh" content="0; url=docs/">
+          	<title>Basil Documentation</title>
+          	<link rel="canonical" href="docs/">
+          </head>
+          <body/>
+          </html>
+          EOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      - name: Server log
+        if: failure()
+        run: cat server.log
+
+  stryker:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.stryker) ||
+      github.event.action == 'ready_for_review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+
+      - name: Install Stryker.NET
+        run: dotnet tool install --global dotnet-stryker
+
+      - name: Mutation testing
+        shell: bash
+        run: |
+          configs=$(find tests -name stryker-config.json | sort)
+          if [ -z "$configs" ]; then
+            echo "No stryker-config.json under tests/; nothing to mutate." >&2
+            exit 1
+          fi
+          status=0
+          for config in $configs; do
+            dir="$(dirname "$config")"
+            echo "::group::$dir"
+            (cd "$dir" && dotnet stryker --test-runner mtp \
+              --output "$GITHUB_WORKSPACE/StrykerOutput/$(basename "$dir")") || status=1
+            echo "::endgroup::"
+          done
+          exit $status
+
+      - name: Upload mutation reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: stryker-reports
+          path: StrykerOutput
+          if-no-files-found: warn
+
+  nbomber:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.nbomber) ||
+      (github.event.action == 'ready_for_review' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ${{ inputs.nbomber-runner || 'self-hosted' }}
+    timeout-minutes: 480
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the server image
+        run: ./docker/loadtests/run-docker.sh build
+
+      - name: Run ${{ inputs.nbomber-test || 'smoke' }}
+        env:
+          BASIL_LOAD_REPORTS: ${{ github.workspace }}/reports
+        run: ./docker/loadtests/run-docker.sh run ${{ inputs.nbomber-test || 'smoke' }}
+
+      - name: Upload NBomber reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: nbomber-${{ inputs.nbomber-test || 'smoke' }}
+          path: reports
+          if-no-files-found: warn
