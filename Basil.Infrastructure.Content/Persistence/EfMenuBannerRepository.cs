@@ -23,6 +23,7 @@ internal sealed class EfMenuBannerRepository(
 				context.MenuBanners.Add(new MenuBannerRow
 				{
 					Image = image,
+					HighImage = banner.HighImage?.ToString(),
 					Url = banner.Url.ToString(),
 					StartsAt = banner.StartsAt?.ToUniversalTime(),
 					EndsAt = banner.EndsAt?.ToUniversalTime(),
@@ -32,6 +33,7 @@ internal sealed class EfMenuBannerRepository(
 			}
 
 			// A banner keeps the instant it was created at when it is replaced.
+			stored.HighImage = banner.HighImage?.ToString();
 			stored.Url = banner.Url.ToString();
 			stored.StartsAt = banner.StartsAt?.ToUniversalTime();
 			stored.EndsAt = banner.EndsAt?.ToUniversalTime();
@@ -88,6 +90,7 @@ internal sealed class EfMenuBannerRepository(
 		return new MenuBanner
 		{
 			Image = image,
+			HighImage = ContentReference.TryParse(row.HighImage, null, out var high) ? high : null,
 			Url = new Uri(row.Url, UriKind.RelativeOrAbsolute),
 			StartsAt = row.StartsAt,
 			EndsAt = row.EndsAt,
