@@ -443,7 +443,7 @@ Tài liệu này chuyển hóa toàn bộ **95 user stories** trong [docs/user-s
 - **SPEC-5** *(Actor: Player | Source: owner)* — **Trạng thái:** `Chạy được ngay` *(W21 đã merge)*
   - **Given:** Người chơi A đang online trong osu! client.
   - **When:** Người chơi A mở stream `/v1/users/{A}/spectate` cho chính mình.
-  - **Then:** Stream API được phép mở và nhận bundle; osu! client của A không hiển thị chính A trong danh sách spectator của mình.
+  - **Then:** Stream API được phép mở và nhận bundle; osu! client của A được báo có spectator là chính A, vì client chỉ gửi replay frame khi đang được xem.
 
 - **SPEC-6** *(Actor: Player | Source: owner)* — **Trạng thái:** `Chạy được ngay` *(W21 đã merge)*
   - **Given:** Người chơi B đã đưa người chơi A vào danh sách chặn (block).

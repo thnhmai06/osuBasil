@@ -70,7 +70,7 @@ S6 phủ toàn bộ 52 user story không thuộc S3 `ACC-1`..`ACC-10`, S4 `USR-1
 | `SPEC-2` | `SPEC_2_Client_Switch_Moves_Client_Spectator_Without_Touching_Api_Stream` | Scenario | `docs/user-stories.md` SPEC-2 |
 | `SPEC-3` | `SPEC_3_Tournament_Opens_Multiple_Concurrent_Spectate_Streams` | EP | `docs/user-stories.md` SPEC-3 |
 | `SPEC-4` | `SPEC_4_Spectate_Stream_For_Offline_Player_Is_Refused` | EP | `docs/user-stories.md` SPEC-4 |
-| `SPEC-5` | `SPEC_5_Player_Spectates_Self_Via_Api_Without_Showing_Self_In_Client` | EP | `docs/user-stories.md` SPEC-5 |
+| `SPEC-5` | `SPEC_5_Player_Spectating_Self_Via_Api_Is_Told_Of_The_Spectator` | EP | `docs/user-stories.md` SPEC-5 |
 | `SPEC-6` | `SPEC_6_Blocked_Player_Can_Still_Spectate_Via_Client_And_Api` | EP | `docs/user-stories.md` SPEC-6 |
 | `SPEC-7` | `SPEC_7_All_Spectator_Bundle_Actions_Are_Forwarded` | EP | `docs/user-stories.md` SPEC-7 |
 | `API-1` | `API_1_Match_Stream_Streams_Live_Then_Closes_On_End_And_Snapshot_Only_After_Finished` | Scenario | `docs/user-stories.md` API-1 |

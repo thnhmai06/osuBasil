@@ -1,3 +1,4 @@
+using Basil.Protocol.Irc.Models;
 using System.Net;
 using System.Text.RegularExpressions;
 using Basil.Protocol.Irc;
@@ -551,27 +552,32 @@ public sealed partial class TournamentRoomTests(PostgresServer server)
 
 		using var waitWarning = irc.Expect(line =>
 			line.Command == IrcVerb.Privmsg && line.Parameters.Count >= 2 &&
-			string.Equals(line.Parameters[0], room.Channel, StringComparison.OrdinalIgnoreCase));
+			line.Parameters[1].StartsWith("This room is empty and will close in", StringComparison.Ordinal));
 
-		host.Clock.Advance(TimeSpan.FromMinutes(10) + TimeSpan.FromSeconds(30));
-		for (var i = 0; i < 40 && await waitWarning.WaitAsync(TimeSpan.FromMilliseconds(50), ct) is null; i++)
-			host.Clock.Advance(TimeSpan.FromSeconds(30));
-
-		// Advance past 15-minute idle threshold so EmptyRoomCloser closes the room.
-		host.Clock.Advance(TimeSpan.FromMinutes(5));
+		// Steps stay under the 300 s session expiry; the PING round trip keeps the IRC session alive between them.
+		var step = TimeSpan.FromSeconds(30);
+		var elapsed = TimeSpan.Zero;
+		var warned = false;
 		var closed = false;
-		for (var i = 0; i < 40; i++)
+		while (!closed && elapsed < TimeSpan.FromMinutes(17))
 		{
-			host.Clock.Advance(TimeSpan.FromSeconds(30));
+			using var pong = irc.Expect(line => line.Command == IrcVerb.Pong);
+			await irc.SendAsync(new IrcMessage(IrcVerb.Ping, null, ["tr11"]), ct);
+			(await pong.WaitAsync(Wait, ct)).Should().NotBeNull();
+
+			host.Clock.Advance(step);
+			elapsed += step;
+			if (!warned) warned = await waitWarning.WaitAsync(TimeSpan.FromMilliseconds(50), ct) is not null;
 			await Task.Delay(25, ct);
-			if ((await rest.GetAsync($"/v1/rooms/{room.MatchId}", ct)).Status == HttpStatusCode.NotFound)
-			{
-				closed = true;
-				break;
-			}
+
+			// An open room answers with a stream that never ends, so only the status is read.
+			using var probe = await rest.OpenStreamAsync($"/v1/rooms/{room.MatchId}", true, ct);
+			closed = probe.Status == HttpStatusCode.NotFound;
 		}
 
+		warned.Should().BeTrue("the room warns before it closes");
 		closed.Should().BeTrue();
+		elapsed.Should().BeGreaterThanOrEqualTo(TimeSpan.FromMinutes(15));
 	}
 
 	[Fact]

@@ -174,7 +174,7 @@ public sealed class SpectateTests(PostgresServer server)
 	[Trait("Story", "SPEC-5")]
 	[Trait("Technique", "EP")]
 	[Trait("Source", StoryHelpers.Spec + " SPEC-5")]
-	public async Task SPEC_5_Player_Spectates_Self_Via_Api_Without_Showing_Self_In_Client()
+	public async Task SPEC_5_Player_Spectating_Self_Via_Api_Is_Told_Of_The_Spectator()
 	{
 		var ct = TestContext.Current.CancellationToken;
 		await using var host = await StoryHelpers.StartCleanHostAsync(server.Postgres, ct);
@@ -192,9 +192,10 @@ public sealed class SpectateTests(PostgresServer server)
 			stream, evs => evs.Count >= 1, Wait, ct: ct);
 		events.Should().NotBeEmpty();
 
+		// The client sends replay frames only while it is watched (docs/explanation/servers/sse.md).
 		var clientPackets = await StoryHelpers.CollectPacketsUntilAsync(
-			client, _ => false, TimeSpan.FromMilliseconds(120), ct);
-		clientPackets.OfType<SpectatorJoined>().Should().NotContain(j => j.UserId == client.UserId);
+			client, packet => packet is SpectatorJoined, Wait, ct);
+		clientPackets.OfType<SpectatorJoined>().Should().Contain(j => j.UserId == client.UserId);
 	}
 
 	[Fact]
