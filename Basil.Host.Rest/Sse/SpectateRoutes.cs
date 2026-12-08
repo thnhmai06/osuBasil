@@ -44,7 +44,7 @@ internal static class SpectateRoutes
 
 			                 **Business Rules**
 
-			                 - The player's game client shows the caller as a spectator, unless the caller is the player.
+			                 - The player's game client shows the caller as a spectator, the player included.
 			                 - A block by the player does not prevent it.
 
 			                 **Behavior**

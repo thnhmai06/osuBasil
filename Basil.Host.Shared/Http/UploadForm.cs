@@ -10,7 +10,6 @@ public sealed class UploadForm : IAsyncDisposable
 {
 	private const int MaxFields = 32;
 
-	private const int MaxFieldLength = 16 * 1024;
 
 	private UploadForm(IReadOnlyDictionary<string, string> fields, string? fileName, Stream? file)
 	{
@@ -97,14 +96,12 @@ public sealed class UploadForm : IAsyncDisposable
 		return new UploadForm(fields, fileName, file);
 	}
 
+	// A field has no bound of its own: the request body is already bounded by UploadRequest.Accept.
+	// TODO: bound text fields again, allowing for the client's anti-cheat "token" field of about 132 KB.
 	private static async Task<string> ReadTextAsync(Stream body, CancellationToken ct)
 	{
 		using var text = new StreamReader(body, Encoding.UTF8, false, 1024, true);
-		var buffer = new char[MaxFieldLength + 1];
-		var length = await text.ReadBlockAsync(buffer.AsMemory(), ct);
-		return length > MaxFieldLength
-			? throw new UploadRefusedException(UploadRefusal.Malformed)
-			: new string(buffer, 0, length);
+		return await text.ReadToEndAsync(ct);
 	}
 
 	// A bounded temporary file, deleted when closed: only for callers that need a seekable file.

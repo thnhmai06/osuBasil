@@ -2,14 +2,15 @@
 
 Audience: Operators
 
-This tutorial takes you from a Linux machine with nothing but Docker on it to a running Basil server and an administrator
+This tutorial takes you from a machine with nothing but Docker on it to a running Basil server and an administrator
 account that can sign in. The server uses the local domain `basil.local` and the self-signed certificate that ships with
 the repository, so it works on a trial machine or a private network. It is not ready for the Internet; to publish it,
 follow [Configure HTTPS](../../how-to/servers/configure-https.md) after this tutorial.
 
 ## What you need
 
-- A Linux machine with Docker Engine and Docker Compose v2. The image is built for `amd64` and `arm64`.
+- Docker Engine with Docker Compose v2 on Linux, or Docker Desktop on Windows, macOS or Linux. The image is built for
+  `amd64` and `arm64`.
 - `git`, and `curl` to check the result.
 - Ports `80`, `443` and `6697` free on the machine.
 - Sudo rights, to give the container's user its folders.
@@ -27,8 +28,8 @@ You do not install .NET, PostgreSQL or nginx. They run inside the three containe
 
    Each command prints a version. If `docker compose` is unknown, install the Compose v2 plugin first.
 
-2. Get the repository. The Compose file and the nginx configuration are in it, and Compose builds the image from the
-   checkout.
+2. Get the repository. The Compose file and the nginx configuration are in it, and Compose pulls the image from
+   Docker Hub.
 
    ```bash
    git clone https://github.com/thnhmai06/osuBasil.git
@@ -53,15 +54,18 @@ You do not install .NET, PostgreSQL or nginx. They run inside the three containe
    sudo chown -R 1654:1654 docker-data/Data docker-data/Cache docker-data/Logs
    ```
 
-   The commands print nothing. `docker-data/` now holds three empty folders.
+   The commands print nothing. `docker-data/` now holds three empty folders. With Docker Desktop, only create the
+   folders: `chown` is not needed, and in PowerShell the command is
+   `mkdir docker-data/Data, docker-data/Cache, docker-data/Logs`.
 
-5. Build and start the stack.
+5. Pull the images and start the stack.
 
    ```bash
-   docker compose up --build -d
+   docker compose pull
+   docker compose up -d --no-build
    ```
 
-   Docker builds the image, which takes a few minutes the first time, then creates a `postgres`, a `basil` and an `nginx`
+   Docker downloads the images from Docker Hub, then creates a `postgres`, a `basil` and an `nginx`
    container. Compose starts them in that order and waits for each to be healthy before it starts the next.
 
 6. Wait until the server is healthy.

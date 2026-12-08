@@ -37,6 +37,10 @@ API and the console still list it so it can be deleted. A fresh install has one 
 project's GitHub page, and one seasonal background, both shipped with the program. `osu-getseasonal.php` on the `osu.`
 host lists the seasonal images as absolute URLs on the `assets.` host of the domain the client called.
 
+A banner is uploaded at double resolution. A PNG or JPEG is stored as `name@2x` and as a half-size `name`, and the
+manifest names the half-size one; a GIF or WebP is stored as uploaded, under `name` only. The osu! client may add or drop
+the `@2x` of the name it asks for, so `/menu/banners/{file}` answers with the other copy when the named one is missing.
+
 Every served picture carries a `Content-Type` read from the first bytes of the file and never from its name, an `ETag`
 and `Last-Modified` (a conditional request answers `304`), `X-Content-Type-Options: nosniff`, and
 `Cache-Control: public,max-age=604800` (seven days). Avatars use `max-age=300` because users replace them, and so do

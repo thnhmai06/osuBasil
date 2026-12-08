@@ -7,6 +7,13 @@ kept where you can back them up. Docker Compose is the only supported way to run
 before, do [Run your first server](../../tutorials/servers/run-your-first-server.md) first. Why nginx sits in front of
 Basil is in [Edge and nginx](../../explanation/servers/edge-and-nginx.md).
 
+## What you need
+
+Install [Docker Engine](https://docs.docker.com/engine/install/) with the
+[Compose plugin](https://docs.docker.com/compose/install/linux/) on Linux, or
+[Docker Desktop](https://docs.docker.com/desktop/), which includes Compose, on Windows, macOS or Linux. The server runs
+in Linux containers, so the same stack runs on each of these.
+
 ## The stack
 
 The repository's `docker-compose.yml` runs three services. `nginx` is the only one that publishes ports: `80`
@@ -19,14 +26,14 @@ client --TLS--> nginx (80, 443, 6697) --HTTP :8080 / IRC :6667 + PROXY header-->
                   +-- reads Data/ and Cache/ read-only, serves stored files <----+
 ```
 
-The `basil` service names the published image `ghcr.io/thnhmai06/osubasil:latest` and can also build it from the
-checkout: `docker compose up --build` builds it, `docker compose pull` fetches the published one. The image holds the self-contained Basil program on a small
+The `basil` service names the image published on [Docker Hub](https://hub.docker.com/r/thnhmai06/osubasil),
+`thnhmai06/osubasil:latest`. The image holds the self-contained Basil program on a small
 Alpine base, with `libsndfile` for audio previews and the globalization and time zone data the server needs. It holds no
 database and no web front end. The container runs as the non-root user `app` (id `1654`).
 
 ## Steps
 
-1. Get the repository and check out the version you want to run.
+1. Get the Compose file and the nginx configuration, which are in the repository, at the version you want to run.
 
    ```bash
    git clone https://github.com/thnhmai06/osuBasil.git
@@ -54,6 +61,9 @@ database and no web front end. The container runs as the non-root user `app` (id
    chown -R 1654:1654 docker-data/Data docker-data/Cache docker-data/Logs
    ```
 
+   `chown` is needed with Docker Engine on Linux only. With Docker Desktop, create the three folders and skip it; in
+   PowerShell, use `mkdir docker-data/Data, docker-data/Cache, docker-data/Logs`.
+
 4. Provide the certificate for your domain. The shipped certificate covers `basil.local` only and its private key is in
    the repository, so it must never face the Internet. [Configure HTTPS](configure-https.md) lists the names it must
    cover and shows how to mount your own.
@@ -72,10 +82,11 @@ database and no web front end. The container runs as the non-root user `app` (id
 
 6. Open ports `80`, `443` and `6697` in the firewall. Leave `6697` closed if nobody uses IRC.
 
-7. Start the stack.
+7. Pull the images from Docker Hub and start the stack.
 
    ```bash
-   docker compose up --build -d
+   docker compose pull
+   docker compose up -d --no-build
    ```
 
    Basil creates its tables and fills `docker-data/Data` with its default files on the first start.
@@ -103,12 +114,13 @@ server's log is in `docker-data/Logs/`, and the logs of the other two services a
 `Ctrl+P` then `Ctrl+Q`, which keeps the server running. Pressing `Ctrl+C` twice within three seconds stops it.
 [Manage from the console](manage-from-console.md) covers the dashboard and the commands.
 
-## Using a published image
+## Image tags
 
-Each release is published to the GitHub Container Registry as `ghcr.io/thnhmai06/osubasil`, for `amd64` and `arm64`,
-under its release tag and, for a release that is not a pre-release, under `latest`. The `basil` service already names
-`latest`; to pin a release, change the tag of its `image:` line to the release tag. Fetch the image with
-`docker compose pull basil` and start the stack with `docker compose up -d`, without `--build`. [Update and back up](update-and-back-up.md) describes the update.
+Each release is published to Docker Hub as `thnhmai06/osubasil`, for `amd64` and `arm64`, under its release tag and, for
+a release that is not a pre-release, under `latest`. The `basil` service already names `latest`; to pin a release,
+change the tag of its `image:` line to the release tag. [Update and back up](update-and-back-up.md) describes the
+update. To run a server built from source instead, see
+[Make your first change](../../tutorials/development/make-your-first-change.md).
 
 ## Running the image without the Compose file
 

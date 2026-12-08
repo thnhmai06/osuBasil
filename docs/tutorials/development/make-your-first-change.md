@@ -14,6 +14,7 @@ You then run the tests, so that you know the loop you will use for every later c
 - A PostgreSQL server that you can reach. The simplest is a container, so Docker helps. Basil keeps its records in
   PostgreSQL and stops at start without one.
 - `curl`.
+- To run the whole stack from your code: Docker Engine with the Compose plugin on Linux, or Docker Desktop.
 
 ## Steps
 
@@ -128,6 +129,19 @@ You then run the tests, so that you know the loop you will use for every later c
     docker rm -f basil-pg
     ```
 
+## Run the stack from your code
+
+Compose builds the image from your checkout and starts it with nginx and PostgreSQL, which is what an osu! stable client
+or an IRC client needs. Prepare `.env` and the `docker-data/` folders as steps 3 and 4 of
+[Run your first server](../servers/run-your-first-server.md) describe, then run:
+
+```bash
+docker compose up --build -d
+```
+
+`docker compose ps` shows `basil` as `healthy`. Run the same command again after a change to rebuild the server, and
+`docker compose down` to stop the stack.
+
 ## What you have now
 
 You built Basil, ran it against PostgreSQL, called its API with a token, found where a piece of user-visible text lives, and
@@ -143,5 +157,4 @@ configuration, and read the diff.
 - [Add an endpoint](../../how-to/development/add-an-endpoint.md) and
   [Add a bot command](../../how-to/bot/add-a-bot-command.md) are the next two changes to try.
 - [Work with issues](../../how-to/development/work-with-issues.md) covers commits and pull requests.
-- To try an osu! stable client or an IRC client against your build, run the Compose stack: see
-  [Run your first server](../servers/run-your-first-server.md) and [Connect the osu! client](../servers/connect-osu-client.md).
+- [Connect the osu! client](../servers/connect-osu-client.md) to try it against the stack you built.
