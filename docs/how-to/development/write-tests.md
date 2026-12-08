@@ -111,6 +111,11 @@ default socket, point the client at it:
 export DOCKER_HOST=unix:///path/to/docker.sock
 ```
 
+Mutation testing with Stryker.NET covers `Basil.Shared`, `Basil.Domain` and the two Protocol projects. Run
+`dotnet tool restore`, then `dotnet stryker` inside the test project folder. The thresholds are 80, 60 and, to fail the
+run, 50. The scores and the surviving mutants are recorded in
+[M1 mutation testing](../../../tests/Design/M1-mutation-testing.md).
+
 ## Load tests
 
 Four projects at the repository root under `/Tests/` are a black-box client of the server and are not xUnit tests, so
