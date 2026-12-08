@@ -4,6 +4,7 @@ using Basil.Application.Sessions.Registry;
 using Basil.Host.Cli.Commands;
 using Basil.Domain.Users;
 using Basil.Host.Irc.Clients;
+using Basil.Infrastructure.Shared.Storage;
 using Basil.Lifetime;
 using Basil.Tests.Shared.Clients;
 using Basil.Tests.Shared.Clients.Irc;
@@ -28,6 +29,7 @@ namespace Basil.Tests.Support;
 public sealed class BasilHost : IAsyncDisposable
 {
 	private const string DiagnosticsSamplerFullName = "Basil.Infrastructure.Diagnostics.Workers.DiagnosticsSampler";
+	private static readonly Lock PathsGate = new();
 
 	private readonly IHost _app;
 	private readonly TestDatabase _database;
@@ -99,6 +101,7 @@ public sealed class BasilHost : IAsyncDisposable
 					builder.Services.Configure<HostOptions>(options => options.ShutdownTimeout = TimeSpan.FromSeconds(2));
 
 					builder.Services.Replace(ServiceDescriptor.Singleton<TimeProvider>(clock));
+					builder.Services.Replace(ServiceDescriptor.Singleton(CreateDataPaths(database.DataDirectory)));
 					var removed = 0;
 					for (var i = builder.Services.Count - 1; i >= 0; i--)
 					{
@@ -247,5 +250,23 @@ public sealed class BasilHost : IAsyncDisposable
 			await asyncDisposable.DisposeAsync();
 		else
 			host?.Dispose();
+	}
+
+	private static DataPaths CreateDataPaths(string dataDirectory)
+	{
+		lock (PathsGate)
+		{
+			const string key = "APP_CONTEXT_BASE_DIRECTORY";
+			var previous = AppContext.GetData(key);
+			try
+			{
+				AppContext.SetData(key, dataDirectory);
+				return new DataPaths();
+			}
+			finally
+			{
+				AppContext.SetData(key, previous);
+			}
+		}
 	}
 }
