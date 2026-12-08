@@ -1,0 +1,17 @@
+{
+  "stryker-config": {
+    "project": "Basil.Protocol.Game.Stable.csproj",
+    "test-runner": "mtp",
+    "thresholds": {
+      "high": 80,
+      "low": 60,
+      "break": 50
+    },
+    "reporters": [
+      "html",
+      "json",
+      "progress",
+      "cleartext"
+    ]
+  }
+}

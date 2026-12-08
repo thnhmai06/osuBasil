@@ -1,0 +1,28 @@
+{
+  "stryker-config": {
+    "project": "Basil.Domain.csproj",
+    "test-runner": "mtp",
+    "thresholds": {
+      "high": 80,
+      "low": 60,
+      "break": 50
+    },
+    "reporters": [
+      "html",
+      "json",
+      "progress",
+      "cleartext"
+    ],
+    "mutate": [
+      "**/Users/UserAuthority.cs",
+      "**/Users/UserPrivileges.cs",
+      "**/Users/PasswordRules.cs",
+      "**/Users/UserRecord.cs",
+      "**/Sessions/SessionRules.cs",
+      "**/Multiplayer/Room/**/*.cs",
+      "**/Game/GameMods.cs",
+      "**/Scores/Grade.cs",
+      "**/Scores/HitCounts.cs"
+    ]
+  }
+}
