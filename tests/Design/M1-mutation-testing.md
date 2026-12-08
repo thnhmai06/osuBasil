@@ -29,10 +29,10 @@ Các test dưới đây đã đỏ trước thay đổi này. Stryker vẫn ch�
 
 | Project | Test |
 | --- | --- |
-| Shared | `BB_86` (6 ca), `SymmetricExceptWith_DuplicateElementsInOther_AreIgnored` |
-| Protocol.Irc | `BB_07`, `BB_19`, `BB_20`, `TryDecodePlain_MismatchedAuthorizationIdentity_RejectsDelegation` |
+| Shared | `BB_86` (6 ca, #58), `SymmetricExceptWith_DuplicateElementsInOther_AreIgnored` (#63) |
+| Protocol.Irc | `BB_07` (#59), `BB_19` (#60), `BB_20` (#61), `TryDecodePlain_MismatchedAuthorizationIdentity_RejectsDelegation` (#62) |
 | Protocol.Game.Stable | `BP_67` (2 ca, #55) |
-| Domain | `BB_147`, `BB_165` |
+| Domain | `BB_147` (#56), `BB_165` (#57) |
 
 ## Equivalent mutant
 
