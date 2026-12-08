@@ -203,8 +203,8 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v6
 
-      - name: Install Stryker.NET
-        run: dotnet tool install --global dotnet-stryker
+      - name: Restore Stryker.NET
+        run: dotnet tool restore
 
       - name: Mutation testing
         shell: bash

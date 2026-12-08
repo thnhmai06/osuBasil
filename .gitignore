@@ -33,4 +33,4 @@ reports/
 *.dump
 
 # Docker runtime data
-docker-data/
+docker-data/StrykerOutput/
