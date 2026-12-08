@@ -17,7 +17,7 @@ namespace Basil.Tests.Stories;
 public sealed class ScoreSubmissionStoryTests(PostgresServer server)
 {
         private const string Password = "SecretPass123!";
-        private const string Spec = "docs/user-stories.md";
+        private const string Spec = "docs/user-stories.md (before d811eba05)";
         private static readonly byte[] DummyReplay =
         [
         	0x5D, 0x00, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x03, 0x04,

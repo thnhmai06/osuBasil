@@ -25,7 +25,7 @@ public sealed class MenuBannerTests(PostgresServer server)
 			["menu", "banners", "create", "--image", picture, "--url", "https://example.org/"], ct);
 
 		created.ExitCode.Should().Be(0, created.Output);
-		var banners = Path.Combine(AppContext.BaseDirectory, "Data", "Menu", "Banners");
+		var banners = Path.Combine(host.DataDirectory, "Data", "Menu", "Banners");
 		var stored = Directory.GetFiles(banners, "event*.png")
 			.ToDictionary(path => Path.GetFileName(path), path => Image.Identify(path).Size);
 		stored.Should().BeEquivalentTo(new Dictionary<string, Size>
