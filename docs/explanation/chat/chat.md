@@ -111,16 +111,16 @@ messages from it, with no actor, and are therefore never read as commands again.
 
 ## Related code
 
-- [`Channel.cs`](../../../Basil.Application.Chat/Objects/Channel.cs): joining, parting and the posting rules
-- [`GeneralChannel.cs`](../../../Basil.Application.Chat/Objects/GeneralChannel.cs): the stored channel and its masks
-- [`RoomChannel.cs`](../../../Basil.Application.Chat/Objects/RoomChannel.cs): the channel of a room
-- [`PmChannel.cs`](../../../Basil.Application.Chat/Objects/PmChannel.cs): private messages
-- [`SpectatorChannel.cs`](../../../Basil.Application.Chat/Objects/SpectatorChannel.cs): the channel of a spectated player
-- [`ScopedChannel.cs`](../../../Basil.Application.Chat/Capabilities/ScopedChannel.cs): the capability to join, part and post
-- [`ChannelDirectory.cs`](../../../Basil.Application.Chat/Registry/ChannelDirectory.cs): finding and listing channels
-- [`ChannelJoinResult.cs`](../../../Basil.Application.Chat/Objects/ChannelJoinResult.cs): the outcomes
-- [`Message.cs`](../../../Basil.Domain/Chat/Message.cs): message validity and length
-- [`RoomChannelRules.cs`](../../../Basil.Domain/Chat/RoomChannelRules.cs): room channel names
-- [`GeneralChannelRecord.cs`](../../../Basil.Domain/Chat/GeneralChannelRecord.cs): channel names and masks
-- [`PacketHandlers.Chat.cs`](../../../Basil.Host.Stable/Packets/PacketHandlers.Chat.cs): the osu! client's side
-- [`IrcCommands.Messaging.cs`](../../../Basil.Host.Irc/Commands/IrcCommands.Messaging.cs): the IRC side
+- [`Channel.cs`](../../../src/Basil.Application.Chat/Objects/Channel.cs): joining, parting and the posting rules
+- [`GeneralChannel.cs`](../../../src/Basil.Application.Chat/Objects/GeneralChannel.cs): the stored channel and its masks
+- [`RoomChannel.cs`](../../../src/Basil.Application.Chat/Objects/RoomChannel.cs): the channel of a room
+- [`PmChannel.cs`](../../../src/Basil.Application.Chat/Objects/PmChannel.cs): private messages
+- [`SpectatorChannel.cs`](../../../src/Basil.Application.Chat/Objects/SpectatorChannel.cs): the channel of a spectated player
+- [`ScopedChannel.cs`](../../../src/Basil.Application.Chat/Capabilities/ScopedChannel.cs): the capability to join, part and post
+- [`ChannelDirectory.cs`](../../../src/Basil.Application.Chat/Registry/ChannelDirectory.cs): finding and listing channels
+- [`ChannelJoinResult.cs`](../../../src/Basil.Application.Chat/Objects/ChannelJoinResult.cs): the outcomes
+- [`Message.cs`](../../../src/Basil.Domain/Chat/Message.cs): message validity and length
+- [`RoomChannelRules.cs`](../../../src/Basil.Domain/Chat/RoomChannelRules.cs): room channel names
+- [`GeneralChannelRecord.cs`](../../../src/Basil.Domain/Chat/GeneralChannelRecord.cs): channel names and masks
+- [`PacketHandlers.Chat.cs`](../../../src/Basil.Host.Stable/Packets/PacketHandlers.Chat.cs): the osu! client's side
+- [`IrcCommands.Messaging.cs`](../../../src/Basil.Host.Irc/Commands/IrcCommands.Messaging.cs): the IRC side

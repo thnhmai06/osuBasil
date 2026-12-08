@@ -122,7 +122,7 @@ their own reference from the running server, on its `api.` host and on the
 [published site](https://thnhmai06.github.io/osuBasil/). Markdown never copies them: no page lists routes, request
 schemas, per-route status codes, bot commands or IRC commands. Link to the reference and explain only why the surface
 exists and how it fits together. The introduction of the HTTP reference is
-[`ApiOverview.md`](../../../Basil.Host.Rest/Http/ApiOverview.md). The routes the osu! stable client calls have no
+[`ApiOverview.md`](../../../src/Basil.Host.Rest/Http/ApiOverview.md). The routes the osu! stable client calls have no
 generated reference; [`osu-stable-wire.md`](../../reference/servers/osu-stable-wire.md) describes them.
 
 ## HTTP route summaries and descriptions

@@ -107,11 +107,11 @@ leaves the previous avatar in place. [Persistence](../development/persistence.md
 
 ## Related code
 
-- [`ImageHosts.cs`](../../../Basil.Host.Rest/Images/ImageHosts.cs): admission and the middleware order
-- [`ImageProviders.cs`](../../../Basil.Host.Rest/Images/ImageProviders.cs): the picture routes, the preview and the menu manifest
-- [`BeatmapsetCovers.cs`](../../../Basil.Infrastructure.Beatmaps/Storage/BeatmapsetCovers.cs): the cover variants
-- [`ImageFiles.cs`](../../../Basil.Infrastructure.Shared/Storage/ImageFiles.cs): detecting the picture type
-- [`MenuRoutes.cs`](../../../Basil.Host.Rest/Routes/MenuRoutes.cs): writing the menu assets
-- [`ContentReference.cs`](../../../Basil.Domain/Content/ContentReference.cs): the asset reference
-- [`MenuBanner.cs`](../../../Basil.Domain/Content/MenuBanner.cs): banner metadata
-- [`Basil.Infrastructure.Content/Storage/`](../../../Basil.Infrastructure.Content/Storage/): the file storages
+- [`ImageHosts.cs`](../../../src/Basil.Host.Rest/Images/ImageHosts.cs): admission and the middleware order
+- [`ImageProviders.cs`](../../../src/Basil.Host.Rest/Images/ImageProviders.cs): the picture routes, the preview and the menu manifest
+- [`BeatmapsetCovers.cs`](../../../src/Basil.Infrastructure.Beatmaps/Storage/BeatmapsetCovers.cs): the cover variants
+- [`ImageFiles.cs`](../../../src/Basil.Infrastructure.Shared/Storage/ImageFiles.cs): detecting the picture type
+- [`MenuRoutes.cs`](../../../src/Basil.Host.Rest/Routes/MenuRoutes.cs): writing the menu assets
+- [`ContentReference.cs`](../../../src/Basil.Domain/Content/ContentReference.cs): the asset reference
+- [`MenuBanner.cs`](../../../src/Basil.Domain/Content/MenuBanner.cs): banner metadata
+- [`src/Basil.Infrastructure.Content/Storage/`](../../../src/Basil.Infrastructure.Content/Storage/): the file storages

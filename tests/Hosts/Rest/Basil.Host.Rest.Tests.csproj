@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-		<ProjectReference Include="../../../Basil/Basil.csproj"/>
+		<ProjectReference Include="../../../src/Basil/Basil.csproj"/>
 		<ProjectReference Include="../../Support/Basil.Tests.Support.csproj"/>
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing"/>
 	</ItemGroup>

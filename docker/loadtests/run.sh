@@ -41,7 +41,7 @@ DIGEST='find . -type f -exec sha256sum {} + | LC_ALL=C sort -k2 | sha256sum'
 
 publish_binary() {
   echo "[publish] Building self-contained Basil.Tests.LoadTests (linux-x64)..."
-  dotnet publish "$REPO_ROOT/Basil.Tests.LoadTests/Basil.Tests.LoadTests.csproj" \
+  dotnet publish "$REPO_ROOT/tests/Basil.Tests.LoadTests/Basil.Tests.LoadTests.csproj" \
     -c Release -r linux-x64 --self-contained true -p:DebugType=none -o "$PUBLISH_DIR"
 
   echo "[sync] Copying binary and seed files to cappuccino and espresso..."
@@ -129,7 +129,7 @@ cmd_seed() {
     exit 2
   fi
   echo "[seed] Running T2 seeder against $MOCHA_IP:8443..."
-  dotnet run --project "$REPO_ROOT/Basil.Tests.LoadTests/Basil.Tests.LoadTests.csproj" -c Release -- \
+  dotnet run --project "$REPO_ROOT/tests/Basil.Tests.LoadTests/Basil.Tests.LoadTests.csproj" -c Release -- \
     seed --connect "$MOCHA_IP" --port 8443 --domain basil.local \
     --accounts "$ACCOUNTS_FILE" --world "$WORLD_FILE" "$@"
 

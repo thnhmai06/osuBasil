@@ -106,16 +106,16 @@ aborted, the room closing, or a settings change that alters what the round plays
 
 ## Related code
 
-- [`ChatHandler.cs`](../../../Basil.Infrastructure.Bot/Handlers/ChatHandler.cs): which messages are commands
-- [`ChatCommands.cs`](../../../Basil.Infrastructure.Bot/Handlers/Commands/ChatCommands.cs): the prefix and the command dispatch
-- [`CommandLine.cs`](../../../Basil.Infrastructure.Bot/Handlers/Commands/CommandLine.cs): splitting one command into words
-- [`MpCommands.cs`](../../../Basil.Infrastructure.Bot/Handlers/Commands/Mp/MpCommands.cs): room commands and their authority check
-- [`CommandWorker.cs`](../../../Basil.Infrastructure.Bot/Workers/CommandWorker.cs): the command queue
-- [`CommandCatalog.cs`](../../../Basil.Application.Bot/Commands/CommandCatalog.cs): the command list behind help and `/docs/bot/`
-- [`BotReply.cs`](../../../Basil.Application.Bot/Replies/BotReply.cs): every reply with its default wording
-- [`MpReplies.cs`](../../../Basil.Application.Bot/Commands/MpReplies.cs): outcomes to replies
-- [`ReplyCatalog.cs`](../../../Basil.Infrastructure.Shared/Replies/ReplyCatalog.cs): reading the localization file
-- [`RoomCountdowns.cs`](../../../Basil.Infrastructure.Bot/Workers/RoomCountdowns.cs): countdown timers
-- [`RoomCountdown.cs`](../../../Basil.Application.Bot/Objects/RoomCountdown.cs): countdown limits
-- [`RoomAnnouncements.cs`](../../../Basil.Infrastructure.Bot/Services/RoomAnnouncements.cs): speaking in a room
-- [`BasilBot.cs`](../../../Basil.Domain/Users/BasilBot.cs): the reserved id
+- [`ChatHandler.cs`](../../../src/Basil.Infrastructure.Bot/Handlers/ChatHandler.cs): which messages are commands
+- [`ChatCommands.cs`](../../../src/Basil.Infrastructure.Bot/Handlers/Commands/ChatCommands.cs): the prefix and the command dispatch
+- [`CommandLine.cs`](../../../src/Basil.Infrastructure.Bot/Handlers/Commands/CommandLine.cs): splitting one command into words
+- [`MpCommands.cs`](../../../src/Basil.Infrastructure.Bot/Handlers/Commands/Mp/MpCommands.cs): room commands and their authority check
+- [`CommandWorker.cs`](../../../src/Basil.Infrastructure.Bot/Workers/CommandWorker.cs): the command queue
+- [`CommandCatalog.cs`](../../../src/Basil.Application.Bot/Commands/CommandCatalog.cs): the command list behind help and `/docs/bot/`
+- [`BotReply.cs`](../../../src/Basil.Application.Bot/Replies/BotReply.cs): every reply with its default wording
+- [`MpReplies.cs`](../../../src/Basil.Application.Bot/Commands/MpReplies.cs): outcomes to replies
+- [`ReplyCatalog.cs`](../../../src/Basil.Infrastructure.Shared/Replies/ReplyCatalog.cs): reading the localization file
+- [`RoomCountdowns.cs`](../../../src/Basil.Infrastructure.Bot/Workers/RoomCountdowns.cs): countdown timers
+- [`RoomCountdown.cs`](../../../src/Basil.Application.Bot/Objects/RoomCountdown.cs): countdown limits
+- [`RoomAnnouncements.cs`](../../../src/Basil.Infrastructure.Bot/Services/RoomAnnouncements.cs): speaking in a room
+- [`BasilBot.cs`](../../../src/Basil.Domain/Users/BasilBot.cs): the reserved id

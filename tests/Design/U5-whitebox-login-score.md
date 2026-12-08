@@ -4,23 +4,23 @@ Tài liệu thiết kế kiểm thử hộp trắng cho issue **#30 - U5: White-
 
 ## Phạm vi
 
-1. **`LoginRequest` parse** trong [`LoginRequest.cs`](../../Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs):
+1. **`LoginRequest` parse** trong [`LoginRequest.cs`](../../src/Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs):
    - `LoginRequest.Parse(ReadOnlySpan<byte> body)` tại dòng 17-27
    - `LoginRequest.Parse(string body)` tại dòng 29-42
-2. **`ScoreSubmission`** trong [`ScoreSubmission.cs`](../../Basil.Protocol.Game.Stable/Models/Scores/ScoreSubmission.cs):
+2. **`ScoreSubmission`** trong [`ScoreSubmission.cs`](../../src/Basil.Protocol.Game.Stable/Models/Scores/ScoreSubmission.cs):
    - `ScoreSubmission.Parse(string text)` tại dòng 28-53
    - Hàm cục bộ `Number(int index)` tại dòng 55-60
-3. **`ScoreSubmissionCipher`** trong [`ScoreSubmissionCipher.cs`](../../Basil.Protocol.Game.Stable/Wire/Security/ScoreSubmissionCipher.cs):
+3. **`ScoreSubmissionCipher`** trong [`ScoreSubmissionCipher.cs`](../../src/Basil.Protocol.Game.Stable/Wire/Security/ScoreSubmissionCipher.cs):
    - `ScoreSubmissionCipher.Decrypt(string encryptedBase64, string ivBase64, string osuVersion)` tại dòng 15-41
 4. **Chuyển test parse từ `bancho.py`**:
    - Port `test_from_submission_parses_stable_score_payload` từ `tests/unit/objects/score_test.py` sang `ScoreSubmissionTests.BP_68_Parse_ReadsBanchoPyStableScorePayload`.
-   - Ghi nhận lý do không port `tests/unit/api/domains/osu_test.py` vào dự án protocol vì phần parse form multipart và JSON body nằm ở tầng Host tại [`OsuWebRoutes.cs`](../../Basil.Host.Stable/Web/OsuWebRoutes.cs).
+   - Ghi nhận lý do không port `tests/unit/api/domains/osu_test.py` vào dự án protocol vì phần parse form multipart và JSON body nằm ở tầng Host tại [`OsuWebRoutes.cs`](../../src/Basil.Host.Stable/Web/OsuWebRoutes.cs).
 
 ---
 
 ## 1. `LoginRequest` parse - CFG, `V(G)` và CFT
 
-Nguồn: [`Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs`](../../Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs).
+Nguồn: [`src/Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs`](../../src/Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs).
 
 ### 1.1 `LoginRequest.Parse(ReadOnlySpan<byte> body)`
 
@@ -114,7 +114,7 @@ flowchart TD
 
 ## 2. `ScoreSubmission` - CFG, `V(G)`, DFG và Def-Use
 
-Nguồn: [`Basil.Protocol.Game.Stable/Models/Scores/ScoreSubmission.cs`](../../Basil.Protocol.Game.Stable/Models/Scores/ScoreSubmission.cs).
+Nguồn: [`src/Basil.Protocol.Game.Stable/Models/Scores/ScoreSubmission.cs`](../../src/Basil.Protocol.Game.Stable/Models/Scores/ScoreSubmission.cs).
 
 ### 2.1 `ScoreSubmission.Parse(string text)` và hàm cục bộ `Number(int index)` - CFG và CFT
 
@@ -250,7 +250,7 @@ Bảng dưới dùng thống nhất mã nút CFG mục `2.1`, mỗi dòng biểu
 
 ## 3. `ScoreSubmissionCipher` - CFG, `V(G)` và CFT
 
-Nguồn: [`Basil.Protocol.Game.Stable/Wire/Security/ScoreSubmissionCipher.cs`](../../Basil.Protocol.Game.Stable/Wire/Security/ScoreSubmissionCipher.cs).
+Nguồn: [`src/Basil.Protocol.Game.Stable/Wire/Security/ScoreSubmissionCipher.cs`](../../src/Basil.Protocol.Game.Stable/Wire/Security/ScoreSubmissionCipher.cs).
 
 ### 3.1 `ScoreSubmissionCipher.Decrypt(string encryptedBase64, string ivBase64, string osuVersion)`
 

@@ -95,9 +95,9 @@ defines an options type binds it, and Application reads no configuration.
 
 ## Related code
 
-- [`StableRoutes.cs`](../../../Basil.Host.Stable/Routes/StableRoutes.cs), [`PacketDispatcher.cs`](../../../Basil.Host.Stable/Packets/PacketDispatcher.cs), [`Outbox.cs`](../../../Basil.Host.Stable/Support/Outbox.cs): the Stable pipeline
-- [`IrcListener.cs`](../../../Basil.Host.Irc/Transport/IrcListener.cs), [`IrcCommands.cs`](../../../Basil.Host.Irc/Commands/IrcCommands.cs): the IRC listener and commands
-- [`RestHost.cs`](../../../Basil.Host.Rest/RestHost.cs), [`RestPipeline.cs`](../../../Basil.Host.Rest/Http/RestPipeline.cs): the Rest host
-- [`CliHost.cs`](../../../Basil.Host.Cli/CliHost.cs), [`CommandCatalog.cs`](../../../Basil.Host.Cli/Commands/CommandCatalog.cs): the console
-- [`HostApplication.cs`](../../../Basil/Lifetime/HostApplication.cs), [`DependencyInjection.cs`](../../../Basil/DependencyInjection.cs): the composition root
+- [`StableRoutes.cs`](../../../src/Basil.Host.Stable/Routes/StableRoutes.cs), [`PacketDispatcher.cs`](../../../src/Basil.Host.Stable/Packets/PacketDispatcher.cs), [`Outbox.cs`](../../../src/Basil.Host.Stable/Support/Outbox.cs): the Stable pipeline
+- [`IrcListener.cs`](../../../src/Basil.Host.Irc/Transport/IrcListener.cs), [`IrcCommands.cs`](../../../src/Basil.Host.Irc/Commands/IrcCommands.cs): the IRC listener and commands
+- [`RestHost.cs`](../../../src/Basil.Host.Rest/RestHost.cs), [`RestPipeline.cs`](../../../src/Basil.Host.Rest/Http/RestPipeline.cs): the Rest host
+- [`CliHost.cs`](../../../src/Basil.Host.Cli/CliHost.cs), [`CommandCatalog.cs`](../../../src/Basil.Host.Cli/Commands/CommandCatalog.cs): the console
+- [`HostApplication.cs`](../../../src/Basil/Lifetime/HostApplication.cs), [`DependencyInjection.cs`](../../../src/Basil/DependencyInjection.cs): the composition root
 - [Architecture](../development/architecture.md) and [Project graph](../../reference/development/project-graph.md): where the hosts sit

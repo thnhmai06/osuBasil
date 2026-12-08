@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-		<ProjectReference Include="../../Basil.Shared/Basil.Shared.csproj"/>
+		<ProjectReference Include="../../src/Basil.Shared/Basil.Shared.csproj"/>
 	</ItemGroup>
 
 </Project>

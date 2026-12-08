@@ -116,5 +116,5 @@ server.
 - [`docker/nginx/nginx.conf`](../../../docker/nginx/nginx.conf), [`proxy.conf`](../../../docker/nginx/proxy.conf),
   [`real-ip.conf`](../../../docker/nginx/real-ip.conf), [`cloudflare.conf`](../../../docker/nginx/cloudflare.conf): the edge
 - [`docker-compose.yml`](../../../docker-compose.yml): the stack and the settings it passes to Basil
-- [`TrustedProxiesMiddleware.cs`](../../../Basil/Http/TrustedProxiesMiddleware.cs): trusting the nginx peer
+- [`TrustedProxiesMiddleware.cs`](../../../src/Basil/Http/TrustedProxiesMiddleware.cs): trusting the nginx peer
 - [Edge](edge.md), [Gateway](gateway.md) and [Hosts](hosts.md): the developer view

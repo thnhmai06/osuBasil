@@ -130,15 +130,15 @@ broken precondition stays a framework exception.
 
 ## Related code
 
-- [`UserPrivileges.cs`](../../../Basil.Domain/Users/UserPrivileges.cs): the flags, `Allows`, the default and the staff set
-- [`UserAuthority.cs`](../../../Basil.Domain/Users/UserAuthority.cs): the staff-target rule
-- [`UserRecord.cs`](../../../Basil.Domain/Users/UserRecord.cs): account data, name rules, silence and deletion
-- [`UserActionResult.cs`](../../../Basil.Domain/Users/UserActionResult.cs): the outcomes of account actions
-- [`IActor.cs`](../../../Basil.Application.Shared/Actors/IActor.cs): the actor contract
-- [`ScopedPrivileges.cs`](../../../Basil.Application.Shared/Privileges/Scoped.cs): the privilege check used by every capability
-- [`Locks.cs`](../../../Basil.Application.Shared/Settings/Locks.cs): which privilege passes which lock
-- [`ScopedUser.cs`](../../../Basil.Application.Users/Capabilities/ScopedUser.cs): authority over accounts
-- [`UserSilence.cs`](../../../Basil.Application.Users/Objects/UserSilence.cs): imposing and lifting a silence
-- [`Session.cs`](../../../Basil.Application.Sessions/Objects/Session.cs): the session actors and `OperatorSession`
-- [`BotSessions.cs`](../../../Basil.Application.Sessions/Registry/BotSessions.cs): BasilBot's account and sessions
-- [`BasilBot.cs`](../../../Basil.Domain/Users/BasilBot.cs): the reserved id
+- [`UserPrivileges.cs`](../../../src/Basil.Domain/Users/UserPrivileges.cs): the flags, `Allows`, the default and the staff set
+- [`UserAuthority.cs`](../../../src/Basil.Domain/Users/UserAuthority.cs): the staff-target rule
+- [`UserRecord.cs`](../../../src/Basil.Domain/Users/UserRecord.cs): account data, name rules, silence and deletion
+- [`UserActionResult.cs`](../../../src/Basil.Domain/Users/UserActionResult.cs): the outcomes of account actions
+- [`IActor.cs`](../../../src/Basil.Application.Shared/Actors/IActor.cs): the actor contract
+- [`ScopedPrivileges.cs`](../../../src/Basil.Application.Shared/Privileges/Scoped.cs): the privilege check used by every capability
+- [`Locks.cs`](../../../src/Basil.Application.Shared/Settings/Locks.cs): which privilege passes which lock
+- [`ScopedUser.cs`](../../../src/Basil.Application.Users/Capabilities/ScopedUser.cs): authority over accounts
+- [`UserSilence.cs`](../../../src/Basil.Application.Users/Objects/UserSilence.cs): imposing and lifting a silence
+- [`Session.cs`](../../../src/Basil.Application.Sessions/Objects/Session.cs): the session actors and `OperatorSession`
+- [`BotSessions.cs`](../../../src/Basil.Application.Sessions/Registry/BotSessions.cs): BasilBot's account and sessions
+- [`BasilBot.cs`](../../../src/Basil.Domain/Users/BasilBot.cs): the reserved id

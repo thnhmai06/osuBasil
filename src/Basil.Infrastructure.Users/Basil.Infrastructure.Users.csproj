@@ -22,7 +22,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<EmbeddedResource Include="..\assets\avatars\*.png" LogicalName="Avatars.%(Filename)%(Extension)"/>
+		<EmbeddedResource Include="..\..\assets\avatars\*.png" LogicalName="Avatars.%(Filename)%(Extension)"/>
 	</ItemGroup>
 
 	<ItemGroup>

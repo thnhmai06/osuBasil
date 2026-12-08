@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-		<ProjectReference Include="../../../Basil.Protocol.Irc/Basil.Protocol.Irc.csproj"/>
+		<ProjectReference Include="../../../src/Basil.Protocol.Irc/Basil.Protocol.Irc.csproj"/>
 	</ItemGroup>
 
 </Project>

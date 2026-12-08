@@ -97,7 +97,7 @@ spelling: chat uses a `ChatTarget` (a channel name, a room id, a user id), never
 host translates its own spelling.
 
 A handler is the Mediator listener for one message type. It is thin, `internal`, one class per message type, and lives in
-`Basil.Infrastructure.<Module>/Handlers`. It scopes the object to the message's actor and calls its behaviour. A handler
+`src/Basil.Infrastructure.<Module>/Handlers`. It scopes the object to the message's actor and calls its behaviour. A handler
 that translates a notification into a wire lives in the host that owns that wire.
 
 ### Capabilities
@@ -240,10 +240,10 @@ details are in [Persistence](persistence.md#uploads-and-streaming).
 
 ## Related code
 
-- [`Basil.Domain/`](../../../Basil.Domain/): the rules of one object on its own
-- [`Basil.Application.Shared/`](../../../Basil.Application.Shared/): actors, privileges, paging, settings, event contracts
-- [`EventDispatcher.cs`](../../../Basil.Infrastructure.Shared/Workers/EventDispatcher.cs): delivery of the event queue
-- [`Room.cs`](../../../Basil.Application.Multiplayer/Objects/Rooms/Room.cs): the object that owns the room lock
-- [`DependencyInjection.cs`](../../../Basil/DependencyInjection.cs): `AddBasil()` and the Mediator registration
-- [`Basil.csproj`](../../../Basil/Basil.csproj): the osu! runtime file list
-- [`Basil.Tests.Shared.Clients/`](../../../Basil.Tests.Shared.Clients/): simulated clients that reach Basil only over the network
+- [`src/Basil.Domain/`](../../../src/Basil.Domain/): the rules of one object on its own
+- [`src/Basil.Application.Shared/`](../../../src/Basil.Application.Shared/): actors, privileges, paging, settings, event contracts
+- [`EventDispatcher.cs`](../../../src/Basil.Infrastructure.Shared/Workers/EventDispatcher.cs): delivery of the event queue
+- [`Room.cs`](../../../src/Basil.Application.Multiplayer/Objects/Rooms/Room.cs): the object that owns the room lock
+- [`DependencyInjection.cs`](../../../src/Basil/DependencyInjection.cs): `AddBasil()` and the Mediator registration
+- [`Basil.csproj`](../../../src/Basil/Basil.csproj): the osu! runtime file list
+- [`tests/Basil.Tests.Shared.Clients/`](../../../tests/Basil.Tests.Shared.Clients/): simulated clients that reach Basil only over the network

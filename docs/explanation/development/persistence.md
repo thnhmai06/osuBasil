@@ -100,7 +100,7 @@ matches ──┬── match_events        lifecycle history
 
 ### Reads and writes
 
-`DatabaseSession` (`Basil.Infrastructure.Shared/Persistence`) is the one helper a repository uses. `ReadAsync` runs a bounded
+`DatabaseSession` (`src/Basil.Infrastructure.Shared/Persistence`) is the one helper a repository uses. `ReadAsync` runs a bounded
 query on a context of its own and takes a cancellation token. `WriteAsync` creates a context whose commit is confirmed,
 runs the change, saves what it added or modified, and disposes; `TransactAsync` does the same inside one transaction. A
 write takes no token and is never cancelled. `ExecuteUpdate` and `ExecuteDelete` run on their own.
@@ -116,7 +116,7 @@ user stats and score totals, use a column-level `ExecuteUpdate` and never read, 
 
 ### Cache-aside
 
-A small record read on every request may be cached with `CacheAside<TKey, TValue>` (`Basil.Infrastructure.Shared/Registry`).
+A small record read on every request may be cached with `CacheAside<TKey, TValue>` (`src/Basil.Infrastructure.Shared/Registry`).
 `GetAsync(key, load)` fills the cache on a miss, and an absent record is never cached. The repository calls `Remove(key)`
 only after the awaited write succeeded, so a refused write leaves the cache unchanged, and a value loaded while its entry
 is being removed is not cached. Large or streamed data never passes through a cache: `.osz` archives, images and replays.
@@ -176,8 +176,8 @@ unknown or the size is needed. [Beatmap ingestion](../beatmaps/beatmap-ingestion
 
 ## Related code
 
-- [`DatabaseSession.cs`](../../../Basil.Infrastructure.Shared/Persistence/DatabaseSession.cs), [`Database.cs`](../../../Basil.Infrastructure.Shared/Persistence/Database.cs), [`DatabaseMigrator.cs`](../../../Basil.Infrastructure.Shared/Persistence/DatabaseMigrator.cs), [`ContextModel.cs`](../../../Basil.Infrastructure.Shared/Persistence/ContextModel.cs): the shared persistence helpers
-- [`CacheAside.cs`](../../../Basil.Infrastructure.Shared/Registry/CacheAside.cs): the cache-aside helper
-- [`UsersDbContext.cs`](../../../Basil.Infrastructure.Users/Persistence/UsersDbContext.cs), [`EfModerationLogRepository.cs`](../../../Basil.Infrastructure.Users/Persistence/EfModerationLogRepository.cs): a context and a repository to copy
-- [`Basil.Infrastructure.Persistence/`](../../../Basil.Infrastructure.Persistence/): design-time factories and migrations
-- [`DependencyInjection.cs`](../../../Basil/DependencyInjection.cs): `AddBasilStorage()` registers the module migrations in order
+- [`DatabaseSession.cs`](../../../src/Basil.Infrastructure.Shared/Persistence/DatabaseSession.cs), [`Database.cs`](../../../src/Basil.Infrastructure.Shared/Persistence/Database.cs), [`DatabaseMigrator.cs`](../../../src/Basil.Infrastructure.Shared/Persistence/DatabaseMigrator.cs), [`ContextModel.cs`](../../../src/Basil.Infrastructure.Shared/Persistence/ContextModel.cs): the shared persistence helpers
+- [`CacheAside.cs`](../../../src/Basil.Infrastructure.Shared/Registry/CacheAside.cs): the cache-aside helper
+- [`UsersDbContext.cs`](../../../src/Basil.Infrastructure.Users/Persistence/UsersDbContext.cs), [`EfModerationLogRepository.cs`](../../../src/Basil.Infrastructure.Users/Persistence/EfModerationLogRepository.cs): a context and a repository to copy
+- [`src/Basil.Infrastructure.Persistence/`](../../../src/Basil.Infrastructure.Persistence/): design-time factories and migrations
+- [`DependencyInjection.cs`](../../../src/Basil/DependencyInjection.cs): `AddBasilStorage()` registers the module migrations in order

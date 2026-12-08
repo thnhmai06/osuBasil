@@ -88,13 +88,13 @@ exported and diagnostics still works.
 
 ## Related code
 
-- [`DiagnosticsSample.cs`](../../../Basil.Application.Diagnostics/Services/DiagnosticsSample.cs): the categories
-- [`ScopedDiagnostics.cs`](../../../Basil.Application.Diagnostics/Capabilities/ScopedDiagnostics.cs): who may read and act
-- [`CollectDiagnostics.cs`](../../../Basil.Application.Shared/Diagnostics/CollectDiagnostics.cs): how a module contributes
-- [`DiagnosticsIntake.cs`](../../../Basil.Infrastructure.Diagnostics/Services/DiagnosticsIntake.cs): gathering a sample
-- [`RuntimeSampler.cs`](../../../Basil.Infrastructure.Diagnostics/Services/RuntimeSampler.cs): process, runtime and protocol measurements
-- [`DiagnosticsSampler.cs`](../../../Basil.Infrastructure.Diagnostics/Workers/DiagnosticsSampler.cs): the sample every second
-- [`MessageMeasurement.cs`](../../../Basil.Infrastructure.Diagnostics/Pipeline/MessageMeasurement.cs): time per Mediator message
-- [`DiagnosticsMetrics.cs`](../../../Basil.Application.Diagnostics/Services/DiagnosticsMetrics.cs): instrument names the hosts publish
-- [`DiagnosticsRoutes.cs`](../../../Basil.Host.Rest/Sse/DiagnosticsRoutes.cs): the HTTP surface
-- [`TelemetrySetup.cs`](../../../Basil/Logging/TelemetrySetup.cs): optional OpenTelemetry export
+- [`DiagnosticsSample.cs`](../../../src/Basil.Application.Diagnostics/Services/DiagnosticsSample.cs): the categories
+- [`ScopedDiagnostics.cs`](../../../src/Basil.Application.Diagnostics/Capabilities/ScopedDiagnostics.cs): who may read and act
+- [`CollectDiagnostics.cs`](../../../src/Basil.Application.Shared/Diagnostics/CollectDiagnostics.cs): how a module contributes
+- [`DiagnosticsIntake.cs`](../../../src/Basil.Infrastructure.Diagnostics/Services/DiagnosticsIntake.cs): gathering a sample
+- [`RuntimeSampler.cs`](../../../src/Basil.Infrastructure.Diagnostics/Services/RuntimeSampler.cs): process, runtime and protocol measurements
+- [`DiagnosticsSampler.cs`](../../../src/Basil.Infrastructure.Diagnostics/Workers/DiagnosticsSampler.cs): the sample every second
+- [`MessageMeasurement.cs`](../../../src/Basil.Infrastructure.Diagnostics/Pipeline/MessageMeasurement.cs): time per Mediator message
+- [`DiagnosticsMetrics.cs`](../../../src/Basil.Application.Diagnostics/Services/DiagnosticsMetrics.cs): instrument names the hosts publish
+- [`DiagnosticsRoutes.cs`](../../../src/Basil.Host.Rest/Sse/DiagnosticsRoutes.cs): the HTTP surface
+- [`TelemetrySetup.cs`](../../../src/Basil/Logging/TelemetrySetup.cs): optional OpenTelemetry export

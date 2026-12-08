@@ -105,10 +105,10 @@ seconds an IRC session may stay silent. See [Server-Sent Events](sse.md).
 
 - [`docker/nginx/`](../../../docker/nginx/): the nginx configuration and the default certificate
 - [`docker-compose.yml`](../../../docker-compose.yml): the stack and the settings it passes to Basil
-- [`TrustedProxiesMiddleware.cs`](../../../Basil/Http/TrustedProxiesMiddleware.cs): trusting the nginx peer
-- [`KestrelSetup.cs`](../../../Basil/Configuration/KestrelSetup.cs): the default body ceiling
-- [`ClientAddress.cs`](../../../Basil.Host.Shared/Http/ClientAddress.cs): the client address and country
-- [`StoredFile.cs`](../../../Basil.Host.Shared/Http/StoredFile.cs): handing a stored file to nginx
-- [`UploadRequest.cs`](../../../Basil.Host.Shared/Http/UploadRequest.cs), [`UploadForm.cs`](../../../Basil.Host.Shared/Http/UploadForm.cs),
-  [`GuardedUploadStream.cs`](../../../Basil.Host.Shared/Http/GuardedUploadStream.cs): the guarded upload read
-- [`IrcListener.cs`](../../../Basil.Host.Irc/Transport/IrcListener.cs): the PROXY header on IRC
+- [`TrustedProxiesMiddleware.cs`](../../../src/Basil/Http/TrustedProxiesMiddleware.cs): trusting the nginx peer
+- [`KestrelSetup.cs`](../../../src/Basil/Configuration/KestrelSetup.cs): the default body ceiling
+- [`ClientAddress.cs`](../../../src/Basil.Host.Shared/Http/ClientAddress.cs): the client address and country
+- [`StoredFile.cs`](../../../src/Basil.Host.Shared/Http/StoredFile.cs): handing a stored file to nginx
+- [`UploadRequest.cs`](../../../src/Basil.Host.Shared/Http/UploadRequest.cs), [`UploadForm.cs`](../../../src/Basil.Host.Shared/Http/UploadForm.cs),
+  [`GuardedUploadStream.cs`](../../../src/Basil.Host.Shared/Http/GuardedUploadStream.cs): the guarded upload read
+- [`IrcListener.cs`](../../../src/Basil.Host.Irc/Transport/IrcListener.cs): the PROXY header on IRC

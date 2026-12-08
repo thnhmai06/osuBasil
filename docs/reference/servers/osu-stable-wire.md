@@ -31,8 +31,8 @@ A request or response body is zero or more packets, written one after the other:
 | Payload | bytes | the fields of the packet |
 
 An empty response body means no packet was waiting for the connection. The packet ids are the members of
-[`ClientPacketType`](../../../Basil.Protocol.Game.Stable/Wire/Packets/ClientPacketType.cs) for what the client sends and
-[`ServerPacketType`](../../../Basil.Protocol.Game.Stable/Wire/Packets/ServerPacketType.cs) for what the server sends;
+[`ClientPacketType`](../../../src/Basil.Protocol.Game.Stable/Wire/Packets/ClientPacketType.cs) for what the client sends and
+[`ServerPacketType`](../../../src/Basil.Protocol.Game.Stable/Wire/Packets/ServerPacketType.cs) for what the server sends;
 the layout of each payload is read and written by `PacketReader` and `PacketWriter` in the same project. A packet
 layout is a wire contract, and a change to one is covered by the protocol tests.
 
@@ -158,4 +158,4 @@ client sends as `q` (`Newest`, `Top Rated`, `Most Played`) are treated as an emp
 - [Hosts](../../explanation/servers/hosts.md): how the Stable host works
 - [Sessions](../../explanation/sessions/sessions.md): session types and lifetimes
 - [Scores](../../explanation/scores/scores.md): what a submission does
-- [`OsuWebRoutes.cs`](../../../Basil.Host.Stable/Web/OsuWebRoutes.cs), [`StableRoutes.cs`](../../../Basil.Host.Stable/Routes/StableRoutes.cs): the routes
+- [`OsuWebRoutes.cs`](../../../src/Basil.Host.Stable/Web/OsuWebRoutes.cs), [`StableRoutes.cs`](../../../src/Basil.Host.Stable/Routes/StableRoutes.cs): the routes

@@ -10,9 +10,9 @@ it exists upstream.
 
 ## Where commands live
 
-The command catalog is `Basil.Application.Bot/Commands/CommandCatalog.cs`. It lists each command with its path, its usage
+The command catalog is `src/Basil.Application.Bot/Commands/CommandCatalog.cs`. It lists each command with its path, its usage
 and the `BotReply` member that summarizes it, and the same catalog feeds `!help`, `!mp help` and the generated
-BasilBot reference at `/docs/bot/`. The handlers are in `Basil.Infrastructure.Bot/Handlers/Commands/`: `ChatCommands`
+BasilBot reference at `/docs/bot/`. The handlers are in `src/Basil.Infrastructure.Bot/Handlers/Commands/`: `ChatCommands`
 reads the line, tokenizes it with `CommandLine`, and routes the first word to `MpCommands`, `ChannelCommands`,
 `SilenceCommands` or one of its own handlers. One message is one command, and a line is not split on `;` or `&&`.
 
@@ -52,7 +52,7 @@ works without editing the shipped file.
   A notification handler of the bot is still quick, and slow work goes to the same queue.
 - A room countdown belongs to BasilBot, not to the room. The countdown messages start and cancel it, and the room's events
   cancel it. A reaction to a room, round or anticheat event, such as an announcement, is a handler in
-  `Basil.Infrastructure.Bot/Handlers/` that implements `INotificationHandler<TEvent>` for one event type.
+  `src/Basil.Infrastructure.Bot/Handlers/` that implements `INotificationHandler<TEvent>` for one event type.
 - A command that acts on a room uses the room's own operation through `room.ScopeTo(by)`. It never re-implements a rule.
 - A slot is numbered 1 to 16 in the command, the same as everywhere except on the osu! wire.
 

@@ -4,8 +4,8 @@ Audience: Developers
 
 This page lists every project of the solution, its folder and the projects it references. The values come from the
 `ProjectReference` items of the `.csproj` files and from `Basil.slnx`. Why the graph looks like this is explained in
-[Architecture](../../explanation/development/architecture.md). Every project is a folder at the repository root named
-after the project. The project file and the namespace keep the full name, so `Basil.Application.Users/` holds
+[Architecture](../../explanation/development/architecture.md). Every source project is a folder under `src/` named after
+the project. The project file and the namespace keep the full name, so `src/Basil.Application.Users/` holds
 `Basil.Application.Users.csproj` and the namespace `Basil.Application.Users.Persistence`. All projects target `net11.0`.
 
 ## Foundation and shared projects
@@ -91,7 +91,7 @@ solution lists them in the folders `/Tests/Unit/`, `/Tests/Integration/` and `/T
 | `Basil.Tests` | `tests/Basil/` | `Basil`, `Basil.Tests.Shared.Clients`, `Basil.Tests.Support` |
 | `Basil.Tests.Support` | `tests/Support/` | a plain library with the shared fixtures; it is not a test project |
 
-Four more projects sit flat at the repository root under the `/Tests/` solution folder. They are an outside black-box
+Four more projects sit flat in `tests/` under the `/Tests/` solution folder. They are an outside black-box
 client of Basil that reaches the server only over the network, and no production project references them.
 
 | Project | References |

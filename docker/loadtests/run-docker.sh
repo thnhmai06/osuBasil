@@ -113,7 +113,7 @@ cmd_run() {
   mkdir -p "$report_dir/manifests" "$report_dir/control"
 
   echo "[publish] Building self-contained Basil.Tests.LoadTests (linux-x64)..."
-  dotnet publish "$REPO_ROOT/Basil.Tests.LoadTests/Basil.Tests.LoadTests.csproj" \
+  dotnet publish "$REPO_ROOT/tests/Basil.Tests.LoadTests/Basil.Tests.LoadTests.csproj" \
     -c Release -r linux-x64 --self-contained true -p:DebugType=none -o "$PUBLISH_DIR" --nologo -v q
 
   local planned

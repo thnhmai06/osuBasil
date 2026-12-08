@@ -5,7 +5,7 @@ Audience: Developers
 This page lists the shape of every JSON answer of the `api.` host, the answers the pipeline gives when no route does,
 and how the outcome of an Application object becomes an error code and a status. The values come from `Api`,
 `RestPipeline`, `RestErrors` and `OutcomeErrors`. Clients read the per-route contract in the generated reference at
-`/docs/api/`, whose introduction is [`ApiOverview.md`](../../../Basil.Host.Rest/Http/ApiOverview.md); to add a route, see
+`/docs/api/`, whose introduction is [`ApiOverview.md`](../../../src/Basil.Host.Rest/Http/ApiOverview.md); to add a route, see
 [Add an endpoint](../../how-to/development/add-an-endpoint.md).
 
 ## The envelope
@@ -93,10 +93,10 @@ response issues no query per reference.
 
 ## Related code
 
-- [`Api.cs`](../../../Basil.Host.Rest/Http/Api.cs): the envelope and its results
-- [`RestPipeline.cs`](../../../Basil.Host.Rest/Http/RestPipeline.cs), [`RestAdmission.cs`](../../../Basil.Host.Rest/Http/RestAdmission.cs): exceptions, shutdown and admission as envelopes
-- [`RestErrors.cs`](../../../Basil.Host.Rest/Http/RestErrors.cs), [`OutcomeResults.cs`](../../../Basil.Host.Rest/Http/OutcomeResults.cs): host refusals and the status of each kind
-- [`OutcomeErrors.cs`](../../../Basil.Host.Shared/Errors/OutcomeErrors.cs), [`OutcomeTexts.cs`](../../../Basil.Host.Shared/Errors/OutcomeTexts.cs): outcome to code, kind and text
-- [`ApiJson.cs`](../../../Basil.Host.Shared/Json/ApiJson.cs): the JSON options
-- [`OpenApiSetup.cs`](../../../Basil.Host.Rest/Http/OpenApiSetup.cs), [`EnvelopeSchemas.cs`](../../../Basil.Host.Rest/Http/EnvelopeSchemas.cs): the generated reference
-- [`UserViews.cs`](../../../Basil.Host.Shared/Views/UserViews.cs), [`BeatmapViews.cs`](../../../Basil.Host.Shared/Views/BeatmapViews.cs): the embedded references
+- [`Api.cs`](../../../src/Basil.Host.Rest/Http/Api.cs): the envelope and its results
+- [`RestPipeline.cs`](../../../src/Basil.Host.Rest/Http/RestPipeline.cs), [`RestAdmission.cs`](../../../src/Basil.Host.Rest/Http/RestAdmission.cs): exceptions, shutdown and admission as envelopes
+- [`RestErrors.cs`](../../../src/Basil.Host.Rest/Http/RestErrors.cs), [`OutcomeResults.cs`](../../../src/Basil.Host.Rest/Http/OutcomeResults.cs): host refusals and the status of each kind
+- [`OutcomeErrors.cs`](../../../src/Basil.Host.Shared/Errors/OutcomeErrors.cs), [`OutcomeTexts.cs`](../../../src/Basil.Host.Shared/Errors/OutcomeTexts.cs): outcome to code, kind and text
+- [`ApiJson.cs`](../../../src/Basil.Host.Shared/Json/ApiJson.cs): the JSON options
+- [`OpenApiSetup.cs`](../../../src/Basil.Host.Rest/Http/OpenApiSetup.cs), [`EnvelopeSchemas.cs`](../../../src/Basil.Host.Rest/Http/EnvelopeSchemas.cs): the generated reference
+- [`UserViews.cs`](../../../src/Basil.Host.Shared/Views/UserViews.cs), [`BeatmapViews.cs`](../../../src/Basil.Host.Shared/Views/BeatmapViews.cs): the embedded references

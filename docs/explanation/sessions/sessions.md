@@ -140,14 +140,14 @@ A session closed here is not resumable even before the store has recorded its en
 
 ## Related code
 
-- [`SessionRules.cs`](../../../Basil.Domain/Sessions/SessionRules.cs): thresholds and the exclusive types
-- [`Session.cs`](../../../Basil.Domain/Sessions/Session.cs): heartbeat, status, end and give-way rules
-- [`SessionRegistry.cs`](../../../Basil.Application.Sessions/Registry/SessionRegistry.cs): sign-in, resume, take-over, revocation
-- [`Session.cs`](../../../Basil.Application.Sessions/Objects/Session.cs): the session actors per type
-- [`UserSessions.cs`](../../../Basil.Application.Sessions/Objects/UserSessions.cs): one account's sessions
-- [`AccountRules.cs`](../../../Basil.Application.Sessions/Logic/AccountRules.cs): registration and sign-in checks
-- [`BotSessions.cs`](../../../Basil.Application.Sessions/Registry/BotSessions.cs): BasilBot's and the console's sessions
-- [`SessionMaintenance.cs`](../../../Basil.Application.Sessions/Registry/SessionMaintenance.cs): activity, silent, stopped and old sessions
-- [`SessionSweeper.cs`](../../../Basil.Infrastructure.Sessions/Workers/SessionSweeper.cs): the 30-second pass
-- [`LoginAttemptGuard.cs`](../../../Basil.Gateway/RateLimiting/LoginAttemptGuard.cs): failed sign-in counting
-- [`StableLogin.cs`](../../../Basil.Host.Stable/Login/StableLogin.cs): the osu! client's sign-in
+- [`SessionRules.cs`](../../../src/Basil.Domain/Sessions/SessionRules.cs): thresholds and the exclusive types
+- [`Session.cs`](../../../src/Basil.Domain/Sessions/Session.cs): heartbeat, status, end and give-way rules
+- [`SessionRegistry.cs`](../../../src/Basil.Application.Sessions/Registry/SessionRegistry.cs): sign-in, resume, take-over, revocation
+- [`Session.cs`](../../../src/Basil.Application.Sessions/Objects/Session.cs): the session actors per type
+- [`UserSessions.cs`](../../../src/Basil.Application.Sessions/Objects/UserSessions.cs): one account's sessions
+- [`AccountRules.cs`](../../../src/Basil.Application.Sessions/Logic/AccountRules.cs): registration and sign-in checks
+- [`BotSessions.cs`](../../../src/Basil.Application.Sessions/Registry/BotSessions.cs): BasilBot's and the console's sessions
+- [`SessionMaintenance.cs`](../../../src/Basil.Application.Sessions/Registry/SessionMaintenance.cs): activity, silent, stopped and old sessions
+- [`SessionSweeper.cs`](../../../src/Basil.Infrastructure.Sessions/Workers/SessionSweeper.cs): the 30-second pass
+- [`LoginAttemptGuard.cs`](../../../src/Basil.Gateway/RateLimiting/LoginAttemptGuard.cs): failed sign-in counting
+- [`StableLogin.cs`](../../../src/Basil.Host.Stable/Login/StableLogin.cs): the osu! client's sign-in

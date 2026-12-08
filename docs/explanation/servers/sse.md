@@ -98,10 +98,10 @@ ends at the next tick. Every chunk written counts as activity for the user's API
 
 ## Related code
 
-- [`SseHub.cs`](../../../Basil.Host.Rest/Sse/SseHub.cs): roots, bundling, queues, shutdown announcement
-- [`SseResult.cs`](../../../Basil.Host.Rest/Sse/SseResult.cs): writing one stream and releasing it
-- [`MatchRoutes.cs`](../../../Basil.Host.Rest/Sse/MatchRoutes.cs), [`SpectateRoutes.cs`](../../../Basil.Host.Rest/Sse/SpectateRoutes.cs), [`DiagnosticsRoutes.cs`](../../../Basil.Host.Rest/Sse/DiagnosticsRoutes.cs), [`RoomRoutes.cs`](../../../Basil.Host.Rest/Routes/RoomRoutes.cs): the live roots
-- [`RoomLiveFeeds.cs`](../../../Basil.Host.Rest/Sse/RoomLiveFeeds.cs), [`MatchLiveFeeds.cs`](../../../Basil.Host.Rest/Sse/MatchLiveFeeds.cs): the events that feed room and match streams
-- [`RestPipeline.cs`](../../../Basil.Host.Rest/Http/RestPipeline.cs): the `503` while stopping
-- [`ApiOverview.md`](../../../Basil.Host.Rest/Http/ApiOverview.md): the client-facing stream rules
+- [`SseHub.cs`](../../../src/Basil.Host.Rest/Sse/SseHub.cs): roots, bundling, queues, shutdown announcement
+- [`SseResult.cs`](../../../src/Basil.Host.Rest/Sse/SseResult.cs): writing one stream and releasing it
+- [`MatchRoutes.cs`](../../../src/Basil.Host.Rest/Sse/MatchRoutes.cs), [`SpectateRoutes.cs`](../../../src/Basil.Host.Rest/Sse/SpectateRoutes.cs), [`DiagnosticsRoutes.cs`](../../../src/Basil.Host.Rest/Sse/DiagnosticsRoutes.cs), [`RoomRoutes.cs`](../../../src/Basil.Host.Rest/Routes/RoomRoutes.cs): the live roots
+- [`RoomLiveFeeds.cs`](../../../src/Basil.Host.Rest/Sse/RoomLiveFeeds.cs), [`MatchLiveFeeds.cs`](../../../src/Basil.Host.Rest/Sse/MatchLiveFeeds.cs): the events that feed room and match streams
+- [`RestPipeline.cs`](../../../src/Basil.Host.Rest/Http/RestPipeline.cs): the `503` while stopping
+- [`ApiOverview.md`](../../../src/Basil.Host.Rest/Http/ApiOverview.md): the client-facing stream rules
 - [Multiplayer](../multiplayer/multiplayer.md): the room and match state the streams follow

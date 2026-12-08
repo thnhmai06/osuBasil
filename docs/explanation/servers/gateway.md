@@ -141,10 +141,10 @@ The Gateway also counts denials by class and reason, which [Diagnostics](../diag
 
 ## Related code
 
-- [`Admission.cs`](../../../Basil.Gateway/Admission/Admission.cs): admission, classes, health and rules
-- [`GatewayLimits.cs`](../../../Basil.Gateway/Limits/GatewayLimits.cs), [`WorkClass.cs`](../../../Basil.Gateway/Limits/WorkClass.cs): limits and work classes
-- [`RateLimiter.cs`](../../../Basil.Gateway/RateLimiting/RateLimiter.cs), [`LoginAttemptGuard.cs`](../../../Basil.Gateway/RateLimiting/LoginAttemptGuard.cs), [`SignInGate.cs`](../../../Basil.Gateway/RateLimiting/SignInGate.cs): the limiter and the sign-in guard
-- [`SettingsGatewayLimits.cs`](../../../Basil/Configuration/SettingsGatewayLimits.cs): the snapshot of the stored settings
-- [`ServerSettings.cs`](../../../Basil.Application.Shared/Settings/ServerSettings.cs): the settings and their defaults
-- [`AdmissionRefusals.cs`](../../../Basil.Host.Shared/Errors/AdmissionRefusals.cs): status, code and retry delay of a denial
-- [`RestAdmission.cs`](../../../Basil.Host.Rest/Http/RestAdmission.cs), [`StableAdmission.cs`](../../../Basil.Host.Stable/Support/StableAdmission.cs), [`IrcListener.cs`](../../../Basil.Host.Irc/Transport/IrcListener.cs): where each host asks
+- [`Admission.cs`](../../../src/Basil.Gateway/Admission/Admission.cs): admission, classes, health and rules
+- [`GatewayLimits.cs`](../../../src/Basil.Gateway/Limits/GatewayLimits.cs), [`WorkClass.cs`](../../../src/Basil.Gateway/Limits/WorkClass.cs): limits and work classes
+- [`RateLimiter.cs`](../../../src/Basil.Gateway/RateLimiting/RateLimiter.cs), [`LoginAttemptGuard.cs`](../../../src/Basil.Gateway/RateLimiting/LoginAttemptGuard.cs), [`SignInGate.cs`](../../../src/Basil.Gateway/RateLimiting/SignInGate.cs): the limiter and the sign-in guard
+- [`SettingsGatewayLimits.cs`](../../../src/Basil/Configuration/SettingsGatewayLimits.cs): the snapshot of the stored settings
+- [`ServerSettings.cs`](../../../src/Basil.Application.Shared/Settings/ServerSettings.cs): the settings and their defaults
+- [`AdmissionRefusals.cs`](../../../src/Basil.Host.Shared/Errors/AdmissionRefusals.cs): status, code and retry delay of a denial
+- [`RestAdmission.cs`](../../../src/Basil.Host.Rest/Http/RestAdmission.cs), [`StableAdmission.cs`](../../../src/Basil.Host.Stable/Support/StableAdmission.cs), [`IrcListener.cs`](../../../src/Basil.Host.Irc/Transport/IrcListener.cs): where each host asks

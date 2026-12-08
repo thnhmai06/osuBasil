@@ -53,16 +53,16 @@ You then run the tests, so that you know the loop you will use for every later c
    starting the server.
 
    ```bash
-   dotnet run --project Basil -- users create --username admin --password change-me --admin
+   dotnet run --project src/Basil -- users create --username admin --password change-me --admin
    ```
 
    You should see the new account reported. The first run also created the folders `Data/`, `Cache/`, `Logs/` and `Temp/`
-   beside the build output, under `Basil/bin/Debug/net11.0/`. Basil applied its database migrations at the same time.
+   beside the build output, under `src/Basil/bin/Debug/net11.0/`. Basil applied its database migrations at the same time.
 
 5. Start the server.
 
    ```bash
-   dotnet run --project Basil -- --console 0
+   dotnet run --project src/Basil -- --console 0
    ```
 
    You should see log lines that end with the server listening on `http://0.0.0.0:8080`. The option `--console 0` keeps the
@@ -89,8 +89,8 @@ You then run the tests, so that you know the loop you will use for every later c
 
    You should see the row of `!roll [max]` with the text `roll a random number from 0 to max (default 100)`.
 
-8. Change the text. A BasilBot command is listed in `Basil.Application.Bot/Commands/CommandCatalog.cs` with a `BotReply`
-   member as its summary, and the member declares its default wording. Open `Basil.Application.Bot/Replies/BotReply.cs`,
+8. Change the text. A BasilBot command is listed in `src/Basil.Application.Bot/Commands/CommandCatalog.cs` with a `BotReply`
+   member as its summary, and the member declares its default wording. Open `src/Basil.Application.Bot/Replies/BotReply.cs`,
    find `BotHelpRoll`, and change the text in its `[Reply(...)]` attribute:
 
    ```csharp
@@ -107,7 +107,7 @@ You then run the tests, so that you know the loop you will use for every later c
 
    ```bash
    dotnet build Basil.slnx -c Release --nologo -v q
-   dotnet run --project Basil -- --console 0
+   dotnet run --project src/Basil -- --console 0
    ```
 
    Fetch `/docs/bot/` again as in step 7. You should now see your new sentence in the row of `!roll [max]`. `!help` in the

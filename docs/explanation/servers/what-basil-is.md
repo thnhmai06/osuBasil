@@ -104,6 +104,6 @@ arrangement.
 
 ## Related code
 
-- [`Basil/`](../../../Basil/): the entry point that assembles and runs the server
-- [`Basil.Host.Stable/`](../../../Basil.Host.Stable/), [`Basil.Host.Irc/`](../../../Basil.Host.Irc/), [`Basil.Host.Rest/`](../../../Basil.Host.Rest/), [`Basil.Host.Cli/`](../../../Basil.Host.Cli/): the four transport hosts
+- [`src/Basil/`](../../../src/Basil/): the entry point that assembles and runs the server
+- [`src/Basil.Host.Stable/`](../../../src/Basil.Host.Stable/), [`src/Basil.Host.Irc/`](../../../src/Basil.Host.Irc/), [`src/Basil.Host.Rest/`](../../../src/Basil.Host.Rest/), [`src/Basil.Host.Cli/`](../../../src/Basil.Host.Cli/): the four transport hosts
 - [`docker-compose.yml`](../../../docker-compose.yml): the stack an operator runs

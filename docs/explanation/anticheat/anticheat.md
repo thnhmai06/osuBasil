@@ -57,9 +57,9 @@ rooms or chat. The announcer reads the room of the flagged player when the event
 
 ## Related code
 
-- [`ClientFlags.cs`](../../../Basil.Domain/Client/ClientFlags.cs): the flags and the `CheatSigns` group
-- [`IAnticheatReporter.cs`](../../../Basil.Application.Anticheat/Services/IAnticheatReporter.cs): the reporter contract
-- [`AnticheatReporter.cs`](../../../Basil.Infrastructure.Anticheat/Services/AnticheatReporter.cs): filters the flags and publishes
-- [`AnticheatEvents.cs`](../../../Basil.Application.Anticheat/Objects/Events/AnticheatEvents.cs): `AnticheatPlayerFlagged`
-- [`AnticheatAnnouncer.cs`](../../../Basil.Infrastructure.Bot/Handlers/AnticheatAnnouncer.cs): who is told and how
-- [`OsuWebRoutes.cs`](../../../Basil.Host.Stable/Web/OsuWebRoutes.cs): the two endpoints that report flags
+- [`ClientFlags.cs`](../../../src/Basil.Domain/Client/ClientFlags.cs): the flags and the `CheatSigns` group
+- [`IAnticheatReporter.cs`](../../../src/Basil.Application.Anticheat/Services/IAnticheatReporter.cs): the reporter contract
+- [`AnticheatReporter.cs`](../../../src/Basil.Infrastructure.Anticheat/Services/AnticheatReporter.cs): filters the flags and publishes
+- [`AnticheatEvents.cs`](../../../src/Basil.Application.Anticheat/Objects/Events/AnticheatEvents.cs): `AnticheatPlayerFlagged`
+- [`AnticheatAnnouncer.cs`](../../../src/Basil.Infrastructure.Bot/Handlers/AnticheatAnnouncer.cs): who is told and how
+- [`OsuWebRoutes.cs`](../../../src/Basil.Host.Stable/Web/OsuWebRoutes.cs): the two endpoints that report flags

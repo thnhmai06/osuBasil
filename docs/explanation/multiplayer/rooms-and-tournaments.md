@@ -88,7 +88,7 @@ in as ordinary users and follow the room or match over its live stream ([Build a
 
 ## Related code
 
-- [`Room.cs`](../../../Basil.Domain/Multiplayer/Room/Room.cs): kind, managers and who may view the room
-- [`RoomPrivileges.cs`](../../../Basil.Domain/Multiplayer/Room/RoomPrivileges.cs): the room roles
-- [`MatchReport.cs`](../../../Basil.Domain/Multiplayer/Report/MatchReport.cs): the report and its events
-- [`ScopedLobby.cs`](../../../Basil.Application.Multiplayer/Capabilities/ScopedLobby.cs): opening limits and match visibility
+- [`Room.cs`](../../../src/Basil.Domain/Multiplayer/Room/Room.cs): kind, managers and who may view the room
+- [`RoomPrivileges.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoomPrivileges.cs): the room roles
+- [`MatchReport.cs`](../../../src/Basil.Domain/Multiplayer/Report/MatchReport.cs): the report and its events
+- [`ScopedLobby.cs`](../../../src/Basil.Application.Multiplayer/Capabilities/ScopedLobby.cs): opening limits and match visibility

@@ -214,19 +214,19 @@ Both the open room and the finished match can be followed live over HTTP; see [S
 
 ## Related code
 
-- [`Room.cs`](../../../Basil.Domain/Multiplayer/Room/Room.cs): kind, managers, who may view the room
-- [`RoomPrivileges.cs`](../../../Basil.Domain/Multiplayer/Room/RoomPrivileges.cs): the room roles and their groups
-- [`RoomMembers.cs`](../../../Basil.Domain/Multiplayer/Room/RoomMembers.cs): referees, host, kick and ban
-- [`RoomSlots.cs`](../../../Basil.Domain/Multiplayer/Room/RoomSlots.cs): seating, slot rules
-- [`RoomSettings.cs`](../../../Basil.Domain/Multiplayer/Room/RoomSettings.cs): the rules of a settings change
-- [`RoomRounds.cs`](../../../Basil.Domain/Multiplayer/Room/RoomRounds.cs): starting, running and settling rounds
-- [`RoundSettlement.cs`](../../../Basil.Domain/Multiplayer/Room/RoundSettlement.cs): which scores a round awaits
-- [`RoundResult.cs`](../../../Basil.Domain/Multiplayer/Report/Rounds/RoundResult.cs): deciding a winner
-- [`MatchReport.cs`](../../../Basil.Domain/Multiplayer/Report/MatchReport.cs): the report and its events
-- [`Room.cs`](../../../Basil.Application.Multiplayer/Objects/Rooms/Room.cs): the live room and its lock
-- [`ScopedRoom.cs`](../../../Basil.Application.Multiplayer/Capabilities/Rooms/ScopedRoom.cs): how an actor's room roles are derived
-- [`ScopedRoomHostControls.cs`](../../../Basil.Application.Multiplayer/Capabilities/Rooms/ScopedRoomHostControls.cs): the host controls
-- [`Lobby.cs`](../../../Basil.Application.Multiplayer/Registry/Lobby.cs): opening, claims, closing and the empty clock
-- [`ScopedLobby.cs`](../../../Basil.Application.Multiplayer/Capabilities/ScopedLobby.cs): opening limits and match visibility
-- [`EmptyRoomCloser.cs`](../../../Basil.Infrastructure.Multiplayer/Workers/EmptyRoomCloser.cs): the worker that closes empty rooms
-- [`GetMatchReportHandler.cs`](../../../Basil.Infrastructure.Multiplayer/Handlers/GetMatchReportHandler.cs): who reads a report
+- [`Room.cs`](../../../src/Basil.Domain/Multiplayer/Room/Room.cs): kind, managers, who may view the room
+- [`RoomPrivileges.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoomPrivileges.cs): the room roles and their groups
+- [`RoomMembers.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoomMembers.cs): referees, host, kick and ban
+- [`RoomSlots.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoomSlots.cs): seating, slot rules
+- [`RoomSettings.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoomSettings.cs): the rules of a settings change
+- [`RoomRounds.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoomRounds.cs): starting, running and settling rounds
+- [`RoundSettlement.cs`](../../../src/Basil.Domain/Multiplayer/Room/RoundSettlement.cs): which scores a round awaits
+- [`RoundResult.cs`](../../../src/Basil.Domain/Multiplayer/Report/Rounds/RoundResult.cs): deciding a winner
+- [`MatchReport.cs`](../../../src/Basil.Domain/Multiplayer/Report/MatchReport.cs): the report and its events
+- [`Room.cs`](../../../src/Basil.Application.Multiplayer/Objects/Rooms/Room.cs): the live room and its lock
+- [`ScopedRoom.cs`](../../../src/Basil.Application.Multiplayer/Capabilities/Rooms/ScopedRoom.cs): how an actor's room roles are derived
+- [`ScopedRoomHostControls.cs`](../../../src/Basil.Application.Multiplayer/Capabilities/Rooms/ScopedRoomHostControls.cs): the host controls
+- [`Lobby.cs`](../../../src/Basil.Application.Multiplayer/Registry/Lobby.cs): opening, claims, closing and the empty clock
+- [`ScopedLobby.cs`](../../../src/Basil.Application.Multiplayer/Capabilities/ScopedLobby.cs): opening limits and match visibility
+- [`EmptyRoomCloser.cs`](../../../src/Basil.Infrastructure.Multiplayer/Workers/EmptyRoomCloser.cs): the worker that closes empty rooms
+- [`GetMatchReportHandler.cs`](../../../src/Basil.Infrastructure.Multiplayer/Handlers/GetMatchReportHandler.cs): who reads a report

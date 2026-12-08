@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<ItemGroup>
-		<ProjectReference Include="../../../Basil.Infrastructure.Servers/Basil.Infrastructure.Servers.csproj"/>
+		<ProjectReference Include="../../../src/Basil.Infrastructure.Servers/Basil.Infrastructure.Servers.csproj"/>
 		<ProjectReference Include="../../Support/Basil.Tests.Support.csproj"/>
 	</ItemGroup>
 

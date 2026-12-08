@@ -14,19 +14,19 @@ has one. The reasons for the pattern are in
 
 1. Add the rule to the object that owns it, in Domain when it touches only that object (see
    [Design application code](design-application-code.md)). A missing rule never goes into the host.
-2. Add a message as a `record` in `Basil.Application.<Module>/Messages/` that implements `IRequest<TResponse>` and carries
+2. Add a message as a `record` in `src/Basil.Application.<Module>/Messages/` that implements `IRequest<TResponse>` and carries
    the caller's `Session` as its first member, `Actor`. A message names an account by `int TargetId` and a stored thing by
    its id, so that the answer to "does it exist" comes only after the module has checked the caller's privileges. A read of
    public data carries no actor.
-3. Add the handler in `Basil.Infrastructure.<Module>/Handlers/`, one `internal` class per message type, that scopes the
+3. Add the handler in `src/Basil.Infrastructure.<Module>/Handlers/`, one `internal` class per message type, that scopes the
    object to `request.Actor` and calls its behaviour. A handler returns the object's outcome enum, plus the data when the
    operation returns data. It holds no rule.
-4. If the answer shows data that the console shows too, put the response model in `Basil.Host.Shared/Views`, not in the
+4. If the answer shows data that the console shows too, put the response model in `src/Basil.Host.Shared/Views`, not in the
    Rest host.
 
 ## Add the route
 
-Routes live in `Basil.Host.Rest/Routes/` as an extension on the route group, registered in `MapRest`. Every route except
+Routes live in `src/Basil.Host.Rest/Routes/` as an extension on the route group, registered in `MapRest`. Every route except
 sign-in is mapped on the group that requires a token, so a request without a valid token is answered `401` before any
 message exists.
 
@@ -40,7 +40,7 @@ message exists.
    `Takes<TBody>`, `Refuses(...)` for the outcome members the route can return, `Fails(...)` for an API error, and
    `Throws<TException>()` for a business error. The generated reference shows what the code declares, and it must describe
    what the runtime returns.
-4. When you add an outcome enum member, add its row to `OutcomeErrors` in `Basil.Host.Shared/Errors`, so that it maps to a
+4. When you add an outcome enum member, add its row to `OutcomeErrors` in `src/Basil.Host.Shared/Errors`, so that it maps to a
    code and a kind. Declare the new refusal on the routes that return it in the same change. A business error is mapped in
    the same project by its exception type. `Api` and the schema transformation that describes the envelope change together.
 5. Declare the admission policy. The root group declares `Interactive`, and a route that is another kind of work says so with

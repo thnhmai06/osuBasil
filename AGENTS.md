@@ -41,7 +41,7 @@ and verify the result. "The code looks right" is not verification.
 | Before you touch | Read |
 | --- | --- |
 | Anything that crosses a layer or a module | [Architecture](docs/explanation/development/architecture.md), [Project graph](docs/reference/development/project-graph.md) |
-| `Basil.Domain/`, `Basil.Application.<Module>/` | [Design application code](docs/how-to/development/design-application-code.md) |
+| `src/Basil.Domain/`, `src/Basil.Application.<Module>/` | [Design application code](docs/how-to/development/design-application-code.md) |
 | Users, sessions, privileges, silence, BasilBot | [Identity and privileges](docs/explanation/users/identity-and-privileges.md), [Sessions](docs/explanation/sessions/sessions.md) |
 | Rooms, `!mp` authorization, match reports | [Multiplayer](docs/explanation/multiplayer/multiplayer.md) |
 | Channels and messages | [Chat](docs/explanation/chat/chat.md) |
@@ -63,7 +63,7 @@ the same change.
 ```bash
 dotnet restore
 dotnet build Basil.slnx -c Release --nologo -v q
-dotnet run --project Basil
+dotnet run --project src/Basil
 ```
 
 The xUnit projects live under `tests/`, mirroring the source folders. Run each affected project on its own and never pass

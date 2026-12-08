@@ -4,17 +4,17 @@ Tài liệu thiết kế kiểm thử hộp trắng cho issue **#24 - U4: White-
 
 ## Phạm vi
 
-1. **`IrcWire` và các hàm parse dây IRC:** Tệp [`Basil.Protocol.Irc/IrcWire.cs`](../../Basil.Protocol.Irc/IrcWire.cs) chỉ định nghĩa 6 hằng số giới hạn khung truyền và không có hàm `Parse`. Các bộ phân tích cú pháp dây IRC thực tế nằm trong `Basil.Protocol.Irc/Models/`:
-   - `IrcMessage.TryParse` và `IrcMessage.Parse` trong [`IrcMessage.cs`](../../Basil.Protocol.Irc/Models/IrcMessage.cs)
-   - `IrcTag.Parse` và `IrcTag.Unescape` trong [`IrcTag.cs`](../../Basil.Protocol.Irc/Models/IrcTag.cs)
-   - `IrcUserPrefix.TryParse` và `IrcUserPrefix.Parse` trong [`IrcUserPrefix.cs`](../../Basil.Protocol.Irc/Models/IrcUserPrefix.cs)
-2. **`ProxyProtocol`:** Hai phương thức `IsComplete` và `TryParse` trong [`ProxyProtocol.cs`](../../Basil.Protocol.Irc/ProxyProtocol.cs).
+1. **`IrcWire` và các hàm parse dây IRC:** Tệp [`src/Basil.Protocol.Irc/IrcWire.cs`](../../src/Basil.Protocol.Irc/IrcWire.cs) chỉ định nghĩa 6 hằng số giới hạn khung truyền và không có hàm `Parse`. Các bộ phân tích cú pháp dây IRC thực tế nằm trong `src/Basil.Protocol.Irc/Models/`:
+   - `IrcMessage.TryParse` và `IrcMessage.Parse` trong [`IrcMessage.cs`](../../src/Basil.Protocol.Irc/Models/IrcMessage.cs)
+   - `IrcTag.Parse` và `IrcTag.Unescape` trong [`IrcTag.cs`](../../src/Basil.Protocol.Irc/Models/IrcTag.cs)
+   - `IrcUserPrefix.TryParse` và `IrcUserPrefix.Parse` trong [`IrcUserPrefix.cs`](../../src/Basil.Protocol.Irc/Models/IrcUserPrefix.cs)
+2. **`ProxyProtocol`:** Hai phương thức `IsComplete` và `TryParse` trong [`ProxyProtocol.cs`](../../src/Basil.Protocol.Irc/ProxyProtocol.cs).
 
 ---
 
 ## 1. ProxyProtocol - CFG và CFT
 
-Nguồn: [`Basil.Protocol.Irc/ProxyProtocol.cs`](../../Basil.Protocol.Irc/ProxyProtocol.cs).
+Nguồn: [`src/Basil.Protocol.Irc/ProxyProtocol.cs`](../../src/Basil.Protocol.Irc/ProxyProtocol.cs).
 
 ### 1.1 `ProxyProtocol.IsComplete(ReadOnlySpan<byte> bytes)`
 
@@ -263,7 +263,7 @@ Bảng dưới dùng thống nhất mã nút CFG mục `1.1` và `1.2`, mỗi d�
 
 ### 3.1 `IrcMessage.TryParse` và `IrcMessage.Parse`
 
-Nguồn: [`Basil.Protocol.Irc/Models/IrcMessage.cs`](../../Basil.Protocol.Irc/Models/IrcMessage.cs), dòng 61-137.
+Nguồn: [`src/Basil.Protocol.Irc/Models/IrcMessage.cs`](../../src/Basil.Protocol.Irc/Models/IrcMessage.cs), dòng 61-137.
 
 Đánh số câu lệnh `TryParse`:
 
@@ -387,7 +387,7 @@ flowchart TD
 
 ### 3.2 `IrcTag.Parse` và `IrcTag.Unescape`
 
-Nguồn: [`Basil.Protocol.Irc/Models/IrcTag.cs`](../../Basil.Protocol.Irc/Models/IrcTag.cs), dòng 7-14 và 38-55.
+Nguồn: [`src/Basil.Protocol.Irc/Models/IrcTag.cs`](../../src/Basil.Protocol.Irc/Models/IrcTag.cs), dòng 7-14 và 38-55.
 
 Đánh số câu lệnh `Parse`:
 
@@ -479,7 +479,7 @@ flowchart TD
 
 ### 3.3 `IrcUserPrefix.TryParse` và `IrcUserPrefix.Parse`
 
-Nguồn: [`Basil.Protocol.Irc/Models/IrcUserPrefix.cs`](../../Basil.Protocol.Irc/Models/IrcUserPrefix.cs), dòng 30-70.
+Nguồn: [`src/Basil.Protocol.Irc/Models/IrcUserPrefix.cs`](../../src/Basil.Protocol.Irc/Models/IrcUserPrefix.cs), dòng 30-70.
 
 Đánh số câu lệnh `TryParse`:
 

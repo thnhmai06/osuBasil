@@ -122,7 +122,7 @@ run, 50. The scores and the surviving mutants are recorded in
 
 ## Load tests
 
-Four projects at the repository root under `/Tests/` are a black-box client of the server and are not xUnit tests, so
+Four projects in `tests/`, under the `/Tests/` solution folder, are a black-box client of the server and are not xUnit tests, so
 `dotnet test` never runs them. `Basil.Tests.Shared.Clients` holds simulated osu! stable, osu!web, IRC and REST/SSE clients
 and references only the two Protocol projects. `Basil.Tests.Shared.Workload` holds the shared world state and the personas,
 `Basil.Tests.Shared.Environment` seeds accounts through the public API and watches the diagnostics stream, and

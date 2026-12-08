@@ -29,7 +29,7 @@ cp "$DUMP_FILE" accounts.csv world-data.json "$backup/"
 ./docker/loadtests/run-docker.sh reset
 
 echo "Seeding with the account creation limits raised for the duration of the seed."
-dotnet run --project Basil.Tests.LoadTests -c Release -- \
+dotnet run --project tests/Basil.Tests.LoadTests -c Release -- \
   seed --connect 172.29.0.5 --port 8443 --domain basil.local --owner-user "${OWNER_USER:-admin}" \
   --accounts accounts.csv --world world-data.json \
   --players "${PLAYERS:-2700}" --referees "${REFEREES:-200}" --tourneys "${TOURNEYS:-400}"

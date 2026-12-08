@@ -114,15 +114,15 @@ Locked sets and repeated claims are decided in the plan, so no entry has a path 
 
 ## Related code
 
-- [`BeatmapsetImporter.cs`](../../../Basil.Application.Beatmaps/Logic/BeatmapsetImporter.cs): imports one uploaded archive
-- [`BeatmapsetScanner.cs`](../../../Basil.Application.Beatmaps/Logic/BeatmapsetScanner.cs): reconciles the directory with the database
-- [`BeatmapsetPlanner.cs`](../../../Basil.Application.Beatmaps/Logic/BeatmapsetPlanner.cs): decides what an archive means for the stored records
-- [`BeatmapsetMatcher.cs`](../../../Basil.Application.Beatmaps/Logic/BeatmapsetMatcher.cs): matches an archive to a stored set and finds locks
-- [`Beatmapsets.cs`](../../../Basil.Application.Beatmaps/Objects/Beatmapsets.cs): import, scan and the difficulty wait
-- [`BeatmapsetRecord.cs`](../../../Basil.Domain/Beatmaps/BeatmapsetRecord.cs): ids, state and who may list a hidden set
-- [`BeatmapsetStorageWatcher.cs`](../../../Basil.Infrastructure.Beatmaps/Workers/BeatmapsetStorageWatcher.cs): startup scan and change detection
-- [`FileBeatmapsetNames.cs`](../../../Basil.Infrastructure.Beatmaps/Storage/FileBeatmapsetNames.cs): folder and file names
-- [`BeatmapReloader.cs`](../../../Basil.Infrastructure.Beatmaps/Services/BeatmapReloader.cs): the difficulty reload
-- [`BeatmapPreviewMaker.cs`](../../../Basil.Infrastructure.Beatmaps/Adapters/BeatmapPreviewMaker.cs): audio previews
-- [`AttributeStorage.cs`](../../../Basil.Infrastructure.Rulesets/Storage/AttributeStorage.cs): the difficulty attribute files
-- [`BeatmapRoutes.cs`](../../../Basil.Host.Rest/Routes/BeatmapRoutes.cs): the API routes for beatmapsets
+- [`BeatmapsetImporter.cs`](../../../src/Basil.Application.Beatmaps/Logic/BeatmapsetImporter.cs): imports one uploaded archive
+- [`BeatmapsetScanner.cs`](../../../src/Basil.Application.Beatmaps/Logic/BeatmapsetScanner.cs): reconciles the directory with the database
+- [`BeatmapsetPlanner.cs`](../../../src/Basil.Application.Beatmaps/Logic/BeatmapsetPlanner.cs): decides what an archive means for the stored records
+- [`BeatmapsetMatcher.cs`](../../../src/Basil.Application.Beatmaps/Logic/BeatmapsetMatcher.cs): matches an archive to a stored set and finds locks
+- [`Beatmapsets.cs`](../../../src/Basil.Application.Beatmaps/Objects/Beatmapsets.cs): import, scan and the difficulty wait
+- [`BeatmapsetRecord.cs`](../../../src/Basil.Domain/Beatmaps/BeatmapsetRecord.cs): ids, state and who may list a hidden set
+- [`BeatmapsetStorageWatcher.cs`](../../../src/Basil.Infrastructure.Beatmaps/Workers/BeatmapsetStorageWatcher.cs): startup scan and change detection
+- [`FileBeatmapsetNames.cs`](../../../src/Basil.Infrastructure.Beatmaps/Storage/FileBeatmapsetNames.cs): folder and file names
+- [`BeatmapReloader.cs`](../../../src/Basil.Infrastructure.Beatmaps/Services/BeatmapReloader.cs): the difficulty reload
+- [`BeatmapPreviewMaker.cs`](../../../src/Basil.Infrastructure.Beatmaps/Adapters/BeatmapPreviewMaker.cs): audio previews
+- [`AttributeStorage.cs`](../../../src/Basil.Infrastructure.Rulesets/Storage/AttributeStorage.cs): the difficulty attribute files
+- [`BeatmapRoutes.cs`](../../../src/Basil.Host.Rest/Routes/BeatmapRoutes.cs): the API routes for beatmapsets

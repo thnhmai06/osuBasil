@@ -48,7 +48,7 @@ services. `Persistence/` and `Storage/` hold the implementations of the ports of
 needs an external library, and `Metrics/` holds the module's OpenTelemetry meter. Infrastructure has no `Logic/`. It is
 third-party services for Application, so Application holds no handler and no background run.
 
-A folder that would share its name with a type in it is plural (`Basil.Domain/Multiplayer/Report/Rounds/Round.cs`), so
+A folder that would share its name with a type in it is plural (`src/Basil.Domain/Multiplayer/Report/Rounds/Round.cs`), so
 code never writes `Round.Round`. A small type used by one type lives in that type's file.
 
 ### Ports and services
@@ -162,7 +162,7 @@ An object publishes through `IEventPublisher<T>`, which stamps `Timestamp`, queu
 is never awaited under a lock. Events are `sealed record`s in a category tree (`Event`, `RoomEvent`, `RoomSlotEvent`,
 `RoomSlotTeamChanged`), their records live in `Objects/Events/` of the module that owns the object, and one operation
 publishes one event with its whole consequence. A handler implements `Mediator.INotificationHandler<TEvent>` for one concrete
-event type, lives in `Basil.Infrastructure.<Module>/Handlers`, and reacts only by calling the owning object's operation.
+event type, lives in `src/Basil.Infrastructure.<Module>/Handlers`, and reacts only by calling the owning object's operation.
 Routing an event to a client belongs to the hosts.
 
 Two operations are peers when neither object owns the other and neither's rule depends on the other, such as scores and

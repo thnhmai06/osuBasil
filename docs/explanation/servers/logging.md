@@ -108,12 +108,12 @@ background service logs the failure and continues its loop.
 
 ## Related code
 
-- [`ServerLogging.cs`](../../../Basil/Logging/ServerLogging.cs): sinks, queue and level policy
-- [`LineFormatter.cs`](../../../Basil/Logging/LineFormatter.cs): the line, the areas and the colours
-- [`RequestLog.cs`](../../../Basil/Logging/RequestLog.cs): HTTP requests
-- [`LifecycleLog.cs`](../../../Basil/Logging/LifecycleLog.cs): the lifecycle event handlers
-- [`LogRetention.cs`](../../../Basil/Logging/LogRetention.cs): the retention sweep
-- [`TelemetrySetup.cs`](../../../Basil/Logging/TelemetrySetup.cs): optional OpenTelemetry
-- [`SessionScope.cs`](../../../Basil.Host.Shared/Logging/SessionScope.cs): the session scope
-- [`StableLog.cs`](../../../Basil.Host.Stable/Support/StableLog.cs), [`IrcLog.cs`](../../../Basil.Host.Irc/Support/IrcLog.cs): transport traces
-- [`Basil.Host.Cli/Dashboard/Data/LogBuffer.cs`](../../../Basil.Host.Cli/Dashboard/Data/LogBuffer.cs): the dashboard log panel
+- [`ServerLogging.cs`](../../../src/Basil/Logging/ServerLogging.cs): sinks, queue and level policy
+- [`LineFormatter.cs`](../../../src/Basil/Logging/LineFormatter.cs): the line, the areas and the colours
+- [`RequestLog.cs`](../../../src/Basil/Logging/RequestLog.cs): HTTP requests
+- [`LifecycleLog.cs`](../../../src/Basil/Logging/LifecycleLog.cs): the lifecycle event handlers
+- [`LogRetention.cs`](../../../src/Basil/Logging/LogRetention.cs): the retention sweep
+- [`TelemetrySetup.cs`](../../../src/Basil/Logging/TelemetrySetup.cs): optional OpenTelemetry
+- [`SessionScope.cs`](../../../src/Basil.Host.Shared/Logging/SessionScope.cs): the session scope
+- [`StableLog.cs`](../../../src/Basil.Host.Stable/Support/StableLog.cs), [`IrcLog.cs`](../../../src/Basil.Host.Irc/Support/IrcLog.cs): transport traces
+- [`src/Basil.Host.Cli/Dashboard/Data/LogBuffer.cs`](../../../src/Basil.Host.Cli/Dashboard/Data/LogBuffer.cs): the dashboard log panel

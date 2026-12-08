@@ -74,7 +74,7 @@ Quy ước biên từ spec:
 
 Quy ước biên từ spec:
 - `docs/user-stories.md` mục `ACC-7` và `Capacity and limits`: Mật khẩu có ít nhất 8 ký tự, kiểm tra lúc đăng ký và đổi mật khẩu. Đây là quyết định `owner` cho Basil.
-- `Basil.Domain/Users/PasswordRules.cs`: `MinLength = 8`, `MaxLength = 128`.
+- `src/Basil.Domain/Users/PasswordRules.cs`: `MinLength = 8`, `MaxLength = 128`.
 - So sánh với `bancho.py` `validate_password`: `bancho.py` đòi `8 <= len <= 32` và `len(set(password)) > 3`. Vì `docs/user-stories.md` mục `ACC-7` quy định độ dài từ 8 trở lên và không áp trần 32 hay yêu cầu ký tự phân biệt, chuẩn Basil lấy `>= 8` và `<= 128`.
 
 | ID | API | Điểm biên và đầu vào | Expected value | Nguồn spec | Đối chiếu |
@@ -165,7 +165,7 @@ Quy ước biên từ `docs/user-stories.md` `ACC-4`, `ACC-5`, `ACC-6`, `Capacit
 
 ### 1.6 `PathValidation`
 
-Quy ước biên từ `Basil.Shared/Utilities/PathValidation.cs` và tài liệu Microsoft Learn `Naming Files, Paths, and Namespaces`:
+Quy ước biên từ `src/Basil.Shared/Utilities/PathValidation.cs` và tài liệu Microsoft Learn `Naming Files, Paths, and Namespaces`:
 - Đường dẫn tương đối an toàn: không rỗng, không `\0` hoặc control char `0x01-0x1F`, không dẫn xuất tuyệt đối `/` hay ký tự ổ đĩa `:`, không `..`, không kết thúc segment bằng `.` hoặc `' '`, không chứa `< > : " | ? *`, không trùng Windows reserved device names `CON`, `PRN`, `AUX`, `NUL`, `COM1-COM9`, `LPT1-LPT9` bất kể hoa/thường và phần mở rộng.
 
 | ID | API | Điểm biên và đầu vào | Expected value | Nguồn spec | Đối chiếu |
@@ -457,7 +457,7 @@ Quy tắc spec từ `docs/user-stories.md` mục `Roles`, `Effective power in a 
 
 ### 3.3 `Grade` theo mode theo `osu! wiki`
 
-Quy ước spec gốc từ `ppy/osu-wiki` `Gameplay/Grade/en.md` và `Basil.Domain/Scores/Grade.cs`:
+Quy ước spec gốc từ `ppy/osu-wiki` `Gameplay/Grade/en.md` và `src/Basil.Domain/Scores/Grade.cs`:
 - Trạng thái không hoàn thành hoặc chưa chấm: `Passed = false` trả `Grade.F`; chưa có điểm đánh giá trả `Grade.N`.
 - Hạng bạc `Sh` và `Xh`: đạt `S` hoặc `X` đồng thời bật ít nhất 1 mod che tầm nhìn gồm `Hidden`, `Flashlight`, hoặc `FadeIn` riêng osu!mania. Các hạng `A`, `B`, `C`, `D` không có hạng bạc.
 - Công thức theo từng mode:

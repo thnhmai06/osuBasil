@@ -9,7 +9,7 @@
 
 	<!-- The wire languages only: these clients are outside clients of Basil and never reference Application, Infrastructure or a Host. -->
 	<ItemGroup>
-		<ProjectReference Include="..\Basil.Protocol.Game.Stable\Basil.Protocol.Game.Stable.csproj"/>
-		<ProjectReference Include="..\Basil.Protocol.Irc\Basil.Protocol.Irc.csproj"/>
+		<ProjectReference Include="..\..\src\Basil.Protocol.Game.Stable\Basil.Protocol.Game.Stable.csproj"/>
+		<ProjectReference Include="..\..\src\Basil.Protocol.Irc\Basil.Protocol.Irc.csproj"/>
 	</ItemGroup>
 </Project>

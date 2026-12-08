@@ -3,7 +3,7 @@ ARG TARGETARCH
 WORKDIR /src
 COPY . .
 RUN rid=$([ "$TARGETARCH" = arm64 ] && echo arm64 || echo x64) \
-    && dotnet publish Basil -c Release -r linux-musl-$rid --self-contained true -p:DebugType=none \
+    && dotnet publish src/Basil -c Release -r linux-musl-$rid --self-contained true -p:DebugType=none \
         -p:GenerateDocumentationFile=false -o /app/publish \
     && find /app/publish \( -name '*.pdb' -o -name '*.xml' -o -name 'createdump' \) -delete
 

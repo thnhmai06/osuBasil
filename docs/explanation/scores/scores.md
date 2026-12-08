@@ -112,14 +112,14 @@ score, and answers that the score has no replay when none was kept.
 
 ## Related code
 
-- [`Submission.cs`](../../../Basil.Domain/Scores/Submission.cs): the checks, the refusal reasons and when a replay is kept
-- [`ScoreSubmitter.cs`](../../../Basil.Application.Scores/Objects/ScoreSubmitter.cs): the submission flow
-- [`ScoreRecorder.cs`](../../../Basil.Application.Scores/Logic/ScoreRecorder.cs): storing a score, statistics and replay
-- [`ScorePerformanceRequests.cs`](../../../Basil.Application.Scores/Objects/ScorePerformanceRequests.cs): asking for pp and waiting
-- [`ScoreQueries.cs`](../../../Basil.Application.Scores/Logic/ScoreQueries.cs): leaderboard and score search
-- [`ScorePerformanceBackfill.cs`](../../../Basil.Infrastructure.Scores/Workers/ScorePerformanceBackfill.cs): the startup pp pass
-- [`ScorePerformanceRecalculator.cs`](../../../Basil.Infrastructure.Scores/Services/ScorePerformanceRecalculator.cs): bulk recalculation
-- [`FileReplayStorage.cs`](../../../Basil.Infrastructure.Scores/Storage/FileReplayStorage.cs): replay files and their names
-- [`ReplayFile.cs`](../../../Basil.Infrastructure.Scores/Storage/ReplayFile.cs): the `.osr` layout
-- [`OsuWebRoutes.cs`](../../../Basil.Host.Stable/Web/OsuWebRoutes.cs): the osu! endpoints for submission, replays and boards
-- [`ScoreRoutes.cs`](../../../Basil.Host.Rest/Routes/ScoreRoutes.cs): the API routes for scores
+- [`Submission.cs`](../../../src/Basil.Domain/Scores/Submission.cs): the checks, the refusal reasons and when a replay is kept
+- [`ScoreSubmitter.cs`](../../../src/Basil.Application.Scores/Objects/ScoreSubmitter.cs): the submission flow
+- [`ScoreRecorder.cs`](../../../src/Basil.Application.Scores/Logic/ScoreRecorder.cs): storing a score, statistics and replay
+- [`ScorePerformanceRequests.cs`](../../../src/Basil.Application.Scores/Objects/ScorePerformanceRequests.cs): asking for pp and waiting
+- [`ScoreQueries.cs`](../../../src/Basil.Application.Scores/Logic/ScoreQueries.cs): leaderboard and score search
+- [`ScorePerformanceBackfill.cs`](../../../src/Basil.Infrastructure.Scores/Workers/ScorePerformanceBackfill.cs): the startup pp pass
+- [`ScorePerformanceRecalculator.cs`](../../../src/Basil.Infrastructure.Scores/Services/ScorePerformanceRecalculator.cs): bulk recalculation
+- [`FileReplayStorage.cs`](../../../src/Basil.Infrastructure.Scores/Storage/FileReplayStorage.cs): replay files and their names
+- [`ReplayFile.cs`](../../../src/Basil.Infrastructure.Scores/Storage/ReplayFile.cs): the `.osr` layout
+- [`OsuWebRoutes.cs`](../../../src/Basil.Host.Stable/Web/OsuWebRoutes.cs): the osu! endpoints for submission, replays and boards
+- [`ScoreRoutes.cs`](../../../src/Basil.Host.Rest/Routes/ScoreRoutes.cs): the API routes for scores

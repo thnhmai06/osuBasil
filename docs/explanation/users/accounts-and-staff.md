@@ -88,8 +88,8 @@ a changed password closes the account's sessions. Reading another account's sess
 
 ## Related code
 
-- [`UserPrivileges.cs`](../../../Basil.Domain/Users/UserPrivileges.cs): the flags and the default set
-- [`UserAuthority.cs`](../../../Basil.Domain/Users/UserAuthority.cs): the rule for acting on a staff account
-- [`UserRecord.cs`](../../../Basil.Domain/Users/UserRecord.cs): account data, name rules and deletion
-- [`Locks.cs`](../../../Basil.Application.Shared/Settings/Locks.cs): which privilege passes which lock
-- [`BasilBot.cs`](../../../Basil.Domain/Users/BasilBot.cs): the reserved id
+- [`UserPrivileges.cs`](../../../src/Basil.Domain/Users/UserPrivileges.cs): the flags and the default set
+- [`UserAuthority.cs`](../../../src/Basil.Domain/Users/UserAuthority.cs): the rule for acting on a staff account
+- [`UserRecord.cs`](../../../src/Basil.Domain/Users/UserRecord.cs): account data, name rules and deletion
+- [`Locks.cs`](../../../src/Basil.Application.Shared/Settings/Locks.cs): which privilege passes which lock
+- [`BasilBot.cs`](../../../src/Basil.Domain/Users/BasilBot.cs): the reserved id

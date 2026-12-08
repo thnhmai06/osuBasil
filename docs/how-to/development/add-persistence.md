@@ -9,7 +9,7 @@ feature is in scope in [What Basil is](../../explanation/servers/what-basil-is.m
 
 ## Add a repository
 
-1. Declare the contract in the module's `Basil.Application.<Module>/Persistence/` as `IXxxRepository`, one per model. A
+1. Declare the contract in the module's `src/Basil.Application.<Module>/Persistence/` as `IXxxRepository`, one per model. A
    relation between two models that is stored on its own gets its own repository and not a column on either.
 2. Use the standard verbs and no others. `CreateAsync(XData)` returns `X` and the store assigns the identity, and
    `UpdateAsync(X)` updates a record created that way. `CreateOrUpdateAsync(X)` is only for a record keyed by what it is
@@ -20,7 +20,7 @@ feature is in scope in [What Basil is](../../explanation/servers/what-basil-is.m
 3. Do not extract a shared interface unless several repositories genuinely share an operation, and add no parallel generic
    port (`ICreatable`) or generic query system (`Query<T>`, `SortOptions`). A repository filters only by the explicit
    criteria of its query record. Key normalization lives on the Domain value (`UserData.SafeName`).
-4. Add a row type `XxxRow` in `Basil.Infrastructure.<Module>/Persistence/`, never the Domain type, and an
+4. Add a row type `XxxRow` in `src/Basil.Infrastructure.<Module>/Persistence/`, never the Domain type, and an
    `IEntityTypeConfiguration<XxxRow>` in the same file and namespace. Use snake_case table names, `ValueGeneratedNever()`
    for ids, and `timestamptz` for times, as the sibling rows do. `ContextModel.ApplyModuleConfigurations` finds the
    configuration.
@@ -56,12 +56,12 @@ match-owned data is gated by `ScopedLobby.CanViewAsync` before the repository is
 
 ## Add a storage
 
-A storage port lives in `Basil.Application.<Module>/Storage/` and is named `I{Owner}{Thing}Storage`. Its verbs are
+A storage port lives in `src/Basil.Application.<Module>/Storage/` and is named `I{Owner}{Thing}Storage`. Its verbs are
 `SaveAsync`, `OpenAsync` and `DeleteAsync`, plus `ListAsync` and `RenameAsync` where the content is managed. A listing is an
 `IEnumerable<X>`. `OpenAsync` serves the server's own reads, never clients, who get stored files from the asset host. A
 storage of text reads and writes through `StreamReader` and `StreamWriter`.
 
-Implement it in `Basil.Infrastructure.<Module>/Storage/` on `DataStorage`, and give out the `ContentReference` of what it
+Implement it in `src/Basil.Infrastructure.<Module>/Storage/` on `DataStorage`, and give out the `ContentReference` of what it
 stores. Write a file once: stream into a temporary file next to the target (`DataStorage.SaveAsync` with a writer, or
 `SaveCheckedAsync` when a check must judge the file), then move it into place atomically. Never buffer the payload in a
 `MemoryStream` or a `byte[]`, and never pass a replay, `.osz` archive or image through a cache. No part of an uploaded name
@@ -99,7 +99,7 @@ the order of `AddBasilStorage()`, which follows the foreign keys: Users, Session
 Scores, Multiplayer, Chat. A table that depends on another module's table is registered after it.
 
 While the schema settles, each module has a single `InitialCreate` and a schema change regenerates it instead of adding a
-migration. To regenerate, delete `Basil.Infrastructure.Persistence/Migrations`, then run the script with `InitialCreate` for
+migration. To regenerate, delete `src/Basil.Infrastructure.Persistence/Migrations`, then run the script with `InitialCreate` for
 Users, Sessions, Beatmaps, Content, Shared, Scores, Multiplayer and Chat in that order. A development database that applied
 an older baseline then fails to migrate, so drop it and let the server create it again.
 
