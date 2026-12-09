@@ -1,0 +1,375 @@
+{
+  "test": "scalability",
+  "pilot": false,
+  "reportName": "scalability-c1-d250-x8-s20261125",
+  "startedAtUtc": "20261208-004006",
+  "runStartedAt": "2026-12-08T00:40:06.1080263+00:00",
+  "seed": 20261125,
+  "endpoint": {
+    "connect": "172.29.0.5",
+    "port": 8443,
+    "domain": "basil.local"
+  },
+  "ircPort": 6697,
+  "targetSessions": 100,
+  "basilCores": 1,
+  "lockoutAborted": false,
+  "serverRestarted": false,
+  "verdict": {
+    "exitCode": 3,
+    "sloMet": false,
+    "runBroken": false,
+    "failedThresholds": 20,
+    "cpuMaxPercent": 99.55,
+    "cpuSteadyP95Percent": 97.27,
+    "cpuSteps": [
+      {
+        "index": 1,
+        "name": "step 1",
+        "targetSessions": 250,
+        "p95CpuPercent": 76.8
+      },
+      {
+        "index": 2,
+        "name": "step 2",
+        "targetSessions": 500,
+        "p95CpuPercent": 48.09
+      },
+      {
+        "index": 3,
+        "name": "step 3",
+        "targetSessions": 750,
+        "p95CpuPercent": 82.52
+      },
+      {
+        "index": 4,
+        "name": "step 4",
+        "targetSessions": 1000,
+        "p95CpuPercent": 95.53
+      },
+      {
+        "index": 5,
+        "name": "step 5",
+        "targetSessions": 1250,
+        "p95CpuPercent": 96.36
+      },
+      {
+        "index": 6,
+        "name": "step 6",
+        "targetSessions": 1500,
+        "p95CpuPercent": 97.27
+      },
+      {
+        "index": 7,
+        "name": "step 7",
+        "targetSessions": 1750,
+        "p95CpuPercent": 97.05
+      },
+      {
+        "index": 8,
+        "name": "step 8",
+        "targetSessions": 2000,
+        "p95CpuPercent": 96.98
+      }
+    ],
+    "cpuLimitPercent": 80,
+    "cpuBroken": true
+  },
+  "usersOnline": {
+    "target": 100,
+    "peak": 1733,
+    "baseline": 3,
+    "final": 884
+  },
+  "plan": {
+    "warmUpSeconds": 15,
+    "tailSeconds": 73,
+    "totalSeconds": 3072,
+    "steps": [
+      {
+        "index": 1,
+        "name": "step 1",
+        "targetSessions": 250,
+        "startSeconds": 0,
+        "steadyStartSeconds": 73,
+        "endSeconds": 373
+      },
+      {
+        "index": 2,
+        "name": "step 2",
+        "targetSessions": 500,
+        "startSeconds": 373,
+        "steadyStartSeconds": 446,
+        "endSeconds": 746
+      },
+      {
+        "index": 3,
+        "name": "step 3",
+        "targetSessions": 750,
+        "startSeconds": 746,
+        "steadyStartSeconds": 819,
+        "endSeconds": 1119
+      },
+      {
+        "index": 4,
+        "name": "step 4",
+        "targetSessions": 1000,
+        "startSeconds": 1119,
+        "steadyStartSeconds": 1192,
+        "endSeconds": 1492
+      },
+      {
+        "index": 5,
+        "name": "step 5",
+        "targetSessions": 1250,
+        "startSeconds": 1492,
+        "steadyStartSeconds": 1565,
+        "endSeconds": 1865
+      },
+      {
+        "index": 6,
+        "name": "step 6",
+        "targetSessions": 1500,
+        "startSeconds": 1865,
+        "steadyStartSeconds": 1938,
+        "endSeconds": 2238
+      },
+      {
+        "index": 7,
+        "name": "step 7",
+        "targetSessions": 1750,
+        "startSeconds": 2238,
+        "steadyStartSeconds": 2311,
+        "endSeconds": 2611
+      },
+      {
+        "index": 8,
+        "name": "step 8",
+        "targetSessions": 2000,
+        "startSeconds": 2611,
+        "steadyStartSeconds": 2684,
+        "endSeconds": 2984
+      }
+    ]
+  },
+  "accountPoolMisses": 0,
+  "serverChecks": [],
+  "outcomes": {
+    "asset": {
+      "ok": 5915,
+      "refused": 1126,
+      "shed": 15091
+    },
+    "download": {
+      "ok": 315,
+      "shed": 606
+    },
+    "edge": {
+      "refused": 489
+    },
+    "getscores": {
+      "ok": 27624,
+      "shed": 78880
+    },
+    "irc": {
+      "error": 1190,
+      "ok": 49678,
+      "shed": 43542
+    },
+    "login": {
+      "ok": 3792,
+      "refused": 368,
+      "shed": 3837
+    },
+    "logout": {
+      "ok": 1252,
+      "shed": 702
+    },
+    "osuweb": {
+      "ok": 6952,
+      "shed": 11498
+    },
+    "poll": {
+      "error": 116,
+      "ok": 1326963,
+      "shed": 1044293
+    },
+    "replay": {
+      "ok": 21194,
+      "shed": 32035
+    },
+    "rest": {
+      "error": 33,
+      "ok": 9568,
+      "refused": 1405,
+      "shed": 10805
+    },
+    "room": {
+      "ok": 494
+    },
+    "sse": {
+      "ok": 4698,
+      "shed": 3993
+    },
+    "submit": {
+      "ok": 23916,
+      "refused": 365,
+      "shed": 54956
+    },
+    "upload": {
+      "ok": 404,
+      "shed": 900
+    }
+  },
+  "totals": {
+    "ok": 1482765,
+    "refused": 3753,
+    "throttled": 0,
+    "shed": 1301138,
+    "error": 1339
+  },
+  "server": {
+    "samples": 3083,
+    "avgCpuPercent": 62.91,
+    "maxCpuPercent": 99.55,
+    "maxWorkingSetMb": 527.81,
+    "maxGcHeapMb": 397.67,
+    "maxThreadPoolPending": 694,
+    "maxExceptionsPerSec": 642.22,
+    "peakUsersOnline": 1733,
+    "peakOpenRooms": 385,
+    "peakRoundsInProgress": 125,
+    "peakLiveStreams": 0,
+    "maxStableP95Ms": 2884.18,
+    "maxIrcP95Ms": 2688.13,
+    "maxDbP95Us": 171633,
+    "maxEventsPending": 1879,
+    "totalEventFailures": 0,
+    "restartDetected": false,
+    "baselineUsersOnline": 3,
+    "finalUsersOnline": 884,
+    "finalOpenRooms": 317
+  },
+  "failedThresholds": [
+    {
+      "scenarioName": "background",
+      "stepName": "rest",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 300",
+      "errorCount": 5
+    },
+    {
+      "scenarioName": "casual_room",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 293
+    },
+    {
+      "scenarioName": "casual_room",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent99 \u003C= 500",
+      "errorCount": 38
+    },
+    {
+      "scenarioName": "casual_room",
+      "stepName": "submit",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 1000",
+      "errorCount": 27
+    },
+    {
+      "scenarioName": "churn",
+      "stepName": "",
+      "checkExpression": "stats.Fail.Request.Percent \u003C maxErrorPercent",
+      "errorCount": 245
+    },
+    {
+      "scenarioName": "free_player",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 367
+    },
+    {
+      "scenarioName": "free_player",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent99 \u003C= 500",
+      "errorCount": 46
+    },
+    {
+      "scenarioName": "free_player",
+      "stepName": "submit",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 1000",
+      "errorCount": 68
+    },
+    {
+      "scenarioName": "free_player",
+      "stepName": "getscores",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 500",
+      "errorCount": 85
+    },
+    {
+      "scenarioName": "free_player",
+      "stepName": "login",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 2000",
+      "errorCount": 1
+    },
+    {
+      "scenarioName": "irc_chatter",
+      "stepName": "",
+      "checkExpression": "stats.Fail.Request.Percent \u003C maxErrorPercent",
+      "errorCount": 63
+    },
+    {
+      "scenarioName": "match_room",
+      "stepName": "",
+      "checkExpression": "stats.Fail.Request.Percent \u003C maxErrorPercent",
+      "errorCount": 22
+    },
+    {
+      "scenarioName": "match_room",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 294
+    },
+    {
+      "scenarioName": "match_room",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent99 \u003C= 500",
+      "errorCount": 34
+    },
+    {
+      "scenarioName": "match_room",
+      "stepName": "submit",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 1000",
+      "errorCount": 43
+    },
+    {
+      "scenarioName": "match_room",
+      "stepName": "rest",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 300",
+      "errorCount": 58
+    },
+    {
+      "scenarioName": "spectator",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 354
+    },
+    {
+      "scenarioName": "spectator",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent99 \u003C= 500",
+      "errorCount": 41
+    },
+    {
+      "scenarioName": "tourney_cluster",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 42
+    },
+    {
+      "scenarioName": "tourney_cluster",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent99 \u003C= 500",
+      "errorCount": 4
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Scores/HitCounts.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+
+// ReSharper disable InconsistentNaming
+
+namespace Basil.Domain.Scores;
+
+/// &lt;summary&gt;How many hits of each judgement a play earned.&lt;/summary&gt;
+/// &lt;param name=&quot;Num300&quot;&gt;The top judgement (300 points): a great in taiko, a fruit in catch.&lt;/param&gt;
+/// &lt;param name=&quot;Num100&quot;&gt;The 100-point judgement: a good in taiko, a large droplet in catch.&lt;/param&gt;
+/// &lt;param name=&quot;Num50&quot;&gt;The 50-point judgement: a tiny droplet caught in catch.&lt;/param&gt;
+/// &lt;param name=&quot;NumGeki&quot;&gt;The perfect 300 (MAX) of mania, and the 300 that completes a section in standard.&lt;/param&gt;
+/// &lt;param name=&quot;NumKatu&quot;&gt;The 200-point judgement of mania, and the 100 that completes a section in standard; the missed tiny droplets in catch.&lt;/param&gt;
+/// &lt;param name=&quot;NumMiss&quot;&gt;The misses.&lt;/param&gt;
+/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;A count is negative.&lt;/exception&gt;
+public readonly record struct HitCounts(int Num300, int Num100, int Num50, int NumGeki, int NumKatu, int NumMiss)
+{
+	/// &lt;summary&gt;The count of the top judgement.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The count is negative.&lt;/exception&gt;
+	public int Num300
+	{
+		get;
+		init =&gt; field = Check(value, nameof(Num300));
+	} = Check(Num300, nameof(Num300));
+
+	/// &lt;summary&gt;The count of the 100-point judgement.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The count is negative.&lt;/exception&gt;
+	public int Num100
+	{
+		get;
+		init =&gt; field = Check(value, nameof(Num100));
+	} = Check(Num100, nameof(Num100));
+
+	/// &lt;summary&gt;The count of the 50-point judgement.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The count is negative.&lt;/exception&gt;
+	public int Num50
+	{
+		get;
+		init =&gt; field = Check(value, nameof(Num50));
+	} = Check(Num50, nameof(Num50));
+
+	/// &lt;summary&gt;The count of the geki judgement.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The count is negative.&lt;/exception&gt;
+	public int NumGeki
+	{
+		get;
+		init =&gt; field = Check(value, nameof(NumGeki));
+	} = Check(NumGeki, nameof(NumGeki));
+
+	/// &lt;summary&gt;The count of the katu judgement.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The count is negative.&lt;/exception&gt;
+	public int NumKatu
+	{
+		get;
+		init =&gt; field = Check(value, nameof(NumKatu));
+	} = Check(NumKatu, nameof(NumKatu));
+
+	/// &lt;summary&gt;The count of misses.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The count is negative.&lt;/exception&gt;
+	public int NumMiss
+	{
+		get;
+		init =&gt; field = Check(value, nameof(NumMiss));
+	} = Check(NumMiss, nameof(NumMiss));
+
+	private static int Check(int value, string name)
+	{
+		return value &gt;= 0
+			? value
+			: throw new ArgumentOutOfRangeException(name, &quot;Hit count cannot be negative.&quot;);
+	}
+
+	/// &lt;summary&gt;Calculates the accuracy of the play under the rules of its mode.&lt;/summary&gt;
+	/// &lt;param name=&quot;mode&quot;&gt;The game mode the play was made in.&lt;/param&gt;
+	/// &lt;param name=&quot;gameMods&quot;&gt;The mods of the play; &lt;see cref=&quot;GameMods.ScoreV2&quot;/&gt; changes how mania weighs its judgements.&lt;/param&gt;
+	/// &lt;returns&gt;The accuracy as a percentage from 0 to 100; 0 when there are no hits to judge.&lt;/returns&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;&lt;paramref name=&quot;mode&quot;/&gt; is not a defined mode.&lt;/exception&gt;
+	public double CalculateAccuracy(GameMode mode, GameMods gameMods)
+	{
+		switch (mode)
+		{
+			case GameMode.Standard:
+			{
+				var total = Num300 + Num100 + Num50 + NumMiss;
+				if (total == 0) return 0.0;
+
+				return 100.0 * (Num300 * 300.0 + Num100 * 100.0 + Num50 * 50.0) / (total * 300.0);
+			}
+
+			case GameMode.Taiko:
+			{
+				var total = Num300 + Num100 + NumMiss;
+				if (total == 0) return 0.0;
+
+				return 100.0 * (Num100 * 0.5 + Num300) / total;
+			}
+
+			case GameMode.Catch:
+			{
+				var total = Num300 + Num100 + Num50 + NumKatu + NumMiss;
+				if (total == 0) return 0.0;
+
+				return 100.0 * (Num300 + Num100 + Num50) / total;
+			}
+
+			case GameMode.Mania:
+			{
+				var total = Num300 + Num100 + Num50 + NumGeki + NumKatu + NumMiss;
+				if (total == 0) return 0.0;
+
+				if ((gameMods &amp; GameMods.ScoreV2) != GameMods.NoMod)
+					return 100.0 *
+					       (Num50 * 50.0 + Num100 * 100.0 + NumKatu * 200.0 + Num300 * 300.0 + NumGeki * 305.0) /
+					       (total * 305.0);
+
+				return 100.0 *
+					(Num50 * 50.0 + Num100 * 100.0 + NumKatu * 200.0 + (Num300 + NumGeki) * 300.0) / (total * 300.0);
+			}
+
+			default:
+				throw new ArgumentOutOfRangeException(nameof(mode), mode, &quot;Invalid game mode.&quot;);
+		}
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[21,3,21,7,1],[22,11,22,47,0],[23,6,23,35,1],[29,3,29,7,1],[30,11,30,47,0],[31,6,31,35,1],[37,3,37,7,1],[38,11,38,46,0],[39,6,39,33,1],[45,3,45,7,1],[46,11,46,48,0],[47,6,47,37,1],[53,3,53,7,1],[54,11,54,48,0],[55,6,55,37,1],[61,3,61,7,1],[62,11,62,48,0],[63,6,63,37,1],[66,2,66,3,1],[67,3,69,83,1],[70,2,70,3,1],[78,2,78,3,1],[79,3,79,16,1],[82,4,82,5,1],[83,5,83,51,1],[84,5,84,20,1],[84,21,84,32,1],[86,5,86,87,1],[90,4,90,5,1],[91,5,91,43,1],[92,5,92,20,1],[92,21,92,32,1],[94,5,94,52,1],[98,4,98,5,1],[99,5,99,61,1],[100,5,100,20,1],[100,21,100,32,1],[102,5,102,54,1],[106,4,106,5,1],[107,5,107,71,1],[108,5,108,20,1],[108,21,108,32,1],[110,5,110,57,1],[111,6,113,29,1],[115,5,116,103,1],[120,5,120,85,1],[122,2,122,3,1]]);
+    </script>
+  </body>
+</html>

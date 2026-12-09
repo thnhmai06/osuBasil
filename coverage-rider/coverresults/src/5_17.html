@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Client/ClientFingerprintExtensions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+using Basil.Domain.Client;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Protocol.Game.Stable.Models.Client;
+
+public static class ClientFingerprintExtensions
+{
+	public static ClientFingerprint Parse(string text)
+	{
+		return TryParse(text, out var fingerprint)
+			? fingerprint
+			: throw new FormatException(&quot;The client hash is malformed.&quot;);
+	}
+
+	public static bool TryParse([NotNullWhen(true)] string? text, out ClientFingerprint fingerprint)
+	{
+		fingerprint = default;
+		if (text is null || !text.EndsWith(&#39;:&#39;)) return false;
+
+		var parts = text[..^1].Split(&#39;:&#39;);
+		if (parts.Length != 5) return false;
+
+		try
+		{
+			fingerprint = new ClientFingerprint(new Md5Hash(parts[0]), new Md5Hash(parts[3]), new Md5Hash(parts[4]),
+				new NetworkAdapters { Adapters = parts[1], Hash = new Md5Hash(parts[2]) });
+			return true;
+		}
+		catch (Exception ex) when (ex is ArgumentException or FormatException)
+		{
+			return false;
+		}
+	}
+
+	public static string ToText(this ClientFingerprint fingerprint)
+	{
+		return $&quot;{fingerprint.PathHash}:{fingerprint.NetworkAdapters.Adapters}:{fingerprint.NetworkAdapters.Hash}:&quot; +
+		       $&quot;{fingerprint.UninstallHash}:{fingerprint.DiskSignatureHash}:&quot;;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,2,10,3,1],[11,3,13,65,1],[14,2,14,3,1],[17,2,17,3,1],[18,3,18,25,1],[19,3,19,43,1],[19,44,19,57,1],[21,3,21,37,1],[22,3,22,25,1],[22,26,22,39,1],[25,3,25,4,1],[26,4,27,80,1],[28,4,28,16,1],[30,24,30,73,1],[31,3,31,4,1],[32,4,32,17,1],[34,2,34,3,1],[37,2,37,3,1],[38,3,39,74,1],[40,2,40,3,1]]);
+    </script>
+  </body>
+</html>

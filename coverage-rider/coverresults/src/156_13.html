@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Scores/Submission.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Globalization;
+using System.Security.Cryptography;
+using System.Text;
+using Basil.Domain.Client;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Scores;
+
+/// &lt;summary&gt;A play handed in for recording, together with what is needed to check it.&lt;/summary&gt;
+public sealed record Submission
+{
+	/// &lt;summary&gt;The play that was handed in.&lt;/summary&gt;
+	public required ScoreData Score { get; init; }
+
+	/// &lt;summary&gt;The flags the submitting client sent along with the play.&lt;/summary&gt;
+	public required ClientFlags Flags { get; init; }
+
+	/// &lt;summary&gt;The hash the client computed for the submission, to compare with the one the server derives.&lt;/summary&gt;
+	public required Md5Hash HashByClient { get; init; }
+
+	private const int MinReplayLength = 24;
+
+	/// &lt;summary&gt;Checks the submission against the client the player signed in with and the beatmap it was played on.&lt;/summary&gt;
+	/// &lt;param name=&quot;loginClient&quot;&gt;The client build the player signed in with.&lt;/param&gt;
+	/// &lt;param name=&quot;beatmap&quot;&gt;The hashes of the beatmap, as the server knows them.&lt;/param&gt;
+	/// &lt;param name=&quot;playerName&quot;&gt;The name of the player.&lt;/param&gt;
+	/// &lt;param name=&quot;client&quot;&gt;What the submitting client reported about itself.&lt;/param&gt;
+	/// &lt;returns&gt;The first reason the play is refused, or &lt;see langword=&quot;null&quot; /&gt; when it is accepted.&lt;/returns&gt;
+	public SubmissionRejectionReason? Validate(ClientBuild loginClient, BeatmapChecksums beatmap, string playerName,
+		SubmittedClient client)
+	{
+		var md5ByServer = ComputeSubmissionMd5(beatmap, playerName, client);
+
+		if (client.VersionDate != loginClient.Version.Date.ToString(&quot;yyyyMMdd&quot;, CultureInfo.InvariantCulture))
+			return SubmissionRejectionReason.VersionMismatch;
+		if (client.Fingerprint != loginClient.Fingerprint) return SubmissionRejectionReason.ClientHashMismatch;
+		if (new Md5Hash(Encoding.UTF8.GetBytes(client.UninstallId)) != loginClient.Fingerprint.UninstallHash)
+			return SubmissionRejectionReason.UninstallerHashMismatch;
+		if (new Md5Hash(Encoding.UTF8.GetBytes(client.DiskSignature)) != loginClient.Fingerprint.DiskSignatureHash)
+			return SubmissionRejectionReason.DiskSignatureHashMismatch;
+		if (HashByClient != md5ByServer) return SubmissionRejectionReason.SubmissionHashMismatch;
+		if (client.BeatmapHash != beatmap.Hash) return SubmissionRejectionReason.BeatmapHashMismatch;
+
+		return null;
+	}
+
+	/// &lt;summary&gt;Tells whether the replay of this play is kept: only a passed play keeps one, and only when it is not trivially short.&lt;/summary&gt;
+	/// &lt;param name=&quot;replayLength&quot;&gt;The length of the replay in bytes.&lt;/param&gt;
+	public bool KeepsReplay(long replayLength)
+	{
+		return Score.IsPassed &amp;&amp; replayLength &gt;= MinReplayLength;
+	}
+
+	#region DON&#39;T CHANGE THESE FORMULA!!!
+
+	private string ComputeSubmissionMd5(BeatmapChecksums beatmap, string playerName, SubmittedClient client)
+	{
+		var hitCounts = Score.LastState.HitCounts;
+
+		var raw =
+			$&quot;chickenmcnuggets{hitCounts.Num100 + hitCounts.Num300}o15{hitCounts.Num50}{hitCounts.NumGeki}&quot; +
+			$&quot;smustard{hitCounts.NumKatu}{hitCounts.NumMiss}uu{beatmap.Hash}{Score.LastState.MaxCombo}&quot; +
+			$&quot;{Score.LastState.IsFullCombo}{playerName}{Score.LastState.TotalScore}{Score.Grade.ToString().ToUpperInvariant()}&quot; +
+			$&quot;{(int)Score.Mods}Q{Score.IsPassed}{(int)Score.Mode}&quot; +
+			$&quot;{client.VersionDate}{Score.Timestamp:yyMMddHHmmss}{client.ClientHash}{beatmap.StoryboardHash?.ToString() ?? string.Empty}&quot;;
+		var hash = MD5.HashData(Encoding.UTF8.GetBytes(raw));
+		return Convert.ToHexStringLower(hash);
+	}
+
+	#endregion
+}
+
+/// &lt;summary&gt;Why a submitted play was refused.&lt;/summary&gt;
+public enum SubmissionRejectionReason : byte
+{
+	/// &lt;summary&gt;The client version is not accepted.&lt;/summary&gt;
+	VersionMismatch,
+
+	/// &lt;summary&gt;The client hash does not match the one registered for the session.&lt;/summary&gt;
+	ClientHashMismatch,
+
+	/// &lt;summary&gt;The uninstaller hash does not match the one registered for the session.&lt;/summary&gt;
+	UninstallerHashMismatch,
+
+	/// &lt;summary&gt;The disk signature hash does not match the one registered for the session.&lt;/summary&gt;
+	DiskSignatureHashMismatch,
+
+	/// &lt;summary&gt;The submission hash does not match the play.&lt;/summary&gt;
+	SubmissionHashMismatch,
+
+	/// &lt;summary&gt;The beatmap hash does not match the beatmap the play claims.&lt;/summary&gt;
+	BeatmapHashMismatch,
+
+	/// &lt;summary&gt;The beatmap of the play is not known.&lt;/summary&gt;
+	UnknownBeatmap,
+
+	/// &lt;summary&gt;The same play was already submitted.&lt;/summary&gt;
+	Duplicate
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[13,36,13,40,0],[13,41,13,46,0],[16,38,16,42,0],[16,43,16,48,0],[19,41,19,45,0],[19,46,19,51,0],[31,2,31,3,0],[32,3,32,71,0],[34,3,34,105,0],[35,4,35,53,0],[36,3,36,53,0],[36,54,36,106,0],[37,3,37,104,0],[38,4,38,61,0],[39,3,39,110,0],[40,4,40,63,0],[41,3,41,35,0],[41,36,41,92,0],[42,3,42,42,0],[42,43,42,96,0],[44,3,44,15,0],[45,2,45,3,0],[50,2,50,3,0],[51,3,51,60,0],[52,2,52,3,0],[57,2,57,3,0],[58,3,58,45,0],[60,3,65,129,0],[66,3,66,56,0],[67,3,67,41,0],[68,2,68,3,0]]);
+    </script>
+  </body>
+</html>

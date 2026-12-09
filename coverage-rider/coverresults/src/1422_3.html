@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Shared/Utilities/PathValidation.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+
+namespace Basil.Shared.Utilities;
+
+public static class PathValidation
+{
+	public static bool IsValidPath([NotNullWhen(true)] string? path)
+	{
+		return path is not null &amp;&amp; TryNormalizePath(path, out var canonical) &amp;&amp; canonical == path;
+	}
+
+	public static bool TryNormalizePath(string path, [NotNullWhen(true)] out string? canonical)
+	{
+		canonical = null;
+		var trimmed = path.Trim();
+		if (trimmed.Length == 0) return false;
+		if (trimmed.Any(c =&gt; c == &#39;\0&#39; || char.IsControl(c))) return false;
+		var text = trimmed.Replace(&#39;\\&#39;, &#39;/&#39;);
+		if (text.StartsWith(&#39;/&#39;) || text.Contains(&#39;:&#39;)) return false;
+
+		var segments = text.Split(&#39;/&#39;);
+		var parts = new List&lt;string&gt;(segments.Length);
+		foreach (var segment in segments)
+		{
+			if (segment.Length == 0 || segment == &quot;.&quot;) continue;
+			if (segment == &quot;..&quot;) return false;
+			if (!IsValidSegment(segment)) return false;
+			parts.Add(segment);
+		}
+
+		if (parts.Count == 0) return false;
+
+		canonical = string.Join(&#39;/&#39;, parts);
+		return true;
+
+		static bool IsValidSegment(string segment)
+		{
+			if (segment.EndsWith(&#39;.&#39;) || segment.EndsWith(&#39; &#39;)) return false;
+			if (segment.Any(c =&gt; c is &#39;&lt;&#39; or &#39;&gt;&#39; or &#39;:&#39; or &#39;&quot;&#39; or &#39;|&#39; or &#39;?&#39; or &#39;*&#39; || char.IsControl(c))) return false;
+
+			var dot = segment.IndexOf(&#39;.&#39;);
+			return !IsWindowsDeviceName(dot &lt; 0 ? segment : segment[..dot]);
+		}
+
+		static bool IsWindowsDeviceName(string name)
+		{
+			if (name.Length == 0) return false;
+			if (name.Length == 3)
+				return name.Equals(&quot;CON&quot;, StringComparison.OrdinalIgnoreCase)
+				       || name.Equals(&quot;PRN&quot;, StringComparison.OrdinalIgnoreCase)
+				       || name.Equals(&quot;AUX&quot;, StringComparison.OrdinalIgnoreCase)
+				       || name.Equals(&quot;NUL&quot;, StringComparison.OrdinalIgnoreCase);
+			if (name.Length != 4) return false;
+
+			if (!name.StartsWith(&quot;COM&quot;, StringComparison.OrdinalIgnoreCase)
+			    &amp;&amp; !name.StartsWith(&quot;LPT&quot;, StringComparison.OrdinalIgnoreCase)) return false;
+
+			return name[3] is &gt;= &#39;1&#39; and &lt;= &#39;9&#39;;
+		}
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,2,8,3,1],[9,3,9,93,1],[10,2,10,3,1],[13,2,13,3,1],[14,3,14,20,1],[15,3,15,29,1],[16,3,16,27,1],[16,28,16,41,1],[17,3,17,24,1],[17,24,17,54,1],[17,54,17,56,1],[17,57,17,70,1],[18,3,18,41,1],[19,3,19,50,1],[19,51,19,64,1],[21,3,21,34,1],[22,3,22,49,1],[23,3,23,10,1],[23,12,23,23,1],[23,24,23,26,1],[23,27,23,35,1],[24,3,24,4,1],[25,4,25,46,1],[25,47,25,56,1],[26,4,26,24,1],[26,25,26,38,1],[27,4,27,33,1],[27,34,27,47,1],[28,4,28,23,1],[29,3,29,4,1],[31,3,31,24,1],[31,25,31,38,1],[33,3,33,39,1],[34,3,34,15,1],[37,3,37,4,1],[38,4,38,55,1],[38,56,38,69,1],[39,4,39,25,1],[39,25,39,96,1],[39,96,39,98,1],[39,99,39,112,1],[41,4,41,35,1],[42,4,42,68,1],[43,3,43,4,1],[46,3,46,4,1],[47,4,47,25,1],[47,26,47,39,1],[48,4,48,25,1],[49,5,52,70,1],[53,4,53,25,1],[53,26,53,39,1],[55,4,56,71,1],[56,72,56,85,1],[58,4,58,40,1],[59,3,59,4,1],[60,2,60,3,1]]);
+    </script>
+  </body>
+</html>

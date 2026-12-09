@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Multiplayer/RoomLink.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Wire.Multiplayer;
+
+/// &lt;summary&gt;Writes the link the osu! client opens to join a multiplayer room.&lt;/summary&gt;
+public static class RoomLink
+{
+	/// &lt;summary&gt;Writes the &lt;c&gt;osump://&lt;/c&gt; address of a room.&lt;/summary&gt;
+	/// &lt;param name=&quot;wireId&quot;&gt;The room&#39;s id on the osu! wire.&lt;/param&gt;
+	/// &lt;param name=&quot;password&quot;&gt;The room&#39;s password, empty when it has none.&lt;/param&gt;
+	public static string Address(int wireId, string password)
+	{
+		return $&quot;osump://{wireId}/{password}&quot;;
+	}
+
+	/// &lt;summary&gt;Writes the chat link that shows &lt;paramref name=&quot;name&quot;/&gt; and opens the room.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The text the link shows.&lt;/param&gt;
+	/// &lt;param name=&quot;wireId&quot;&gt;The room&#39;s id on the osu! wire.&lt;/param&gt;
+	/// &lt;param name=&quot;password&quot;&gt;The room&#39;s password, empty when it has none.&lt;/param&gt;
+	public static string Embed(string name, int wireId, string password)
+	{
+		return $&quot;[{Address(wireId, password)} {name}]&quot;;
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,2,10,3,1],[11,3,11,41,1],[12,2,12,3,1],[19,2,19,3,1],[20,3,20,50,1],[21,2,21,3,1]]);
+    </script>
+  </body>
+</html>

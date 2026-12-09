@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Chat/RoomChannelRules.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Chat;
+
+/// &lt;summary&gt;The naming rules of the chat channel that belongs to a multiplayer room.&lt;/summary&gt;
+public static class RoomChannelRules
+{
+	/// &lt;summary&gt;The text every room channel name starts with.&lt;/summary&gt;
+	public const string Prefix = &quot;#mp_&quot;;
+
+	/// &lt;summary&gt;The text every normal room channel name starts with; the channel is internal, seen only by the people in the room.&lt;/summary&gt;
+	public const string NormalPrefix = &quot;#mp_r&quot;;
+
+	/// &lt;summary&gt;Gets the name of the channel of a tournament room.&lt;/summary&gt;
+	/// &lt;param name=&quot;roomId&quot;&gt;The id of the room&#39;s match.&lt;/param&gt;
+	/// &lt;returns&gt;The channel name.&lt;/returns&gt;
+	public static string NameFor(int roomId)
+	{
+		return $&quot;{Prefix}{roomId}&quot;;
+	}
+
+	/// &lt;summary&gt;Gets the internal name of the channel of a normal room, which has no match id.&lt;/summary&gt;
+	/// &lt;param name=&quot;wireId&quot;&gt;The number of the room on the osu! wire.&lt;/param&gt;
+	/// &lt;returns&gt;The channel name.&lt;/returns&gt;
+	public static string NameForNormal(int wireId)
+	{
+		return $&quot;{NormalPrefix}{wireId}&quot;;
+	}
+
+	/// &lt;summary&gt;Reads the wire id out of a normal room channel name.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The channel name.&lt;/param&gt;
+	/// &lt;param name=&quot;wireId&quot;&gt;The wire id of the room, or 0 when the name is not a normal room channel name.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the name is the normal prefix followed by digits only that fit a wire id.&lt;/returns&gt;
+	public static bool TryParseNormal(string name, out int wireId)
+	{
+		wireId = 0;
+		if (!name.StartsWith(NormalPrefix, StringComparison.Ordinal)) return false;
+
+		var digits = name.AsSpan(NormalPrefix.Length);
+		return !digits.IsEmpty &amp;&amp; digits.IndexOfAnyExceptInRange(&#39;0&#39;, &#39;9&#39;) &lt; 0 &amp;&amp; int.TryParse(digits, out wireId);
+	}
+
+	/// &lt;summary&gt;Reads the room identifier out of a room channel name.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The channel name.&lt;/param&gt;
+	/// &lt;param name=&quot;roomId&quot;&gt;The id of the room&#39;s match, or 0 when the name is not a tournament room channel name.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the name is the prefix followed by digits only that fit a room identifier.&lt;/returns&gt;
+	public static bool TryParse(string name, out int roomId)
+	{
+		roomId = 0;
+		if (!name.StartsWith(Prefix, StringComparison.Ordinal)) return false;
+
+		var digits = name.AsSpan(Prefix.Length);
+		return !digits.IsEmpty &amp;&amp; digits.IndexOfAnyExceptInRange(&#39;0&#39;, &#39;9&#39;) &lt; 0 &amp;&amp; int.TryParse(digits, out roomId);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[16,2,16,3,0],[17,3,17,30,0],[18,2,18,3,0],[24,2,24,3,0],[25,3,25,36,0],[26,2,26,3,0],[33,2,33,3,0],[34,3,34,14,0],[35,3,35,64,0],[35,65,35,78,0],[37,3,37,49,0],[38,3,38,110,0],[39,2,39,3,0],[46,2,46,3,0],[47,3,47,14,0],[48,3,48,58,0],[48,59,48,72,0],[50,3,50,43,0],[51,3,51,110,0],[52,2,52,3,0]]);
+    </script>
+  </body>
+</html>

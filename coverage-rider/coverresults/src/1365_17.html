@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Web/OsuWebWriter.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Globalization;
+using System.Text;
+using Basil.Protocol.Game.Stable.Models.Beatmaps;
+using Basil.Protocol.Game.Stable.Models.Web;
+
+namespace Basil.Protocol.Game.Stable.Wire.Web;
+
+/// &lt;summary&gt;Writes the delimited text the osu! client reads from the web endpoints.&lt;/summary&gt;
+public static class OsuWebWriter
+{
+	/// &lt;summary&gt;The leaderboard answer for a beatmap the server does not know.&lt;/summary&gt;
+	public const string LeaderboardNotFound = &quot;-1|false&quot;;
+
+	private const string DateFormat = &quot;yyyy-MM-dd HH:mm:ss&quot;;
+
+	/// &lt;summary&gt;Writes a leaderboard.&lt;/summary&gt;
+	public static string Leaderboard(LeaderboardReply reply)
+	{
+		var lines = new List&lt;string&gt;
+		{
+			string.Create(CultureInfo.InvariantCulture,
+				$&quot;{reply.RankedStatus}|false|{reply.BeatmapId}|{reply.BeatmapsetId}|{reply.Rows.Count}|0|&quot;),
+			&quot;0&quot;, reply.BeatmapName, &quot;10.0&quot;
+		};
+		// With no scores the client gets two empty lines: no personal best and no list.
+		lines.Add(reply.Rows.Count == 0 || reply.PersonalBest is null ? string.Empty : Row(reply.PersonalBest));
+		if (reply.Rows.Count == 0) lines.Add(string.Empty);
+		lines.AddRange(reply.Rows.Select(Row));
+		return string.Join(&#39;\n&#39;, lines);
+	}
+
+	private static string Row(LeaderboardRow row)
+	{
+		return string.Create(CultureInfo.InvariantCulture,
+			$&quot;{row.ScoreId}|{row.PlayerName}|{row.TotalScore}|{row.MaxCombo}|{row.Num50}|{row.Num100}|{row.Num300}|{row.NumMiss}|{row.NumKatu}|{row.NumGeki}|{(row.FullCombo ? 1 : 0)}|{row.Mods}|{row.PlayerId}|{row.Rank}|{row.UnixTime}|1&quot;);
+	}
+
+	/// &lt;summary&gt;Writes the friend list: one user id per line.&lt;/summary&gt;
+	public static string Friends(IEnumerable&lt;int&gt; userIds)
+	{
+		return string.Join(&#39;\n&#39;, userIds.Select(id =&gt; id.ToString(CultureInfo.InvariantCulture)));
+	}
+
+	/// &lt;summary&gt;Writes the answer to a beatmap info request: one line per known beatmap.&lt;/summary&gt;
+	public static string BeatmapInfo(IEnumerable&lt;BeatmapInfoLine&gt; beatmaps)
+	{
+		return string.Join(&#39;\n&#39;, beatmaps.Select(map =&gt; string.Create(CultureInfo.InvariantCulture,
+			$&quot;{map.Index}|{map.MapId}|{map.MapSetId}|{map.Checksum}|{map.RankedStatus}|{string.Join(&#39;|&#39;, map.Grades)}&quot;)));
+	}
+
+	/// &lt;summary&gt;Writes an osu!direct result list.&lt;/summary&gt;
+	/// &lt;param name=&quot;header&quot;&gt;The first line: the number of results, or the page-full marker.&lt;/param&gt;
+	/// &lt;param name=&quot;sets&quot;&gt;The beatmapsets.&lt;/param&gt;
+	public static string DirectList(int header, IEnumerable&lt;DirectSet&gt; sets)
+	{
+		return string.Join(&#39;\n&#39;,
+			sets.Select(DirectLine).Prepend(header.ToString(CultureInfo.InvariantCulture)));
+	}
+
+	/// &lt;summary&gt;Writes one beatmapset line.&lt;/summary&gt;
+	public static string DirectLine(DirectSet set)
+	{
+		var line = string.Create(CultureInfo.InvariantCulture,
+			$&quot;{set.Id}.osz|{DirectText(set.Artist)}|{DirectText(set.Title)}|{DirectText(set.Creator)}|{set.RankedStatus}|10.0|{set.UpdatedAt.ToString(DateFormat, CultureInfo.InvariantCulture)}|{set.Id}|0|{(set.HasVideo ? 1 : 0)}|0|0|0&quot;);
+		return set.Difficulties is null
+			? line
+			: line + &quot;|&quot; + string.Join(&#39;,&#39;, set.Difficulties.Select(Difficulty));
+	}
+
+	/// &lt;summary&gt;Writes the charts of an accepted score submission.&lt;/summary&gt;
+	public static string Submission(SubmissionReply reply)
+	{
+		var parts = new List&lt;string&gt;
+		{
+			string.Create(CultureInfo.InvariantCulture, $&quot;beatmapId:{reply.BeatmapId}&quot;),
+			string.Create(CultureInfo.InvariantCulture, $&quot;beatmapSetId:{reply.BeatmapsetId}&quot;),
+			&quot;beatmapPlaycount:0&quot;,
+			&quot;beatmapPasscount:0&quot;,
+			$&quot;approvedDate:{reply.ApprovedAt?.UtcDateTime.ToString(DateFormat, CultureInfo.InvariantCulture)}&quot;,
+			&quot;\n&quot;
+		};
+		AddChart(parts, reply.Beatmap);
+		parts.Add(&quot;\n&quot;);
+		AddChart(parts, reply.Overall);
+		parts.Add(&quot;achievements-new:&quot;);
+		return string.Join(&#39;|&#39;, parts);
+	}
+
+	private static void AddChart(List&lt;string&gt; parts, SubmissionChart chart)
+	{
+		parts.Add($&quot;chartId:{chart.Id}&quot;);
+		parts.Add($&quot;chartName:{chart.Name}&quot;);
+		foreach (var entry in chart.Entries)
+			parts.Add($&quot;{entry.Name}Before:{Value(entry.Before, entry.Kind)}|{entry.Name}After:{Value(entry.After, entry.Kind)}&quot;);
+		if (chart.OnlineScoreId is { } id) parts.Add(string.Create(CultureInfo.InvariantCulture, $&quot;onlineScoreId:{id}&quot;));
+	}
+
+	private static string Value(double? value, ChartValueKind kind)
+	{
+		if (value is not { } number) return string.Empty;
+		if (kind is ChartValueKind.Whole)
+			return number == 0 ? string.Empty : ((long)number).ToString(CultureInfo.InvariantCulture);
+		return Math.Round(number, 2) is var rounded and not 0
+			? rounded.ToString(&quot;0.0#&quot;, CultureInfo.InvariantCulture)
+			: string.Empty;
+	}
+
+	private static string Difficulty(DirectDifficulty difficulty)
+	{
+		return string.Create(CultureInfo.InvariantCulture,
+			$&quot;[{difficulty.Stars:0.00}⭐] {DirectText(difficulty.Name)} {{CS: {difficulty.CircleSize} / OD: {difficulty.OverallDifficulty} / AR: {difficulty.ApproachRate} / HP: {difficulty.HealthDrain}}}@{difficulty.Mode}&quot;);
+	}
+
+	// The client splits the line at &#39;|&#39;, so a text cannot carry one; bancho.py writes &#39;I&#39; instead.
+	private static string DirectText(string value)
+	{
+		return value.Replace(&#39;|&#39;, &#39;I&#39;);
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[18,2,18,3,1],[19,3,24,5,1],[26,3,26,107,1],[27,3,27,29,1],[27,30,27,54,1],[28,3,28,42,1],[29,3,29,35,1],[30,2,30,3,1],[33,2,33,3,1],[34,3,35,231,1],[36,2,36,3,1],[40,2,40,3,1],[41,3,41,49,1],[41,49,41,90,1],[41,90,41,93,1],[42,2,42,3,1],[46,2,46,3,1],[47,3,47,51,1],[47,51,48,111,1],[48,111,48,114,1],[49,2,49,3,1],[55,2,55,3,1],[56,3,57,84,1],[58,2,58,3,1],[62,2,62,3,1],[63,3,64,229,1],[65,3,67,73,1],[68,2,68,3,1],[72,2,72,3,1],[73,3,81,5,1],[82,3,82,34,1],[83,3,83,19,1],[84,3,84,34,1],[85,3,85,34,1],[86,3,86,34,1],[87,2,87,3,1],[90,2,90,3,1],[91,3,91,36,1],[92,3,92,40,1],[93,3,93,10,1],[93,12,93,21,1],[93,22,93,24,1],[93,25,93,38,1],[94,4,94,122,1],[95,3,95,37,1],[95,38,95,116,1],[96,2,96,3,1],[99,2,99,3,1],[100,3,100,31,1],[100,32,100,52,1],[101,3,101,36,1],[102,4,102,94,1],[103,3,105,19,1],[106,2,106,3,1],[109,2,109,3,1],[110,3,111,215,1],[112,2,112,3,1],[116,2,116,3,1],[117,3,117,34,1],[118,2,118,3,1]]);
+    </script>
+  </body>
+</html>

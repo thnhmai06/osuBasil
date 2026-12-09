@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/UserRanks.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;The rank an account holds in each game mode, set by hand; 0 means the game shows no rank, and two accounts may hold the same rank.&lt;/summary&gt;
+public readonly record struct UserRanks
+{
+	/// &lt;summary&gt;The rank in osu!standard.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Standard { get; init =&gt; field = Check(value); }
+
+	/// &lt;summary&gt;The rank in osu!taiko.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Taiko { get; init =&gt; field = Check(value); }
+
+	/// &lt;summary&gt;The rank in osu!catch.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Catch { get; init =&gt; field = Check(value); }
+
+	/// &lt;summary&gt;The rank in osu!mania.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Mania { get; init =&gt; field = Check(value); }
+
+	/// &lt;summary&gt;The rank in a game mode.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is not a defined game mode.&lt;/exception&gt;
+	public int this[GameMode mode] =&gt; mode.ThrowIfInvalid() switch
+	{
+		GameMode.Standard =&gt; Standard,
+		GameMode.Taiko =&gt; Taiko,
+		GameMode.Catch =&gt; Catch,
+		_ =&gt; Mania
+	};
+
+	/// &lt;summary&gt;Tells whether a number is a rank: it is not negative.&lt;/summary&gt;
+	public static bool IsValid(int rank)
+	{
+		return rank &gt;= 0;
+	}
+
+	/// &lt;summary&gt;Gives the same ranks with the rank of one game mode replaced.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The mode is not a defined game mode, or the rank is negative.&lt;/exception&gt;
+	public UserRanks With(GameMode mode, int rank)
+	{
+		return mode.ThrowIfInvalid() switch
+		{
+			GameMode.Standard =&gt; this with { Standard = rank },
+			GameMode.Taiko =&gt; this with { Taiko = rank },
+			GameMode.Catch =&gt; this with { Catch = rank },
+			_ =&gt; this with { Mania = rank }
+		};
+	}
+
+	private static int Check(int value)
+	{
+		return IsValid(value)
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value, &quot;The value must not be negative.&quot;);
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[11,24,11,28,0],[11,37,11,57,0],[15,21,15,25,0],[15,34,15,54,0],[19,21,19,25,0],[19,34,19,54,0],[23,21,23,25,0],[23,34,23,54,0],[27,36,29,24,0],[29,24,29,32,0],[29,32,30,21,0],[30,21,30,26,0],[30,26,31,21,0],[31,21,31,26,0],[31,26,32,8,0],[32,8,32,13,0],[32,13,33,3,0],[37,2,37,3,0],[38,3,38,20,0],[39,2,39,3,0],[44,2,44,3,0],[45,3,47,25,0],[47,25,47,54,0],[47,54,48,22,0],[48,22,48,48,0],[48,48,49,22,0],[49,22,49,48,0],[49,48,50,9,0],[50,9,50,35,0],[50,35,51,5,0],[52,2,52,3,0],[55,2,55,3,0],[56,3,58,101,0],[59,2,59,3,0]]);
+    </script>
+  </body>
+</html>

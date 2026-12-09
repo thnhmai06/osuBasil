@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/Room.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Multiplayer.Report.Matches;
+using Basil.Domain.Users;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;A multiplayer room: its settings, slots, roles and rounds, with every rule that keeps them consistent.&lt;/summary&gt;
+public sealed class Room
+{
+	/// &lt;summary&gt;Creates an open room.&lt;/summary&gt;
+	/// &lt;param name=&quot;kind&quot;&gt;The kind of the room, which never changes.&lt;/param&gt;
+	/// &lt;param name=&quot;data&quot;&gt;The name, creator, time span and privacy of the room; its creator opened the room.&lt;/param&gt;
+	/// &lt;param name=&quot;match&quot;&gt;The recorded match of a tournament room, whose value is &lt;paramref name=&quot;data&quot;/&gt;; &lt;see langword=&quot;null&quot;/&gt; for a normal room.&lt;/param&gt;
+	/// &lt;param name=&quot;settings&quot;&gt;The settings the room starts with.&lt;/param&gt;
+	/// &lt;param name=&quot;password&quot;&gt;The password players must give to join; a tournament room needs one.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;A tournament room has no match, or a normal room has one.&lt;/exception&gt;
+	/// &lt;exception cref=&quot;InvalidRoomSettingsException&quot;&gt;A tournament room is given an empty password.&lt;/exception&gt;
+	public Room(RoomKind kind, MatchData data, MatchRecord? match, MatchSettings settings, string password = &quot;&quot;)
+	{
+		if ((kind is RoomKind.Tournament) != (match is not null) ||
+		    (match is not null &amp;&amp; !ReferenceEquals(match.Value, data)))
+			throw new ArgumentException(&quot;Only a tournament room has a match, and it holds the room&#39;s data.&quot;,
+				nameof(match));
+
+		Kind = kind;
+		Data = data;
+		Match = match;
+		if (kind is RoomKind.Normal) data.IsPrivate = false;
+		Settings = new RoomSettings(this, data, settings, password);
+		Rounds = new RoomRounds(this);
+		Slots = new RoomSlots(this);
+		Members = new RoomMembers(this);
+	}
+
+	/// &lt;summary&gt;Gets the kind of the room.&lt;/summary&gt;
+	public RoomKind Kind { get; }
+
+	/// &lt;summary&gt;Gets the name, creator, time span and privacy of the room, kept for both kinds.&lt;/summary&gt;
+	public MatchData Data { get; }
+
+	/// &lt;summary&gt;Gets the recorded match of a tournament room, or &lt;see langword=&quot;null&quot;/&gt; for a normal room, which keeps no report.&lt;/summary&gt;
+	public MatchRecord? Match { get; }
+
+	/// &lt;summary&gt;Gets the roles that manage the room: the host of a normal room, the referees and the creator of a tournament room.&lt;/summary&gt;
+	public RoomPrivileges Managers =&gt; Kind is RoomKind.Tournament ? RoomPrivileges.Moderators : RoomPrivileges.Host;
+
+	/// &lt;summary&gt;Gets the slots of the room.&lt;/summary&gt;
+	public RoomSlots Slots { get; }
+
+	/// &lt;summary&gt;Gets everyone taking part in the room and the users banned from it.&lt;/summary&gt;
+	public RoomMembers Members { get; }
+
+	/// &lt;summary&gt;Gets the settings of the room.&lt;/summary&gt;
+	public RoomSettings Settings { get; }
+
+	/// &lt;summary&gt;Gets the rounds played in the room.&lt;/summary&gt;
+	public RoomRounds Rounds { get; }
+
+	/// &lt;summary&gt;Gets whether the match has ended; a closed room refuses every action with &lt;see cref=&quot;RoomActionResult.RoomClosed&quot;/&gt;.&lt;/summary&gt;
+	public bool IsClosed =&gt; Data.EndedAt is not null;
+
+	/// &lt;summary&gt;Gets whether a user takes part in the room: holds a slot, observes it, or manages it with the player privilege; a user who may manage every tournament room takes part in each of them, and in no normal room.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user.&lt;/param&gt;
+	/// &lt;param name=&quot;effective&quot;&gt;The effective privileges of the user&#39;s account.&lt;/param&gt;
+	public bool Involves(UserRecord user, UserPrivileges effective)
+	{
+		if ((Kind is RoomKind.Tournament &amp;&amp; effective.Allows(UserPrivileges.Tournament)) ||
+		    Slots.Find(user) is not null)
+			return true;
+
+		return Members.Find(user) is { } member &amp;&amp;
+		       (!member.Has(RoomPrivileges.Moderators) || effective.Allows(UserPrivileges.Player));
+	}
+
+	/// &lt;summary&gt;Gets whether a user may see the room, read its settings and target it: a normal room only by those who take part in it, a public tournament room by everyone, a private one only by those who take part in it and by users with the Tournament privilege.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user.&lt;/param&gt;
+	/// &lt;param name=&quot;effective&quot;&gt;The effective privileges of the user&#39;s account.&lt;/param&gt;
+	public bool CanBeViewedBy(UserRecord user, UserPrivileges effective)
+	{
+		return (Kind is RoomKind.Tournament &amp;&amp; (!Settings.IsPrivate || effective.ReadsEveryTournamentMatch)) ||
+		       Involves(user, effective);
+	}
+
+	/// &lt;summary&gt;Closes the room, ending the round in progress as aborted; refused when it is already closed.&lt;/summary&gt;
+	public RoomActionResult Close(DateTimeOffset now)
+	{
+		if (IsClosed) return RoomActionResult.RoomClosed;
+
+		Rounds.EndCurrentRound(true, now);
+		Data.EndedAt = now;
+		return RoomActionResult.Ok;
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[17,2,17,110,1],[18,2,18,3,1],[19,3,20,66,1],[21,4,22,20,1],[24,3,24,15,1],[25,3,25,15,1],[26,3,26,17,1],[27,3,27,31,1],[27,32,27,55,1],[28,3,28,63,1],[29,3,29,33,1],[30,3,30,31,1],[31,3,31,35,1],[32,2,32,3,1],[35,25,35,29,1],[38,26,38,30,1],[41,30,41,34,1],[44,36,44,113,1],[47,27,47,31,1],[50,31,50,35,1],[53,33,53,37,1],[56,29,56,33,1],[59,26,59,50,1],[65,2,65,3,1],[66,3,67,36,1],[68,4,68,16,1],[70,3,71,94,1],[72,2,72,3,1],[78,2,78,3,1],[79,3,80,36,1],[81,2,81,3,1],[85,2,85,3,1],[86,3,86,16,1],[86,17,86,52,1],[88,3,88,37,1],[89,3,89,22,1],[90,3,90,30,1],[91,2,91,3,1]]);
+    </script>
+  </body>
+</html>

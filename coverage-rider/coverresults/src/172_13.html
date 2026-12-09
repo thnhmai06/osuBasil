@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomMembers.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Collections;
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Data;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;Everyone taking part in a room, with their roles, and the users banned from it.&lt;/summary&gt;
+public sealed class RoomMembers : IReadOnlyCollection&lt;RoomUser&gt;
+{
+	private readonly ConcurrentSet&lt;UserRecord&gt; _banned = [];
+	private readonly ConcurrentSet&lt;RoomUser&gt; _members = [];
+	private readonly Room _room;
+
+	internal RoomMembers(Room room)
+	{
+		_room = room;
+		// A normal room has no creator role: its opener is an ordinary member once seated.
+		var tournament = room.Kind is RoomKind.Tournament;
+		Creator = new RoomUser(room.Data.Creator, tournament ? RoomPrivileges.Creator : RoomPrivileges.Viewer);
+		if (tournament) _members.Add(Creator);
+	}
+
+	/// &lt;summary&gt;Gets the users banned from the room.&lt;/summary&gt;
+	public IReadOnlySet&lt;UserRecord&gt; Banned =&gt; _banned;
+
+	/// &lt;summary&gt;Gets the member who created the room; holds the creator role only in a tournament room.&lt;/summary&gt;
+	public RoomUser Creator { get; }
+
+	/// &lt;summary&gt;Gets the current host, or &lt;see langword=&quot;null&quot;/&gt; when the room has none.&lt;/summary&gt;
+	public RoomUser? Host =&gt; Holding(RoomPrivileges.Host).FirstOrDefault();
+
+	/// &lt;summary&gt;Gets the members who are referees.&lt;/summary&gt;
+	public IEnumerable&lt;RoomUser&gt; Referees =&gt; Holding(RoomPrivileges.Referee);
+
+	/// &lt;summary&gt;Gets the member for a user, or &lt;see langword=&quot;null&quot;/&gt; when the user is not taking part.&lt;/summary&gt;
+	public RoomUser? Find(UserRecord user)
+	{
+		return this.FirstOrDefault(member =&gt; member.Record.Equals(user));
+	}
+
+	/// &lt;summary&gt;Gets the member for a user, or a member without roles that is not part of the room when the user is not taking part.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user.&lt;/param&gt;
+	public RoomUser Of(UserRecord user)
+	{
+		return Find(user) ?? new RoomUser(user);
+	}
+
+	/// &lt;summary&gt;Admits a user without roles; refused when the room is closed, the user is banned or already takes part.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user to admit.&lt;/param&gt;
+	public RoomActionResult Add(UserRecord user)
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		if (_banned.Contains(user)) return RoomActionResult.Banned;
+		return _members.Add(new RoomUser(user)) ? RoomActionResult.Ok : RoomActionResult.AlreadyMember;
+	}
+
+	/// &lt;summary&gt;Removes a user from the room; refused when the room is closed, the user does not take part, is the creator or a referee, or holds a slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user to remove.&lt;/param&gt;
+	public RoomActionResult Remove(UserRecord user)
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		if (Find(user) is not { } member) return RoomActionResult.NotInRoom;
+		if (member.Has(RoomPrivileges.Moderators)) return RoomActionResult.IsManager;
+		if (_room.Slots.Find(user) is not null) return RoomActionResult.IsPlayer;
+
+		_members.Remove(member);
+		return RoomActionResult.Ok;
+	}
+
+	/// &lt;summary&gt;Makes a user a referee, admitting them when they are not taking part; refused when the room is closed or normal, the user is banned, the creator or already a referee, or the room has &lt;see cref=&quot;RoomRules.MaxReferees&quot;/&gt; referees.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user to make a referee.&lt;/param&gt;
+	public RoomActionResult AddReferee(RoomUser user)
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		if (_room.Kind is not RoomKind.Tournament) return RoomActionResult.NotTournament;
+		if (_banned.Contains(user.Record)) return RoomActionResult.Banned;
+		if (Creator.Equals(user)) return RoomActionResult.IsCreator;
+		if (Find(user.Record)?.Has(RoomPrivileges.Referee) is true) return RoomActionResult.AlreadyReferee;
+		if (Referees.Count() &gt;= RoomRules.MaxReferees) return RoomActionResult.TooManyReferees;
+
+		Grant(user, RoomPrivileges.Referee);
+		return RoomActionResult.Ok;
+	}
+
+	/// &lt;summary&gt;Takes the referee role from a user; refused when the room is closed or the user is not a referee.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user to remove as referee.&lt;/param&gt;
+	public RoomActionResult RemoveReferee(RoomUser user)
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		if (Find(user.Record)?.Has(RoomPrivileges.Referee) is not true) return RoomActionResult.NotReferee;
+
+		Revoke(user, RoomPrivileges.Referee);
+		return RoomActionResult.Ok;
+	}
+
+	/// &lt;summary&gt;Makes a user the host, or leaves the room without a host; refused when the room is closed or the user holds no slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;host&quot;&gt;The new host, or &lt;see langword=&quot;null&quot;/&gt; for no host.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, and whether the host changed.&lt;/returns&gt;
+	public (RoomActionResult Outcome, bool Changed) SetHost(RoomUser? host)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, false);
+		if (host is not null &amp;&amp; _room.Slots.Find(host.Record) is null) return (RoomActionResult.NotInRoom, false);
+		if (Equals(Host, host)) return (RoomActionResult.Ok, false);
+
+		if (Host is { } previous) Revoke(previous, RoomPrivileges.Host);
+		if (host is not null) Grant(host, RoomPrivileges.Host);
+		return (RoomActionResult.Ok, true);
+	}
+
+	/// &lt;summary&gt;Removes a player from their slot; refused when the room is closed, the player is the creator or a referee, or holds no slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player to remove.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the kick.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the index of the vacated slot, and how the round in progress moved on, or &lt;see langword=&quot;null&quot;/&gt; when it did not.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int Slot, RoomRoundProgress? Progress)
+		Kick(RoomUser player, DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, 0, null);
+		if (Find(player.Record)?.Has(RoomPrivileges.Moderators) is true) return (RoomActionResult.IsManager, 0, null);
+		if (_room.Slots.Find(player.Record) is null) return (RoomActionResult.NotInRoom, 0, null);
+
+		var slot = _room.Slots.Vacate(player.Record)!;
+		return (RoomActionResult.Ok, slot.Index, _room.Rounds.Advance(now));
+	}
+
+	/// &lt;summary&gt;Bans a user, removing them from their slot and from the room; refused when the room is closed or the user is the creator or a referee.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The user to ban.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the ban.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome (&lt;see cref=&quot;RoomActionResult.Ok&quot;/&gt; without a change when the user was already banned), whether the ban is new, the index of the slot vacated or &lt;see langword=&quot;null&quot;/&gt; when the user held none, and how the round in progress moved on, or &lt;see langword=&quot;null&quot;/&gt; when it did not.&lt;/returns&gt;
+	public (RoomActionResult Outcome, bool Added, int? Vacated, RoomRoundProgress? Progress) Ban(RoomUser player,
+		DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, false, null, null);
+		if (Find(player.Record)?.Has(RoomPrivileges.Moderators) is true) return (RoomActionResult.IsManager, false, null, null);
+		if (!_banned.Add(player.Record)) return (RoomActionResult.Ok, false, null, null);
+
+		int? vacated = null;
+		RoomRoundProgress? progress = null;
+		if (_room.Slots.Find(player.Record) is not null)
+		{
+			vacated = _room.Slots.Vacate(player.Record)?.Index;
+			progress = _room.Rounds.Advance(now);
+		}
+
+		if (Find(player.Record) is { } member) _members.Remove(member);
+		return (RoomActionResult.Ok, true, vacated, progress);
+	}
+
+	/// &lt;summary&gt;Lifts the ban on a user; refused when the room is closed or the user is not banned.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The user to unban.&lt;/param&gt;
+	public RoomActionResult Unban(RoomUser player)
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		return _banned.Remove(player.Record) ? RoomActionResult.Ok : RoomActionResult.NotBanned;
+	}
+
+	/// &lt;summary&gt;Adds roles to a user, admitting the user when not yet taking part.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user.&lt;/param&gt;
+	/// &lt;param name=&quot;roles&quot;&gt;The roles to add.&lt;/param&gt;
+	internal void Grant(RoomUser user, RoomPrivileges roles)
+	{
+		var member = Find(user.Record);
+		if (member is null)
+		{
+			user.Privileges |= roles;
+			_members.Add(user);
+			return;
+		}
+
+		member.Privileges |= roles;
+	}
+
+	internal void Revoke(RoomUser user, RoomPrivileges roles)
+	{
+		if (Find(user.Record) is { } member) member.Privileges &amp;= ~roles;
+	}
+
+	/// &lt;summary&gt;Takes the player and host roles from a user who left their slot, and removes the user from the room when no other role is left.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user who left.&lt;/param&gt;
+	internal void Depart(UserRecord user)
+	{
+		if (Find(user) is not { } member) return;
+
+		member.Privileges &amp;= ~(RoomPrivileges.Player | RoomPrivileges.Host);
+		if (member.Privileges == RoomPrivileges.Viewer) _members.Remove(member);
+	}
+
+	private IEnumerable&lt;RoomUser&gt; Holding(RoomPrivileges role)
+	{
+		return _members.Where(user =&gt; user.Has(role));
+	}
+
+	public int Count =&gt; _members.Count;
+
+	public IEnumerator&lt;RoomUser&gt; GetEnumerator()
+	{
+		return _members.GetEnumerator();
+	}
+
+	IEnumerator IEnumerable.GetEnumerator()
+	{
+		return GetEnumerator();
+	}
+}
+
+/// &lt;summary&gt;A user taking part in one room, with the roles the user holds there; two values are equal when they name the same user.&lt;/summary&gt;
+public sealed class RoomUser : IEquatable&lt;RoomUser&gt;
+{
+	/// &lt;summary&gt;Creates a member with the given roles.&lt;/summary&gt;
+	/// &lt;param name=&quot;record&quot;&gt;The user.&lt;/param&gt;
+	/// &lt;param name=&quot;privileges&quot;&gt;The roles the user starts with.&lt;/param&gt;
+	internal RoomUser(UserRecord record, RoomPrivileges privileges = RoomPrivileges.Viewer)
+	{
+		Record = record;
+		Privileges = privileges;
+	}
+
+	/// &lt;summary&gt;Gets the user.&lt;/summary&gt;
+	public UserRecord Record { get; }
+
+	/// &lt;summary&gt;Gets the roles the user holds in the room.&lt;/summary&gt;
+	public RoomPrivileges Privileges { get; internal set; }
+
+	/// &lt;summary&gt;Gets whether the user holds at least one of the roles.&lt;/summary&gt;
+	/// &lt;param name=&quot;roles&quot;&gt;The roles to look for.&lt;/param&gt;
+	public bool Has(RoomPrivileges roles)
+	{
+		return (Privileges &amp; roles) != 0;
+	}
+
+	public bool Equals(RoomUser? other)
+	{
+		return other is not null &amp;&amp; Record.Equals(other.Record);
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is RoomUser other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Record.GetHashCode();
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,2,10,58,1],[11,2,11,57,1],[14,2,14,33,1],[15,2,15,3,1],[16,3,16,16,1],[18,3,18,53,1],[19,3,19,106,1],[20,3,20,18,1],[20,19,20,41,1],[21,2,21,3,1],[24,44,24,51,1],[27,28,27,32,1],[30,27,30,72,1],[33,43,33,74,1],[37,2,37,3,1],[38,3,38,40,1],[38,40,38,66,1],[38,66,38,68,1],[39,2,39,3,1],[44,2,44,3,1],[45,3,45,43,1],[46,2,46,3,1],[51,2,51,3,1],[52,3,52,22,1],[52,23,52,58,1],[53,3,53,30,1],[53,31,53,62,1],[54,3,54,98,1],[55,2,55,3,1],[60,2,60,3,1],[61,3,61,22,1],[61,23,61,58,1],[62,3,62,36,1],[62,37,62,71,1],[63,3,63,45,1],[63,46,63,80,1],[64,3,64,42,1],[64,43,64,76,1],[66,3,66,27,1],[67,3,67,30,1],[68,2,68,3,1],[73,2,73,3,1],[74,3,74,22,1],[74,23,74,58,0],[75,3,75,45,1],[75,46,75,84,1],[76,3,76,37,1],[76,38,76,69,0],[77,3,77,28,1],[77,29,77,63,1],[78,3,78,62,1],[78,63,78,102,1],[79,3,79,49,1],[79,50,79,90,1],[81,3,81,39,1],[82,3,82,30,1],[83,2,83,3,1],[88,2,88,3,1],[89,3,89,22,1],[89,23,89,58,0],[90,3,90,66,1],[90,67,90,102,0],[92,3,92,40,1],[93,3,93,30,1],[94,2,94,3,1],[100,2,100,3,1],[101,3,101,22,1],[101,23,101,67,1],[102,3,102,65,1],[102,66,102,109,1],[103,3,103,26,1],[103,27,103,63,1],[105,3,105,28,1],[105,29,105,67,1],[106,3,106,24,1],[106,25,106,58,1],[107,3,107,38,1],[108,2,108,3,1],[116,2,116,3,1],[117,3,117,22,1],[117,23,117,69,0],[118,3,118,67,1],[118,68,118,113,1],[119,3,119,47,0],[119,48,119,93,0],[121,3,121,49,0],[122,3,122,71,0],[123,2,123,3,1],[131,2,131,3,1],[132,3,132,22,1],[132,23,132,79,1],[133,3,133,67,1],[133,68,133,123,1],[134,3,134,35,1],[134,36,134,84,1],[136,3,136,23,1],[137,3,137,38,1],[138,3,138,51,1],[139,3,139,4,1],[140,4,140,55,1],[141,4,141,41,1],[142,3,142,4,1],[144,3,144,41,1],[144,42,144,66,1],[145,3,145,57,1],[146,2,146,3,1],[151,2,151,3,1],[152,3,152,22,1],[152,23,152,58,1],[153,3,153,91,1],[154,2,154,3,1],[160,2,160,3,1],[161,3,161,34,1],[162,3,162,22,1],[163,3,163,4,1],[164,4,164,29,1],[165,4,165,23,1],[166,4,166,11,1],[169,3,169,30,1],[170,2,170,3,1],[173,2,173,3,1],[174,3,174,39,1],[174,40,174,68,1],[175,2,175,3,1],[180,2,180,3,1],[181,3,181,36,1],[181,37,181,44,0],[183,3,183,71,1],[184,3,184,50,1],[184,51,184,75,1],[185,2,185,3,1],[188,2,188,3,1],[189,3,189,33,1],[189,33,189,47,1],[189,47,189,49,1],[190,2,190,3,1],[192,22,192,36,0],[195,2,195,3,1],[196,3,196,35,1],[197,2,197,3,1],[200,2,200,3,0],[201,3,201,26,0],[202,2,202,3,0],[211,2,211,89,1],[212,2,212,3,1],[213,3,213,19,1],[214,3,214,27,1],[215,2,215,3,1],[218,29,218,33,1],[221,37,221,41,1],[221,42,221,55,1],[226,2,226,3,1],[227,3,227,36,1],[228,2,228,3,1],[231,2,231,3,1],[232,3,232,59,1],[233,2,233,3,1],[236,2,236,3,1],[237,3,237,49,1],[238,2,238,3,1],[241,2,241,3,1],[242,3,242,31,1],[243,2,243,3,1]]);
+    </script>
+  </body>
+</html>

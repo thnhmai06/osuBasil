@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Content/ContentIdentifier.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Content;
+
+/// &lt;summary&gt;Identifies one version of a piece of stored content by its size, modification time and hash.&lt;/summary&gt;
+/// &lt;param name=&quot;Metadata&quot;&gt;The size and modification time of the content.&lt;/param&gt;
+/// &lt;param name=&quot;Hash&quot;&gt;The MD5 hash of the content.&lt;/param&gt;
+public readonly record struct ContentIdentifier(ContentMetadata Metadata, Md5Hash Hash);
+
+/// &lt;summary&gt;The size and modification time of a piece of stored content.&lt;/summary&gt;
+/// &lt;param name=&quot;Size&quot;&gt;The size in bytes.&lt;/param&gt;
+/// &lt;param name=&quot;ModifiedAt&quot;&gt;The moment the content last changed.&lt;/param&gt;
+public readonly record struct ContentMetadata(long Size, DateTimeOffset ModifiedAt)
+{
+	/// &lt;summary&gt;The size of the content in bytes.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public long Size
+	{
+		get;
+		init =&gt; field = Check(value);
+	} = Check(Size);
+
+	/// &lt;summary&gt;The moment the content last changed, as a UTC time.&lt;/summary&gt;
+	public DateTimeOffset ModifiedAt
+	{
+		get;
+		init =&gt; field = value.ToUniversalTime();
+	} = ModifiedAt.ToUniversalTime();
+
+	private static long Check(long value)
+	{
+		return value &gt;= 0
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value, &quot;Content size cannot be negative.&quot;);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,49,8,73,0],[8,49,8,73,0],[8,75,8,87,0],[8,75,8,87,0],[19,3,19,7,0],[20,11,20,31,0],[21,6,21,17,0],[26,3,26,7,0],[27,11,27,42,0],[28,6,28,34,0],[31,2,31,3,0],[32,3,34,102,0],[35,2,35,3,0]]);
+    </script>
+  </body>
+</html>

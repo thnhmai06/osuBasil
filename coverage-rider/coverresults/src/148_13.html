@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Sessions/SessionRules.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Sessions;
+
+/// &lt;summary&gt;The time limits and type rules that decide how a session ages.&lt;/summary&gt;
+public static class SessionRules
+{
+	/// &lt;summary&gt;How long a session may stay silent before a new sign-in of the same type may take its place.&lt;/summary&gt;
+	public static TimeSpan ReplaceableAfter =&gt; TimeSpan.FromSeconds(10);
+
+	extension(SessionType type)
+	{
+		/// &lt;summary&gt;How long a session of this type may stay silent before it expires: 8 hours for an API session, 300 seconds for every other type.&lt;/summary&gt;
+		public TimeSpan ExpiresAfter =&gt; type switch
+		{
+			SessionType.Api =&gt; TimeSpan.FromHours(8),
+			_ =&gt; TimeSpan.FromSeconds(300)
+		};
+
+		/// &lt;summary&gt;Whether a user may hold only one live session of this type; every type but &lt;see cref=&quot;SessionType.StableTourney&quot; /&gt; and &lt;see cref=&quot;SessionType.Api&quot; /&gt; is.&lt;/summary&gt;
+		public bool IsExclusive =&gt; type is not (SessionType.StableTourney or SessionType.Api);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[7,45,7,69,1],[12,35,14,23,1],[14,23,14,44,1],[14,44,15,9,1],[15,9,15,34,1],[15,34,16,4,1],[19,30,19,88,1]]);
+    </script>
+  </body>
+</html>

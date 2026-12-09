@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomSettings.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Beatmaps;
+using Basil.Domain.Game;
+using Basil.Domain.Multiplayer.Report.Matches;
+using Basil.Domain.Users;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;The settings of a room and the rules for changing them.&lt;/summary&gt;
+public sealed class RoomSettings
+{
+	private readonly MatchData _data;
+	private readonly Room _room;
+
+	/// &lt;summary&gt;Creates the settings of a room.&lt;/summary&gt;
+	/// &lt;param name=&quot;room&quot;&gt;The room the settings belong to.&lt;/param&gt;
+	/// &lt;param name=&quot;data&quot;&gt;The data of the room&#39;s match.&lt;/param&gt;
+	/// &lt;param name=&quot;matchSettings&quot;&gt;The settings the room starts with.&lt;/param&gt;
+	/// &lt;param name=&quot;password&quot;&gt;The password players must give to join; empty for none, which a tournament room refuses.&lt;/param&gt;
+	/// &lt;exception cref=&quot;InvalidRoomSettingsException&quot;&gt;The room is a tournament room and the password is empty.&lt;/exception&gt;
+	internal RoomSettings(Room room, MatchData data, MatchSettings matchSettings, string password)
+	{
+		_room = room;
+		if (room.Kind is RoomKind.Tournament &amp;&amp; string.IsNullOrEmpty(password)) throw new InvalidRoomSettingsException();
+
+		Password = password;
+		_data = data;
+		Editable = matchSettings;
+		MatchSettings = new MatchSettingsView(matchSettings);
+	}
+
+	/// &lt;summary&gt;Gets the match settings the room changes and copies into each round.&lt;/summary&gt;
+	internal MatchSettings Editable { get; }
+
+	/// &lt;summary&gt;Gets a read-only view of the match settings.&lt;/summary&gt;
+	public IMatchSettings MatchSettings { get; }
+
+	/// &lt;summary&gt;Gets the name of the room.&lt;/summary&gt;
+	public string Name =&gt; _data.Name;
+
+	/// &lt;summary&gt;Gets whether the room is private.&lt;/summary&gt;
+	public bool IsPrivate =&gt; _data.IsPrivate;
+
+	/// &lt;summary&gt;Gets the password players must give to join; empty when there is none.&lt;/summary&gt;
+	public string Password { get; internal set; }
+
+	/// &lt;summary&gt;Gets the room&#39;s beatmap, or &lt;see langword=&quot;null&quot;/&gt; when none is chosen.&lt;/summary&gt;
+	public BeatmapReference? Beatmap { get; internal set; }
+
+	/// &lt;summary&gt;Applies a change to the room&#39;s settings; refused when the room is closed, when a round is in progress and the change touches what the round plays with (the beatmap, mode, mods, freemods, team type, win condition or size), or when it makes a normal room private.&lt;/summary&gt;
+	/// &lt;remarks&gt;Choosing a beatmap resets ready slots to not ready. Changing the mode strips mods the new mode does not allow from the room and every slot, and turns a tag team type into the matching team type without tags, as tag team types exist only in osu!. Changing the team type to another one puts every seated player on the red team in a team mode. Changing the size locks or opens empty slots. Turning freemods on or off moves mods between the room and the players&#39; slots.&lt;/remarks&gt;
+	/// &lt;param name=&quot;caller&quot;&gt;The user making the change, whose own slot keeps the non-speed mods when the room is in freemods; &lt;see langword=&quot;null&quot;/&gt; when no user acts.&lt;/param&gt;
+	/// &lt;param name=&quot;change&quot;&gt;The changes; a member left unset keeps its current value.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, and whether any setting changed (false for an empty change); &lt;see cref=&quot;RoomActionResult.TagNotAvailable&quot;/&gt; when a tag team type is asked for in a mode other than osu!, &lt;see cref=&quot;RoomActionResult.NotTournament&quot;/&gt; when the change sets the privacy of a normal room.&lt;/returns&gt;
+	/// &lt;exception cref=&quot;InvalidRoomSettingsException&quot;&gt;The name is blank, the size is outside &lt;see cref=&quot;RoomRules.MinPlayers&quot;/&gt; to &lt;see cref=&quot;RoomRules.MaxPlayers&quot;/&gt;, a beatmap is both set and cleared, an enum value is undefined, or a tournament room is given an empty password.&lt;/exception&gt;
+	/// &lt;exception cref=&quot;InvalidModsException&quot;&gt;The requested mods are not valid for the mode.&lt;/exception&gt;
+	public (RoomActionResult Outcome, bool Changed) Configure(UserRecord? caller, RoomSettingsChange change)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, false);
+		if (_room.Rounds.InProgress &amp;&amp; change.AltersTheRound) return (RoomActionResult.InProgress, false);
+		if (!AreValid(change) || (_room.Kind is RoomKind.Tournament &amp;&amp; change.Password is { Length: 0 }))
+			throw new InvalidRoomSettingsException();
+		if (change == new RoomSettingsChange()) return (RoomActionResult.Ok, false);
+		if (change.IsPrivate is not null &amp;&amp; _room.Kind is RoomKind.Normal) return (RoomActionResult.NotTournament, false);
+
+		var mode = change.Mode ?? Editable.Mode;
+		var freemods = change.Freemods ?? Editable.Freemods;
+		if (change.Mods is { } requestedMods &amp;&amp; !requestedMods.IsValid(mode)) throw new InvalidModsException();
+		if (change.TeamType is { } requestedType &amp;&amp; requestedType.IsTagMode() &amp;&amp; mode != GameMode.Standard)
+			return (RoomActionResult.TagNotAvailable, false);
+
+		if (change.Name is { } name) _data.Name = name;
+
+		if (change.Password is { } password) Password = password;
+		ApplyBeatmap(change);
+		if (change.Mode is { } newMode) ApplyMode(newMode);
+		if (change.Freemods is { } newFreemods &amp;&amp; newFreemods != Editable.Freemods)
+			ApplyFreemods(newFreemods);
+		if (change.Mods is { } newMods) ApplyMods(caller, newMods, freemods);
+
+		var teamType = change.TeamType ?? (mode != GameMode.Standard ? WithoutTags(Editable.TeamType) : null);
+		if (teamType is { } newTeamType &amp;&amp; newTeamType != Editable.TeamType) ApplyTeamType(newTeamType);
+		if (change.WinCondition is { } winCondition) Editable.WinCondition = winCondition;
+		if (change.Size is { } size) _room.Slots.Resize(size);
+		if (change.IsPrivate is { } isPrivate) _data.IsPrivate = isPrivate;
+
+		return (RoomActionResult.Ok, true);
+	}
+
+	/// &lt;summary&gt;Tells whether a mod change from this player&#39;s game client changes the room&#39;s mods rather than the player&#39;s own: only the host&#39;s does.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player whose client sent the change.&lt;/param&gt;
+	public bool ChangesRoomMods(UserRecord player)
+	{
+		return _room.Members.Host is { } host &amp;&amp; host.Record.Equals(player);
+	}
+
+	/// &lt;summary&gt;Works out the change that brings the room&#39;s settings to the wanted ones; a setting that already matches is left out.&lt;/summary&gt;
+	/// &lt;param name=&quot;wanted&quot;&gt;The settings wanted.&lt;/param&gt;
+	public RoomSettingsChange ChangeTowards(WantedRoomSettings wanted)
+	{
+		return new RoomSettingsChange(
+			wanted.Name != Name ? wanted.Name : null,
+			wanted.Beatmap is { } beatmap &amp;&amp; Beatmap?.Hash != beatmap.Hash ? beatmap : null,
+			wanted.Mode is { } mode &amp;&amp; mode != Editable.Mode ? mode : null,
+			wanted.Mods != Editable.Mods ? wanted.Mods : null,
+			wanted.Freemods != Editable.Freemods ? wanted.Freemods : null,
+			wanted.TeamType is { } teamType &amp;&amp; teamType != Editable.TeamType ? teamType : null,
+			wanted.WinCondition is { } winCondition &amp;&amp; winCondition != Editable.WinCondition ? winCondition : null);
+	}
+
+	private static bool AreValid(RoomSettingsChange change)
+	{
+		return !((change.Name is { } newName &amp;&amp; !MatchData.IsValidName(newName)) ||
+		         change.Size is &lt; RoomRules.MinPlayers or &gt; RoomRules.MaxPlayers ||
+		         change is { ClearBeatmap: true, Beatmap: not null } ||
+		         (change.Mode is { } requestedMode &amp;&amp; !Enum.IsDefined(requestedMode)) ||
+		         (change.TeamType is { } requestedTeamType &amp;&amp; !Enum.IsDefined(requestedTeamType)) ||
+		         (change.WinCondition is { } requestedWinCondition &amp;&amp; !Enum.IsDefined(requestedWinCondition)));
+	}
+
+	private static GameTeamType WithoutTags(GameTeamType type)
+	{
+		return type switch
+		{
+			GameTeamType.TagCoop =&gt; GameTeamType.HeadToHead,
+			GameTeamType.TagTeamVs =&gt; GameTeamType.TeamVs,
+			_ =&gt; type
+		};
+	}
+
+	private void ApplyBeatmap(RoomSettingsChange change)
+	{
+		if (change.Beatmap is null &amp;&amp; !change.ClearBeatmap) return;
+
+		Beatmap = change.Beatmap;
+		foreach (var slot in _room.Slots.Where(s =&gt; s.Status is RoomSlotStatus.Ready))
+			slot.SetStatus(RoomSlotStatus.NotReady);
+	}
+
+	private void ApplyMode(GameMode newMode)
+	{
+		Editable.Mods = Editable.Mods.RemoveInvalidMods(newMode);
+		Editable.Mode = newMode;
+		foreach (var slot in _room.Slots.Where(s =&gt; s.Mods is not null))
+			slot.Mods = slot.Mods!.Value.RemoveInvalidMods(newMode);
+	}
+
+	private void ApplyMods(UserRecord? caller, GameMods newMods, bool freemods)
+	{
+		Editable.Mods = freemods ? newMods &amp; GameModsGroups.SpeedChanging : newMods;
+		// Under freemod a seated caller keeps the rest of the mods as their own.
+		if (freemods &amp;&amp; caller is not null &amp;&amp; _room.Slots.Find(caller) is { } callerSlot)
+			callerSlot.Mods = newMods &amp; ~GameModsGroups.SpeedChanging;
+	}
+
+	private void ApplyFreemods(bool value)
+	{
+		var seated = _room.Slots.Where(s =&gt; s.Player is not null).ToList();
+		if (value)
+		{
+			// Players take the room&#39;s mods that combine per player; the room keeps only the
+			// speed-changing ones, which must stay the same for everyone.
+			foreach (var slot in seated)
+				slot.Mods = Editable.Mods &amp; ~GameModsGroups.SpeedChanging;
+			Editable.Mods &amp;= GameModsGroups.SpeedChanging;
+			Editable.Freemods = true;
+		}
+		else
+		{
+			Editable.Freemods = false;
+			// The room keeps its speed-changing mods and takes the host&#39;s own mods.
+			var hostMods = (_room.Members.Host is { } host ? _room.Slots.Find(host.Record)?.Mods : null) ?? GameMods.NoMod;
+			Editable.Mods =
+				(Editable.Mods &amp; GameModsGroups.SpeedChanging) | hostMods;
+			foreach (var slot in seated)
+				slot.Mods = GameMods.NoMod;
+		}
+	}
+
+	private void ApplyTeamType(GameTeamType value)
+	{
+		Editable.TeamType = value;
+
+		foreach (var slot in _room.Slots.Where(s =&gt; s.Player is not null))
+			slot.Team = value.IsTeamMode() ? GameTeam.Red : null;
+	}
+
+	/// &lt;summary&gt;Gets whether a password lets a player join: always when the room has no password, otherwise only when equal.&lt;/summary&gt;
+	/// &lt;param name=&quot;password&quot;&gt;The password the player gave.&lt;/param&gt;
+	public bool PasswordMatches(string password)
+	{
+		return string.IsNullOrEmpty(Password) || Password == password;
+	}
+
+	private sealed class MatchSettingsView(MatchSettings settings) : IMatchSettings
+	{
+		public GameMode Mode =&gt; settings.Mode;
+
+		public GameMods Mods =&gt; settings.Mods;
+
+		public bool Freemods =&gt; settings.Freemods;
+
+		public GameTeamType TeamType =&gt; settings.TeamType;
+
+		public GameWinCondition WinCondition =&gt; settings.WinCondition;
+
+		public int Seed =&gt; settings.Seed;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[20,2,20,96,1],[21,2,21,3,1],[22,3,22,16,1],[23,3,23,74,1],[23,75,23,116,1],[25,3,25,23,1],[26,3,26,16,1],[27,3,27,28,1],[28,3,28,56,1],[29,2,29,3,1],[32,36,32,40,1],[35,40,35,44,1],[38,24,38,34,1],[41,27,41,42,1],[44,27,44,31,1],[44,32,44,45,1],[47,37,47,41,1],[47,42,47,55,1],[57,2,57,3,1],[58,3,58,22,1],[58,23,58,67,1],[59,3,59,56,1],[59,57,59,101,1],[60,3,60,100,1],[61,4,61,45,1],[62,3,62,42,1],[62,43,62,79,1],[63,3,63,69,1],[63,70,63,117,1],[65,3,65,43,1],[66,3,66,55,1],[67,3,67,72,1],[67,73,67,106,0],[68,3,68,102,1],[69,4,69,53,1],[71,3,71,31,1],[71,32,71,50,1],[73,3,73,39,1],[73,40,73,60,1],[74,3,74,24,1],[75,3,75,34,1],[75,35,75,54,1],[76,3,76,78,1],[77,4,77,31,1],[78,3,78,34,1],[78,35,78,72,1],[80,3,80,105,1],[81,3,81,71,1],[81,72,81,99,1],[82,3,82,47,1],[82,48,82,85,0],[83,3,83,31,1],[83,32,83,57,1],[84,3,84,41,1],[84,42,84,70,1],[86,3,86,38,1],[87,2,87,3,1],[92,2,92,3,0],[93,3,93,71,0],[94,2,94,3,0],[99,2,99,3,1],[100,3,107,108,1],[108,2,108,3,1],[111,2,111,3,1],[112,3,117,106,1],[118,2,118,3,1],[121,2,121,3,1],[122,3,124,28,1],[124,28,124,51,1],[124,51,125,30,1],[125,30,125,49,1],[125,49,126,9,1],[126,9,126,13,1],[126,13,127,5,1],[128,2,128,3,1],[131,2,131,3,1],[132,3,132,54,1],[132,55,132,62,1],[134,3,134,28,1],[135,3,135,10,1],[135,12,135,20,1],[135,21,135,23,1],[135,24,135,47,1],[135,47,135,79,1],[135,79,135,80,1],[136,4,136,44,1],[137,2,137,3,1],[140,2,140,3,1],[141,3,141,60,1],[142,3,142,27,1],[143,3,143,10,1],[143,12,143,20,1],[143,21,143,23,1],[143,24,143,47,1],[143,47,143,65,1],[143,65,143,66,1],[144,4,144,60,1],[145,2,145,3,1],[148,2,148,3,1],[149,3,149,79,1],[151,3,151,84,1],[152,4,152,62,1],[153,2,153,3,1],[156,2,156,3,1],[157,3,157,39,1],[157,39,157,59,1],[157,59,157,70,1],[158,3,158,13,1],[159,3,159,4,1],[162,4,162,11,1],[162,13,162,21,1],[162,22,162,24,1],[162,25,162,31,1],[163,5,163,63,1],[164,4,164,50,1],[165,4,165,29,1],[166,3,166,4,1],[168,3,168,4,1],[169,4,169,30,1],[171,4,171,115,1],[172,4,173,63,1],[174,4,174,11,1],[174,13,174,21,1],[174,22,174,24,1],[174,25,174,31,1],[175,5,175,32,1],[176,3,176,4,1],[177,2,177,3,1],[180,2,180,3,1],[181,3,181,29,1],[183,3,183,10,1],[183,12,183,20,1],[183,21,183,23,1],[183,24,183,47,1],[183,47,183,67,1],[183,67,183,68,1],[184,4,184,57,1],[185,2,185,3,1],[190,2,190,3,1],[191,3,191,65,1],[192,2,192,3,1],[194,23,194,64,1],[196,27,196,40,1],[198,27,198,40,1],[200,27,200,44,1],[202,35,202,52,1],[204,43,204,64,1],[206,22,206,35,0]]);
+    </script>
+  </body>
+</html>

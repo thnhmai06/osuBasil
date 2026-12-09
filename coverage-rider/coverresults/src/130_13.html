@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/UsersExceptions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;A rule of the users module was broken: accounts, profiles and silences.&lt;/summary&gt;
+public abstract class UsersException(string message) : BasilException(message);
+
+/// &lt;summary&gt;A rule of an account was broken.&lt;/summary&gt;
+public abstract class AccountException(string message) : UsersException(message);
+
+/// &lt;summary&gt;A user name does not follow the rules for names.&lt;/summary&gt;
+public sealed class InvalidUserNameException(string detail) : AccountException($&quot;The user name is not valid. {detail}&quot;);
+
+/// &lt;summary&gt;A rule of a profile was broken.&lt;/summary&gt;
+public abstract class ProfileException(string message) : UsersException(message);
+
+/// &lt;summary&gt;A country is not a defined country.&lt;/summary&gt;
+public sealed class InvalidCountryException() : ProfileException(&quot;The country is not defined.&quot;);
+
+/// &lt;summary&gt;A rule of a silence was broken.&lt;/summary&gt;
+public abstract class SilenceException(string message) : UsersException(message);
+
+/// &lt;summary&gt;A silence would end before it starts.&lt;/summary&gt;
+public sealed class InvalidSilenceException() : SilenceException(&quot;A silence must end in the future.&quot;);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[4,56,4,79,1],[7,58,7,81,1],[10,63,10,120,1],[13,58,13,81,0],[16,49,16,96,0],[19,58,19,81,0],[22,49,22,102,0]]);
+    </script>
+  </body>
+</html>

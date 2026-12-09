@@ -1,0 +1,72 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Basil/bin/Release/net11.0/Basil.Tests.dll (net11.0|x64)
+[testcontainers.org 00:00:00.14] Connected to Docker:
+  Host: unix:///var/run/docker.sock
+  Server Version: 29.10.1
+  Kernel Version: 6.18.67-1-cachyos-lts
+  API Version: 1.57
+  Operating System: CachyOS
+  Total Memory: 15.33 GB
+[testcontainers.org 00:00:00.63] Docker container df1b6efea303 created
+[testcontainers.org 00:00:00.68] Start Docker container df1b6efea303
+[testcontainers.org 00:00:00.91] Wait for Docker container df1b6efea303 to complete readiness checks
+[testcontainers.org 00:00:01.93] Docker container df1b6efea303 ready
+[testcontainers.org 00:00:02.02] Docker container 3bbe6b0059a9 created
+[testcontainers.org 00:00:02.02] Start Docker container 3bbe6b0059a9
+[testcontainers.org 00:00:02.16] Wait for Docker container 3bbe6b0059a9 to complete readiness checks
+[testcontainers.org 00:00:02.16] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container 3bbe6b0059a9
+[testcontainers.org 00:00:03.23] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container 3bbe6b0059a9
+[testcontainers.org 00:00:04.27] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container 3bbe6b0059a9
+[testcontainers.org 00:00:04.33] Docker container 3bbe6b0059a9 ready
+failed Basil.Tests.Stories.UserAuthorityTests.USR_10_Owner_Without_Moderator_Grants_And_Removes_Staff_Privileges(actorPrivileges: Player | Owner, targetPrivileges: Player | Owner, requested: ["player"], refusal: null) (801ms)
+  from /mnt/shared/Development/osuBasil/tests/Basil/bin/Release/net11.0/Basil.Tests.dll (net11.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: NUnit.Framework.AssertionException : Expected patch.Success to be True, but found False.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeTrue(String because, Object[] becauseArgs)
+    at Basil.Tests.Stories.UserAuthorityTests.ChangePrivilegesAsync(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:404
+    at Basil.Tests.Stories.UserAuthorityTests.ChangePrivilegesAsync(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:410
+    at Basil.Tests.Stories.UserAuthorityTests.USR_10_Owner_Without_Moderator_Grants_And_Removes_Staff_Privileges(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:386
+    --- End of stack trace from previous location ---
+failed Basil.Tests.Stories.UserAuthorityTests.USR_10_Owner_Without_Moderator_Grants_And_Removes_Staff_Privileges(actorPrivileges: Player | Owner, targetPrivileges: Player | Supporter, requested: ["supporter", "moderator"], refusal: "playerRequired") (889ms)
+  from /mnt/shared/Development/osuBasil/tests/Basil/bin/Release/net11.0/Basil.Tests.dll (net11.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: NUnit.Framework.AssertionException : Expected patch.ErrorCode to be the same string, but they differ at index 1:
+      ↓ (actual)
+    "privilegeDenied"
+    "playerRequired"
+      ↑ (expected).
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message)
+    at FluentAssertions.Primitives.StringEqualityStrategy.ValidateAgainstMismatch(IAssertionScope assertion, String subject, String expected)
+    at FluentAssertions.Primitives.StringAssertions`1.Be(String expected, String because, Object[] becauseArgs)
+    at Basil.Tests.Stories.UserAuthorityTests.ChangePrivilegesAsync(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:409
+    at Basil.Tests.Stories.UserAuthorityTests.ChangePrivilegesAsync(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:410
+    at Basil.Tests.Stories.UserAuthorityTests.USR_10_Owner_Without_Moderator_Grants_And_Removes_Staff_Privileges(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:386
+    --- End of stack trace from previous location ---
+failed Basil.Tests.Stories.UserAuthorityTests.USR_10_Owner_Without_Moderator_Grants_And_Removes_Staff_Privileges(actorPrivileges: Player | Owner, targetPrivileges: Player | Supporter, requested: ["player", "supporter", "moderator", "tournament"], refusal: null) (878ms)
+  from /mnt/shared/Development/osuBasil/tests/Basil/bin/Release/net11.0/Basil.Tests.dll (net11.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: NUnit.Framework.AssertionException : Expected patch.Success to be True, but found False.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeTrue(String because, Object[] becauseArgs)
+    at Basil.Tests.Stories.UserAuthorityTests.ChangePrivilegesAsync(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:404
+    at Basil.Tests.Stories.UserAuthorityTests.ChangePrivilegesAsync(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:410
+    at Basil.Tests.Stories.UserAuthorityTests.USR_10_Owner_Without_Moderator_Grants_And_Removes_Staff_Privileges(UserPrivileges actorPrivileges, UserPrivileges targetPrivileges, String[] requested, String refusal) in /mnt/shared/Development/osuBasil/tests/Basil/Stories/UserAuthorityTests.cs:386
+    --- End of stack trace from previous location ---
+[testcontainers.org 00:03:44.46] Delete Docker container 3bbe6b0059a9
+/mnt/shared/Development/osuBasil/tests/Basil/bin/Release/net11.0/Basil.Tests.dll (net11.0|x64) failed with 3 error(s) [+167/x3/?0] (3m 47s 931ms)
+Exit code: 2
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Tests.trx
+
+Test run summary: Failed!
+  total: 170
+  failed: 3
+  succeeded: 167
+  skipped: 0
+  duration: 4m 03s 152ms
+Test run completed with non-success exit code: 2. At least one test failed. See: https://aka.ms/testingplatform/exitcodes

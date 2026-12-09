@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Client/OsuVersion.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Client;
+
+/// &lt;summary&gt;The build of an osu! client.&lt;/summary&gt;
+/// &lt;param name=&quot;Date&quot;&gt;The date of the build.&lt;/param&gt;
+/// &lt;param name=&quot;Revision&quot;&gt;The revision within that date, or &lt;see langword=&quot;null&quot; /&gt; for the first build of the day.&lt;/param&gt;
+/// &lt;param name=&quot;Stream&quot;&gt;The release stream the build belongs to.&lt;/param&gt;
+public readonly record struct OsuVersion(DateOnly Date, int? Revision, OsuVersionStream Stream);
+
+/// &lt;summary&gt;The release stream of an osu! client build.&lt;/summary&gt;
+public enum OsuVersionStream : byte
+{
+	/// &lt;summary&gt;The stable release.&lt;/summary&gt;
+	Stable,
+
+	/// &lt;summary&gt;The beta release.&lt;/summary&gt;
+	Beta,
+
+	/// &lt;summary&gt;The cutting-edge release.&lt;/summary&gt;
+	CuttingEdge,
+
+	/// &lt;summary&gt;The tournament client release.&lt;/summary&gt;
+	Tourney,
+
+	/// &lt;summary&gt;A development build.&lt;/summary&gt;
+	Dev
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[7,42,7,55,1],[7,42,7,55,0],[7,57,7,70,1],[7,57,7,70,0],[7,72,7,95,1],[7,72,7,95,0]]);
+    </script>
+  </body>
+</html>

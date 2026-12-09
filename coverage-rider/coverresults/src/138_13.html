@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/Relationship.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;A relationship that one user sets towards another, such as a friendship or a block.&lt;/summary&gt;
+/// &lt;remarks&gt;Two relationships are equal when their actor, target and type are equal.&lt;/remarks&gt;
+public sealed class Relationship : IEquatable&lt;Relationship&gt;
+{
+	/// &lt;summary&gt;The user who set the relationship.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The value is the same user as &lt;see cref=&quot;Target&quot; /&gt;.&lt;/exception&gt;
+	public required UserRecord Actor
+	{
+		get;
+		init =&gt; field = value.Equals(Target)
+			? throw new ArgumentException(&quot;Actor and Target cannot be the same user.&quot;, nameof(value))
+			: value;
+	}
+
+	/// &lt;summary&gt;The user the relationship points at.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The value is the same user as &lt;see cref=&quot;Actor&quot; /&gt;.&lt;/exception&gt;
+	public required UserRecord Target
+	{
+		get;
+		init =&gt; field = value.Equals(Actor)
+			? throw new ArgumentException(&quot;Actor and Target cannot be the same user.&quot;, nameof(value))
+			: value;
+	}
+
+	/// &lt;summary&gt;The kind of relationship.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is not a defined kind.&lt;/exception&gt;
+	public required RelationshipType Type
+	{
+		get;
+		init =&gt; field = value.ThrowIfInvalid();
+	}
+
+	/// &lt;summary&gt;The moment the relationship was set.&lt;/summary&gt;
+	public required DateTimeOffset CreatedAt { get; init; }
+
+	public bool Equals(Relationship? other)
+	{
+		if (other is null) return false;
+		return Actor.Equals(other.Actor) &amp;&amp; Target.Equals(other.Target) &amp;&amp; Type == other.Type;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is Relationship other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return HashCode.Combine(Actor, Target, Type);
+	}
+}
+
+/// &lt;summary&gt;The kind of a relationship between two users.&lt;/summary&gt;
+public enum RelationshipType : byte
+{
+	/// &lt;summary&gt;The actor lists the target as a friend.&lt;/summary&gt;
+	Friend,
+
+	/// &lt;summary&gt;The actor blocks the target.&lt;/summary&gt;
+	Block
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[13,3,13,7,0],[14,11,16,11,0],[23,3,23,7,0],[24,11,26,11,0],[33,3,33,7,0],[34,11,34,41,0],[38,45,38,49,0],[38,50,38,55,0],[41,2,41,3,0],[42,3,42,21,0],[42,22,42,35,0],[43,3,43,89,0],[44,2,44,3,0],[47,2,47,3,0],[48,3,48,53,0],[49,2,49,3,0],[52,2,52,3,0],[53,3,53,48,0],[54,2,54,3,0]]);
+    </script>
+  </body>
+</html>

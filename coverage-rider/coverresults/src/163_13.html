@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/SlotArrangement.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+using Basil.Domain.Users;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;What one slot holds in a requested rearrangement of the room&#39;s slots.&lt;/summary&gt;
+/// &lt;param name=&quot;Index&quot;&gt;The 1-based index of the slot.&lt;/param&gt;
+/// &lt;param name=&quot;Player&quot;&gt;The player to seat there, or &lt;see langword=&quot;null&quot;/&gt; for an empty slot.&lt;/param&gt;
+/// &lt;param name=&quot;Team&quot;&gt;The player&#39;s team; applied only in a team mode.&lt;/param&gt;
+/// &lt;param name=&quot;Locked&quot;&gt;Whether the slot is locked; a slot with a player cannot be locked.&lt;/param&gt;
+public sealed record SlotArrangement(int Index, UserRecord? Player, GameTeam? Team, bool Locked);
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Content/FaqRules.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Content;
+
+/// &lt;summary&gt;The naming rules of FAQ entries.&lt;/summary&gt;
+public static class FaqRules
+{
+	/// &lt;summary&gt;Checks whether a text names a FAQ entry: parts separated by colons, none of them blank, that make a valid file path.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The entry name.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the name is valid.&lt;/returns&gt;
+	public static bool IsValidName(string? name)
+	{
+		return name is not null &amp;&amp; !name.Split(&#39;:&#39;).Any(string.IsNullOrWhiteSpace) &amp;&amp;
+		       PathValidation.IsValidPath(FileNameOf(name));
+	}
+
+	/// &lt;summary&gt;Gets the relative file name of a FAQ entry: its parts as folders and a &lt;c&gt;.txt&lt;/c&gt; extension.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The entry name.&lt;/param&gt;
+	/// &lt;returns&gt;The relative file name; the name is not checked.&lt;/returns&gt;
+	public static string FileNameOf(string name)
+	{
+		return string.Join(&#39;/&#39;, name.Split(&#39;:&#39;)) + &quot;.txt&quot;;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[12,2,12,3,0],[13,3,14,55,0],[15,2,15,3,0],[21,2,21,3,0],[22,3,22,53,0],[23,2,23,3,0]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Shared/Utilities/Comparisons.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Numerics;
+
+namespace Basil.Shared.Utilities;
+
+public static class Comparisons
+{
+	public static bool NearlyEqual&lt;T&gt;(this T a, T b, T? tolerance = default) where T : INumber&lt;T&gt;
+	{
+		if (tolerance is null || tolerance == T.Zero)
+			tolerance = T.CreateSaturating(1e-6);
+		return T.Abs(a - b) &lt;= tolerance;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,2,8,3,0],[9,3,9,48,0],[10,4,10,41,0],[11,3,11,36,0],[12,2,12,3,0]]);
+    </script>
+  </body>
+</html>

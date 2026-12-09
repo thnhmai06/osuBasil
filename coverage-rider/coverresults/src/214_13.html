@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Beatmaps/BeatmapDifficulty.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Beatmaps;
+
+/// &lt;summary&gt;The calculated difficulty values of one beatmap.&lt;/summary&gt;
+/// &lt;param name=&quot;Bpm&quot;&gt;The tempo in beats per minute; not negative.&lt;/param&gt;
+/// &lt;param name=&quot;Length&quot;&gt;The playable length of the beatmap; not negative.&lt;/param&gt;
+/// &lt;param name=&quot;Cs&quot;&gt;The circle size (key count in mania); finite.&lt;/param&gt;
+/// &lt;param name=&quot;Ar&quot;&gt;The approach rate; finite.&lt;/param&gt;
+/// &lt;param name=&quot;Od&quot;&gt;The overall difficulty, which sets the hit windows; finite.&lt;/param&gt;
+/// &lt;param name=&quot;Hp&quot;&gt;The health drain rate; finite.&lt;/param&gt;
+/// &lt;param name=&quot;Star&quot;&gt;The star rating; not negative.&lt;/param&gt;
+/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;A value is outside the range given for its parameter.&lt;/exception&gt;
+public readonly record struct BeatmapDifficulty(
+	double Bpm,
+	TimeSpan Length,
+	double Cs,
+	double Ar,
+	double Od,
+	double Hp,
+	double Star)
+{
+	/// &lt;summary&gt;The tempo in beats per minute.&lt;/summary&gt;
+	public double Bpm
+	{
+		get;
+		init =&gt; field = CheckPositive(value);
+	} = CheckPositive(Bpm);
+
+	/// &lt;summary&gt;The playable length of the beatmap.&lt;/summary&gt;
+	public TimeSpan Length
+	{
+		get;
+		init =&gt; field = CheckLength(value);
+	} = CheckLength(Length);
+
+	/// &lt;summary&gt;The circle size (key count in mania).&lt;/summary&gt;
+	public double Cs
+	{
+		get;
+		init =&gt; field = CheckFinite(value);
+	} = CheckFinite(Cs);
+
+	/// &lt;summary&gt;The approach rate.&lt;/summary&gt;
+	public double Ar
+	{
+		get;
+		init =&gt; field = CheckFinite(value);
+	} = CheckFinite(Ar);
+
+	/// &lt;summary&gt;The overall difficulty, which sets the hit windows.&lt;/summary&gt;
+	public double Od
+	{
+		get;
+		init =&gt; field = CheckFinite(value);
+	} = CheckFinite(Od);
+
+	/// &lt;summary&gt;The health drain rate.&lt;/summary&gt;
+	public double Hp
+	{
+		get;
+		init =&gt; field = CheckFinite(value);
+	} = CheckFinite(Hp);
+
+	/// &lt;summary&gt;The star rating.&lt;/summary&gt;
+	public double Star
+	{
+		get;
+		init =&gt; field = CheckPositive(value);
+	} = CheckPositive(Star);
+
+	private static double CheckPositive(double value)
+	{
+		return double.IsFinite(value) &amp;&amp; value &gt;= 0
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value,
+				&quot;The value must be a finite number of at least zero.&quot;);
+	}
+
+	private static double CheckFinite(double value)
+	{
+		return double.IsFinite(value)
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value, &quot;The value must be a finite number.&quot;);
+	}
+
+	private static TimeSpan CheckLength(TimeSpan value)
+	{
+		return value &gt;= TimeSpan.Zero
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value, &quot;Length cannot be negative.&quot;);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[24,3,24,7,0],[25,11,25,39,0],[26,6,26,24,0],[31,3,31,7,0],[32,11,32,37,0],[33,6,33,25,0],[38,3,38,7,0],[39,11,39,37,0],[40,6,40,21,0],[45,3,45,7,0],[46,11,46,37,0],[47,6,47,21,0],[52,3,52,7,0],[53,11,53,37,0],[54,6,54,21,0],[59,3,59,7,0],[60,11,60,37,0],[61,6,61,21,0],[66,3,66,7,0],[67,11,67,39,0],[68,6,68,25,0],[71,2,71,3,0],[72,3,75,60,0],[76,2,76,3,0],[79,2,79,3,0],[80,3,82,104,0],[83,2,83,3,0],[86,2,86,3,0],[87,3,89,96,0],[90,2,90,3,0]]);
+    </script>
+  </body>
+</html>

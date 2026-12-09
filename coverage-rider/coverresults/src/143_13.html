@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Spectating/SpectatorBundle.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Spectating;
+
+/// &lt;summary&gt;One update of a watched play: what happened and the frames that go with it.&lt;/summary&gt;
+/// &lt;param name=&quot;Action&quot;&gt;What happened in the play.&lt;/param&gt;
+/// &lt;param name=&quot;ReplayFrames&quot;&gt;The input samples since the previous update.&lt;/param&gt;
+/// &lt;param name=&quot;ScoreFrame&quot;&gt;The standing of the play at this update.&lt;/param&gt;
+/// &lt;param name=&quot;Sequence&quot;&gt;The position of the update in the stream of the play, to keep updates in order.&lt;/param&gt;
+public sealed record SpectatorBundle(
+	SpectatorAction Action,
+	IReadOnlyList&lt;ReplayFrame&gt; ReplayFrames,
+	ScoreFrame ScoreFrame,
+	int Sequence);
+
+/// &lt;summary&gt;What happened in a watched play; the values carry the game numbering.&lt;/summary&gt;
+public enum SpectatorAction : byte
+{
+	/// &lt;summary&gt;The play goes on as usual.&lt;/summary&gt;
+	Standard = 0,
+
+	/// &lt;summary&gt;The player started a new song.&lt;/summary&gt;
+	NewSong = 1,
+
+	/// &lt;summary&gt;The player skipped the intro.&lt;/summary&gt;
+	Skip = 2,
+
+	/// &lt;summary&gt;The player finished the play.&lt;/summary&gt;
+	Completion = 3,
+
+	/// &lt;summary&gt;The player failed.&lt;/summary&gt;
+	Fail = 4,
+
+	/// &lt;summary&gt;The player paused.&lt;/summary&gt;
+	Pause = 5,
+
+	/// &lt;summary&gt;The player resumed after a pause.&lt;/summary&gt;
+	Unpause = 6,
+
+	/// &lt;summary&gt;The player went back to song selection.&lt;/summary&gt;
+	SongSelect = 7,
+
+	/// &lt;summary&gt;The player started watching someone else.&lt;/summary&gt;
+	WatchingOther = 8
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,180 @@
+{
+  "test": "load",
+  "pilot": false,
+  "reportName": "load-n2000-s20261125",
+  "startedAtUtc": "20261207-230054",
+  "runStartedAt": "2026-12-07T23:00:54.7720615+00:00",
+  "seed": 20261125,
+  "endpoint": {
+    "connect": "172.29.0.5",
+    "port": 8443,
+    "domain": "basil.local"
+  },
+  "ircPort": 6697,
+  "targetSessions": 2000,
+  "basilCores": 4,
+  "lockoutAborted": false,
+  "serverRestarted": false,
+  "verdict": {
+    "exitCode": 3,
+    "sloMet": false,
+    "runBroken": false,
+    "failedThresholds": 4,
+    "cpuMaxPercent": 99.28,
+    "cpuSteadyP95Percent": 80.11,
+    "cpuSteps": [
+      {
+        "index": 1,
+        "name": "steady",
+        "targetSessions": 2000,
+        "p95CpuPercent": 80.11
+      }
+    ],
+    "cpuLimitPercent": 80,
+    "cpuBroken": true
+  },
+  "usersOnline": {
+    "target": 2000,
+    "peak": 1595,
+    "baseline": 3,
+    "final": 332
+  },
+  "plan": {
+    "warmUpSeconds": 30,
+    "tailSeconds": 72.5,
+    "totalSeconds": 847.5,
+    "steps": [
+      {
+        "index": 1,
+        "name": "steady",
+        "targetSessions": 2000,
+        "startSeconds": 0,
+        "steadyStartSeconds": 145,
+        "endSeconds": 745
+      }
+    ]
+  },
+  "accountPoolMisses": 0,
+  "serverChecks": [],
+  "outcomes": {
+    "asset": {
+      "ok": 7978,
+      "refused": 1588,
+      "shed": 1648
+    },
+    "download": {
+      "ok": 451,
+      "shed": 17
+    },
+    "edge": {
+      "refused": 455
+    },
+    "getscores": {
+      "ok": 41605,
+      "shed": 4992
+    },
+    "irc": {
+      "error": 26,
+      "ok": 38113,
+      "shed": 316
+    },
+    "login": {
+      "ok": 3963,
+      "refused": 450,
+      "shed": 200
+    },
+    "logout": {
+      "ok": 2074,
+      "shed": 18
+    },
+    "osuweb": {
+      "ok": 8737,
+      "shed": 658
+    },
+    "poll": {
+      "ok": 1183231,
+      "shed": 9434
+    },
+    "replay": {
+      "ok": 23005,
+      "shed": 216
+    },
+    "rest": {
+      "error": 9,
+      "ok": 7652,
+      "refused": 1486,
+      "shed": 552
+    },
+    "room": {
+      "ok": 461
+    },
+    "sse": {
+      "ok": 3717,
+      "shed": 54
+    },
+    "submit": {
+      "ok": 29849,
+      "refused": 397,
+      "shed": 3858
+    },
+    "upload": {
+      "ok": 582,
+      "shed": 97
+    }
+  },
+  "totals": {
+    "ok": 1351418,
+    "refused": 4376,
+    "throttled": 0,
+    "shed": 22060,
+    "error": 35
+  },
+  "server": {
+    "samples": 859,
+    "avgCpuPercent": 65.32,
+    "maxCpuPercent": 99.28,
+    "maxWorkingSetMb": 824.64,
+    "maxGcHeapMb": 410.76,
+    "maxThreadPoolPending": 197,
+    "maxExceptionsPerSec": 528.74,
+    "peakUsersOnline": 1595,
+    "peakOpenRooms": 170,
+    "peakRoundsInProgress": 127,
+    "peakLiveStreams": 0,
+    "maxStableP95Ms": 1292.45,
+    "maxIrcP95Ms": 1724.2,
+    "maxDbP95Us": 658231,
+    "maxEventsPending": 1372,
+    "totalEventFailures": 0,
+    "restartDetected": false,
+    "baselineUsersOnline": 3,
+    "finalUsersOnline": 332,
+    "finalOpenRooms": 3
+  },
+  "failedThresholds": [
+    {
+      "scenarioName": "churn",
+      "stepName": "",
+      "checkExpression": "stats.Fail.Request.Percent \u003C maxErrorPercent",
+      "errorCount": 3
+    },
+    {
+      "scenarioName": "free_player",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 14
+    },
+    {
+      "scenarioName": "match_room",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 3
+    },
+    {
+      "scenarioName": "spectator",
+      "stepName": "poll",
+      "checkExpression": "stats.Ok.Latency.Percent95 \u003C= 200",
+      "errorCount": 11
+    }
+  ]
+}

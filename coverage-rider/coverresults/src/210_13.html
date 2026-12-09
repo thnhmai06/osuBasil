@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Beatmaps/BeatmapsetRecord.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Content;
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Beatmaps;
+
+/// &lt;summary&gt;A beatmapset, the group of difficulties of one song; two records are equal when they have the same id.&lt;/summary&gt;
+public sealed class BeatmapsetRecord : IEquatable&lt;BeatmapsetRecord&gt;
+{
+	private const int LocalIdFloor = 1_000_000_000;
+
+	/// &lt;summary&gt;The identifier of the beatmapset, at least 1.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is below 1.&lt;/exception&gt;
+	public required int Id
+	{
+		get;
+		init =&gt; field = value &gt;= 1
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value, &quot;Beatmapset ids start at 1.&quot;);
+	}
+
+	/// &lt;summary&gt;True when the id lies in the range reserved for sets added to this server rather than known from elsewhere.&lt;/summary&gt;
+	public bool IsLocallyIngested =&gt; Id &gt;= LocalIdFloor;
+
+	/// &lt;summary&gt;The identifier of the stored content of the set.&lt;/summary&gt;
+	public required ContentIdentifier ContentId { get; set; }
+
+	/// &lt;summary&gt;The artist, title and creator of the set.&lt;/summary&gt;
+	public required BeatmapsetMetadata Metadata { get; set; }
+
+	/// &lt;summary&gt;The flags that describe the content of the set.&lt;/summary&gt;
+	public required BeatmapsetAssets Assets { get; set; }
+
+	/// &lt;summary&gt;The ranking state of the set.&lt;/summary&gt;
+	public BeatmapsetStatus Status { get; set; } = BeatmapsetStatus.Ranked;
+
+	/// &lt;summary&gt;When the set was last changed.&lt;/summary&gt;
+	public required DateTimeOffset UpdatedAt { get; set; }
+
+	/// &lt;summary&gt;When the set was first recorded.&lt;/summary&gt;
+	public required DateTimeOffset CreatedAt { get; init; }
+
+	/// &lt;summary&gt;True when the set is locked, which also locks every beatmap in it.&lt;/summary&gt;
+	public bool Locked { get; set; } = false;
+
+	/// &lt;summary&gt;True unless the set is hidden, which also hides every beatmap in it.&lt;/summary&gt;
+	public bool Visible { get; set; } = true;
+
+	/// &lt;summary&gt;Tells whether a user holding these effective privileges may see hidden beatmaps and sets.&lt;/summary&gt;
+	public static bool MayViewHidden(UserPrivileges effective)
+	{
+		return effective.Allows(UserPrivileges.Tournament) || effective.Allows(UserPrivileges.Moderator);
+	}
+
+	/// &lt;summary&gt;Tells whether the set appears in search, listings and osu!direct for a user holding these effective privileges: it is visible, or the user may see hidden ones. A hidden set is still served to whoever asks for it by id or checksum.&lt;/summary&gt;
+	public bool CanBeListedBy(UserPrivileges effective)
+	{
+		return Visible || MayViewHidden(effective);
+	}
+
+	public bool Equals(BeatmapsetRecord? other)
+	{
+		if (other is null) return false;
+		return Id == other.Id;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is BeatmapsetRecord other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Id;
+	}
+}
+
+/// &lt;summary&gt;The flags that describe the content of a beatmapset.&lt;/summary&gt;
+public sealed record BeatmapsetAssets
+{
+	/// &lt;summary&gt;True when the set has a storyboard.&lt;/summary&gt;
+	public bool HasStoryboard { get; init; }
+}
+
+/// &lt;summary&gt;Names a beatmap by hash, id and full name, whether or not the server has its record.&lt;/summary&gt;
+/// &lt;param name=&quot;Hash&quot;&gt;The MD5 hash of the beatmap file.&lt;/param&gt;
+/// &lt;param name=&quot;Id&quot;&gt;The identifier of the beatmap.&lt;/param&gt;
+/// &lt;param name=&quot;FullName&quot;&gt;The name of the beatmap as the game displays it.&lt;/param&gt;
+/// &lt;param name=&quot;Known&quot;&gt;The record of the beatmap; null when the server has none.&lt;/param&gt;
+public readonly record struct BeatmapReference(Md5Hash Hash, int Id, string FullName, BeatmapRecord? Known);
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[16,3,16,7,0],[17,11,19,95,0],[23,35,23,53,0],[26,48,26,52,0],[26,53,26,57,0],[29,48,29,52,0],[29,53,29,57,0],[32,44,32,48,0],[32,49,32,53,0],[35,35,35,39,0],[35,40,35,44,0],[35,49,35,72,0],[38,45,38,49,0],[38,50,38,54,0],[41,45,41,49,0],[41,50,41,55,0],[44,23,44,27,0],[44,28,44,32,0],[44,37,44,42,0],[47,24,47,28,0],[47,29,47,33,0],[47,38,47,42,0],[51,2,51,3,0],[52,3,52,100,0],[53,2,53,3,0],[57,2,57,3,0],[58,3,58,46,0],[59,2,59,3,0],[62,2,62,3,0],[63,3,63,21,0],[63,22,63,35,0],[64,3,64,25,0],[65,2,65,3,0],[68,2,68,3,0],[69,3,69,57,0],[70,2,70,3,0],[73,2,73,3,0],[74,3,74,13,0],[75,2,75,3,0],[82,30,82,34,0],[82,35,82,40,0],[90,48,90,60,1],[90,48,90,60,1],[90,62,90,68,0],[90,62,90,68,0],[90,70,90,85,0],[90,70,90,85,0],[90,87,90,107,0],[90,87,90,107,0]]);
+    </script>
+  </body>
+</html>

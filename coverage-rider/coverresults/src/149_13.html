@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Sessions/SessionRecord.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Cryptography;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Sessions;
+
+/// &lt;summary&gt;A stored session: its identifier and its data.&lt;/summary&gt;
+/// &lt;remarks&gt;Two records are equal when their identifiers are equal.&lt;/remarks&gt;
+public sealed class SessionRecord : IEquatable&lt;SessionRecord&gt;
+{
+	/// &lt;summary&gt;The identifier of the session; it names the session without opening it.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is not positive.&lt;/exception&gt;
+	public required long Id
+	{
+		get;
+		init =&gt; field = value &gt; 0
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), &quot;Session id must be positive.&quot;);
+	}
+
+	/// &lt;summary&gt;The data of the session.&lt;/summary&gt;
+	public required SessionData Value { get; init; }
+
+	public bool Equals(SessionRecord? other)
+	{
+		return other is not null &amp;&amp; Id == other.Id;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is SessionRecord other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Id.GetHashCode();
+	}
+}
+
+/// &lt;summary&gt;The data of a session: who signed in, how, when, and how it ended.&lt;/summary&gt;
+public sealed class SessionData
+{
+	/// &lt;summary&gt;The SHA-256 hash of the session&#39;s token, used to find the session; the token itself is not held.&lt;/summary&gt;
+	public required Sha256Hash TokenHash { get; init; }
+
+	/// &lt;summary&gt;The kind of session.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is not a defined type.&lt;/exception&gt;
+	public required SessionType Type
+	{
+		get;
+		init =&gt; field = value.ThrowIfInvalid();
+	}
+
+	/// &lt;summary&gt;The account that signed in.&lt;/summary&gt;
+	public required UserRecord User { get; init; }
+
+	/// &lt;summary&gt;Where the session comes from.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The session is an osu! session and the fingerprint reports no client.&lt;/exception&gt;
+	public required SessionFingerprint Fingerprint
+	{
+		get;
+		init
+		{
+			if (Type is SessionType.Stable or SessionType.StableTourney &amp;&amp; value.Client is null)
+				throw new ArgumentException(&quot;An osu! session must report its client.&quot;, nameof(value));
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The moment the session started.&lt;/summary&gt;
+	public required DateTimeOffset StartedAt { get; init; }
+
+	/// &lt;summary&gt;The moment the session was last heard from.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is before &lt;see cref=&quot;StartedAt&quot; /&gt;.&lt;/exception&gt;
+	public required DateTimeOffset LastActiveAt
+	{
+		get;
+		set
+		{
+			if (value &lt; StartedAt)
+				throw new ArgumentOutOfRangeException(nameof(value), value,
+					&quot;A session cannot be active before it starts.&quot;);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;How and when the session ended, or &lt;see langword=&quot;null&quot; /&gt; while it has not ended.&lt;/summary&gt;
+	public SessionEnded? Ended { get; set; }
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[15,3,15,7,0],[16,11,18,90,1],[22,38,22,42,1],[22,43,22,48,1],[25,2,25,3,0],[26,3,26,46,0],[27,2,27,3,0],[30,2,30,3,0],[31,3,31,54,0],[32,2,32,3,0],[35,2,35,3,0],[36,3,36,27,0],[37,2,37,3,0],[44,41,44,45,0],[44,46,44,51,1],[50,3,50,7,1],[51,11,51,41,1],[55,36,55,40,0],[55,41,55,46,1],[61,3,61,7,0],[63,3,63,4,1],[64,4,64,88,1],[65,5,65,91,0],[66,4,66,18,1],[67,3,67,4,1],[71,45,71,49,1],[71,50,71,55,1],[77,3,77,7,1],[79,3,79,4,1],[80,4,80,26,1],[81,5,82,54,0],[83,4,83,18,1],[84,3,84,4,1],[88,31,88,35,1],[88,36,88,40,1]]);
+    </script>
+  </body>
+</html>

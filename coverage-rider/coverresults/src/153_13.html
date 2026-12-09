@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Sessions/Session.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Sessions;
+
+/// &lt;summary&gt;The rules of one sign-in: its heartbeat, status and end.&lt;/summary&gt;
+/// &lt;param name=&quot;record&quot;&gt;The stored data of the session.&lt;/param&gt;
+/// &lt;remarks&gt;Two sessions are equal when their records are equal.&lt;/remarks&gt;
+public sealed class Session(SessionRecord record) : IEquatable&lt;Session&gt;
+{
+	/// &lt;summary&gt;The stored data of the session.&lt;/summary&gt;
+	public SessionRecord Record { get; } = record;
+
+	/// &lt;summary&gt;The moment the session expires if it stays silent.&lt;/summary&gt;
+	public DateTimeOffset ExpiresAt =&gt; Record.Value.LastActiveAt + Record.Value.Type.ExpiresAfter;
+
+	/// &lt;summary&gt;Starts a session that has just been heard from.&lt;/summary&gt;
+	public static Session Start(long id, UserRecord user, SessionType type, SessionFingerprint fingerprint,
+		Sha256Hash tokenHash, DateTimeOffset now)
+	{
+		return new Session(new SessionRecord
+		{
+			Id = id,
+			Value = new SessionData
+			{
+				User = user,
+				Type = type,
+				StartedAt = now,
+				Fingerprint = fingerprint,
+				TokenHash = tokenHash,
+				LastActiveAt = now
+			}
+		});
+	}
+
+	/// &lt;summary&gt;Records that the session was heard from; a session silent past its expiry is ended as timed out instead.&lt;/summary&gt;
+	public SessionActionResult Heartbeat(DateTimeOffset at)
+	{
+		var data = Record.Value;
+		if (data.Ended is not null) return SessionActionResult.Ended;
+		if (StatusAt(at) is SessionStatus.Expired)
+		{
+			End(at, SessionEndReason.TimedOut);
+			return SessionActionResult.Expired;
+		}
+
+		if (at &gt; data.LastActiveAt) data.LastActiveAt = at;
+		return SessionActionResult.Ok;
+	}
+
+	/// &lt;summary&gt;Gets the status the session has at a moment.&lt;/summary&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The moment to evaluate.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see cref=&quot;SessionStatus.Ended&quot; /&gt; once ended; otherwise &lt;see cref=&quot;SessionStatus.Expired&quot; /&gt; from its expiry, &lt;see cref=&quot;SessionStatus.Replaceable&quot; /&gt; after it has been silent for &lt;see cref=&quot;SessionRules.ReplaceableAfter&quot; /&gt;, else &lt;see cref=&quot;SessionStatus.Active&quot; /&gt;.&lt;/returns&gt;
+	public SessionStatus StatusAt(DateTimeOffset now)
+	{
+		var data = Record.Value;
+		if (data.Ended is not null) return SessionStatus.Ended;
+		if (now &gt;= ExpiresAt) return SessionStatus.Expired;
+		return now - data.LastActiveAt &gt;= SessionRules.ReplaceableAfter ? SessionStatus.Replaceable : SessionStatus.Active;
+	}
+
+	/// &lt;summary&gt;Ends the session.&lt;/summary&gt;
+	/// &lt;param name=&quot;at&quot;&gt;The moment the session ended.&lt;/param&gt;
+	/// &lt;param name=&quot;reason&quot;&gt;Why the session ended.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see cref=&quot;SessionActionResult.Ok&quot; /&gt; when the session was ended, &lt;see cref=&quot;SessionActionResult.Ended&quot; /&gt; when it had already ended and is left as it was.&lt;/returns&gt;
+	public SessionActionResult End(DateTimeOffset at, SessionEndReason reason)
+	{
+		var data = Record.Value;
+		if (data.Ended is not null) return SessionActionResult.Ended;
+		data.Ended = new SessionEnded(at, reason);
+		return SessionActionResult.Ok;
+	}
+
+	/// &lt;summary&gt;Makes way for a newcomer of the same type: a session still heard from refuses it, a silent one is ended.&lt;/summary&gt;
+	public SessionActionResult GiveWay(DateTimeOffset now)
+	{
+		switch (StatusAt(now))
+		{
+			case SessionStatus.Ended:
+				return SessionActionResult.Ended;
+			case SessionStatus.Active:
+				return SessionActionResult.Active;
+			case SessionStatus.Replaceable:
+				End(now, SessionEndReason.Replaced);
+				return SessionActionResult.Ok;
+			default:
+				End(now, SessionEndReason.TimedOut);
+				return SessionActionResult.Ok;
+		}
+	}
+
+	public bool Equals(Session? other)
+	{
+		return other is not null &amp;&amp; Record.Equals(other.Record);
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is Session other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Record.GetHashCode();
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[9,21,9,50,1],[12,32,12,36,1],[12,41,12,47,1],[15,37,15,95,1],[20,2,20,3,1],[21,3,33,6,1],[34,2,34,3,1],[38,2,38,3,1],[39,3,39,27,1],[40,3,40,30,1],[40,31,40,64,1],[41,3,41,45,1],[42,3,42,4,1],[43,4,43,39,1],[44,4,44,39,1],[47,3,47,30,1],[47,31,47,54,1],[48,3,48,33,1],[49,2,49,3,1],[55,2,55,3,1],[56,3,56,27,1],[57,3,57,30,1],[57,31,57,58,1],[58,3,58,24,1],[58,25,58,54,1],[59,3,59,118,1],[60,2,60,3,1],[67,2,67,3,1],[68,3,68,27,1],[69,3,69,30,1],[69,31,69,64,1],[70,3,70,45,1],[71,3,71,33,1],[72,2,72,3,1],[76,2,76,3,1],[77,3,77,25,1],[80,5,80,38,1],[82,5,82,39,1],[84,5,84,41,1],[85,5,85,35,1],[87,5,87,41,1],[88,5,88,35,1],[90,2,90,3,1],[93,2,93,3,0],[94,3,94,59,0],[95,2,95,3,0],[98,2,98,3,0],[99,3,99,48,0],[100,2,100,3,0],[103,2,103,3,0],[104,3,104,31,0],[105,2,105,3,0]]);
+    </script>
+  </body>
+</html>

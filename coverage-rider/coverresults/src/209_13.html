@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Beatmaps/BeatmapsetStatus.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Beatmaps;
+
+/// &lt;summary&gt;How far a beatmapset got in the ranking process; the values carry the game numbering.&lt;/summary&gt;
+public enum BeatmapsetStatus : sbyte
+{
+	// NotSubmitted = -1, // not used
+
+	/// &lt;summary&gt;Not ranked: still being worked on, awaiting review, or abandoned.&lt;/summary&gt;
+	Pending = 0, // graveyard too
+
+	// UpdateAvailable = 1, // not used
+
+	/// &lt;summary&gt;Ranked: scores on it count for the ranking and give performance points.&lt;/summary&gt;
+	Ranked = 2,
+
+	/// &lt;summary&gt;Approved: ranked under the older approval process.&lt;/summary&gt;
+	Approved = 3,
+
+	/// &lt;summary&gt;Qualified: accepted and waiting to become ranked.&lt;/summary&gt;
+	Qualified = 4,
+
+	/// &lt;summary&gt;Loved: kept as a community favourite, without performance points.&lt;/summary&gt;
+	Loved = 5
+}
+
+/// &lt;summary&gt;Converts between status numberings.&lt;/summary&gt;
+public static class BeatmapsetStatusExtensions
+{
+	/// &lt;summary&gt;Converts the status number of the osu!direct listing into a status.&lt;/summary&gt;
+	/// &lt;param name=&quot;osuDirectStatus&quot;&gt;The status number of the listing.&lt;/param&gt;
+	/// &lt;returns&gt;The matching status; graveyard and numbers that are not known give &lt;see cref=&quot;BeatmapsetStatus.Pending&quot;/&gt;.&lt;/returns&gt;
+	public static BeatmapsetStatus FromOsuDirect(int osuDirectStatus)
+	{
+		return osuDirectStatus switch
+		{
+			0 =&gt; BeatmapsetStatus.Ranked,
+			2 =&gt; BeatmapsetStatus.Pending,
+			3 =&gt; BeatmapsetStatus.Qualified,
+			5 =&gt; BeatmapsetStatus.Pending, // graveyard
+			7 =&gt; BeatmapsetStatus.Ranked, // ranked + played before
+			8 =&gt; BeatmapsetStatus.Loved,
+			_ =&gt; BeatmapsetStatus.Pending
+			// _ =&gt; BeatmapsetStatus.UpdateAvailable
+		};
+	}
+
+	/// &lt;summary&gt;Converts a status into the number the osu!direct listing writes.&lt;/summary&gt;
+	/// &lt;param name=&quot;status&quot;&gt;The status of the set.&lt;/param&gt;
+	/// &lt;returns&gt;Pending 0, Ranked 1, Approved 2, Qualified 3, Loved 4.&lt;/returns&gt;
+	public static int ToOsuApi(this BeatmapsetStatus status)
+	{
+		return status switch
+		{
+			BeatmapsetStatus.Pending =&gt; 0,
+			BeatmapsetStatus.Ranked =&gt; 1,
+			BeatmapsetStatus.Approved =&gt; 2,
+			BeatmapsetStatus.Qualified =&gt; 3,
+			BeatmapsetStatus.Loved =&gt; 4,
+			_ =&gt; throw new ArgumentOutOfRangeException(nameof(status), status, &quot;No osu!api mapping for this status.&quot;)
+		};
+	}
+
+	/// &lt;summary&gt;Tells whether scores on a set with this status are listed on a leaderboard.&lt;/summary&gt;
+	/// &lt;param name=&quot;status&quot;&gt;The status of the set.&lt;/param&gt;
+	/// &lt;returns&gt;True for Ranked, Approved and Loved.&lt;/returns&gt;
+	public static bool HasLeaderboard(this BeatmapsetStatus status)
+	{
+		return status is BeatmapsetStatus.Ranked or BeatmapsetStatus.Approved or BeatmapsetStatus.Loved;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[33,2,33,3,0],[34,3,36,9,0],[36,9,36,32,0],[36,32,37,9,0],[37,9,37,33,0],[37,33,38,9,0],[38,9,38,35,0],[38,35,39,9,0],[39,9,39,33,0],[39,33,40,9,0],[40,9,40,32,0],[40,32,41,9,0],[41,9,41,31,0],[41,31,42,9,0],[42,9,42,33,0],[42,33,44,5,0],[45,2,45,3,0],[51,2,51,3,0],[52,3,54,32,0],[54,32,54,33,0],[54,33,55,31,0],[55,31,55,32,0],[55,32,56,33,0],[56,33,56,34,0],[56,34,57,34,0],[57,34,57,35,0],[57,35,58,30,0],[58,30,58,31,0],[58,31,59,9,0],[59,9,59,109,0],[59,109,60,5,0],[61,2,61,3,0],[67,2,67,3,0],[68,3,68,99,0],[69,2,69,3,0]]);
+    </script>
+  </body>
+</html>

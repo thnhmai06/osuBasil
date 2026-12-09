@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Shared/Structures/Data/ConcurrentSet.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Collections;
+using System.Collections.Concurrent;
+
+namespace Basil.Shared.Structures.Data;
+
+/// &lt;summary&gt;A set that may be read while other threads change it.&lt;/summary&gt;
+/// &lt;remarks&gt;
+///     It is deliberately not an &lt;see cref=&quot;ICollection{T}&quot; /&gt;: a copy made through that interface sizes its target from
+///     &lt;see cref=&quot;Count&quot; /&gt; first, and a member added in between overflows it. A copy therefore enumerates the set.
+///     A collection expression that spreads the set also sizes from &lt;see cref=&quot;Count&quot; /&gt;; spread &lt;c&gt;set.ToArray()&lt;/c&gt;.
+/// &lt;/remarks&gt;
+public class ConcurrentSet&lt;T&gt; : IReadOnlySet&lt;T&gt; where T : notnull
+{
+	private const byte Present = 0;
+	private readonly ConcurrentDictionary&lt;T, byte&gt; _items = new();
+
+	public int Count =&gt; _items.Count;
+
+	public bool Add(T item)
+	{
+		return _items.TryAdd(item, Present);
+	}
+
+	public bool Remove(T item)
+	{
+		return _items.TryRemove(item, out _);
+	}
+
+	public bool Contains(T item)
+	{
+		return _items.ContainsKey(item);
+	}
+
+	public void Clear()
+	{
+		_items.Clear();
+	}
+
+	public void UnionWith(IEnumerable&lt;T&gt; other)
+	{
+		foreach (var item in other) Add(item);
+	}
+
+	public void ExceptWith(IEnumerable&lt;T&gt; other)
+	{
+		foreach (var item in other) Remove(item);
+	}
+
+	public void IntersectWith(IEnumerable&lt;T&gt; other)
+	{
+		var otherSet = other.ToHashSet();
+
+		foreach (var item in this)
+			if (!otherSet.Contains(item))
+				Remove(item);
+	}
+
+	public void SymmetricExceptWith(IEnumerable&lt;T&gt; other)
+	{
+		foreach (var item in other)
+			if (!Remove(item))
+				Add(item);
+	}
+
+	public bool IsSubsetOf(IEnumerable&lt;T&gt; other)
+	{
+		return this.ToHashSet().IsSubsetOf(other);
+	}
+
+	public bool IsSupersetOf(IEnumerable&lt;T&gt; other)
+	{
+		return this.ToHashSet().IsSupersetOf(other);
+	}
+
+	public bool IsProperSubsetOf(IEnumerable&lt;T&gt; other)
+	{
+		return this.ToHashSet().IsProperSubsetOf(other);
+	}
+
+	public bool IsProperSupersetOf(IEnumerable&lt;T&gt; other)
+	{
+		return this.ToHashSet().IsProperSupersetOf(other);
+	}
+
+	public bool Overlaps(IEnumerable&lt;T&gt; other)
+	{
+		return this.ToHashSet().Overlaps(other);
+	}
+
+	public bool SetEquals(IEnumerable&lt;T&gt; other)
+	{
+		return this.ToHashSet().SetEquals(other);
+	}
+
+	public IEnumerator&lt;T&gt; GetEnumerator()
+	{
+		return _items.Select(pair =&gt; pair.Key).GetEnumerator();
+	}
+
+	IEnumerator IEnumerable.GetEnumerator()
+	{
+		return GetEnumerator();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[15,2,15,64,1],[17,22,17,34,1],[20,2,20,3,1],[21,3,21,39,1],[22,2,22,3,1],[25,2,25,3,1],[26,3,26,40,1],[27,2,27,3,1],[30,2,30,3,1],[31,3,31,35,1],[32,2,32,3,1],[35,2,35,3,1],[36,3,36,18,1],[37,2,37,3,1],[40,2,40,3,1],[41,3,41,10,1],[41,12,41,20,1],[41,21,41,23,1],[41,24,41,29,1],[41,31,41,41,1],[42,2,42,3,1],[45,2,45,3,1],[46,3,46,10,1],[46,12,46,20,1],[46,21,46,23,1],[46,24,46,29,1],[46,31,46,44,1],[47,2,47,3,1],[50,2,50,3,1],[51,3,51,36,1],[53,3,53,10,1],[53,12,53,20,1],[53,21,53,23,1],[53,24,53,28,1],[54,4,54,33,1],[55,5,55,18,1],[56,2,56,3,1],[59,2,59,3,1],[60,3,60,10,1],[60,12,60,20,1],[60,21,60,23,1],[60,24,60,29,1],[61,4,61,22,1],[62,5,62,15,1],[63,2,63,3,1],[66,2,66,3,1],[67,3,67,45,1],[68,2,68,3,1],[71,2,71,3,1],[72,3,72,47,1],[73,2,73,3,1],[76,2,76,3,1],[77,3,77,51,1],[78,2,78,3,1],[81,2,81,3,1],[82,3,82,53,1],[83,2,83,3,1],[86,2,86,3,1],[87,3,87,43,1],[88,2,88,3,1],[91,2,91,3,1],[92,3,92,44,1],[93,2,93,3,1],[96,2,96,3,1],[97,3,97,32,1],[97,32,97,40,1],[97,40,97,58,1],[98,2,98,3,1],[101,2,101,3,1],[102,3,102,26,1],[103,2,103,3,1]]);
+    </script>
+  </body>
+</html>

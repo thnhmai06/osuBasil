@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Beatmaps/BeatmapsetMetadata.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Beatmaps;
+
+/// &lt;summary&gt;The artist, title and mapper that name a beatmapset.&lt;/summary&gt;
+public sealed class BeatmapsetMetadata
+{
+	/// &lt;summary&gt;The artist of the song; neither empty nor containing a NUL character.&lt;/summary&gt;
+	public required string Artist
+	{
+		get;
+		init =&gt; field = string.IsNullOrWhiteSpace(value)
+			? throw new ArgumentException(&quot;Artist cannot be empty.&quot;, nameof(value))
+			: value.ThrowIfHasNul();
+	}
+
+	/// &lt;summary&gt;The title of the song; neither empty nor containing a NUL character.&lt;/summary&gt;
+	public required string Title
+	{
+		get;
+		init =&gt; field = string.IsNullOrWhiteSpace(value)
+			? throw new ArgumentException(&quot;Title cannot be empty.&quot;, nameof(value))
+			: value.ThrowIfHasNul();
+	}
+
+	/// &lt;summary&gt;The name of the mapper; neither empty nor containing a NUL character.&lt;/summary&gt;
+	public required string Creator
+	{
+		get;
+		init =&gt; field = string.IsNullOrWhiteSpace(value)
+			? throw new ArgumentException(&quot;Creator cannot be empty.&quot;, nameof(value))
+			: value.ThrowIfHasNul();
+	}
+
+	/// &lt;summary&gt;The set&#39;s name as &quot;Artist - Title (Creator)&quot;.&lt;/summary&gt;
+	public string FullName =&gt; $&quot;{Artist} - {Title} ({Creator})&quot;;
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[11,3,11,7,0],[12,11,14,27,0],[20,3,20,7,0],[21,11,23,27,0],[29,3,29,7,0],[30,11,32,27,0],[36,28,36,61,0]]);
+    </script>
+  </body>
+</html>

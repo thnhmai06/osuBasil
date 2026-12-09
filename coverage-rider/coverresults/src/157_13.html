@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Scores/ScoreState.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Scores;
+
+/// &lt;summary&gt;The standing of a play at one moment.&lt;/summary&gt;
+/// &lt;param name=&quot;HitCounts&quot;&gt;The hits earned so far.&lt;/param&gt;
+/// &lt;param name=&quot;TotalScore&quot;&gt;The score so far; not negative.&lt;/param&gt;
+/// &lt;param name=&quot;MaxCombo&quot;&gt;The highest combo reached so far.&lt;/param&gt;
+/// &lt;param name=&quot;CurrentCombo&quot;&gt;The combo running now.&lt;/param&gt;
+/// &lt;param name=&quot;IsFullCombo&quot;&gt;True when no combo has been broken so far.&lt;/param&gt;
+/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;&lt;paramref name=&quot;TotalScore&quot;/&gt; is negative.&lt;/exception&gt;
+public readonly record struct ScoreState(
+	HitCounts HitCounts,
+	int TotalScore,
+	ushort MaxCombo,
+	ushort CurrentCombo,
+	bool IsFullCombo)
+{
+	/// &lt;summary&gt;The score so far.&lt;/summary&gt;
+	public readonly int TotalScore = TotalScore &gt;= 0
+		? TotalScore
+		: throw new ArgumentOutOfRangeException(nameof(TotalScore), TotalScore,
+			&quot;The total score must not be negative.&quot;);
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[11,2,11,21,1],[11,2,11,21,0],[13,2,13,17,1],[13,2,13,17,0],[14,2,14,21,1],[14,2,14,21,0],[15,2,15,18,1],[15,2,15,18,0],[18,2,21,45,1]]);
+    </script>
+  </body>
+</html>

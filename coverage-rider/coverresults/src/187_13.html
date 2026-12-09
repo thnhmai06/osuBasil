@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Moderation/ModerationLog.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Moderation;
+
+/// &lt;summary&gt;One entry of the moderation history.&lt;/summary&gt;
+public sealed record ModerationLog
+{
+	/// &lt;summary&gt;The identifier the store assigned to the entry.&lt;/summary&gt;
+	public required long Id { get; init; }
+
+	/// &lt;summary&gt;What the entry records.&lt;/summary&gt;
+	public required ModerationLogData Value { get; init; }
+}
+
+/// &lt;summary&gt;What a moderation log entry records: who did what to whom, when and why.&lt;/summary&gt;
+public sealed record ModerationLogData
+{
+	/// &lt;summary&gt;What the actor did.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is not a defined action.&lt;/exception&gt;
+	public required ModerationAction Action
+	{
+		get;
+		init =&gt; field = value.ThrowIfInvalid();
+	}
+
+	/// &lt;summary&gt;The user who did it.&lt;/summary&gt;
+	public required UserRecord Actor { get; init; }
+
+	/// &lt;summary&gt;The user it was done to.&lt;/summary&gt;
+	public required UserRecord Target { get; init; }
+
+	/// &lt;summary&gt;The reason the actor gave, or &lt;see langword=&quot;null&quot; /&gt; when none.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The value is longer than 2048 characters.&lt;/exception&gt;
+	public string? Reason
+	{
+		get;
+		init =&gt; field = value is { Length: &gt; 2048 }
+			? throw new ArgumentException(&quot;A moderation log reason cannot be longer than 2048 characters.&quot;,
+				nameof(value))
+			: value;
+	}
+
+	/// &lt;summary&gt;The moment the action happened.&lt;/summary&gt;
+	public required DateTimeOffset Timestamp { get; init; }
+}
+
+/// &lt;summary&gt;What a moderation log entry records the actor doing to the target.&lt;/summary&gt;
+public enum ModerationAction : byte
+{
+	/// &lt;summary&gt;Imposed a silence.&lt;/summary&gt;
+	Silence = 0,
+
+	/// &lt;summary&gt;Lifted a silence.&lt;/summary&gt;
+	Unsilence = 1,
+
+	/// &lt;summary&gt;Added a note about the target.&lt;/summary&gt;
+	Note = 2,
+
+	/// &lt;summary&gt;Viewed the target&#39;s sessions and login history.&lt;/summary&gt;
+	ViewLogins = 3,
+
+	/// &lt;summary&gt;Ended the target&#39;s sessions.&lt;/summary&gt;
+	CloseSessions = 5,
+
+	/// &lt;summary&gt;Changed the target&#39;s password.&lt;/summary&gt;
+	ChangePassword = 6
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,28,10,32,0],[10,33,10,38,0],[13,44,13,48,0],[13,49,13,54,0],[23,3,23,7,0],[24,11,24,41,0],[28,37,28,41,0],[28,42,28,47,0],[31,38,31,42,0],[31,43,31,48,0],[37,3,37,7,0],[38,11,41,11,0],[45,45,45,49,0],[45,50,45,55,0]]);
+    </script>
+  </body>
+</html>

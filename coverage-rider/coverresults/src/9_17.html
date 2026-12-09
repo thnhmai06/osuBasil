@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Authentication/LoginRequest.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Globalization;
+using System.Text;
+using Basil.Domain.Client;
+using Basil.Protocol.Game.Stable.Models.Client;
+
+namespace Basil.Protocol.Game.Stable.Models.Authentication;
+
+public sealed record LoginRequest(
+	string Username,
+	string PasswordMd5,
+	OsuVersion OsuVersion,
+	int UtcOffset,
+	bool DisplayCity,
+	ClientFingerprint Fingerprint,
+	bool BlockNonFriendDms)
+{
+	public static LoginRequest Parse(ReadOnlySpan&lt;byte&gt; body)
+	{
+		try
+		{
+			return Parse(new UTF8Encoding(false, true).GetString(body));
+		}
+		catch (DecoderFallbackException e)
+		{
+			throw new FormatException(&quot;The login body is not valid UTF-8.&quot;, e);
+		}
+	}
+
+	public static LoginRequest Parse(string body)
+	{
+		var lines = body.TrimEnd(&#39;\n&#39;).Split(&#39;\n&#39;, 3);
+		if (lines.Length != 3) throw new FormatException(&quot;The login body needs three lines.&quot;);
+
+		var fields = lines[2].Split(&#39;|&#39;, 5);
+		if (fields.Length != 5) throw new FormatException(&quot;The login body&#39;s third line needs five fields.&quot;);
+
+		if (!int.TryParse(fields[1], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out var utcOffset))
+			throw new FormatException(&quot;The login body&#39;s UTC offset is not an integer.&quot;);
+
+		return new LoginRequest(lines[0], lines[1], OsuVersionExtensions.Parse(fields[0]), utcOffset, fields[2] == &quot;1&quot;,
+			ClientFingerprintExtensions.Parse(fields[3]), fields[4] == &quot;1&quot;);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[18,2,18,3,1],[20,3,20,4,1],[21,4,21,64,1],[23,3,23,37,1],[24,3,24,4,1],[25,4,25,71,1],[27,2,27,3,1],[30,2,30,3,1],[31,3,31,49,1],[32,3,32,25,1],[32,26,32,89,1],[34,3,34,39,1],[35,3,35,26,1],[35,27,35,103,1],[37,3,37,112,1],[38,4,38,80,1],[40,3,41,68,1],[42,2,42,3,1]]);
+    </script>
+  </body>
+</html>

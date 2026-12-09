@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Client/ClientSerial.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+
+namespace Basil.Protocol.Game.Stable.Models.Client;
+
+public sealed record ClientSerial(string UninstallId, string DiskSignature)
+{
+	public static ClientSerial Parse(string text)
+	{
+		return TryParse(text, out var serial) ? serial : throw new FormatException(&quot;The client serial is malformed.&quot;);
+	}
+
+	public static bool TryParse(string? text, [NotNullWhen(true)] out ClientSerial? serial)
+	{
+		serial = null;
+		if (text is null) return false;
+
+		var parts = text.Split(&#39;|&#39;, 2);
+		if (parts.Length != 2) return false;
+
+		serial = new ClientSerial(parts[0], parts[1]);
+		return true;
+	}
+
+	public override string ToString()
+	{
+		return $&quot;{UninstallId}|{DiskSignature}&quot;;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,2,8,3,1],[9,3,9,113,1],[10,2,10,3,1],[13,2,13,3,1],[14,3,14,17,1],[15,3,15,20,1],[15,21,15,34,1],[17,3,17,34,1],[18,3,18,25,1],[18,26,18,39,1],[20,3,20,49,1],[21,3,21,15,1],[22,2,22,3,1],[25,2,25,3,1],[26,3,26,43,1],[27,2,27,3,1]]);
+    </script>
+  </body>
+</html>

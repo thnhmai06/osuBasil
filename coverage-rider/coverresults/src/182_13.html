@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Report/MatchReport.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Multiplayer.Report.Matches;
+
+namespace Basil.Domain.Multiplayer.Report;
+
+/// &lt;summary&gt;A match together with the entries recorded in it.&lt;/summary&gt;
+/// &lt;param name=&quot;Match&quot;&gt;The match.&lt;/param&gt;
+/// &lt;param name=&quot;Records&quot;&gt;The recorded entries, such as events and rounds.&lt;/param&gt;
+public sealed record MatchReport(MatchRecord Match, IReadOnlyCollection&lt;IMatchEntry&gt; Records);
+
+/// &lt;summary&gt;An entry in the history of a match.&lt;/summary&gt;
+public interface IMatchEntry
+{
+	/// &lt;summary&gt;Gets the match the entry belongs to.&lt;/summary&gt;
+	MatchRecord Match { get; }
+
+	/// &lt;summary&gt;Gets when the entry happened.&lt;/summary&gt;
+	DateTimeOffset Timestamp { get; }
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

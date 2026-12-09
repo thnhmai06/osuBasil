@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Chat/ChatAction.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Wire.Chat;
+
+/// &lt;summary&gt;Reads and writes the CTCP &lt;c&gt;ACTION&lt;/c&gt; framing the osu! client uses for &quot;/me&quot; messages.&lt;/summary&gt;
+public static class ChatAction
+{
+	private const char Marker = &#39;\u0001&#39;;
+
+	private const string Prefix = &quot;\u0001ACTION &quot;;
+
+	/// &lt;summary&gt;Reads the text of an action message.&lt;/summary&gt;
+	/// &lt;param name=&quot;text&quot;&gt;The message text as it came over the wire.&lt;/param&gt;
+	/// &lt;param name=&quot;body&quot;&gt;The text without the framing.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot;/&gt; when &lt;paramref name=&quot;text&quot;/&gt; is an action.&lt;/returns&gt;
+	public static bool TryRead(string text, out string body)
+	{
+		if (!text.StartsWith(Prefix, StringComparison.Ordinal))
+		{
+			body = text;
+			return false;
+		}
+
+		body = text[Prefix.Length..].TrimEnd(Marker);
+		return true;
+	}
+
+	/// &lt;summary&gt;Frames the text of an action message for the wire.&lt;/summary&gt;
+	/// &lt;param name=&quot;body&quot;&gt;The text of the action.&lt;/param&gt;
+	public static string Write(string body)
+	{
+		return Prefix + body + Marker;
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[15,2,15,3,1],[16,3,16,58,1],[17,3,17,4,1],[18,4,18,16,1],[19,4,19,17,1],[22,3,22,48,1],[23,3,23,15,1],[24,2,24,3,1],[29,2,29,3,1],[30,3,30,33,1],[31,2,31,3,1]]);
+    </script>
+  </body>
+</html>

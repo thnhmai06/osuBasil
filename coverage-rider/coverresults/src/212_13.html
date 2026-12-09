@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Beatmaps/BeatmapRecord.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Beatmaps;
+
+/// &lt;summary&gt;One difficulty of a beatmapset; two records are equal when they have the same id.&lt;/summary&gt;
+public sealed class BeatmapRecord : IEquatable&lt;BeatmapRecord&gt;
+{
+	private const int LocalIdFloor = 1_000_000_000;
+
+	/// &lt;summary&gt;The identifier of the beatmap, at least 1.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is below 1.&lt;/exception&gt;
+	public required int Id
+	{
+		get;
+		init =&gt; field = value &gt;= 1
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), value, &quot;Beatmap ids start at 1.&quot;);
+	}
+
+	/// &lt;summary&gt;True when the id lies in the range reserved for beatmaps added to this server rather than known from elsewhere.&lt;/summary&gt;
+	public bool IsLocallyIngested =&gt; Id &gt;= LocalIdFloor;
+
+	/// &lt;summary&gt;The MD5 hash of the beatmap file, used to recognise the beatmap.&lt;/summary&gt;
+	public required Md5Hash Hash { get; set; }
+
+	/// &lt;summary&gt;The set this beatmap belongs to.&lt;/summary&gt;
+	public required BeatmapsetRecord Beatmapset { get; set; }
+
+	/// &lt;summary&gt;The difficulty name, difficulty values and object counts.&lt;/summary&gt;
+	public required BeatmapMetadata Metadata { get; set; }
+
+	/// &lt;summary&gt;The files and flags that describe the content of the beatmap.&lt;/summary&gt;
+	public required BeatmapAssets Assets { get; set; }
+
+	/// &lt;summary&gt;True when the beatmap itself is locked; see &lt;see cref=&quot;IsLocked&quot;/&gt; for the combined state.&lt;/summary&gt;
+	public bool Locked { get; set; } = false;
+
+	/// &lt;summary&gt;True unless the beatmap itself is hidden; see &lt;see cref=&quot;IsVisible&quot;/&gt; for the combined state.&lt;/summary&gt;
+	public bool Visible { get; set; } = true;
+
+	/// &lt;summary&gt;When the beatmap was last changed.&lt;/summary&gt;
+	public required DateTimeOffset UpdatedAt { get; set; }
+
+	/// &lt;summary&gt;When the beatmap was first recorded.&lt;/summary&gt;
+	public required DateTimeOffset CreatedAt { get; init; }
+
+	/// &lt;summary&gt;The set&#39;s full name followed by the difficulty name in brackets, as the game displays it.&lt;/summary&gt;
+	public string FullName =&gt; $&quot;{Beatmapset.Metadata.FullName} [{Metadata.VersionName}]&quot;;
+
+	/// &lt;summary&gt;A reference to this beatmap that names it by hash, id and full name.&lt;/summary&gt;
+	public BeatmapReference Reference =&gt; new(Hash, Id, FullName, this);
+
+	/// &lt;summary&gt;The name of the beatmap&#39;s .osu file: the full name plus the extension, without the characters a file name cannot hold.&lt;/summary&gt;
+	public string FileName
+	{
+		get
+		{
+			const string invalidOsuFileNameCharacters = &quot;:\\/*&lt;&gt;?\&quot;|&quot;;
+			var rawFileName = $&quot;{FullName}.osu&quot;;
+
+			return string.Concat(rawFileName.Where(character =&gt; invalidOsuFileNameCharacters.IndexOf(character) &lt; 0));
+		}
+	}
+
+	/// &lt;summary&gt;Tells whether the beatmap or its set is locked.&lt;/summary&gt;
+	public bool IsLocked()
+	{
+		return Locked || Beatmapset.Locked;
+	}
+
+	/// &lt;summary&gt;Tells whether both the beatmap and its set are visible.&lt;/summary&gt;
+	public bool IsVisible()
+	{
+		return Visible &amp;&amp; Beatmapset.Visible;
+	}
+
+	/// &lt;summary&gt;Tells whether the beatmap appears in search, listings and osu!direct for a user holding these effective privileges: it is visible, or the user may see hidden ones. A hidden beatmap is still served to whoever asks for it by id or checksum.&lt;/summary&gt;
+	public bool CanBeListedBy(UserPrivileges effective)
+	{
+		return IsVisible() || BeatmapsetRecord.MayViewHidden(effective);
+	}
+
+	public bool Equals(BeatmapRecord? other)
+	{
+		if (other is null) return false;
+		return Id == other.Id;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is BeatmapRecord other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Id;
+	}
+}
+
+/// &lt;summary&gt;The files and flags that describe the content of a beatmap.&lt;/summary&gt;
+public sealed record BeatmapAssets
+{
+	/// &lt;summary&gt;True when the beatmap has its own storyboard.&lt;/summary&gt;
+	public bool HasStoryboard { get; init; }
+
+	/// &lt;summary&gt;The name of the background image file; null when there is none.&lt;/summary&gt;
+	public string? BackgroundFile { get; init; }
+
+	/// &lt;summary&gt;The name of the audio file; null when there is none.&lt;/summary&gt;
+	public string? AudioFile { get; init; }
+
+	/// &lt;summary&gt;The name of the background video file; null when there is none.&lt;/summary&gt;
+	public string? VideoFile { get; init; }
+
+	/// &lt;summary&gt;Where the song preview starts; null when the beatmap sets none.&lt;/summary&gt;
+	public TimeSpan? PreviewTime { get; init; }
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[15,3,15,7,0],[16,11,18,92,0],[22,35,22,53,0],[25,33,25,37,0],[25,38,25,42,0],[28,48,28,52,0],[28,53,28,57,0],[31,45,31,49,0],[31,50,31,54,0],[34,41,34,45,0],[34,46,34,50,0],[37,23,37,27,0],[37,28,37,32,0],[37,37,37,42,0],[40,24,40,28,0],[40,29,40,33,0],[40,38,40,42,0],[43,45,43,49,0],[43,50,43,54,0],[46,45,46,49,0],[46,50,46,55,0],[49,28,49,86,0],[52,39,52,68,0],[58,3,58,4,0],[60,4,60,40,0],[62,4,62,56,0],[62,56,62,107,0],[62,107,62,110,0],[63,3,63,4,0],[68,2,68,3,0],[69,3,69,38,0],[70,2,70,3,0],[74,2,74,3,0],[75,3,75,40,0],[76,2,76,3,0],[80,2,80,3,0],[81,3,81,67,0],[82,2,82,3,0],[85,2,85,3,0],[86,3,86,21,0],[86,22,86,35,0],[87,3,87,25,0],[88,2,88,3,0],[91,2,91,3,0],[92,3,92,54,0],[93,2,93,3,0],[96,2,96,3,0],[97,3,97,13,0],[98,2,98,3,0],[105,30,105,34,0],[105,35,105,40,0],[108,34,108,38,0],[108,39,108,44,0],[111,29,111,33,0],[111,34,111,39,0],[114,29,114,33,0],[114,34,114,39,0],[117,33,117,37,0],[117,38,117,43,0]]);
+    </script>
+  </body>
+</html>

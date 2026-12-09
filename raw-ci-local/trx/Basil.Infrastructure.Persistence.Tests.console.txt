@@ -1,0 +1,31 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Infrastructure/Persistence/bin/Release/net11.0/Basil.Infrastructure.Persistence.Tests.dll (net11.0|x64)
+[testcontainers.org 00:00:00.11] Connected to Docker:
+  Host: unix:///var/run/docker.sock
+  Server Version: 29.10.1
+  Kernel Version: 6.18.67-1-cachyos-lts
+  API Version: 1.57
+  Operating System: CachyOS
+  Total Memory: 15.33 GB
+[testcontainers.org 00:00:00.28] Docker container 48190cb1a4ff created
+[testcontainers.org 00:00:00.31] Start Docker container 48190cb1a4ff
+[testcontainers.org 00:00:00.43] Wait for Docker container 48190cb1a4ff to complete readiness checks
+[testcontainers.org 00:00:01.45] Docker container 48190cb1a4ff ready
+[testcontainers.org 00:00:01.54] Docker container 28abd61da1b9 created
+[testcontainers.org 00:00:01.54] Start Docker container 28abd61da1b9
+[testcontainers.org 00:00:01.65] Wait for Docker container 28abd61da1b9 to complete readiness checks
+[testcontainers.org 00:00:01.66] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container 28abd61da1b9
+[testcontainers.org 00:00:02.72] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container 28abd61da1b9
+[testcontainers.org 00:00:03.77] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container 28abd61da1b9
+[testcontainers.org 00:00:03.82] Docker container 28abd61da1b9 ready
+[testcontainers.org 00:00:08.82] Delete Docker container 28abd61da1b9
+/mnt/shared/Development/osuBasil/tests/Infrastructure/Persistence/bin/Release/net11.0/Basil.Infrastructure.Persistence.Tests.dll (net11.0|x64) passed [+12/x0/?0] (11s 783ms)
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Infrastructure.Persistence.Tests.trx
+
+Test run summary: Passed!
+  total: 12
+  failed: 0
+  succeeded: 12
+  skipped: 0
+  duration: 23s 674ms

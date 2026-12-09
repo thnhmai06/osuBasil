@@ -1,0 +1,1753 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Hosts/Rest/bin/Release/net11.0/Basil.Host.Rest.Tests.dll (net11.0|x64)
+[testcontainers.org 00:00:00.11] Connected to Docker:
+  Host: unix:///var/run/docker.sock
+  Server Version: 29.10.1
+  Kernel Version: 6.18.67-1-cachyos-lts
+  API Version: 1.57
+  Operating System: CachyOS
+  Total Memory: 15.33 GB
+[testcontainers.org 00:00:00.31] Docker container 24eff4c0fced created
+[testcontainers.org 00:00:00.34] Start Docker container 24eff4c0fced
+[testcontainers.org 00:00:00.47] Wait for Docker container 24eff4c0fced to complete readiness checks
+[testcontainers.org 00:00:01.49] Docker container 24eff4c0fced ready
+[testcontainers.org 00:00:01.60] Docker container ae1f5b8587f0 created
+[testcontainers.org 00:00:01.61] Start Docker container ae1f5b8587f0
+[testcontainers.org 00:00:01.75] Wait for Docker container ae1f5b8587f0 to complete readiness checks
+[testcontainers.org 00:00:01.75] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container ae1f5b8587f0
+[testcontainers.org 00:00:02.82] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container ae1f5b8587f0
+[testcontainers.org 00:00:03.89] Execute "pg_isready --host localhost --dbname postgres --username postgres" at Docker container ae1f5b8587f0
+[testcontainers.org 00:00:03.94] Docker container ae1f5b8587f0 ready
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:719335055126165
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:3113119884831315
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users/1 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users/1 - 401 - application/json 326.3786ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:5278218123848227
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:3239936877533724
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 401 - application/json 231.8374ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:6330544891453800
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:8916974189719696
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/auth/session - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/auth/session - 401 - application/json 242.4585ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:7853814033336429
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:886737032229989
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/health - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/health - 200 - application/json 254.5251ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:2539619459022045
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:3333497392492409
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 47
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api mod_422#2 s:6584922940857187
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 469.5821ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 40
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 422 - application/json 18.1640ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:7859009321288729
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:728516274469086
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_404#2 s:4080439201365241
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 360.2330ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/rooms/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/rooms/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/rooms/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/rooms/999999 - 404 - application/json 4.0761ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:3612185646770435
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:6530479316826151
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_404#2 s:5651569328072471
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 375.3979ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/matches/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/matches/{id:int} => ReportAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/matches/{id:int} => ReportAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/matches/999999 - 404 - application/json 11.9441ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:6502403387395259
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:3171085922777669
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_404#2 s:908389134847815
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 363.9838ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users/999999 - 404 - application/json 5.8744ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:2087897764942614
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:6678841701562196
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_404#2 s:4414569864494572
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 372.1455ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/does-not-exist - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Fallback /{*path:nonfile} => NoSuchRoute'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Fallback /{*path:nonfile} => NoSuchRoute'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/does-not-exist - 404 - application/json 2.1285ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:1425514710115612
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:7259983748543692
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 51
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api logout_user#2 s:2230618807592441
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 394.5655ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/logout - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/logout => LogoutAsync'
+info: Basil.Logging.LogoutLog[0]
+      - logout api logout_user#2 s:2230618807592441 reason=Revoked
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/logout => LogoutAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/logout - 200 - application/json 22.3555ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:5320796206844739
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:6240850378170151
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_400#2 s:8746655067777486
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 408.3181ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users?offset=notanint - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 400.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users?offset=notanint - 400 - application/json 5.7278ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:5566481149081686
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:5073087255025151
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_422#2 s:5245685547258015
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 434.1191ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users?limit=101 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users?limit=101 - 422 - application/json 3.6624ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:1859291312517066
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:8261991759710653
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_422#2 s:373778152389327
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 470.4161ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users/99999999999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'Fallback /{*path:nonfile} => NoSuchRoute'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'Fallback /{*path:nonfile} => NoSuchRoute'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users/99999999999999 - 422 - application/json 2.2484ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:3575779703941299
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:17060322809050
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api reader_422#2 s:8442264950675958
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 397.3173ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users?offset=-1 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users?offset=-1 - 422 - application/json 1.8280ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:1007995917045496
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:6267336123273796
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 47
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api mod_409#2 s:1840463306894993
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 385.6366ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 47
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 409.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 409 - application/json 9.6305ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:6065883246141820
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:6023493917163839
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api alice_rest#2 s:8656067218941929
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 382.9080ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:6443340275515855
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:7327365944438834
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/health - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /health'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/health - 200 - application/json 246.1969ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:7737558932021861
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:4418630536286634
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api paged_user#2 s:962595255679811
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 371.9674ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users?offset=0&limit=10 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users?offset=0&limit=10 - 200 - application/json 39.4142ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:8958927790892986
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:3987895888013590
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 52
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api plain_caller#2 s:7239672071481303
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 371.8549ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 403.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 403 - application/json 2.1822ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:8740732870907921
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:8850079783463050
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 2
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 422 - application/json 246.5155ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:1270493711496957
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:1144219829156541
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 54
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api allowed_caller#2 s:4890279987563942
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 375.2544ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 52
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 201 - application/json 117.2623ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:5332696359486666
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:290442583002943
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 54
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api allowed_caller#2 s:273165336400727
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 386.4626ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - application/json;+charset=utf-8 26
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Basil.Logging.RoomOpenedLog[0]
+      + open r1 Tournament Authorized room
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 201 - application/json 77.6702ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:5183649089838617
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:2158528962889837
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 52
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api plain_player#2 s:4186082167909579
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 377.0483ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - application/json;+charset=utf-8 18
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 403.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 403 - application/json 2.2119ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:8286577530284120
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:6174688179786298
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/auth/session - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/auth/session - 401 - application/json 281.6957ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:5107152535490015
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:3126431290645136
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/auth/session - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/auth/session - 401 - application/json 295.0140ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:7987279094356063
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:4955361135065639
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/auth/session - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/auth/session - 401 - application/json 292.6439ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+info: Basil.Logging.LoginLog[0]
+      + login stable BasilBot#1 s:2505314666841298
+info: Basil.Lifetime.RuntimeStartup[0]
+      + open channels count=3
+info: Basil.Lifetime.RuntimeStartup[0]
+      + login BasilBot
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close unfinished matches count=0
+info: Basil.Lifetime.RuntimeStartup[0]
+      - close leftover connections count=0
+info: Basil.Infrastructure.Beatmaps.Workers.BeatmapsetStorageWatcher[0]
+      ■ end scan storage imported=0 updated=0 forgotten=0
+info: Basil.Logging.LoginLog[0]
+      + login irc BasilBot#1 s:2374871820646459
+info: Basil.Infrastructure.Beatmaps.Services.BeatmapReloader[0]
+      ■ end difficulty done=0 failed=0
+info: Basil.Infrastructure.Servers.Workers.UpdateCheckWorker[0]
+      - skip update check: disabled
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Production
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /mnt/shared/Development/osuBasil/src/Basil
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 49
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api oa_player#2 s:6597328933616439
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 411.9348ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api oa_tourney#3 s:5511639566324015
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 127.9588ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 46
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api oa_mod#4 s:6648009415829411
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 136.9613ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/openapi/v1.json - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /openapi/{documentName}.json'
+info: Microsoft.AspNetCore.Mvc.Infrastructure.DefaultActionDescriptorCollectionProvider[1]
+      No action descriptors found. This may indicate an incorrectly configured application or missing application parts. To learn more, visit https://aka.ms/aspnet/mvc/app-parts
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/openapi/v1.json - 200 - application/json;charset=utf-8 851.1621ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 49
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Basil.Logging.LoginLog[0]
+      + login api oa_player#2 s:5972853727661463
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 201 - application/json 3.2403ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 51
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 401 - application/json 110.8741ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/login - application/json;+charset=utf-8 2
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/login => LoginAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/login - 422 - application/json 0.1985ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/auth/session - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/auth/session - 200 - application/json 1.8520ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/auth/session - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/auth/session'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/auth/session - 401 - application/json 0.1050ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users?offset=0&limit=10 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users?offset=0&limit=10 - 200 - application/json 1.3734ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users?offset=-1 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users?offset=-1 - 422 - application/json 0.1503ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users - 401 - application/json 0.1831ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 201 - application/json 141.1801ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 49
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 403.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 403 - application/json 0.2115ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 50
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 409.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 409 - application/json 2.6841ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 40
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 422 - application/json 0.2787ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/users - application/json;+charset=utf-8 47
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/users/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/users - 401 - application/json 0.0829ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users/2 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users/2 - 200 - application/json 0.9086ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users/999999 - 404 - application/json 0.6995ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/users/2 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/users/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/users/2 - 401 - application/json 0.0736ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - application/json;+charset=utf-8 26
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Basil.Logging.RoomOpenedLog[0]
+      + open r1 Tournament OpenAPI Tourney
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 201.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 201 - application/json 4.7775ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - application/json;+charset=utf-8 20
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 403.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 403 - application/json 0.3692ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - application/json;+charset=utf-8 2
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 422.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 422 - application/json 0.2797ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/rooms - application/json;+charset=utf-8 18
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/rooms/ => CreateAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/rooms - 401 - application/json 0.1002ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/rooms?offset=0&limit=10 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/rooms/ => ListAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/rooms/ => ListAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/rooms?offset=0&limit=10 - 200 - application/json 5.3361ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/rooms - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/rooms/ => ListAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/rooms/ => ListAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/rooms - 401 - application/json 0.2032ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/rooms/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/rooms/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/rooms/{id:int} => GetAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/rooms/999999 - 404 - application/json 0.4031ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/matches?offset=0&limit=10 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/matches/ => ListAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/matches/ => ListAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/matches?offset=0&limit=10 - 200 - application/json 11.6590ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/matches/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/matches/{id:int} => ReportAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 404.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/matches/{id:int} => ReportAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/matches/999999 - 404 - application/json 1.5301ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/matches/999999 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/matches/{id:int} => ReportAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/matches/{id:int} => ReportAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/matches/999999 - 401 - application/json 0.0986ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/channels - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/channels/ => List'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/channels/ => List'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/channels - 200 - application/json 3.6993ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/channels - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/channels/ => List'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/channels/ => List'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/channels - 401 - application/json 0.0868ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/beatmapsets?offset=0&limit=10 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/beatmapsets/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/beatmapsets/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/beatmapsets?offset=0&limit=10 - 200 - application/json 21.8376ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/beatmapsets - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/beatmapsets/ => SearchAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/beatmapsets/ => SearchAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/beatmapsets - 401 - application/json 0.1558ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/scores?offset=0&limit=10 - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/scores/ => ListAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/scores/ => ListAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/scores?offset=0&limit=10 - 200 - application/json 12.0458ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/scores - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/scores/ => ListAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/scores/ => ListAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/scores - 401 - application/json 0.1526ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/version - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/version => VersionAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/version => VersionAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/version - 200 - application/json 10.0189ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 GET http://api.basil.local/v1/version - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: GET /v1/version => VersionAsync'
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 401.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: GET /v1/version => VersionAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 GET http://api.basil.local/v1/version - 401 - application/json 0.1124ms
+info: Microsoft.AspNetCore.Hosting.Diagnostics[1]
+      Request starting HTTP/1.1 POST http://api.basil.local/v1/auth/logout - - -
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[0]
+      Executing endpoint 'HTTP: POST /v1/auth/logout => LogoutAsync'
+info: Basil.Logging.LogoutLog[0]
+      - logout api oa_player#2 s:6597328933616439 reason=Revoked
+info: Microsoft.AspNetCore.Http.Result.JsonResult[1]
+      Setting HTTP status code 200.
+info: Microsoft.AspNetCore.Http.Result.JsonResult[3]
+      Writing value of type 'Envelope`1' as Json.
+info: Microsoft.AspNetCore.Routing.EndpointMiddleware[1]
+      Executed endpoint 'HTTP: POST /v1/auth/logout => LogoutAsync'
+info: Microsoft.AspNetCore.Hosting.Diagnostics[2]
+      Request finished HTTP/1.1 POST http://api.basil.local/v1/auth/logout - 200 - application/json 2.1195ms
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[testcontainers.org 00:00:28.42] Delete Docker container ae1f5b8587f0
+/mnt/shared/Development/osuBasil/tests/Hosts/Rest/bin/Release/net11.0/Basil.Host.Rest.Tests.dll (net11.0|x64) passed [+41/x0/?0] (31s 072ms)
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Host.Rest.Tests.trx
+
+Test run summary: Passed!
+  total: 41
+  failed: 0
+  succeeded: 41
+  skipped: 0
+  duration: 44s 374ms

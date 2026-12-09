@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/User.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;A user of the system: the stored account together with the user&#39;s statistics, current status and messaging preferences.&lt;/summary&gt;
+/// &lt;param name=&quot;record&quot;&gt;The stored account.&lt;/param&gt;
+/// &lt;param name=&quot;stats&quot;&gt;The user&#39;s statistics, one entry per game mode.&lt;/param&gt;
+public sealed class User(UserRecord record, IReadOnlyDictionary&lt;GameMode, UserStats&gt; stats)
+{
+	/// &lt;summary&gt;The stored account of the user.&lt;/summary&gt;
+	public UserRecord Record { get; } = record;
+
+	/// &lt;summary&gt;The user&#39;s statistics, one entry per game mode.&lt;/summary&gt;
+	public Dictionary&lt;GameMode, UserStats&gt; Stats { get; init; } = stats.ToDictionary();
+
+	/// &lt;summary&gt;What the user is doing right now.&lt;/summary&gt;
+	public UserStatus Status { get; init; } = new();
+
+	/// &lt;summary&gt;The message shown to people who write to the user while the user is away, or &lt;see langword=&quot;null&quot; /&gt; when the user is not away; blank text counts as no message.&lt;/summary&gt;
+	public string? AwayMessage
+	{
+		get;
+		set =&gt; field = string.IsNullOrWhiteSpace(value) ? null : value;
+	} = null;
+
+	/// &lt;summary&gt;Whether the user accepts private messages only from friends.&lt;/summary&gt;
+	public bool PmPrivate { get; set; } = false;
+
+	/// &lt;summary&gt;Which users&#39; presence the user receives: nobody, everybody or only friends.&lt;/summary&gt;
+	public PresenceVisibility PresenceVisibility { get; set; } = PresenceVisibility.All;
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,21,8,92,0],[11,29,11,33,0],[11,38,11,44,0],[14,49,14,53,0],[14,54,14,59,0],[14,64,14,84,0],[17,29,17,33,0],[17,34,17,39,0],[17,44,17,49,0],[22,3,22,7,0],[23,10,23,65,0],[24,6,24,10,0],[27,26,27,30,0],[27,31,27,35,0],[27,40,27,45,0],[30,49,30,53,0],[30,54,30,58,0],[30,63,30,85,0]]);
+    </script>
+  </body>
+</html>

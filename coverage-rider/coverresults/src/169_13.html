@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomRules.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;Limits that apply to every room.&lt;/summary&gt;
+public static class RoomRules
+{
+	/// &lt;summary&gt;The number of slots a room has, and the most players it can hold.&lt;/summary&gt;
+	public const int MaxPlayers = 16;
+
+	/// &lt;summary&gt;The fewest slots a room can be set to hold.&lt;/summary&gt;
+	public const int MinPlayers = 2;
+
+	/// &lt;summary&gt;The most referees a tournament room has.&lt;/summary&gt;
+	public const int MaxReferees = 8;
+
+	/// &lt;summary&gt;How long the other players of a round have to load their beatmap once the first player has loaded, before the round stops waiting for them.&lt;/summary&gt;
+	public static readonly TimeSpan LoadTimeout = TimeSpan.FromSeconds(60);
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[16,2,16,73,1]]);
+    </script>
+  </body>
+</html>

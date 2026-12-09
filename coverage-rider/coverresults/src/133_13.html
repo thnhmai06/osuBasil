@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/UserPrivileges.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;The privileges of an account; each flag owns a set of actions and nothing implies another flag.&lt;/summary&gt;
+[Flags]
+public enum UserPrivileges : byte
+{
+	/// &lt;summary&gt;No privilege.&lt;/summary&gt;
+	None = 0,
+
+	/// &lt;summary&gt;Every account holds it and it can never be removed: plays, chats, spectates, joins and creates rooms, submits scores and uploads. Manages nothing.&lt;/summary&gt;
+	Player = 1 &lt;&lt; 0,
+
+	/// &lt;summary&gt;People and content management: creates, changes, silences and deletes accounts that hold no staff privilege, grants Supporter, and manages content (beatmaps, channels, announcements, menu, FAQ, screenshots). Passes the Accounts, Profiles and Beatmapsets locks.&lt;/summary&gt;
+	Moderator = 1 &lt;&lt; 1,
+
+	/// &lt;summary&gt;The osu! supporter perks, such as osu!direct browsing; the holder is still an ordinary player.&lt;/summary&gt;
+	Supporter = 1 &lt;&lt; 2,
+
+	/// &lt;summary&gt;Staff management: the only privilege that grants and removes Moderator, Developer, Tournament and Owner, and the one needed besides the privilege of an action to act on another staff account. Nothing else.&lt;/summary&gt;
+	Owner = 1 &lt;&lt; 3,
+
+	/// &lt;summary&gt;System management: every section of the settings and the locks, diagnostics, recalculation, beatmap reloads, shutdown and restart. No power over people.&lt;/summary&gt;
+	Developer = 1 &lt;&lt; 4,
+
+	/// &lt;summary&gt;Multiplayer management: manages tournament rooms and holds the host&#39;s power in every normal room, uses the tourney client, reads every private tournament room and match, sees hidden beatmapsets and passes the Rooms lock. No power over accounts.&lt;/summary&gt;
+	Tournament = 1 &lt;&lt; 5
+}
+
+/// &lt;summary&gt;Helpers for combining and checking &lt;see cref=&quot;UserPrivileges&quot; /&gt;.&lt;/summary&gt;
+public static class UserPrivilegesExtensions
+{
+	/// &lt;summary&gt;Every defined privilege: the set an administrator account holds.&lt;/summary&gt;
+	public const UserPrivileges All = UserPrivileges.Player | UserPrivileges.Moderator | UserPrivileges.Supporter |
+	                                  UserPrivileges.Owner | UserPrivileges.Developer | UserPrivileges.Tournament;
+
+	/// &lt;summary&gt;The staff privileges: an account that holds any of them is a staff account.&lt;/summary&gt;
+	public const UserPrivileges Staff = UserPrivileges.Moderator | UserPrivileges.Developer | UserPrivileges.Tournament |
+	                                    UserPrivileges.Owner;
+
+	/// &lt;summary&gt;The privileges a new account holds when none are named.&lt;/summary&gt;
+	public const UserPrivileges Default = UserPrivileges.Player | UserPrivileges.Supporter;
+
+	extension(UserPrivileges held)
+	{
+		/// &lt;summary&gt;Checks that the held privileges include every privilege required; an empty requirement is always met.&lt;/summary&gt;
+		/// &lt;param name=&quot;required&quot;&gt;The privileges the action needs.&lt;/param&gt;
+		/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when every required privilege is held.&lt;/returns&gt;
+		public bool Allows(UserPrivileges required)
+		{
+			return (held &amp; required) == required;
+		}
+
+		/// &lt;summary&gt;Gets whether the privileges let their holder read every tournament match, private ones included: Tournament only. Reading only; it gives no write in the room&#39;s chat and no management.&lt;/summary&gt;
+		public bool ReadsEveryTournamentMatch =&gt; (held &amp; UserPrivileges.Tournament) != 0;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[49,3,49,4,1],[50,4,50,41,1],[54,44,54,83,1]]);
+    </script>
+  </body>
+</html>

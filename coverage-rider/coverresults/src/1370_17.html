@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketReader.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Drawing;
+using Basil.Domain.Scores;
+using Basil.Domain.Spectating;
+using Basil.Protocol.Game.Stable.Models.Beatmaps;
+using Basil.Protocol.Game.Stable.Models.Chat;
+using Basil.Protocol.Game.Stable.Models.Multiplayer;
+using Basil.Protocol.Game.Stable.Models.Users;
+using Basil.Protocol.Game.Stable.Wire.Binary;
+
+namespace Basil.Protocol.Game.Stable.Wire.Packets;
+
+public sealed class PacketReader(Stream stream)
+{
+	private readonly BinaryReader _reader = new(stream);
+
+	public (ClientPacketType Type, int Length) ReadHeader()
+	{
+		var type = (ClientPacketType)_reader.ReadUInt16();
+		_reader.ReadByte(); // padding
+		var length = _reader.ReadInt32();
+
+		return length &lt; 0
+			? throw new InvalidDataException(&quot;The packet length is negative.&quot;)
+			: (type, length);
+	}
+
+	public StableMessage ReadMessage()
+	{
+		return new StableMessage(_reader.ReadOsuString(), _reader.ReadOsuString(), _reader.ReadOsuString(),
+			_reader.ReadInt32());
+	}
+
+	public RoomStatePacket ReadMatch()
+	{
+		var id = _reader.ReadUInt16();
+		var inProgress = _reader.ReadSByte() == 1;
+		var powerplay = _reader.ReadSByte();
+		var mods = _reader.ReadInt32();
+		var name = _reader.ReadOsuString();
+		var password = _reader.ReadOsuString();
+		var mapName = _reader.ReadOsuString();
+		var mapId = _reader.ReadInt32();
+		var mapMd5 = _reader.ReadOsuString();
+
+		var slotStatuses = new int[PacketWriter.SlotCount];
+		for (var index = 0; index &lt; PacketWriter.SlotCount; index++)
+			slotStatuses[index] = _reader.ReadByte();
+
+		var slotTeams = new int[PacketWriter.SlotCount];
+		for (var index = 0; index &lt; PacketWriter.SlotCount; index++)
+			slotTeams[index] = _reader.ReadByte();
+
+		var slotIds = new List&lt;int&gt;();
+		for (var index = 0; index &lt; PacketWriter.SlotCount; index++)
+			if (RoomSlotPacket.HasPlayerStatus(slotStatuses[index]))
+				slotIds.Add(_reader.ReadInt32());
+
+		var hostId = _reader.ReadInt32();
+		var mode = _reader.ReadSByte();
+		var winCondition = _reader.ReadSByte();
+		var teamType = _reader.ReadSByte();
+		var freeMods = _reader.ReadSByte() == 1;
+
+		var slotMods = Array.Empty&lt;int&gt;();
+		if (freeMods)
+		{
+			slotMods = new int[PacketWriter.SlotCount];
+			for (var index = 0; index &lt; PacketWriter.SlotCount; index++)
+				slotMods[index] = _reader.ReadInt32();
+		}
+
+		var seed = _reader.ReadInt32();
+
+		return new RoomStatePacket(
+			id, inProgress, powerplay, mods, name, password, mapName, mapId, mapMd5,
+			slotStatuses, slotTeams, slotIds, hostId, mode, winCondition, teamType, freeMods,
+			slotMods, seed);
+	}
+
+	public ScoreFrame ReadScoreFrame()
+	{
+		// 29-byte scoreframe layout: i32 time, u8 id, six u16 counts, i32 total, u16 max/current
+		// combo, u8 perfect, u8 hp, u8 tag, u8 scoreV2.
+		var time = _reader.ReadInt32();
+		var id = _reader.ReadByte();
+		var num300 = _reader.ReadUInt16();
+		var num100 = _reader.ReadUInt16();
+		var num50 = _reader.ReadUInt16();
+		var numGeki = _reader.ReadUInt16();
+		var numKatu = _reader.ReadUInt16();
+		var numMiss = _reader.ReadUInt16();
+		var totalScore = _reader.ReadInt32();
+		var maxCombo = _reader.ReadUInt16();
+		var currentCombo = _reader.ReadUInt16();
+		var perfect = _reader.ReadByte() != 0;
+		var currentHp = _reader.ReadByte();
+		var tagByte = _reader.ReadByte();
+		var scoreV2 = _reader.ReadByte() != 0;
+
+		ScoreV2Portion? scoreV2Portion = null;
+		if (scoreV2)
+			scoreV2Portion = new ScoreV2Portion(_reader.ReadDouble(), _reader.ReadDouble());
+
+		return new ScoreFrame(TimeSpan.FromMilliseconds(time), id,
+			new ScoreState(new HitCounts(num300, num100, num50, numGeki, numKatu, numMiss), totalScore, maxCombo,
+				currentCombo, perfect),
+			currentHp, tagByte, scoreV2Portion);
+	}
+
+	public ReplayFrame ReadReplayFrame()
+	{
+		return new ReplayFrame(
+			(KeyState)_reader.ReadByte(),
+			(TaikoDrumState)_reader.ReadByte(),
+			new PointF(_reader.ReadSingle(), _reader.ReadSingle()),
+			TimeSpan.FromMilliseconds(_reader.ReadInt32()));
+	}
+
+	public SpectatorBundle ReadReplayFrameBundle()
+	{
+		_reader.ReadInt32(); // the leading extra value, which nothing uses
+		var frameCount = _reader.ReadUInt16();
+		var frames = new ReplayFrame[frameCount];
+		for (var i = 0; i &lt; frameCount; i++)
+			frames[i] = ReadReplayFrame();
+
+		var action = (SpectatorAction)_reader.ReadByte();
+		var scoreFrame = ReadScoreFrame();
+		var sequence = _reader.ReadUInt16();
+
+		return new SpectatorBundle(action, frames, scoreFrame, sequence);
+	}
+
+	public static IReadOnlyList&lt;ClientPacket&gt; Split(ReadOnlySpan&lt;byte&gt; body)
+	{
+		const int headerSize = 7;
+		var packets = new List&lt;ClientPacket&gt;();
+		var offset = 0;
+
+		while (offset &lt; body.Length)
+		{
+			if (body.Length - offset &lt; headerSize) throw new EndOfStreamException();
+
+			var type = (ClientPacketType)BitConverter.ToUInt16(body.Slice(offset, sizeof(ushort)));
+			var length = BitConverter.ToInt32(body.Slice(offset + 3, sizeof(int)));
+			offset += headerSize;
+
+			if (length &lt; 0) throw new InvalidDataException(&quot;The packet length is negative.&quot;);
+			if (body.Length - offset &lt; length) throw new EndOfStreamException();
+
+			if (Enum.IsDefined(type)) packets.Add(new ClientPacket(type, body.Slice(offset, length).ToArray()));
+			offset += length;
+		}
+
+		return packets;
+	}
+
+	public static PacketReader ForPayload(byte[] payload)
+	{
+		return new PacketReader(new MemoryStream(payload, false));
+	}
+
+	public byte ReadByte()
+	{
+		return _reader.ReadByte();
+	}
+
+	public int ReadInt32()
+	{
+		return _reader.ReadInt32();
+	}
+
+	public uint ReadUInt32()
+	{
+		return _reader.ReadUInt32();
+	}
+
+	public string ReadOsuString()
+	{
+		return _reader.ReadOsuString();
+	}
+
+	public IReadOnlyList&lt;int&gt; ReadInt32List()
+	{
+		return _reader.ReadInt32List();
+	}
+
+	public ChangeAction ReadChangeAction()
+	{
+		return new ChangeAction(_reader.ReadByte(), _reader.ReadOsuString(), _reader.ReadOsuString(),
+			_reader.ReadUInt32(), _reader.ReadByte(), _reader.ReadInt32());
+	}
+
+	public JoinMatchRequest ReadJoinMatch()
+	{
+		return new JoinMatchRequest(_reader.ReadInt32(), _reader.ReadOsuString());
+	}
+
+	public BeatmapInfoRequest ReadBeatmapInfoRequest()
+	{
+		var filenames = new string[ReadCount()];
+		for (var i = 0; i &lt; filenames.Length; i++)
+			filenames[i] = _reader.ReadOsuString();
+
+		var ids = new int[ReadCount()];
+		for (var i = 0; i &lt; ids.Length; i++)
+			ids[i] = _reader.ReadInt32();
+
+		return new BeatmapInfoRequest(filenames, ids);
+	}
+
+	private int ReadCount()
+	{
+		var count = _reader.ReadInt32();
+		// a count larger than the payload ends in EndOfStreamException while reading, so only allocation needs a cap
+		return count is &lt; 0 or &gt; ushort.MaxValue ? throw new InvalidDataException(&quot;The count is out of range.&quot;) : count;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[12,21,12,48,1],[14,2,14,54,1],[17,2,17,3,1],[18,3,18,53,1],[19,3,19,22,1],[20,3,20,36,1],[22,3,24,21,1],[25,2,25,3,1],[28,2,28,3,0],[29,3,30,25,0],[31,2,31,3,0],[34,2,34,3,1],[35,3,35,33,1],[36,3,36,45,1],[37,3,37,39,1],[38,3,38,34,1],[39,3,39,38,1],[40,3,40,42,1],[41,3,41,41,1],[42,3,42,35,1],[43,3,43,40,1],[45,3,45,54,1],[46,8,46,21,1],[46,23,46,53,1],[46,55,46,62,1],[47,4,47,45,1],[49,3,49,51,1],[50,8,50,21,1],[50,23,50,53,1],[50,55,50,62,1],[51,4,51,42,1],[53,3,53,33,1],[54,8,54,21,1],[54,23,54,53,1],[54,55,54,62,1],[55,4,55,60,1],[56,5,56,38,1],[58,3,58,36,1],[59,3,59,34,1],[60,3,60,42,1],[61,3,61,38,1],[62,3,62,43,1],[64,3,64,37,1],[65,3,65,16,1],[66,3,66,4,1],[67,4,67,47,1],[68,9,68,22,1],[68,24,68,54,1],[68,56,68,63,1],[69,5,69,43,1],[70,3,70,4,1],[72,3,72,34,1],[74,3,77,20,1],[78,2,78,3,1],[81,2,81,3,1],[84,3,84,34,1],[85,3,85,31,1],[86,3,86,37,1],[87,3,87,37,1],[88,3,88,36,1],[89,3,89,38,1],[90,3,90,38,1],[91,3,91,38,1],[92,3,92,40,1],[93,3,93,39,1],[94,3,94,43,1],[95,3,95,41,1],[96,3,96,38,1],[97,3,97,36,1],[98,3,98,41,1],[100,3,100,41,1],[101,3,101,15,1],[102,4,102,84,1],[104,3,107,40,1],[108,2,108,3,1],[111,2,111,3,1],[112,3,116,52,1],[117,2,117,3,1],[120,2,120,3,1],[121,3,121,23,1],[122,3,122,41,1],[123,3,123,44,1],[124,8,124,17,1],[124,19,124,33,1],[124,35,124,38,1],[125,4,125,34,1],[127,3,127,52,1],[128,3,128,37,1],[129,3,129,39,1],[131,3,131,68,1],[132,2,132,3,1],[135,2,135,3,1],[137,3,137,42,1],[138,3,138,18,1],[140,3,140,31,1],[141,3,141,4,1],[142,4,142,42,1],[142,43,142,76,1],[144,4,144,91,1],[145,4,145,75,1],[146,4,146,25,1],[148,4,148,19,1],[148,20,148,85,1],[149,4,149,38,1],[149,39,149,72,1],[151,4,151,29,1],[151,30,151,104,1],[152,4,152,21,1],[153,3,153,4,1],[155,3,155,18,1],[156,2,156,3,1],[159,2,159,3,1],[160,3,160,61,1],[161,2,161,3,1],[164,2,164,3,1],[165,3,165,29,1],[166,2,166,3,1],[169,2,169,3,1],[170,3,170,30,1],[171,2,171,3,1],[174,2,174,3,1],[175,3,175,31,1],[176,2,176,3,1],[179,2,179,3,1],[180,3,180,34,1],[181,2,181,3,1],[184,2,184,3,1],[185,3,185,34,1],[186,2,186,3,1],[189,2,189,3,1],[190,3,191,67,1],[192,2,192,3,1],[195,2,195,3,1],[196,3,196,77,1],[197,2,197,3,1],[200,2,200,3,1],[201,3,201,43,1],[202,8,202,17,1],[202,19,202,39,1],[202,41,202,44,1],[203,4,203,43,1],[205,3,205,34,1],[206,8,206,17,1],[206,19,206,33,1],[206,35,206,38,1],[207,4,207,33,1],[209,3,209,49,1],[210,2,210,3,1],[213,2,213,3,1],[214,3,214,35,1],[216,3,216,115,1],[217,2,217,3,1]]);
+    </script>
+  </body>
+</html>

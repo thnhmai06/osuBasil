@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Chat/ChatExceptions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Chat;
+
+/// &lt;summary&gt;A rule of the chat module was broken: channels and messages.&lt;/summary&gt;
+public abstract class ChatException(string message) : BasilException(message);
+
+/// &lt;summary&gt;A rule of a general channel was broken.&lt;/summary&gt;
+public abstract class ChannelException(string message) : ChatException(message);
+
+/// &lt;summary&gt;A general channel name is not a valid channel name.&lt;/summary&gt;
+public sealed class InvalidChannelNameException() : ChannelException(&quot;Channel name is invalid.&quot;);
+
+/// &lt;summary&gt;A general channel topic holds characters a topic cannot hold.&lt;/summary&gt;
+public sealed class InvalidChannelTopicException() : ChannelException(&quot;Text cannot contain the NUL character.&quot;);
+
+/// &lt;summary&gt;A general channel read or write privilege is not a defined privilege combination.&lt;/summary&gt;
+public sealed class InvalidChannelPrivilegesException() : ChannelException(&quot;Privileges are not defined.&quot;);
+
+/// &lt;summary&gt;A rule of the text of a chat message was broken.&lt;/summary&gt;
+public abstract class MessageException(string message) : ChatException(message);
+
+/// &lt;summary&gt;A chat message has no text.&lt;/summary&gt;
+public sealed class EmptyMessageException() : MessageException(&quot;Message content cannot be empty.&quot;);
+
+/// &lt;summary&gt;A chat message holds control characters.&lt;/summary&gt;
+public sealed class InvalidMessageException() : MessageException(&quot;Message content cannot hold control characters.&quot;);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[4,55,4,78,0],[7,58,7,80,0],[10,53,10,97,0],[13,54,13,112,0],[16,59,16,106,0],[19,58,19,80,0],[22,47,22,99,0],[25,49,25,116,0]]);
+    </script>
+  </body>
+</html>

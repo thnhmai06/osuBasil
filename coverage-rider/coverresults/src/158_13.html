@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Scores/ScoreRecord.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+using Basil.Shared.Structures.Cryptography;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Scores;
+
+/// &lt;summary&gt;A recorded play; two records are equal when they have the same id.&lt;/summary&gt;
+public sealed class ScoreRecord : IEquatable&lt;ScoreRecord&gt;
+{
+	/// &lt;summary&gt;The identifier of the score, above zero.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is not above zero.&lt;/exception&gt;
+	public required int Id
+	{
+		get;
+		init =&gt; field = value &gt; 0
+			? value
+			: throw new ArgumentOutOfRangeException(nameof(value), &quot;Score id must be positive.&quot;);
+	}
+
+	/// &lt;summary&gt;The play itself.&lt;/summary&gt;
+	public required ScoreData Value { get; init; }
+
+	public bool Equals(ScoreRecord? other)
+	{
+		if (other is null) return false;
+		return Id == other.Id;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is ScoreRecord other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Id;
+	}
+}
+
+/// &lt;summary&gt;The facts of one play: who made it, on what, and how it went.&lt;/summary&gt;
+/// &lt;param name=&quot;UserId&quot;&gt;The player; null when no player is attached. At least 1 otherwise.&lt;/param&gt;
+/// &lt;param name=&quot;BeatmapHash&quot;&gt;The MD5 hash of the beatmap played; null when it is not known.&lt;/param&gt;
+/// &lt;param name=&quot;Mode&quot;&gt;The game mode of the play.&lt;/param&gt;
+/// &lt;param name=&quot;Mods&quot;&gt;The mods of the play.&lt;/param&gt;
+/// &lt;param name=&quot;LastState&quot;&gt;The hit counts, score and combo at the end of the play.&lt;/param&gt;
+/// &lt;param name=&quot;Grade&quot;&gt;The letter rating of the play.&lt;/param&gt;
+/// &lt;param name=&quot;IsPassed&quot;&gt;True when the player finished the play without failing.&lt;/param&gt;
+/// &lt;param name=&quot;Timestamp&quot;&gt;When the play was made.&lt;/param&gt;
+/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;&lt;paramref name=&quot;UserId&quot;/&gt; is below 1, or &lt;paramref name=&quot;Mode&quot;/&gt; or &lt;paramref name=&quot;Grade&quot;/&gt; is not a defined value.&lt;/exception&gt;
+public sealed record ScoreData(
+	int? UserId,
+	Md5Hash? BeatmapHash,
+	GameMode Mode,
+	GameMods Mods,
+	ScoreState LastState,
+	Grade Grade,
+	bool IsPassed,
+	DateTimeOffset Timestamp)
+{
+	/// &lt;summary&gt;The letter rating of the play.&lt;/summary&gt;
+	public readonly Grade Grade = Grade.ThrowIfInvalid();
+
+	/// &lt;summary&gt;The game mode of the play.&lt;/summary&gt;
+	public readonly GameMode Mode = Mode.ThrowIfInvalid();
+
+	/// &lt;summary&gt;The player; null when no player is attached.&lt;/summary&gt;
+	public int? UserId = UserId is &lt; 1
+		? throw new ArgumentOutOfRangeException(nameof(UserId), UserId, &quot;User ids start at 1.&quot;)
+		: UserId;
+
+	/// &lt;summary&gt;The checksum that came with the submitted play; null when there is none.&lt;/summary&gt;
+	public Md5Hash? Checksum { get; init; }
+
+	/// &lt;summary&gt;The performance points the play is worth; null while they are not calculated yet, or when they cannot be.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative or not a finite number.&lt;/exception&gt;
+	public double? PerformancePoints
+	{
+		get;
+		set =&gt; field = value is { } pp &amp;&amp; !(double.IsFinite(pp) &amp;&amp; pp &gt;= 0)
+			? throw new ArgumentOutOfRangeException(nameof(value), value,
+				&quot;Performance points must be finite and not negative.&quot;)
+			: value;
+	}
+
+	/// &lt;summary&gt;The accuracy of the play as a percentage from 0 to 100, taken from the final hit counts.&lt;/summary&gt;
+	public double Accuracy =&gt; LastState.HitCounts.CalculateAccuracy(Mode, Mods);
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,3,14,7,0],[15,11,17,88,1],[21,36,21,40,1],[21,41,21,46,1],[24,2,24,3,0],[25,3,25,21,0],[25,22,25,35,0],[26,3,26,25,0],[27,2,27,3,0],[30,2,30,3,0],[31,3,31,52,0],[32,2,32,3,0],[35,2,35,3,0],[36,3,36,13,0],[37,2,37,3,0],[61,2,61,55,1],[64,2,64,56,1],[67,2,69,12,1],[72,29,72,33,0],[72,34,72,39,0],[78,3,78,7,0],[79,10,82,11,1],[86,28,86,77,1]]);
+    </script>
+  </body>
+</html>

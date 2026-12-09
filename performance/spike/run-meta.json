@@ -1,0 +1,193 @@
+{
+  "test": "spike",
+  "pilot": false,
+  "reportName": "spike-n1000-s20261125",
+  "startedAtUtc": "20261207-234925",
+  "runStartedAt": "2026-12-07T23:49:25.3297378+00:00",
+  "seed": 20261125,
+  "endpoint": {
+    "connect": "172.29.0.5",
+    "port": 8443,
+    "domain": "basil.local"
+  },
+  "ircPort": 6697,
+  "targetSessions": 1000,
+  "basilCores": 4,
+  "lockoutAborted": false,
+  "serverRestarted": false,
+  "verdict": {
+    "exitCode": 0,
+    "sloMet": true,
+    "runBroken": false,
+    "failedThresholds": 0,
+    "cpuMaxPercent": 99.43,
+    "cpuSteadyP95Percent": 38.53,
+    "cpuSteps": [
+      {
+        "index": 1,
+        "name": "ramp",
+        "targetSessions": 1000,
+        "p95CpuPercent": null
+      },
+      {
+        "index": 2,
+        "name": "spike",
+        "targetSessions": 1000,
+        "p95CpuPercent": 38.53
+      },
+      {
+        "index": 3,
+        "name": "back to background",
+        "targetSessions": 250,
+        "p95CpuPercent": null
+      },
+      {
+        "index": 4,
+        "name": "background",
+        "targetSessions": 250,
+        "p95CpuPercent": 15.64
+      }
+    ],
+    "cpuLimitPercent": 80,
+    "cpuBroken": false
+  },
+  "usersOnline": {
+    "target": 1000,
+    "peak": 822,
+    "baseline": 3,
+    "final": 3
+  },
+  "plan": {
+    "warmUpSeconds": 0,
+    "tailSeconds": 15,
+    "totalSeconds": 343,
+    "steps": [
+      {
+        "index": 1,
+        "name": "ramp",
+        "targetSessions": 1000,
+        "startSeconds": 0,
+        "steadyStartSeconds": 73,
+        "endSeconds": 73
+      },
+      {
+        "index": 2,
+        "name": "spike",
+        "targetSessions": 1000,
+        "startSeconds": 73,
+        "steadyStartSeconds": 73,
+        "endSeconds": 193
+      },
+      {
+        "index": 3,
+        "name": "back to background",
+        "targetSessions": 250,
+        "startSeconds": 193,
+        "steadyStartSeconds": 208,
+        "endSeconds": 208
+      },
+      {
+        "index": 4,
+        "name": "background",
+        "targetSessions": 250,
+        "startSeconds": 208,
+        "steadyStartSeconds": 208,
+        "endSeconds": 328
+      }
+    ]
+  },
+  "accountPoolMisses": 0,
+  "serverChecks": [],
+  "outcomes": {
+    "asset": {
+      "ok": 922,
+      "refused": 184,
+      "shed": 30
+    },
+    "download": {
+      "ok": 47
+    },
+    "edge": {
+      "refused": 47
+    },
+    "getscores": {
+      "ok": 6664,
+      "shed": 42
+    },
+    "irc": {
+      "error": 6,
+      "ok": 5420,
+      "shed": 8
+    },
+    "login": {
+      "ok": 1182,
+      "refused": 47,
+      "shed": 31
+    },
+    "logout": {
+      "ok": 218
+    },
+    "osuweb": {
+      "ok": 938,
+      "shed": 12
+    },
+    "poll": {
+      "ok": 200928,
+      "shed": 106
+    },
+    "replay": {
+      "ok": 3342
+    },
+    "rest": {
+      "ok": 953,
+      "refused": 94,
+      "shed": 16
+    },
+    "room": {
+      "ok": 232
+    },
+    "sse": {
+      "ok": 606,
+      "shed": 5
+    },
+    "submit": {
+      "ok": 4411,
+      "refused": 47,
+      "shed": 220
+    },
+    "upload": {
+      "ok": 68,
+      "shed": 1
+    }
+  },
+  "totals": {
+    "ok": 225931,
+    "refused": 419,
+    "throttled": 0,
+    "shed": 471,
+    "error": 6
+  },
+  "server": {
+    "samples": 351,
+    "avgCpuPercent": 22.75,
+    "maxCpuPercent": 99.43,
+    "maxWorkingSetMb": 460.71,
+    "maxGcHeapMb": 141.58,
+    "maxThreadPoolPending": 67,
+    "maxExceptionsPerSec": 253.2,
+    "peakUsersOnline": 822,
+    "peakOpenRooms": 88,
+    "peakRoundsInProgress": 84,
+    "peakLiveStreams": 0,
+    "maxStableP95Ms": 326.8,
+    "maxIrcP95Ms": 956.53,
+    "maxDbP95Us": 215709,
+    "maxEventsPending": 39,
+    "totalEventFailures": 1,
+    "restartDetected": false,
+    "baselineUsersOnline": 3,
+    "finalUsersOnline": 3,
+    "finalOpenRooms": 0
+  },
+  "failedThresholds": []
+}

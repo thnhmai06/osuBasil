@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomSlots.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Collections;
+using System.Collections.Immutable;
+using Basil.Domain.Game;
+using Basil.Domain.Users;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;The numbered slots of a room and the rules for seating players in them.&lt;/summary&gt;
+public sealed class RoomSlots : IReadOnlyList&lt;RoomSlot&gt;
+{
+	private readonly Room _room;
+	private readonly ImmutableArray&lt;RoomSlot&gt; _slots;
+
+	/// &lt;summary&gt;Creates the slots of a room, all open.&lt;/summary&gt;
+	/// &lt;param name=&quot;room&quot;&gt;The room the slots belong to.&lt;/param&gt;
+	internal RoomSlots(Room room)
+	{
+		_room = room;
+		_slots = [.. Enumerable.Range(1, RoomRules.MaxPlayers).Select(index =&gt; new RoomSlot(this, index))];
+	}
+
+	/// &lt;summary&gt;Gets whether players are barred from changing slot on their own.&lt;/summary&gt;
+	public bool Locked { get; internal set; }
+
+	/// &lt;summary&gt;Gets the slot a user occupies, or &lt;see langword=&quot;null&quot;/&gt; when the user holds none.&lt;/summary&gt;
+	/// &lt;param name=&quot;user&quot;&gt;The user.&lt;/param&gt;
+	public RoomSlot? Find(UserRecord user)
+	{
+		return _slots.FirstOrDefault(s =&gt; user.Equals(s.Player));
+	}
+
+	/// &lt;summary&gt;Returns every playing or finished slot to not ready.&lt;/summary&gt;
+	internal void ResetPlayerStatus()
+	{
+		foreach (var slot in this.Where(s =&gt; s.Status is RoomSlotStatus.Playing or RoomSlotStatus.Complete))
+			slot.SetStatus(RoomSlotStatus.NotReady);
+	}
+
+	/// &lt;summary&gt;Makes the given number of slots usable, counting seated players, by locking or opening empty slots.&lt;/summary&gt;
+	/// &lt;param name=&quot;size&quot;&gt;The number of usable slots, from &lt;see cref=&quot;RoomRules.MinPlayers&quot;/&gt; to &lt;see cref=&quot;RoomRules.MaxPlayers&quot;/&gt;.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;&lt;paramref name=&quot;size&quot;/&gt; is outside that range.&lt;/exception&gt;
+	internal void Resize(int size)
+	{
+		ArgumentOutOfRangeException.ThrowIfLessThan(size, RoomRules.MinPlayers);
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(size, RoomRules.MaxPlayers);
+
+		// Players may sit in any slot, so the size counts usable slots rather than naming a slot
+		// range: keep (size - players) empty slots open and lock the remaining empty ones.
+		var open = size - this.Count(s =&gt; s.Player is not null);
+		foreach (var slot in this.Where(s =&gt; s.Player is null))
+			slot.Locked = open-- &lt;= 0;
+	}
+
+	/// &lt;summary&gt;Moves a player to an open slot of their choice; refused when the room is closed, the player holds no slot, the slots are locked, a round is in progress, or the target is missing, locked or taken.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player moving.&lt;/param&gt;
+	/// &lt;param name=&quot;index&quot;&gt;The 1-based index of the target slot.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the move made, or &lt;see langword=&quot;null&quot;/&gt; when the player already holds that slot.&lt;/returns&gt;
+	public (RoomActionResult Outcome, (int From, int To)? Move) ChangeSlot(UserRecord player, int index)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (Find(player) is not { } from) return (RoomActionResult.NotInRoom, null);
+		if (Locked) return (RoomActionResult.RoomLocked, null);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, null);
+		if (SlotAt(index) is not { } to) return (RoomActionResult.SlotNotOpen, null);
+		if (ReferenceEquals(from, to)) return (RoomActionResult.Ok, null);
+		if (to.Locked || to.Player is not null) return (RoomActionResult.SlotNotOpen, null);
+
+		from.MoveTo(to);
+		return (RoomActionResult.Ok, (from.Index, to.Index));
+	}
+
+	/// &lt;summary&gt;Moves a player to an open slot regardless of the slot lock; refused when the room is closed, a round is in progress, the player holds no slot, or the target is missing, locked or taken.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player to move.&lt;/param&gt;
+	/// &lt;param name=&quot;index&quot;&gt;The 1-based index of the target slot.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the move made, or &lt;see langword=&quot;null&quot;/&gt; when the player already holds that slot.&lt;/returns&gt;
+	public (RoomActionResult Outcome, (int From, int To)? Move) MovePlayer(UserRecord player, int index)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, null);
+		if (Find(player) is not { } from) return (RoomActionResult.NotInRoom, null);
+		if (SlotAt(index) is not { } to) return (RoomActionResult.SlotNotOpen, null);
+		if (ReferenceEquals(from, to)) return (RoomActionResult.Ok, null);
+		if (to.Locked || to.Player is not null) return (RoomActionResult.SlotNotOpen, null);
+
+		from.MoveTo(to);
+		return (RoomActionResult.Ok, (from.Index, to.Index));
+	}
+
+	/// &lt;summary&gt;Rearranges every slot at once; refused when the room is closed or a round is in progress.&lt;/summary&gt;
+	/// &lt;remarks&gt;Slots the arrangement does not mention end up empty and open. Each seated player keeps their status, mods and team.&lt;/remarks&gt;
+	/// &lt;param name=&quot;arrangement&quot;&gt;What each named slot holds.&lt;/param&gt;
+	/// &lt;exception cref=&quot;InvalidRoomSettingsException&quot;&gt;A slot index is out of range or repeated, a slot with a player is locked, or the players named are not exactly the seated players.&lt;/exception&gt;
+	public RoomActionResult ArrangeSlots(IReadOnlyList&lt;SlotArrangement&gt; arrangement)
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		if (_room.Rounds.InProgress) return RoomActionResult.InProgress;
+
+		var seated = this.Where(s =&gt; s.Player is not null)
+			.ToDictionary(s =&gt; s.Player!, s =&gt; s.Capture());
+		var named = arrangement.Where(e =&gt; e.Player is not null).Select(e =&gt; e.Player!).ToList();
+		if (!IsValidArrangement(arrangement, seated, named)) throw new InvalidRoomSettingsException();
+
+		ApplyArrangement(arrangement, seated);
+		return RoomActionResult.Ok;
+	}
+
+	private static bool IsValidArrangement(IReadOnlyList&lt;SlotArrangement&gt; arrangement,
+		Dictionary&lt;UserRecord, RoomSlotState&gt; seated, List&lt;UserRecord&gt; named)
+	{
+		return !(arrangement.Any(e =&gt;
+			         e.Index is &lt; 1 or &gt; RoomRules.MaxPlayers || (e.Player is not null &amp;&amp; e.Locked)) ||
+		         arrangement.DistinctBy(e =&gt; e.Index).Count() != arrangement.Count ||
+		         named.Count != seated.Count || !seated.Keys.ToHashSet().SetEquals(named));
+	}
+
+	private void ApplyArrangement(IReadOnlyList&lt;SlotArrangement&gt; arrangement,
+		Dictionary&lt;UserRecord, RoomSlotState&gt; seated)
+	{
+		foreach (var slot in this)
+			slot.Clear();
+
+		foreach (var entry in arrangement)
+		{
+			var slot = this[entry.Index];
+			slot.Locked = entry.Locked;
+			if (entry.Player is null) continue;
+
+			slot.Restore(seated[entry.Player]);
+			if (entry.Team is { } team &amp;&amp; _room.Settings.Editable.TeamType.IsTeamMode()) slot.Team = team;
+		}
+	}
+
+	/// &lt;summary&gt;Sets whether a player is ready; refused when the room is closed, the player holds no slot or a round is in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;ready&quot;&gt;Whether the player is ready.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the player&#39;s slot index, or &lt;see langword=&quot;null&quot;/&gt; when the status did not change.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int? Changed) SetReady(UserRecord player, bool ready)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (Find(player) is not { } slot) return (RoomActionResult.NotInRoom, null);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, null);
+
+		var status = ready ? RoomSlotStatus.Ready : RoomSlotStatus.NotReady;
+		if (slot.Status == status) return (RoomActionResult.Ok, null);
+
+		slot.SetStatus(status);
+		return (RoomActionResult.Ok, slot.Index);
+	}
+
+	/// &lt;summary&gt;Sets whether a player has the beatmap; refused when the room is closed or the player holds no slot.&lt;/summary&gt;
+	/// &lt;remarks&gt;A playing player is left alone, and a player who has the map is only changed when marked as lacking it.&lt;/remarks&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;has&quot;&gt;Whether the player has the beatmap.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the player&#39;s slot index, or &lt;see langword=&quot;null&quot;/&gt; when the status did not change.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int? Changed) SetHasMap(UserRecord player, bool has)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (Find(player) is not { } slot) return (RoomActionResult.NotInRoom, null);
+		if (slot.Status is RoomSlotStatus.Playing || (has &amp;&amp; slot.Status is not RoomSlotStatus.NoMap))
+			return (RoomActionResult.Ok, null);
+
+		var status = has ? RoomSlotStatus.NotReady : RoomSlotStatus.NoMap;
+		if (slot.Status == status) return (RoomActionResult.Ok, null);
+
+		slot.SetStatus(status);
+		return (RoomActionResult.Ok, slot.Index);
+	}
+
+	/// &lt;summary&gt;Switches a player to the other team; refused when the room is closed, the player holds no slot, the room is not in a team mode, the slots are locked or a round is in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the player&#39;s slot index and the new team.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int Slot, GameTeam Team) ToggleTeam(UserRecord player)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, 0, default);
+		if (Find(player) is not { } slot) return (RoomActionResult.NotInRoom, 0, default);
+		if (!_room.Settings.Editable.TeamType.IsTeamMode()) return (RoomActionResult.NoTeams, 0, default);
+		if (Locked) return (RoomActionResult.RoomLocked, 0, default);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, 0, default);
+
+		var team = slot.Team is GameTeam.Red ? GameTeam.Blue : GameTeam.Red;
+		slot.Team = team;
+		return (RoomActionResult.Ok, slot.Index, team);
+	}
+
+	/// &lt;summary&gt;Puts a player on a team; refused when the room is closed, a round is in progress, the room is not in a team mode or the player holds no slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;team&quot;&gt;The team.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the player&#39;s slot index, or &lt;see langword=&quot;null&quot;/&gt; when the team did not change.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int? Changed) SetTeam(UserRecord player, GameTeam team)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, null);
+		if (!_room.Settings.Editable.TeamType.IsTeamMode()) return (RoomActionResult.NoTeams, null);
+		if (Find(player) is not { Player: not null } slot) return (RoomActionResult.NotInRoom, null);
+		if (slot.Team == team) return (RoomActionResult.Ok, null);
+
+		slot.Team = team;
+		return (RoomActionResult.Ok, slot.Index);
+	}
+
+	/// &lt;summary&gt;Sets the mods of a player; refused when the room is closed, the player holds no slot, a round is in progress, the player is ready, or the room is not in freemods; speed-changing mods are stripped.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;mods&quot;&gt;The mods the player chose.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the player&#39;s slot index, or &lt;see langword=&quot;null&quot;/&gt; when the mods did not change.&lt;/returns&gt;
+	/// &lt;exception cref=&quot;InvalidModsException&quot;&gt;The mods are not valid for the room&#39;s mode.&lt;/exception&gt;
+	public (RoomActionResult Outcome, int? Changed) SetMods(UserRecord player, GameMods mods)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (Find(player) is not { } slot) return (RoomActionResult.NotInRoom, null);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, null);
+		if (slot.Status is RoomSlotStatus.Ready) return (RoomActionResult.PlayerReady, null);
+		if (!_room.Settings.Editable.Freemods) return (RoomActionResult.NotFreemod, null);
+		mods &amp;= ~GameModsGroups.SpeedChanging;
+		if (!mods.IsValid(_room.Settings.Editable.Mode)) throw new InvalidModsException();
+		if (slot.Mods == mods) return (RoomActionResult.Ok, null);
+
+		slot.Mods = mods;
+		return (RoomActionResult.Ok, slot.Index);
+	}
+
+	/// &lt;summary&gt;Locks or unlocks the room&#39;s slots against players changing slot; refused when the room is closed.&lt;/summary&gt;
+	/// &lt;param name=&quot;locked&quot;&gt;Whether the slots are locked.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and whether the lock changed.&lt;/returns&gt;
+	public (RoomActionResult Outcome, bool Changed) SetLocked(bool locked)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, false);
+		if (Locked == locked) return (RoomActionResult.Ok, false);
+
+		Locked = locked;
+		return (RoomActionResult.Ok, true);
+	}
+
+	/// &lt;summary&gt;Toggles the lock of one slot, evicting its player when it locks; refused when the room is closed, a round is in progress, the slot does not exist or the actor holds the slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;actor&quot;&gt;The user acting, who cannot lock their own slot; &lt;see langword=&quot;null&quot;/&gt; when no user acts.&lt;/param&gt;
+	/// &lt;param name=&quot;index&quot;&gt;The 1-based index of the slot.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the change.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the slot index, whether the slot is now locked, the player evicted if any, and how the round in progress moved on, or &lt;see langword=&quot;null&quot;/&gt; when it did not.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int Slot, bool Locked, UserRecord? Evicted, RoomRoundProgress? Progress) LockSlot(
+		UserRecord? actor, int index, DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, 0, false, null, null);
+		if (_room.Rounds.InProgress) return (RoomActionResult.InProgress, 0, false, null, null);
+		if (SlotAt(index) is not { } slot) return (RoomActionResult.SlotNotOpen, 0, false, null, null);
+		if (actor is not null &amp;&amp; actor.Equals(slot.Player)) return (RoomActionResult.OwnSlot, 0, false, null, null);
+
+		var locking = !slot.Locked;
+
+		UserRecord? evicted = null;
+		RoomRoundProgress? progress = null;
+		if (locking &amp;&amp; slot.Player is { } player)
+		{
+			evicted = player;
+			Vacate(player);
+			progress = _room.Rounds.Advance(now);
+		}
+
+		slot.Locked = locking;
+		return (RoomActionResult.Ok, slot.Index, locking, evicted, progress);
+	}
+
+	/// &lt;summary&gt;Seats a player in the first open slot and gives them the player role; refused when the room is closed, the player is banned or no slot is open.&lt;/summary&gt;
+	/// &lt;remarks&gt;A player who already holds a slot keeps it. In a team mode the player joins the red team. A room without a host makes the seated player its host.&lt;/remarks&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player to seat.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the slot the player holds.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoomSlot? Slot) Seat(UserRecord player)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (_room.Members.Banned.Contains(player)) return (RoomActionResult.Banned, null);
+		if (Find(player) is { } existing) return (RoomActionResult.Ok, existing);
+
+		var slot = this.FirstOrDefault(s =&gt; s is { Locked: false, Player: null });
+		if (slot is null) return (RoomActionResult.Full, null);
+
+		slot.Occupy(player);
+		_room.Members.Grant(_room.Members.Of(player), RoomPrivileges.Player);
+		if (_room.Members.Host is null) _room.Members.Grant(_room.Members.Of(player), RoomPrivileges.Host);
+
+		if (_room.Settings.Editable.TeamType.IsTeamMode()) slot.Team = GameTeam.Red;
+
+		return (RoomActionResult.Ok, slot);
+	}
+
+	/// &lt;summary&gt;Seats a player again in the slot they already hold, as when a new connection replaces an old one; refused when the room is closed or the player holds no slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the change.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the slot index, and how the round in progress moved on, or &lt;see langword=&quot;null&quot;/&gt; when it did not.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int Slot, RoomRoundProgress? Progress) Reseat(UserRecord player, DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, 0, null);
+		if (Find(player) is not { } slot) return (RoomActionResult.NotInRoom, 0, null);
+
+		var team = slot.Team;
+		slot.Clear();
+		slot.Occupy(player);
+		slot.Team = team;
+		return (RoomActionResult.Ok, slot.Index, _room.Rounds.Advance(now));
+	}
+
+	/// &lt;summary&gt;Takes a player out of their slot of their own will; refused when the room is closed or the player holds no slot.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player leaving.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the change.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the vacated slot index, and how the round in progress moved on, or &lt;see langword=&quot;null&quot;/&gt; when it did not.&lt;/returns&gt;
+	public (RoomActionResult Outcome, int Slot, RoomRoundProgress? Progress) Leave(UserRecord player, DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, 0, null);
+		if (Vacate(player) is not { } slot) return (RoomActionResult.NotInRoom, 0, null);
+
+		return (RoomActionResult.Ok, slot.Index, _room.Rounds.Advance(now));
+	}
+
+	/// &lt;summary&gt;Empties the slot of a player, handing the host role on when the player was the host and striking the player from the settlement of the round in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;returns&gt;The emptied slot, or &lt;see langword=&quot;null&quot;/&gt; when the player held none.&lt;/returns&gt;
+	internal RoomSlot? Vacate(UserRecord player)
+	{
+		var slot = Find(player);
+		if (slot is null) return null;
+
+		LeaveSeat(player);
+
+		_room.Rounds.Settlement?.Leave(player);
+		slot.Clear();
+		return slot;
+	}
+
+	private void LeaveSeat(UserRecord leaving)
+	{
+		var wasHost = leaving.Equals(_room.Members.Host?.Record);
+		_room.Members.Depart(leaving);
+		if (!wasHost) return;
+
+		var next = this.FirstOrDefault(slot =&gt; slot.Player is not null &amp;&amp; !slot.Player.Equals(leaving))?.Player;
+		if (next is not null) _room.Members.Grant(_room.Members.Of(next), RoomPrivileges.Host);
+	}
+
+	private RoomSlot? SlotAt(int index)
+	{
+		return index is &gt;= 1 and &lt;= RoomRules.MaxPlayers ? this[index] : null;
+	}
+
+	public int Count =&gt; _slots.Length;
+
+	/// &lt;summary&gt;Gets a slot by its 1-based index.&lt;/summary&gt;
+	/// &lt;param name=&quot;index&quot;&gt;The 1-based index of the slot.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;&lt;paramref name=&quot;index&quot;/&gt; is outside 1 to &lt;see cref=&quot;RoomRules.MaxPlayers&quot;/&gt;.&lt;/exception&gt;
+	public RoomSlot this[int index]
+	{
+		get
+		{
+			ThrowIfOutOfRangeIndex(index);
+			return _slots[index - 1];
+		}
+	}
+
+	public IEnumerator&lt;RoomSlot&gt; GetEnumerator()
+	{
+		return ((IEnumerable&lt;RoomSlot&gt;)_slots).GetEnumerator();
+	}
+
+	IEnumerator IEnumerable.GetEnumerator()
+	{
+		return GetEnumerator();
+	}
+
+	private static void ThrowIfOutOfRangeIndex(int index)
+	{
+		if (index is &lt; 1 or &gt; RoomRules.MaxPlayers)
+			throw new ArgumentOutOfRangeException(nameof(index), index,
+				$&quot;Slot index must be between 1 and {RoomRules.MaxPlayers}.&quot;);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[16,2,16,31,1],[17,2,17,3,1],[18,3,18,16,1],[19,3,19,74,1],[19,74,19,99,1],[19,99,19,102,1],[20,2,20,3,1],[23,23,23,27,1],[23,28,23,41,1],[28,2,28,3,1],[29,3,29,37,1],[29,37,29,58,1],[29,58,29,60,1],[30,2,30,3,1],[34,2,34,3,1],[35,3,35,10,1],[35,12,35,20,1],[35,21,35,23,1],[35,24,35,40,1],[35,40,35,101,1],[35,101,35,102,1],[36,4,36,44,1],[37,2,37,3,1],[43,2,43,3,1],[44,3,44,75,1],[45,3,45,78,1],[49,3,49,37,1],[49,37,49,57,1],[49,57,49,59,1],[50,3,50,10,1],[50,12,50,20,1],[50,21,50,23,1],[50,24,50,40,1],[50,40,50,56,1],[50,56,50,57,1],[51,4,51,30,1],[52,2,52,3,1],[59,2,59,3,1],[60,3,60,22,1],[60,23,60,66,0],[61,3,61,36,1],[61,37,61,79,0],[62,3,62,14,1],[62,15,62,58,1],[63,3,63,31,1],[63,32,63,75,1],[64,3,64,35,1],[64,36,64,80,1],[65,3,65,33,1],[65,34,65,69,1],[66,3,66,42,1],[66,43,66,87,1],[68,3,68,19,1],[69,3,69,56,1],[70,2,70,3,1],[77,2,77,3,1],[78,3,78,22,1],[78,23,78,66,0],[79,3,79,31,1],[79,32,79,75,1],[80,3,80,36,1],[80,37,80,79,0],[81,3,81,35,1],[81,36,81,80,1],[82,3,82,33,1],[82,34,82,69,0],[83,3,83,42,1],[83,43,83,87,1],[85,3,85,19,1],[86,3,86,56,1],[87,2,87,3,1],[94,2,94,3,1],[95,3,95,22,1],[95,23,95,58,1],[96,3,96,31,1],[96,32,96,67,1],[98,3,98,32,1],[98,32,98,52,1],[98,52,99,23,1],[99,23,99,32,1],[99,32,99,39,1],[99,39,99,50,1],[99,50,99,52,1],[100,3,100,38,1],[100,38,100,58,1],[100,58,100,72,1],[100,72,100,81,1],[100,81,100,92,1],[101,3,101,55,1],[101,56,101,97,1],[103,3,103,41,1],[104,3,104,30,1],[105,2,105,3,1],[109,2,109,3,1],[110,3,111,13,1],[111,13,111,91,1],[111,91,112,40,1],[112,40,112,47,1],[112,47,113,86,1],[114,2,114,3,1],[118,2,118,3,1],[119,3,119,10,1],[119,12,119,20,1],[119,21,119,23,1],[119,24,119,28,1],[120,4,120,17,1],[122,3,122,10,1],[122,12,122,21,1],[122,22,122,24,1],[122,25,122,36,1],[123,3,123,4,1],[124,4,124,33,1],[125,4,125,31,1],[126,4,126,29,1],[126,30,126,39,1],[128,4,128,39,1],[129,4,129,80,1],[129,81,129,98,1],[130,3,130,4,1],[131,2,131,3,1],[138,2,138,3,1],[139,3,139,22,1],[139,23,139,66,0],[140,3,140,36,1],[140,37,140,79,0],[141,3,141,31,1],[141,32,141,75,1],[143,3,143,71,1],[144,3,144,29,1],[144,30,144,65,1],[146,3,146,26,1],[147,3,147,44,1],[148,2,148,3,1],[156,2,156,3,1],[157,3,157,22,1],[157,23,157,66,0],[158,3,158,36,1],[158,37,158,79,0],[159,3,159,97,1],[160,4,160,39,0],[162,3,162,69,1],[163,3,163,29,1],[163,30,163,65,1],[165,3,165,26,1],[166,3,166,44,1],[167,2,167,3,1],[173,2,173,3,1],[174,3,174,22,1],[174,23,174,72,0],[175,3,175,36,1],[175,37,175,85,0],[176,3,176,54,1],[176,55,176,101,1],[177,3,177,14,1],[177,15,177,64,1],[178,3,178,31,1],[178,32,178,81,1],[180,3,180,71,1],[181,3,181,20,1],[182,3,182,50,1],[183,2,183,3,1],[190,2,190,3,1],[191,3,191,22,1],[191,23,191,66,0],[192,3,192,31,1],[192,32,192,75,1],[193,3,193,54,1],[193,55,193,95,1],[194,3,194,53,1],[194,54,194,96,0],[195,3,195,25,1],[195,26,195,61,1],[197,3,197,20,1],[198,3,198,44,1],[199,2,199,3,1],[207,2,207,3,1],[208,3,208,22,1],[208,23,208,66,0],[209,3,209,36,1],[209,37,209,79,0],[210,3,210,31,1],[210,32,210,75,0],[211,3,211,43,1],[211,44,211,88,0],[212,3,212,41,1],[212,42,212,85,1],[213,3,213,41,1],[214,3,214,51,1],[214,52,214,85,0],[215,3,215,25,1],[215,26,215,61,1],[217,3,217,20,1],[218,3,218,44,1],[219,2,219,3,1],[225,2,225,3,1],[226,3,226,22,1],[226,23,226,67,1],[227,3,227,24,1],[227,25,227,61,1],[229,3,229,19,1],[230,3,230,38,1],[231,2,231,3,1],[240,2,240,3,1],[241,3,241,22,1],[241,23,241,82,1],[242,3,242,31,1],[242,32,242,91,1],[243,3,243,37,1],[243,38,243,98,1],[244,3,244,54,1],[244,55,244,111,1],[246,3,246,30,1],[248,3,248,30,1],[249,3,249,38,1],[250,3,250,44,1],[251,3,251,4,1],[252,4,252,21,1],[253,4,253,19,1],[254,4,254,41,1],[255,3,255,4,1],[257,3,257,25,1],[258,3,258,72,1],[259,2,259,3,1],[266,2,266,3,1],[267,3,267,22,1],[267,23,267,66,0],[268,3,268,45,1],[268,46,268,85,0],[269,3,269,36,1],[269,37,269,76,0],[271,3,271,39,1],[271,39,271,75,1],[271,75,271,77,1],[272,3,272,20,1],[272,21,272,58,1],[274,3,274,23,1],[275,3,275,72,1],[276,3,276,34,1],[276,35,276,102,1],[278,3,278,53,1],[278,54,278,79,1],[280,3,280,38,1],[281,2,281,3,1],[288,2,288,3,1],[289,3,289,22,1],[289,23,289,69,1],[290,3,290,36,1],[290,37,290,82,0],[292,3,292,24,1],[293,3,293,16,1],[294,3,294,23,1],[295,3,295,20,1],[296,3,296,71,1],[297,2,297,3,1],[304,2,304,3,1],[305,3,305,22,1],[305,23,305,69,0],[306,3,306,38,1],[306,39,306,84,0],[308,3,308,71,1],[309,2,309,3,1],[315,2,315,3,1],[316,3,316,27,1],[317,3,317,20,1],[317,21,317,33,0],[319,3,319,21,1],[321,3,321,42,1],[322,3,322,16,1],[323,3,323,15,1],[324,2,324,3,1],[327,2,327,3,1],[328,3,328,60,1],[329,3,329,33,1],[330,3,330,16,1],[330,17,330,24,1],[332,3,332,42,1],[332,42,332,97,1],[332,97,332,107,1],[333,3,333,24,1],[333,25,333,90,1],[334,2,334,3,1],[337,2,337,3,1],[338,3,338,73,1],[339,2,339,3,1],[341,22,341,35,0],[349,3,349,4,1],[350,4,350,34,1],[351,4,351,29,1],[352,3,352,4,1],[356,2,356,3,1],[357,3,357,58,1],[358,2,358,3,1],[361,2,361,3,0],[362,3,362,26,0],[363,2,363,3,0],[366,2,366,3,1],[367,3,367,46,1],[368,4,369,66,1],[370,2,370,3,1]]);
+    </script>
+  </body>
+</html>

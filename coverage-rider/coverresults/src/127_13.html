@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/UserStatus.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Beatmaps;
+using Basil.Domain.Game;
+
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;What a user is doing and, when it concerns a beatmap, which one.&lt;/summary&gt;
+public sealed class UserStatus
+{
+	/// &lt;summary&gt;The kind of activity; it starts as &lt;see cref=&quot;UserActivity.Idle&quot; /&gt;.&lt;/summary&gt;
+	public UserActivity Activity { get; init; } = UserActivity.Idle;
+
+	/// &lt;summary&gt;The beatmap, mode and mods the activity concerns, or &lt;see langword=&quot;null&quot; /&gt; before the client has reported any.&lt;/summary&gt;
+	public UserStatusDetail? Detail { get; set; }
+}
+
+/// &lt;summary&gt;The beatmap, game mode and mods a user&#39;s activity concerns.&lt;/summary&gt;
+/// &lt;param name=&quot;BeatmapReference&quot;&gt;The beatmap the user is on; when the client names none, only its text and id are meaningful and its hash is not set.&lt;/param&gt;
+/// &lt;param name=&quot;Mode&quot;&gt;The game mode the user is playing in.&lt;/param&gt;
+/// &lt;param name=&quot;Mods&quot;&gt;The mods the user has selected.&lt;/param&gt;
+public readonly record struct UserStatusDetail(BeatmapReference BeatmapReference, GameMode Mode, GameMods Mods);
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,33,10,37,0],[10,38,10,43,0],[10,48,10,65,0],[13,36,13,40,0],[13,41,13,45,0],[20,48,20,81,0],[20,48,20,81,0],[20,83,20,96,0],[20,83,20,96,0],[20,98,20,111,0],[20,98,20,111,0]]);
+    </script>
+  </body>
+</html>

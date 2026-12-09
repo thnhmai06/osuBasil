@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Sessions/SessionEnded.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Sessions;
+
+/// &lt;summary&gt;How and when a session ended.&lt;/summary&gt;
+/// &lt;param name=&quot;At&quot;&gt;The moment the session ended.&lt;/param&gt;
+/// &lt;param name=&quot;Reason&quot;&gt;Why the session ended.&lt;/param&gt;
+public record struct SessionEnded(DateTimeOffset At, SessionEndReason Reason);
+
+/// &lt;summary&gt;Why a session ended.&lt;/summary&gt;
+public enum SessionEndReason : byte
+{
+	/// &lt;summary&gt;The user signed out.&lt;/summary&gt;
+	LoggedOut,
+
+	/// &lt;summary&gt;The connection of the session dropped.&lt;/summary&gt;
+	ConnectionLost,
+
+	/// &lt;summary&gt;The session was silent past its expiry.&lt;/summary&gt;
+	TimedOut,
+
+	/// &lt;summary&gt;A new sign-in of the same type took its place while it was silent.&lt;/summary&gt;
+	Replaced,
+
+	/// &lt;summary&gt;The account was deleted.&lt;/summary&gt;
+	Deleted,
+
+	/// &lt;summary&gt;The account&#39;s password was changed.&lt;/summary&gt;
+	CredentialsChanged,
+
+	/// &lt;summary&gt;The session was closed on purpose by someone other than its own sign-out.&lt;/summary&gt;
+	Revoked,
+
+	/// &lt;summary&gt;The server stopped.&lt;/summary&gt;
+	ServerStopped
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[6,35,6,52,1],[6,35,6,52,0],[6,54,6,77,1],[6,54,6,77,0]]);
+    </script>
+  </body>
+</html>

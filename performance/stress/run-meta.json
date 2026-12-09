@@ -1,0 +1,231 @@
+{
+  "test": "stress",
+  "pilot": false,
+  "reportName": "stress-n1000-s20261125",
+  "startedAtUtc": "20261207-231550",
+  "runStartedAt": "2026-12-07T23:15:50.0995555+00:00",
+  "seed": 20261125,
+  "endpoint": {
+    "connect": "172.29.0.5",
+    "port": 8443,
+    "domain": "basil.local"
+  },
+  "ircPort": 6697,
+  "targetSessions": 1000,
+  "basilCores": 4,
+  "lockoutAborted": false,
+  "serverRestarted": false,
+  "verdict": {
+    "exitCode": 0,
+    "sloMet": true,
+    "runBroken": false,
+    "failedThresholds": 0,
+    "cpuMaxPercent": 100.75,
+    "cpuSteadyP95Percent": 96.85,
+    "cpuSteps": [
+      {
+        "index": 1,
+        "name": "1x",
+        "targetSessions": 1000,
+        "p95CpuPercent": 96.85
+      },
+      {
+        "index": 2,
+        "name": "1.25x",
+        "targetSessions": 1250,
+        "p95CpuPercent": 50.35
+      },
+      {
+        "index": 3,
+        "name": "1.5x",
+        "targetSessions": 1500,
+        "p95CpuPercent": 66.34
+      },
+      {
+        "index": 4,
+        "name": "1.75x",
+        "targetSessions": 1750,
+        "p95CpuPercent": 73.22
+      },
+      {
+        "index": 5,
+        "name": "2x",
+        "targetSessions": 2000,
+        "p95CpuPercent": 73.42
+      },
+      {
+        "index": 6,
+        "name": "0.5x",
+        "targetSessions": 500,
+        "p95CpuPercent": 42.06
+      }
+    ],
+    "cpuLimitPercent": 80,
+    "cpuBroken": false
+  },
+  "usersOnline": {
+    "target": 1000,
+    "peak": 1626,
+    "baseline": 3,
+    "final": 32
+  },
+  "plan": {
+    "warmUpSeconds": 20,
+    "tailSeconds": 20,
+    "totalSeconds": 1960,
+    "steps": [
+      {
+        "index": 1,
+        "name": "1x",
+        "targetSessions": 1000,
+        "startSeconds": 0,
+        "steadyStartSeconds": 20,
+        "endSeconds": 320
+      },
+      {
+        "index": 2,
+        "name": "1.25x",
+        "targetSessions": 1250,
+        "startSeconds": 320,
+        "steadyStartSeconds": 340,
+        "endSeconds": 640
+      },
+      {
+        "index": 3,
+        "name": "1.5x",
+        "targetSessions": 1500,
+        "startSeconds": 640,
+        "steadyStartSeconds": 660,
+        "endSeconds": 960
+      },
+      {
+        "index": 4,
+        "name": "1.75x",
+        "targetSessions": 1750,
+        "startSeconds": 960,
+        "steadyStartSeconds": 980,
+        "endSeconds": 1280
+      },
+      {
+        "index": 5,
+        "name": "2x",
+        "targetSessions": 2000,
+        "startSeconds": 1280,
+        "steadyStartSeconds": 1300,
+        "endSeconds": 1600
+      },
+      {
+        "index": 6,
+        "name": "0.5x",
+        "targetSessions": 500,
+        "startSeconds": 1600,
+        "steadyStartSeconds": 1620,
+        "endSeconds": 1920
+      }
+    ]
+  },
+  "accountPoolMisses": 0,
+  "serverChecks": [],
+  "outcomes": {
+    "asset": {
+      "ok": 10772,
+      "refused": 2141,
+      "shed": 3943
+    },
+    "download": {
+      "ok": 688,
+      "shed": 15
+    },
+    "edge": {
+      "refused": 688
+    },
+    "getscores": {
+      "error": 10,
+      "ok": 66206,
+      "shed": 16326
+    },
+    "irc": {
+      "error": 319,
+      "ok": 67449,
+      "shed": 458
+    },
+    "login": {
+      "error": 923,
+      "ok": 5059,
+      "refused": 686,
+      "shed": 2414,
+      "throttled": 57
+    },
+    "logout": {
+      "error": 1,
+      "ok": 3160,
+      "shed": 13
+    },
+    "osuweb": {
+      "error": 1,
+      "ok": 12814,
+      "shed": 1270
+    },
+    "poll": {
+      "ok": 2099169,
+      "shed": 8750
+    },
+    "replay": {
+      "ok": 40934,
+      "shed": 177
+    },
+    "rest": {
+      "error": 17,
+      "ok": 11787,
+      "refused": 1370,
+      "shed": 1294
+    },
+    "room": {
+      "ok": 472
+    },
+    "sse": {
+      "ok": 6483,
+      "shed": 86
+    },
+    "submit": {
+      "error": 2,
+      "ok": 46721,
+      "refused": 540,
+      "shed": 14277
+    },
+    "upload": {
+      "ok": 790,
+      "shed": 236
+    }
+  },
+  "totals": {
+    "ok": 2372504,
+    "refused": 5425,
+    "throttled": 57,
+    "shed": 49259,
+    "error": 1273
+  },
+  "server": {
+    "samples": 1955,
+    "avgCpuPercent": 48.28,
+    "maxCpuPercent": 100.75,
+    "maxWorkingSetMb": 630.53,
+    "maxGcHeapMb": 339.69,
+    "maxThreadPoolPending": 426,
+    "maxExceptionsPerSec": 685.29,
+    "peakUsersOnline": 1626,
+    "peakOpenRooms": 166,
+    "peakRoundsInProgress": 127,
+    "peakLiveStreams": 0,
+    "maxStableP95Ms": 8861.88,
+    "maxIrcP95Ms": 13029.58,
+    "maxDbP95Us": 556949,
+    "maxEventsPending": 290,
+    "totalEventFailures": 2,
+    "restartDetected": false,
+    "baselineUsersOnline": 3,
+    "finalUsersOnline": 32,
+    "finalOpenRooms": 0
+  },
+  "failedThresholds": []
+}

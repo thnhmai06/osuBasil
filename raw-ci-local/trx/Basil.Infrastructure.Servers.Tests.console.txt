@@ -1,0 +1,12 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Infrastructure/Servers/bin/Release/net11.0/Basil.Infrastructure.Servers.Tests.dll (net11.0|x64)
+/mnt/shared/Development/osuBasil/tests/Infrastructure/Servers/bin/Release/net11.0/Basil.Infrastructure.Servers.Tests.dll (net11.0|x64) passed [+10/x0/?0] (3s 680ms)
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Infrastructure.Servers.Tests.trx
+
+Test run summary: Passed!
+  total: 10
+  failed: 0
+  succeeded: 10
+  skipped: 0
+  duration: 14s 588ms

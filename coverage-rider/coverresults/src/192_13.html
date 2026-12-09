@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Game/GameMods.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Collections.Immutable;
+
+namespace Basil.Domain.Game;
+
+/// &lt;summary&gt;The modifiers a player can apply to a play; the bit values carry the game numbering.&lt;/summary&gt;
+[Flags]
+public enum GameMods
+{
+	/// &lt;summary&gt;No modifier.&lt;/summary&gt;
+	NoMod = 0,
+
+	/// &lt;summary&gt;The play cannot be failed: running out of health does not end it.&lt;/summary&gt;
+	NoFail = 1 &lt;&lt; 0,
+
+	/// &lt;summary&gt;Lowers the difficulty values and, in every mode except taiko, gives extra lives, for a reduced score multiplier.&lt;/summary&gt;
+	Easy = 1 &lt;&lt; 1,
+
+	/// &lt;summary&gt;Marks a play made on a touch screen.&lt;/summary&gt;
+	TouchScreen = 1 &lt;&lt; 2, // old: &#39;NoVideo&#39;
+
+	/// &lt;summary&gt;Hit objects fade out as they approach, leaving less time to read them.&lt;/summary&gt;
+	Hidden = 1 &lt;&lt; 3,
+
+	/// &lt;summary&gt;Raises the difficulty values (and flips the playfield vertically in the standard mode), for a higher score multiplier.&lt;/summary&gt;
+	HardRock = 1 &lt;&lt; 4,
+
+	/// &lt;summary&gt;The play fails on the first miss.&lt;/summary&gt;
+	SuddenDeath = 1 &lt;&lt; 5,
+
+	/// &lt;summary&gt;Plays the beatmap at 1.5 times the speed.&lt;/summary&gt;
+	DoubleTime = 1 &lt;&lt; 6,
+
+	/// &lt;summary&gt;The game handles the clicking; the player only moves the cursor.&lt;/summary&gt;
+	Relax = 1 &lt;&lt; 7,
+
+	/// &lt;summary&gt;Plays the beatmap at 0.75 times the speed.&lt;/summary&gt;
+	HalfTime = 1 &lt;&lt; 8,
+
+	/// &lt;summary&gt;Plays the beatmap at 1.5 times the speed with a higher pitch; the game sets it together with &lt;see cref=&quot;DoubleTime&quot;/&gt;.&lt;/summary&gt;
+	Nightcore = 1 &lt;&lt; 9,
+
+	/// &lt;summary&gt;Only a small area around the cursor is visible.&lt;/summary&gt;
+	Flashlight = 1 &lt;&lt; 10,
+
+	/// &lt;summary&gt;The game plays the beatmap by itself.&lt;/summary&gt;
+	Autoplay = 1 &lt;&lt; 11,
+
+	/// &lt;summary&gt;Spinners complete on their own (standard mode).&lt;/summary&gt;
+	SpunOut = 1 &lt;&lt; 12,
+
+	/// &lt;summary&gt;The game moves the cursor; the player only clicks (standard mode).&lt;/summary&gt;
+	Autopilot = 1 &lt;&lt; 13,
+
+	/// &lt;summary&gt;The play fails on anything but a perfect hit; the game sets it together with &lt;see cref=&quot;SuddenDeath&quot;/&gt;.&lt;/summary&gt;
+	Perfect = 1 &lt;&lt; 14,
+
+	/// &lt;summary&gt;Plays mania with four key columns.&lt;/summary&gt;
+	Key4 = 1 &lt;&lt; 15,
+
+	/// &lt;summary&gt;Plays mania with five key columns.&lt;/summary&gt;
+	Key5 = 1 &lt;&lt; 16,
+
+	/// &lt;summary&gt;Plays mania with six key columns.&lt;/summary&gt;
+	Key6 = 1 &lt;&lt; 17,
+
+	/// &lt;summary&gt;Plays mania with seven key columns.&lt;/summary&gt;
+	Key7 = 1 &lt;&lt; 18,
+
+	/// &lt;summary&gt;Plays mania with eight key columns.&lt;/summary&gt;
+	Key8 = 1 &lt;&lt; 19,
+
+	/// &lt;summary&gt;Mania notes stay hidden until they approach the middle of the playfield.&lt;/summary&gt;
+	FadeIn = 1 &lt;&lt; 20,
+
+	/// &lt;summary&gt;Shuffles the key columns of the notes (mania).&lt;/summary&gt;
+	Random = 1 &lt;&lt; 21,
+
+	/// &lt;summary&gt;The game plays the beatmap by itself, showing its video and storyboard without the playfield.&lt;/summary&gt;
+	Cinema = 1 &lt;&lt; 22,
+
+	/// &lt;summary&gt;Target practice: replaces the hit objects with targets to hit as precisely as possible (standard mode).&lt;/summary&gt;
+	Target = 1 &lt;&lt; 23,
+
+	/// &lt;summary&gt;Plays mania with nine key columns.&lt;/summary&gt;
+	Key9 = 1 &lt;&lt; 24,
+
+	/// &lt;summary&gt;Two players share one beatmap, each with the key columns of the key count mod (mania).&lt;/summary&gt;
+	KeyCoop = 1 &lt;&lt; 25,
+
+	/// &lt;summary&gt;Plays mania with one key column.&lt;/summary&gt;
+	Key1 = 1 &lt;&lt; 26,
+
+	/// &lt;summary&gt;Plays mania with three key columns.&lt;/summary&gt;
+	Key3 = 1 &lt;&lt; 27,
+
+	/// &lt;summary&gt;Plays mania with two key columns.&lt;/summary&gt;
+	Key2 = 1 &lt;&lt; 28,
+
+	/// &lt;summary&gt;Scores the play with the second scoring system, which weighs accuracy and combo differently.&lt;/summary&gt;
+	ScoreV2 = 1 &lt;&lt; 29,
+
+	/// &lt;summary&gt;Flips the key columns of the notes horizontally (mania).&lt;/summary&gt;
+	Mirror = 1 &lt;&lt; 30
+}
+
+/// &lt;summary&gt;Parses and validates sets of &lt;see cref=&quot;GameMods&quot;/&gt;.&lt;/summary&gt;
+public static class ModsExtensions
+{
+	private static readonly ImmutableDictionary&lt;string, GameMods&gt; ModStrToMod = ImmutableDictionary.CreateRange(
+		StringComparer.OrdinalIgnoreCase, new Dictionary&lt;string, GameMods&gt;
+		{
+			[&quot;NF&quot;] = GameMods.NoFail,
+			[&quot;EZ&quot;] = GameMods.Easy,
+			[&quot;TD&quot;] = GameMods.TouchScreen,
+			[&quot;HD&quot;] = GameMods.Hidden,
+			[&quot;HR&quot;] = GameMods.HardRock,
+			[&quot;SD&quot;] = GameMods.SuddenDeath,
+			[&quot;DT&quot;] = GameMods.DoubleTime,
+			[&quot;RX&quot;] = GameMods.Relax,
+			[&quot;HT&quot;] = GameMods.HalfTime,
+			[&quot;NC&quot;] = GameMods.Nightcore,
+			[&quot;FL&quot;] = GameMods.Flashlight,
+			[&quot;AU&quot;] = GameMods.Autoplay,
+			[&quot;SO&quot;] = GameMods.SpunOut,
+			[&quot;AP&quot;] = GameMods.Autopilot,
+			[&quot;PF&quot;] = GameMods.Perfect,
+			[&quot;FI&quot;] = GameMods.FadeIn,
+			[&quot;RN&quot;] = GameMods.Random,
+			[&quot;CN&quot;] = GameMods.Cinema,
+			[&quot;TP&quot;] = GameMods.Target,
+			[&quot;V2&quot;] = GameMods.ScoreV2,
+			[&quot;MR&quot;] = GameMods.Mirror,
+			[&quot;1K&quot;] = GameMods.Key1,
+			[&quot;2K&quot;] = GameMods.Key2,
+			[&quot;3K&quot;] = GameMods.Key3,
+			[&quot;4K&quot;] = GameMods.Key4,
+			[&quot;5K&quot;] = GameMods.Key5,
+			[&quot;6K&quot;] = GameMods.Key6,
+			[&quot;7K&quot;] = GameMods.Key7,
+			[&quot;8K&quot;] = GameMods.Key8,
+			[&quot;9K&quot;] = GameMods.Key9,
+			[&quot;CO&quot;] = GameMods.KeyCoop
+		});
+
+	private static readonly ImmutableDictionary&lt;string, GameMods&gt; NpStrToMod = ImmutableDictionary.CreateRange(
+		StringComparer.OrdinalIgnoreCase, new Dictionary&lt;string, GameMods&gt;
+		{
+			[&quot;-NoFail&quot;] = GameMods.NoFail,
+			[&quot;-Easy&quot;] = GameMods.Easy,
+			[&quot;+Hidden&quot;] = GameMods.Hidden,
+			[&quot;+HardRock&quot;] = GameMods.HardRock,
+			[&quot;+SuddenDeath&quot;] = GameMods.SuddenDeath,
+			[&quot;+DoubleTime&quot;] = GameMods.DoubleTime,
+			[&quot;~Relax~&quot;] = GameMods.Relax,
+			[&quot;-HalfTime&quot;] = GameMods.HalfTime,
+			[&quot;+Nightcore&quot;] = GameMods.Nightcore,
+			[&quot;+Flashlight&quot;] = GameMods.Flashlight,
+			[&quot;|Autoplay|&quot;] = GameMods.Autoplay,
+			[&quot;-SpunOut&quot;] = GameMods.SpunOut,
+			[&quot;~Autopilot~&quot;] = GameMods.Autopilot,
+			[&quot;+Perfect&quot;] = GameMods.Perfect,
+			[&quot;|Cinema|&quot;] = GameMods.Cinema,
+			[&quot;~Target~&quot;] = GameMods.Target,
+			[&quot;|1K|&quot;] = GameMods.Key1,
+			[&quot;|2K|&quot;] = GameMods.Key2,
+			[&quot;|3K|&quot;] = GameMods.Key3,
+			[&quot;|4K|&quot;] = GameMods.Key4,
+			[&quot;|5K|&quot;] = GameMods.Key5,
+			[&quot;|6K|&quot;] = GameMods.Key6,
+			[&quot;|7K|&quot;] = GameMods.Key7,
+			[&quot;|8K|&quot;] = GameMods.Key8,
+			[&quot;|9K|&quot;] = GameMods.Key9,
+			[&quot;|10K|&quot;] = GameMods.Key5 | GameMods.KeyCoop,
+			[&quot;|12K|&quot;] = GameMods.Key6 | GameMods.KeyCoop,
+			[&quot;|14K|&quot;] = GameMods.Key7 | GameMods.KeyCoop,
+			[&quot;|16K|&quot;] = GameMods.Key8 | GameMods.KeyCoop,
+			[&quot;|18K|&quot;] = GameMods.Key9 | GameMods.KeyCoop
+		});
+
+	extension(GameMods gameMods)
+	{
+		/// &lt;summary&gt;Removes the mods that cannot be used together or in the given mode.&lt;/summary&gt;
+		/// &lt;param name=&quot;mode&quot;&gt;The mode the mods are used in.&lt;/param&gt;
+		/// &lt;returns&gt;The mods that remain valid.&lt;/returns&gt;
+		/// &lt;remarks&gt;
+		/// &lt;see cref=&quot;GameMods.Nightcore&quot;/&gt; wins over &lt;see cref=&quot;GameMods.DoubleTime&quot;/&gt;, and speed-up mods win over &lt;see cref=&quot;GameMods.HalfTime&quot;/&gt;. &lt;see cref=&quot;GameMods.Easy&quot;/&gt; wins over &lt;see cref=&quot;GameMods.HardRock&quot;/&gt;. &lt;see cref=&quot;GameMods.NoFail&quot;/&gt;, &lt;see cref=&quot;GameMods.Relax&quot;/&gt; and &lt;see cref=&quot;GameMods.Autopilot&quot;/&gt; remove &lt;see cref=&quot;GameMods.SuddenDeath&quot;/&gt; and &lt;see cref=&quot;GameMods.Perfect&quot;/&gt;, and Relax or Autopilot also remove NoFail. &lt;see cref=&quot;GameMods.Autoplay&quot;/&gt; and &lt;see cref=&quot;GameMods.Cinema&quot;/&gt; win over &lt;see cref=&quot;GameMods.SuddenDeath&quot;/&gt;, &lt;see cref=&quot;GameMods.Perfect&quot;/&gt;, &lt;see cref=&quot;GameMods.Relax&quot;/&gt;, &lt;see cref=&quot;GameMods.Autopilot&quot;/&gt; and &lt;see cref=&quot;GameMods.SpunOut&quot;/&gt;. &lt;see cref=&quot;GameMods.Perfect&quot;/&gt; wins over &lt;see cref=&quot;GameMods.SuddenDeath&quot;/&gt;.
+		/// &lt;see cref=&quot;GameMods.Target&quot;/&gt; wins over every other mod, so it stays alone (in standard only, where it exists).
+		/// Mods that belong to another mode are dropped (&lt;see cref=&quot;GameModsGroups.OsuSpecific&quot;/&gt; outside standard, &lt;see cref=&quot;GameModsGroups.ManiaSpecific&quot;/&gt; outside mania). In standard, &lt;see cref=&quot;GameMods.Autopilot&quot;/&gt; is also dropped next to &lt;see cref=&quot;GameMods.SpunOut&quot;/&gt; or &lt;see cref=&quot;GameMods.Relax&quot;/&gt;; in mania, &lt;see cref=&quot;GameMods.Relax&quot;/&gt; is dropped, &lt;see cref=&quot;GameMods.FadeIn&quot;/&gt; next to &lt;see cref=&quot;GameMods.Hidden&quot;/&gt;, and &lt;see cref=&quot;GameMods.Hidden&quot;/&gt; and &lt;see cref=&quot;GameMods.FadeIn&quot;/&gt; next to &lt;see cref=&quot;GameMods.Flashlight&quot;/&gt;. When several key count mods are set, only one stays, taken in the order 4K to 9K, then 1K, 3K, 2K.
+		/// &lt;/remarks&gt;
+		public GameMods RemoveInvalidMods(GameMode mode)
+		{
+			var result = gameMods;
+
+			result = ResolveSpeedConflicts(result);
+			result = ResolveFailConflicts(result);
+			result = RemoveModeSpecific(result, mode);
+			if ((result &amp; GameMods.Target) != GameMods.NoMod) result = GameMods.Target; // every mod cancels out TP
+			result = KeepFirstKeymod(result);
+
+			return result;
+		}
+
+		/// &lt;summary&gt;Keeps only the mods that change how hard the beatmap is.&lt;/summary&gt;
+		/// &lt;param name=&quot;mode&quot;&gt;The mode the mods are used in.&lt;/param&gt;
+		/// &lt;returns&gt;The valid mods of &lt;see cref=&quot;GameModsGroups.Difficulty&quot;/&gt;, with &lt;see cref=&quot;GameMods.Nightcore&quot;/&gt; replaced by &lt;see cref=&quot;GameMods.DoubleTime&quot;/&gt;.&lt;/returns&gt;
+		public GameMods ReduceToDifficulty(GameMode mode)
+		{
+			var reduced = gameMods.RemoveInvalidMods(mode) &amp; GameModsGroups.Difficulty;
+			return (reduced &amp; GameMods.Nightcore) == GameMods.NoMod
+				? reduced
+				: (reduced &amp; ~GameMods.Nightcore) | GameMods.DoubleTime;
+		}
+
+		/// &lt;summary&gt;Tells whether the mods can be used together in the given mode.&lt;/summary&gt;
+		/// &lt;param name=&quot;mode&quot;&gt;The mode the mods are used in.&lt;/param&gt;
+		/// &lt;returns&gt;True when removing the invalid mods would change nothing; &lt;see cref=&quot;GameMods.DoubleTime&quot;/&gt; with &lt;see cref=&quot;GameMods.Nightcore&quot;/&gt; and &lt;see cref=&quot;GameMods.SuddenDeath&quot;/&gt; with &lt;see cref=&quot;GameMods.Perfect&quot;/&gt; count as valid, because the game sets both.&lt;/returns&gt;
+		public bool IsValid(GameMode mode)
+		{
+			var canonical = Canonical(gameMods);
+			return canonical == canonical.RemoveInvalidMods(mode);
+		}
+
+		/// &lt;summary&gt;Rejects mods that cannot be used together in the given mode.&lt;/summary&gt;
+		/// &lt;param name=&quot;mode&quot;&gt;The mode the mods are used in.&lt;/param&gt;
+		/// &lt;exception cref=&quot;InvalidModsException&quot;&gt;The mods are not valid for &lt;paramref name=&quot;mode&quot;/&gt;.&lt;/exception&gt;
+		public void ThrowIfInvalid(GameMode mode)
+		{
+			if (!gameMods.IsValid(mode))
+				throw new InvalidModsException();
+		}
+	}
+
+	/// &lt;summary&gt;Reads mods from their two-letter acronyms written one after another, such as &lt;c&gt;HDDT&lt;/c&gt;.&lt;/summary&gt;
+	/// &lt;param name=&quot;s&quot;&gt;The acronyms, in any letter case.&lt;/param&gt;
+	/// &lt;returns&gt;The mods named; unknown acronyms are ignored, and the result is not checked for conflicts.&lt;/returns&gt;
+	public static GameMods FromModString(string s)
+	{
+		var mods = GameMods.NoMod;
+
+		for (var i = 0; i &lt; s.Length; i += 2)
+		{
+			var chunk = s.Substring(i, Math.Min(2, s.Length - i)).ToUpperInvariant();
+			if (ModStrToMod.TryGetValue(chunk, out var mod)) mods |= mod;
+		}
+
+		return mods;
+	}
+
+	/// &lt;summary&gt;Reads mods from their two-letter acronyms written one after another, refusing any text that is not an acronym.&lt;/summary&gt;
+	/// &lt;param name=&quot;s&quot;&gt;The acronyms, in any letter case; &lt;c&gt;NM&lt;/c&gt; names no mod.&lt;/param&gt;
+	/// &lt;param name=&quot;mods&quot;&gt;The mods named, or &lt;see cref=&quot;GameMods.NoMod&quot;/&gt; when the text is refused.&lt;/param&gt;
+	/// &lt;param name=&quot;unknown&quot;&gt;The first piece of the text that names no mod, or &lt;see langword=&quot;null&quot;/&gt; when the text is accepted.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot;/&gt; when every acronym is a mod; the result is not checked for conflicts.&lt;/returns&gt;
+	public static bool TryParseStrict(string s, out GameMods mods, out string? unknown)
+	{
+		mods = GameMods.NoMod;
+		unknown = null;
+		var read = GameMods.NoMod;
+
+		for (var i = 0; i &lt; s.Length; i += 2)
+		{
+			var chunk = s.Substring(i, Math.Min(2, s.Length - i)).ToUpperInvariant();
+			if (ModStrToMod.TryGetValue(chunk, out var mod)) read |= mod;
+			else if (chunk != &quot;NM&quot;)
+			{
+				unknown = chunk;
+				return false;
+			}
+		}
+
+		mods = read;
+		return true;
+	}
+
+	/// &lt;summary&gt;Reads mods from the space-separated tokens of a now-playing description, such as &lt;c&gt;+Hidden +DoubleTime&lt;/c&gt;.&lt;/summary&gt;
+	/// &lt;param name=&quot;s&quot;&gt;The tokens, in any letter case.&lt;/param&gt;
+	/// &lt;param name=&quot;mode&quot;&gt;The mode the mods are used in.&lt;/param&gt;
+	/// &lt;returns&gt;The mods named, with those that are invalid for &lt;paramref name=&quot;mode&quot;/&gt; removed; unknown tokens are ignored.&lt;/returns&gt;
+	public static GameMods FromNowPlayingString(string s, GameMode mode)
+	{
+		var mods = GameMods.NoMod;
+
+		foreach (var token in s.Split(&#39; &#39;))
+			if (NpStrToMod.TryGetValue(token, out var mod))
+				mods |= mod;
+
+		return mods.RemoveInvalidMods(mode);
+	}
+
+	// The osu! client always sends Nightcore with DoubleTime and Perfect with SuddenDeath, so these pairs are read as NC / PF, not as a conflict (bancho.py mods.py:65-67, 84-85).
+	private static GameMods Canonical(GameMods mods)
+	{
+		if ((mods &amp; (GameMods.DoubleTime | GameMods.Nightcore)) == (GameMods.DoubleTime | GameMods.Nightcore))
+			mods &amp;= ~GameMods.DoubleTime;
+
+		if ((mods &amp; (GameMods.Perfect | GameMods.SuddenDeath)) == (GameMods.Perfect | GameMods.SuddenDeath))
+			mods &amp;= ~GameMods.SuddenDeath;
+
+		return mods;
+	}
+
+	private static GameMods ResolveSpeedConflicts(GameMods result)
+	{
+		// 1. mode-specific mod conflictions
+		var dtNc = result &amp; (GameMods.DoubleTime | GameMods.Nightcore);
+		if (dtNc == (GameMods.DoubleTime | GameMods.Nightcore)) result &amp;= ~GameMods.DoubleTime; // DTNC
+		else if (dtNc != GameMods.NoMod &amp;&amp; (result &amp; GameMods.HalfTime) != GameMods.NoMod)
+			result &amp;= ~GameMods.HalfTime; // (DT|NC)HT
+
+		if ((result &amp; GameMods.Easy) != GameMods.NoMod &amp;&amp; (result &amp; GameMods.HardRock) != GameMods.NoMod)
+			result &amp;= ~GameMods.HardRock; // EZHR
+
+		return result;
+	}
+
+	private static GameMods ResolveFailConflicts(GameMods result)
+	{
+		if ((result &amp; (GameMods.Autoplay | GameMods.Cinema)) != GameMods.NoMod)
+			result &amp;= ~(GameMods.SuddenDeath | GameMods.Perfect | GameMods.Relax | GameMods.Autopilot |
+			            GameMods.SpunOut); // (AU|CN)(SD|PF|RX|AP|SO)
+
+		if ((result &amp; (GameMods.NoFail | GameMods.Relax | GameMods.Autopilot)) != GameMods.NoMod)
+		{
+			if ((result &amp; GameMods.SuddenDeath) != GameMods.NoMod) result &amp;= ~GameMods.SuddenDeath; // (NF|RX|AP)SD
+			if ((result &amp; GameMods.Perfect) != GameMods.NoMod) result &amp;= ~GameMods.Perfect; // (NF|RX|AP)PF
+		}
+
+		if ((result &amp; (GameMods.Relax | GameMods.Autopilot)) != GameMods.NoMod &amp;&amp;
+		    (result &amp; GameMods.NoFail) != GameMods.NoMod)
+			result &amp;= ~GameMods.NoFail; // (RX|AP)NF
+
+		if ((result &amp; GameMods.Perfect) != GameMods.NoMod &amp;&amp; (result &amp; GameMods.SuddenDeath) != GameMods.NoMod)
+			result &amp;= ~GameMods.SuddenDeath; // PFSD
+
+		return result;
+	}
+
+	private static GameMods RemoveModeSpecific(GameMods result, GameMode mode)
+	{
+		// 2. remove mode-unique mods from incorrect gamemodes
+		if (mode != GameMode.Standard) // osu! specific
+			result &amp;= ~GameModsGroups.OsuSpecific;
+
+		// ctb &amp; taiko have no unique mods
+		if (mode != GameMode.Mania) // mania specific
+			result &amp;= ~GameModsGroups.ManiaSpecific;
+
+		switch (mode)
+		{
+			// 3. mode-specific mod conflictions
+			case GameMode.Standard when (result &amp; GameMods.Autopilot) != GameMods.NoMod
+			                            &amp;&amp; (result &amp; (GameMods.SpunOut | GameMods.Relax)) != GameMods.NoMod:
+				result &amp;= ~GameMods.Autopilot; // (SO|RX)AP
+				break;
+			case GameMode.Mania:
+			{
+				result &amp;= ~GameMods.Relax; // rx is std/taiko/ctb common
+				if ((result &amp; GameMods.Flashlight) != GameMods.NoMod)
+					result &amp;= ~(GameMods.Hidden | GameMods.FadeIn); // (HD|FI)FL
+				if ((result &amp; GameMods.Hidden) != GameMods.NoMod &amp;&amp;
+				    (result &amp; GameMods.FadeIn) != GameMods.NoMod) result &amp;= ~GameMods.FadeIn; // HDFI
+				break;
+			}
+		}
+
+		return result;
+	}
+
+	private static GameMods KeepFirstKeymod(GameMods result)
+	{
+		// 4. remove multiple keymods, keeping only the first
+		var keymodsUsed = result &amp; GameModsGroups.Key;
+		if (CountSetBits(keymodsUsed) &gt; 1)
+		{
+			var firstKeymod =
+				new[]
+				{
+					GameMods.Key4, GameMods.Key5, GameMods.Key6, GameMods.Key7, GameMods.Key8, GameMods.Key9,
+					GameMods.Key1, GameMods.Key3, GameMods.Key2
+				}.FirstOrDefault(candidate =&gt; (keymodsUsed &amp; candidate) != GameMods.NoMod);
+
+			result &amp;= ~(keymodsUsed &amp; ~firstKeymod);
+		}
+
+		return result;
+	}
+
+	private static int CountSetBits(GameMods value)
+	{
+		var count = 0;
+		var v = (uint)value;
+		while (v != 0)
+		{
+			count += (int)(v &amp; 1);
+			v &gt;&gt;= 1;
+		}
+
+		return count;
+	}
+}
+
+/// &lt;summary&gt;Sets of mods that share a role.&lt;/summary&gt;
+public static class GameModsGroups
+{
+	/// &lt;summary&gt;The mods that change the speed of the beatmap.&lt;/summary&gt;
+	public const GameMods SpeedChanging = GameMods.DoubleTime | GameMods.Nightcore | GameMods.HalfTime;
+
+	/// &lt;summary&gt;The mods that set the number of mania key columns.&lt;/summary&gt;
+	public const GameMods Key = GameMods.Key1 | GameMods.Key2 | GameMods.Key3 | GameMods.Key4 | GameMods.Key5 |
+	                            GameMods.Key6 | GameMods.Key7 | GameMods.Key8 | GameMods.Key9;
+
+	/// &lt;summary&gt;The mods that only exist in the standard mode.&lt;/summary&gt;
+	public const GameMods OsuSpecific = GameMods.Autopilot | GameMods.SpunOut | GameMods.Target;
+
+	/// &lt;summary&gt;The mods that only exist in the mania mode.&lt;/summary&gt;
+	public const GameMods ManiaSpecific = GameMods.Mirror | GameMods.Random | GameMods.FadeIn | GameMods.KeyCoop | Key;
+
+	/// &lt;summary&gt;The mods that change how hard a beatmap is, and so its star rating.&lt;/summary&gt;
+	public const GameMods Difficulty = GameMods.Easy | GameMods.HardRock | GameMods.DoubleTime | GameMods.Nightcore |
+	                                   GameMods.HalfTime | GameMods.Flashlight | GameMods.Hidden |
+	                                   GameMods.TouchScreen | GameMods.KeyCoop | Key;
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[109,2,143,6,1],[145,2,178,6,1],[191,3,191,4,1],[192,4,192,26,1],[194,4,194,43,1],[195,4,195,42,1],[196,4,196,46,1],[197,4,197,53,1],[197,54,197,79,1],[198,4,198,37,1],[200,4,200,18,1],[207,3,207,4,1],[208,4,208,79,1],[209,4,211,61,1],[218,3,218,4,1],[219,4,219,40,1],[220,4,220,58,1],[227,3,227,4,1],[228,4,228,32,1],[229,5,229,38,1],[230,3,230,4,1],[237,2,237,3,1],[238,3,238,29,1],[240,8,240,17,1],[240,19,240,31,1],[240,33,240,39,1],[241,3,241,4,1],[242,4,242,77,1],[243,4,243,52,1],[243,53,243,65,1],[244,3,244,4,1],[246,3,246,15,1],[247,2,247,3,1],[255,2,255,3,1],[256,3,256,25,1],[257,3,257,18,1],[258,3,258,29,1],[260,8,260,17,1],[260,19,260,31,1],[260,33,260,39,1],[261,3,261,4,1],[262,4,262,77,1],[263,4,263,52,1],[263,53,263,65,1],[264,9,264,27,1],[265,4,265,5,1],[266,5,266,21,1],[267,5,267,18,1],[269,3,269,4,1],[271,3,271,15,1],[272,3,272,15,1],[273,2,273,3,1],[280,2,280,3,1],[281,3,281,29,1],[283,3,283,10,1],[283,12,283,21,1],[283,22,283,24,1],[283,25,283,37,1],[284,4,284,51,1],[285,5,285,17,1],[287,3,287,39,1],[288,2,288,3,1],[292,2,292,3,1],[293,3,293,105,1],[294,4,294,33,1],[296,3,296,103,1],[297,4,297,34,1],[299,3,299,15,1],[300,2,300,3,1],[303,2,303,3,1],[305,3,305,66,1],[306,3,306,58,1],[306,59,306,90,1],[307,8,307,85,1],[308,4,308,33,1],[310,3,310,100,1],[311,4,311,33,1],[313,3,313,17,1],[314,2,314,3,1],[317,2,317,3,1],[318,3,318,74,1],[319,4,320,34,1],[322,3,322,92,1],[323,3,323,4,1],[324,4,324,58,1],[324,59,324,91,1],[325,4,325,54,1],[325,55,325,83,1],[326,3,326,4,1],[328,3,329,52,1],[330,4,330,31,1],[332,3,332,106,1],[333,4,333,36,1],[335,3,335,17,1],[336,2,336,3,1],[339,2,339,3,1],[341,3,341,33,1],[342,4,342,42,1],[345,3,345,30,1],[346,4,346,44,1],[348,3,348,16,1],[351,27,352,99,1],[353,5,353,35,1],[354,5,354,11,1],[356,4,356,5,1],[357,5,357,31,1],[358,5,358,58,1],[359,6,359,53,1],[360,5,361,54,1],[361,55,361,82,1],[362,5,362,11,1],[366,3,366,17,1],[367,2,367,3,1],[370,2,370,3,1],[372,3,372,49,1],[373,3,373,37,1],[374,3,374,4,1],[375,4,380,35,1],[380,35,380,78,1],[380,78,380,80,1],[382,4,382,44,1],[383,3,383,4,1],[385,3,385,17,1],[386,2,386,3,1],[389,2,389,3,1],[390,3,390,17,1],[391,3,391,23,1],[392,3,392,17,1],[393,3,393,4,1],[394,4,394,26,1],[395,4,395,12,1],[396,3,396,4,1],[398,3,398,16,1],[399,2,399,3,1]]);
+    </script>
+  </body>
+</html>

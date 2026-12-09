@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Client/ClientFingerprint.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Shared.Structures.Cryptography;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Client;
+
+/// &lt;summary&gt;The hashes an osu! client reports to identify its installation and machine.&lt;/summary&gt;
+/// &lt;param name=&quot;PathHash&quot;&gt;The hash of the client&#39;s install path.&lt;/param&gt;
+/// &lt;param name=&quot;UninstallHash&quot;&gt;The hash of the client&#39;s uninstall identifier.&lt;/param&gt;
+/// &lt;param name=&quot;DiskSignatureHash&quot;&gt;The hash of the machine&#39;s disk signature.&lt;/param&gt;
+/// &lt;param name=&quot;NetworkAdapters&quot;&gt;The network adapters the client reported.&lt;/param&gt;
+public readonly record struct ClientFingerprint(
+	Md5Hash PathHash,
+	Md5Hash UninstallHash,
+	Md5Hash DiskSignatureHash,
+	NetworkAdapters NetworkAdapters);
+
+/// &lt;summary&gt;The network adapters an osu! client reported, with the hash it reported for them; two values are equal when their hashes are equal.&lt;/summary&gt;
+public readonly record struct NetworkAdapters
+{
+	private const string WineAdapterSentinel = &quot;runningunderwine&quot;;
+
+	/// &lt;summary&gt;The adapters text the client reported: either the marker of a client running under Wine, or a list of adapter entries each ending with a dot.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;FormatException&quot;&gt;The text is empty, holds a NUL character or is not in one of those forms.&lt;/exception&gt;
+	public required string Adapters
+	{
+		get;
+		init
+		{
+			ArgumentNullException.ThrowIfNull(value);
+
+			if (!IsValidAdaptersString(value))
+				throw new FormatException(&quot;Adapter string is invalid.&quot;);
+
+			if (string.IsNullOrWhiteSpace(value))
+				throw new FormatException(&quot;Adapter string cannot be empty.&quot;);
+
+			field = value;
+			return;
+
+			static bool IsValidAdaptersString(string value)
+			{
+				if (value.HasNul())
+					return false;
+
+				if (value.Equals(WineAdapterSentinel, StringComparison.OrdinalIgnoreCase))
+					return true;
+
+				return value.EndsWith(&#39;.&#39;)
+				       &amp;&amp; value[..^1]
+					       .Split(&#39;.&#39;)
+					       .All(a =&gt; a.Length &gt; 0 &amp;&amp;
+					                 !a.Equals(WineAdapterSentinel, StringComparison.OrdinalIgnoreCase));
+			}
+		}
+	}
+
+	/// &lt;summary&gt;The hash the client reported for the adapters.&lt;/summary&gt;
+	public required Md5Hash Hash { get; init; }
+
+	/// &lt;summary&gt;Whether the client reported that it runs under Wine.&lt;/summary&gt;
+	public bool IsRunningUnderWine =&gt; string.Equals(Adapters, WineAdapterSentinel, StringComparison.OrdinalIgnoreCase);
+
+	public bool Equals(NetworkAdapters other)
+	{
+		return Hash == other.Hash;
+	}
+
+	public override int GetHashCode()
+	{
+		return StringComparer.OrdinalIgnoreCase.GetHashCode(Hash);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[12,2,12,18,1],[12,2,12,18,0],[13,2,13,23,1],[13,2,13,23,0],[14,2,14,27,1],[14,2,14,27,0],[15,2,15,33,1],[15,2,15,33,0],[26,3,26,7,1],[28,3,28,4,1],[29,4,29,45,1],[31,4,31,38,1],[32,5,32,61,1],[34,4,34,41,1],[35,5,35,66,0],[37,4,37,18,1],[38,4,38,11,1],[41,4,41,5,1],[42,5,42,24,1],[43,6,43,19,0],[45,5,45,79,1],[46,6,46,18,1],[48,5,51,23,1],[51,23,52,89,1],[52,89,52,91,1],[53,4,53,5,1],[54,3,54,4,1],[58,33,58,37,1],[58,38,58,43,1],[61,36,61,116,1],[64,2,64,3,0],[65,3,65,29,0],[66,2,66,3,0],[69,2,69,3,0],[70,3,70,61,0],[71,2,71,3,0]]);
+    </script>
+  </body>
+</html>

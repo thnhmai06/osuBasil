@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Report/Matches/MatchRecord.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Multiplayer.Room;
+using Basil.Domain.Users;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Multiplayer.Report.Matches;
+
+/// &lt;summary&gt;A match identified by its id; two records are equal when their ids are.&lt;/summary&gt;
+public sealed class MatchRecord : IEquatable&lt;MatchRecord&gt;
+{
+	/// &lt;summary&gt;Gets the identifier of the match.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The id is below 1.&lt;/exception&gt;
+	public required int Id
+	{
+		get;
+		init
+		{
+			if (value &lt; 1)
+				throw new ArgumentOutOfRangeException(nameof(value), value, &quot;Match ids start at 1.&quot;);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;Gets the data of the match.&lt;/summary&gt;
+	public required MatchData Value { get; init; }
+
+	public bool Equals(MatchRecord? other)
+	{
+		if (other is null) return false;
+		return Id == other.Id;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is MatchRecord other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Id.GetHashCode();
+	}
+}
+
+/// &lt;summary&gt;The data of a match: its name, creator, time span and visibility.&lt;/summary&gt;
+public sealed class MatchData
+{
+	/// &lt;summary&gt;The most characters a match name keeps; a longer name is cut to this length.&lt;/summary&gt;
+	public const int MaxNameLength = 50;
+
+	/// &lt;summary&gt;Gets or sets the name of the match; a name longer than &lt;see cref=&quot;MaxNameLength&quot;/&gt; is cut.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidRoomSettingsException&quot;&gt;The name is blank or contains a NUL character.&lt;/exception&gt;
+	public required string Name
+	{
+		get;
+		set =&gt; field = IsValidName(value)
+			? (value.Length &gt; MaxNameLength ? value[..MaxNameLength] : value)
+			: throw new InvalidRoomSettingsException();
+	}
+
+	/// &lt;summary&gt;Gets the user who created the match.&lt;/summary&gt;
+	public required UserRecord Creator { get; init; }
+
+	/// &lt;summary&gt;Gets when the match started.&lt;/summary&gt;
+	public required DateTimeOffset StartedAt { get; init; }
+
+	/// &lt;summary&gt;Gets or sets when the match ended, or &lt;see langword=&quot;null&quot;/&gt; while it is open.&lt;/summary&gt;
+	public required DateTimeOffset? EndedAt { get; set; }
+
+	/// &lt;summary&gt;Gets whether the match is part of a tournament.&lt;/summary&gt;
+	public bool IsTournament { get; init; } = false;
+
+	/// &lt;summary&gt;Gets or sets whether the match is private.&lt;/summary&gt;
+	public bool IsPrivate { get; set; } = false;
+
+	/// &lt;summary&gt;Gets whether a text can name a match: it is not blank and has no NUL character.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The text to check.&lt;/param&gt;
+	public static bool IsValidName(string name)
+	{
+		return !string.IsNullOrWhiteSpace(name) &amp;&amp; !name.HasNul();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,3,14,7,0],[16,3,16,4,1],[17,4,17,18,1],[18,5,18,90,0],[19,4,19,18,1],[20,3,20,4,1],[24,36,24,40,1],[24,41,24,46,1],[27,2,27,3,0],[28,3,28,21,0],[28,22,28,35,0],[29,3,29,25,0],[30,2,30,3,0],[33,2,33,3,0],[34,3,34,52,0],[35,2,35,3,0],[38,2,38,3,0],[39,3,39,27,0],[40,2,40,3,0],[53,3,53,7,1],[54,10,56,46,1],[60,39,60,43,1],[60,44,60,49,1],[63,45,63,49,0],[63,50,63,55,1],[66,44,66,48,1],[66,49,66,53,1],[69,29,69,33,0],[69,34,69,39,1],[69,44,69,49,1],[72,26,72,30,1],[72,31,72,35,1],[72,40,72,45,1],[77,2,77,3,1],[78,3,78,61,1],[79,2,79,3,1]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Shared/Structures/Cryptography/Sha256Hash.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Security.Cryptography;
+
+namespace Basil.Shared.Structures.Cryptography;
+
+public readonly record struct Sha256Hash
+{
+	public Sha256Hash(string hash)
+	{
+		ArgumentNullException.ThrowIfNull(hash);
+		if (hash is not { Length: 64 }
+		    || !hash.All(static c =&gt; c is &gt;= &#39;0&#39; and &lt;= &#39;9&#39; or &gt;= &#39;a&#39; and &lt;= &#39;f&#39; or &gt;= &#39;A&#39; and &lt;= &#39;F&#39;))
+			throw new ArgumentException(&quot;The SHA-256 value is invalid.&quot;, nameof(hash));
+
+		HashValue = hash.ToLowerInvariant();
+	}
+
+	public Sha256Hash(byte[] value)
+	{
+		HashValue = Convert.ToHexStringLower(SHA256.HashData(value));
+	}
+
+	public string HashValue { get; }
+
+	public static async Task&lt;Sha256Hash&gt; ComputeAsync(Stream content, CancellationToken ct = default)
+	{
+		var hash = await SHA256.HashDataAsync(content, ct);
+		return new Sha256Hash(Convert.ToHexStringLower(hash));
+	}
+
+	public override string ToString()
+	{
+		return HashValue;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,2,8,3,1],[9,3,9,43,1],[10,3,11,32,1],[11,32,11,96,1],[11,96,11,98,1],[12,4,12,79,1],[14,3,14,39,1],[15,2,15,3,1],[18,2,18,3,1],[19,3,19,64,1],[20,2,20,3,1],[22,28,22,32,1],[25,2,25,3,1],[26,3,26,54,1],[27,3,27,57,1],[28,2,28,3,1],[31,2,31,3,1],[32,3,32,20,1],[33,2,33,3,1]]);
+    </script>
+  </body>
+</html>

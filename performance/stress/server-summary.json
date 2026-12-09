@@ -1,0 +1,22 @@
+{
+  "samples": 1955,
+  "avgCpuPercent": 48.28,
+  "maxCpuPercent": 100.75,
+  "maxWorkingSetMb": 630.53,
+  "maxGcHeapMb": 339.69,
+  "maxThreadPoolPending": 426,
+  "maxExceptionsPerSec": 685.29,
+  "peakUsersOnline": 1626,
+  "peakOpenRooms": 166,
+  "peakRoundsInProgress": 127,
+  "peakLiveStreams": 0,
+  "maxStableP95Ms": 8861.88,
+  "maxIrcP95Ms": 13029.58,
+  "maxDbP95Us": 556949,
+  "maxEventsPending": 290,
+  "totalEventFailures": 2,
+  "restartDetected": false,
+  "baselineUsersOnline": 3,
+  "finalUsersOnline": 32,
+  "finalOpenRooms": 0
+}

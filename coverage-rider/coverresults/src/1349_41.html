@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Irc/Models/IrcUserPrefix.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+
+namespace Basil.Protocol.Irc.Models;
+
+public readonly record struct IrcUserPrefix : IParsable&lt;IrcUserPrefix&gt;, IFormattable
+{
+	public IrcUserPrefix(string nick, string? user = null, string? host = null)
+	{
+		if (user is not null &amp;&amp; host is null)
+			throw new ArgumentException(
+				&quot;An IRC user prefix with a user must have a host.&quot;,
+				nameof(host));
+
+		Nick = nick;
+		User = user;
+		Host = host;
+	}
+
+	public string Nick { get; }
+
+	public string? User { get; }
+
+	public string? Host { get; }
+
+	public string ToString(string? format = null, IFormatProvider? formatProvider = null)
+	{
+		return Format();
+	}
+
+	public static IrcUserPrefix Parse(string s, IFormatProvider? provider)
+	{
+		return TryParse(s, provider, out var result)
+			? result
+			: throw new FormatException($&quot;Malformed IRC user prefix: \&quot;{s}\&quot;&quot;);
+	}
+
+	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out IrcUserPrefix result)
+	{
+		result = default;
+
+		if (string.IsNullOrEmpty(s))
+			return false;
+
+		var bang = s.IndexOf(&#39;!&#39;);
+		var at = s.IndexOf(&#39;@&#39;);
+
+		// nick
+		if (bang &lt; 0 &amp;&amp; at &lt; 0)
+		{
+			result = new IrcUserPrefix(s);
+			return true;
+		}
+
+		// nick@host
+		if (bang &lt; 0)
+		{
+			if (at &lt;= 0 || at == s.Length - 1)
+				return false;
+
+			result = new IrcUserPrefix(s[..at], null, s[(at + 1)..]);
+			return true;
+		}
+
+		// nick!user@host
+		if (at &lt;= bang + 1 || bang &lt;= 0 || at == s.Length - 1)
+			return false;
+
+		result = new IrcUserPrefix(s[..bang], s[(bang + 1)..at], s[(at + 1)..]);
+		return true;
+	}
+
+	public override string ToString()
+	{
+		return Format();
+	}
+
+	private string Format()
+	{
+		if (User is not null)
+			return $&quot;{Nick}!{User}@{Host}&quot;;
+
+		return Host is not null ? $&quot;{Nick}@{Host}&quot; : Nick;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[8,2,8,3,1],[9,3,9,40,1],[10,4,12,19,1],[14,3,14,15,1],[15,3,15,15,1],[16,3,16,15,1],[17,2,17,3,1],[19,23,19,27,1],[21,24,21,28,1],[23,24,23,28,1],[26,2,26,3,1],[27,3,27,19,1],[28,2,28,3,1],[31,2,31,3,1],[32,3,34,71,1],[35,2,35,3,1],[38,2,38,3,1],[39,3,39,20,1],[41,3,41,31,1],[42,4,42,17,1],[44,3,44,29,1],[45,3,45,27,1],[48,3,48,26,1],[49,3,49,4,1],[50,4,50,34,1],[51,4,51,16,1],[55,3,55,16,1],[56,3,56,4,1],[57,4,57,38,1],[58,5,58,18,1],[60,4,60,61,1],[61,4,61,16,1],[65,3,65,57,1],[66,4,66,17,1],[68,3,68,75,1],[69,3,69,15,1],[70,2,70,3,1],[73,2,73,3,1],[74,3,74,19,1],[75,2,75,3,1],[78,2,78,3,1],[79,3,79,24,1],[80,4,80,35,1],[82,3,82,53,1],[83,2,83,3,1]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Spectating/ReplayFrame.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Drawing;
+
+namespace Basil.Domain.Spectating;
+
+/// &lt;summary&gt;One sample of the input of a play.&lt;/summary&gt;
+/// &lt;param name=&quot;Keys&quot;&gt;The keys held at this moment.&lt;/param&gt;
+/// &lt;param name=&quot;Drum&quot;&gt;The taiko drum parts hit at this moment.&lt;/param&gt;
+/// &lt;param name=&quot;Position&quot;&gt;The cursor position in playfield coordinates.&lt;/param&gt;
+/// &lt;param name=&quot;Time&quot;&gt;The time since the start of the song.&lt;/param&gt;
+public readonly record struct ReplayFrame(KeyState Keys, TaikoDrumState Drum, PointF Position, TimeSpan Time);
+
+/// &lt;summary&gt;The keys held in a replay frame; the bit values carry the game numbering.&lt;/summary&gt;
+[Flags]
+public enum KeyState : byte
+{
+	/// &lt;summary&gt;No key is held.&lt;/summary&gt;
+	None = 0,
+
+	/// &lt;summary&gt;The first mouse button (M1).&lt;/summary&gt;
+	Left1 = 1 &lt;&lt; 0,
+
+	/// &lt;summary&gt;The second mouse button (M2).&lt;/summary&gt;
+	Right1 = 1 &lt;&lt; 1,
+
+	/// &lt;summary&gt;The first keyboard key (K1).&lt;/summary&gt;
+	Left2 = 1 &lt;&lt; 2,
+
+	/// &lt;summary&gt;The second keyboard key (K2).&lt;/summary&gt;
+	Right2 = 1 &lt;&lt; 3,
+
+	/// &lt;summary&gt;The smoke key is held.&lt;/summary&gt;
+	Smoke = 1 &lt;&lt; 4
+}
+
+/// &lt;summary&gt;The parts of the taiko drum hit in a replay frame, with the bit values the client sends.&lt;/summary&gt;
+[Flags]
+public enum TaikoDrumState : byte
+{
+	/// &lt;summary&gt;Nothing is hit.&lt;/summary&gt;
+	None = 0,
+
+	/// &lt;summary&gt;The center of the drum (don).&lt;/summary&gt;
+	Don = 1 &lt;&lt; 0,
+
+	/// &lt;summary&gt;The rim of the drum (kat).&lt;/summary&gt;
+	Kat = 1 &lt;&lt; 1,
+
+	/// &lt;summary&gt;The right-hand side of the drum.&lt;/summary&gt;
+	Right = 1 &lt;&lt; 2,
+
+	/// &lt;summary&gt;The hit is a big hit.&lt;/summary&gt;
+	Big = 1 &lt;&lt; 3,
+
+	/// &lt;summary&gt;A big hit made with both sides at once.&lt;/summary&gt;
+	LargeDouble = 1 &lt;&lt; 4
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,43,10,56,0],[10,43,10,56,0],[10,58,10,77,0],[10,58,10,77,0],[10,79,10,94,1],[10,79,10,94,0],[10,96,10,109,1],[10,96,10,109,0]]);
+    </script>
+  </body>
+</html>

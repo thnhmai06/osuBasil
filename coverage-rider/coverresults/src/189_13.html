@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Game/GameWinCondition.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Scores;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Game;
+
+/// &lt;summary&gt;The measure that decides which play wins a match round; the values carry the game numbering.&lt;/summary&gt;
+public enum GameWinCondition : byte
+{
+	/// &lt;summary&gt;The highest total score wins.&lt;/summary&gt;
+	Score = 0,
+
+	/// &lt;summary&gt;The highest accuracy wins.&lt;/summary&gt;
+	Accuracy = 1,
+
+	/// &lt;summary&gt;The highest max combo wins.&lt;/summary&gt;
+	Combo = 2,
+
+	/// &lt;summary&gt;The highest total score wins, with the plays scored under the ScoreV2 system.&lt;/summary&gt;
+	ScoreV2 = 3
+}
+
+/// &lt;summary&gt;Reads the properties of a &lt;see cref=&quot;GameWinCondition&quot;/&gt;.&lt;/summary&gt;
+public static class GameWinConditionExtensions
+{
+	extension(GameWinCondition condition)
+	{
+		/// &lt;summary&gt;Gets an ordering that sorts the better play first under the win condition.&lt;/summary&gt;
+		/// &lt;returns&gt;
+		/// A comparer that puts a passed play before a failed one, then the play with the higher measure first; ties fall back to total score, then to the lower score id. A missing score sorts before any present one.
+		/// &lt;/returns&gt;
+		/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The win condition is not a defined value.&lt;/exception&gt;
+		public IComparer&lt;ScoreRecord&gt; ToComparer()
+		{
+			return condition switch
+			{
+				GameWinCondition.Score or GameWinCondition.ScoreV2 =&gt; ScoreComparer.Instance,
+				GameWinCondition.Accuracy =&gt; AccuracyComparer.Instance,
+				GameWinCondition.Combo =&gt; ComboComparer.Instance,
+				_ =&gt; throw new ArgumentOutOfRangeException(nameof(condition), condition, &quot;Unknown win condition.&quot;)
+			};
+		}
+
+		/// &lt;summary&gt;Gets the value of one play under the win condition.&lt;/summary&gt;
+		/// &lt;param name=&quot;score&quot;&gt;The play to measure.&lt;/param&gt;
+		/// &lt;returns&gt;The total score for &lt;see cref=&quot;GameWinCondition.Score&quot;/&gt; and &lt;see cref=&quot;GameWinCondition.ScoreV2&quot;/&gt;, the accuracy in percent for &lt;see cref=&quot;GameWinCondition.Accuracy&quot;/&gt;, or the max combo for &lt;see cref=&quot;GameWinCondition.Combo&quot;/&gt;.&lt;/returns&gt;
+		/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The win condition is not a defined value.&lt;/exception&gt;
+		public double GetMetricScore(ScoreData score)
+		{
+			return condition switch
+			{
+				GameWinCondition.Score or GameWinCondition.ScoreV2 =&gt; score.LastState.TotalScore,
+				GameWinCondition.Accuracy =&gt; score.Accuracy,
+				GameWinCondition.Combo =&gt; score.LastState.MaxCombo,
+				_ =&gt; throw new ArgumentOutOfRangeException(nameof(condition), condition, &quot;Unknown win condition.&quot;)
+			};
+		}
+
+		/// &lt;summary&gt;Combines the values of several plays into one value for a team.&lt;/summary&gt;
+		/// &lt;param name=&quot;scores&quot;&gt;The plays to combine.&lt;/param&gt;
+		/// &lt;returns&gt;The sum of the plays&#39; values, for accuracy as for every other condition.&lt;/returns&gt;
+		public double CalculateMetricScores(IEnumerable&lt;ScoreData&gt; scores)
+		{
+			return scores.Sum(score =&gt; condition.GetMetricScore(score));
+		}
+
+		/// &lt;summary&gt;Tells whether two plays that tie on the win condition&#39;s value are separated by their total score.&lt;/summary&gt;
+		/// &lt;param name=&quot;score&quot;&gt;One of the tied plays.&lt;/param&gt;
+		/// &lt;returns&gt;&lt;see langword=&quot;true&quot;/&gt; for combo, and for accuracy when the tied accuracy is 100%; &lt;see langword=&quot;false&quot;/&gt; otherwise, where a tie stays a tie.&lt;/returns&gt;
+		public bool BreaksTieByScore(ScoreData score)
+		{
+			return condition == GameWinCondition.Combo ||
+			       (condition == GameWinCondition.Accuracy &amp;&amp; score.Accuracy.NearlyEqual(100.0, 1e-9));
+		}
+	}
+
+	private static int? Nulls(ScoreRecord? x, ScoreRecord? y)
+	{
+		if (ReferenceEquals(x, y)) return 0;
+		if (x is null) return -1;
+		if (y is null) return 1;
+		return null;
+	}
+
+	private sealed class ScoreComparer : IComparer&lt;ScoreRecord&gt;
+	{
+		public static readonly ScoreComparer Instance = new();
+
+		private ScoreComparer()
+		{
+		}
+
+		public int Compare(ScoreRecord? x, ScoreRecord? y)
+		{
+			if (Nulls(x, y) is { } order) return order;
+
+			var byPassed = y!.Value.IsPassed.CompareTo(x!.Value.IsPassed);
+			if (byPassed != 0) return byPassed;
+
+			var byScore = y.Value.LastState.TotalScore.CompareTo(x.Value.LastState.TotalScore);
+			return byScore != 0 ? byScore : x.Id.CompareTo(y.Id);
+		}
+	}
+
+	private sealed class AccuracyComparer : IComparer&lt;ScoreRecord&gt;
+	{
+		public static readonly AccuracyComparer Instance = new();
+
+		private AccuracyComparer()
+		{
+		}
+
+		public int Compare(ScoreRecord? x, ScoreRecord? y)
+		{
+			if (Nulls(x, y) is { } order) return order;
+
+			var byPassed = y!.Value.IsPassed.CompareTo(x!.Value.IsPassed);
+			if (byPassed != 0) return byPassed;
+
+			var byAccuracy = y.Value.Accuracy.CompareTo(x.Value.Accuracy);
+
+			// Not Equals
+			if (byAccuracy != 0) return byAccuracy;
+
+			// Equals
+			var isPerfect = x.Value.Accuracy.NearlyEqual(100.0, 1e-9);
+			return isPerfect
+				? ScoreComparer.Instance.Compare(x, y)
+				: x.Id.CompareTo(y.Id);
+		}
+	}
+
+	private sealed class ComboComparer : IComparer&lt;ScoreRecord&gt;
+	{
+		public static readonly ComboComparer Instance = new();
+
+		private ComboComparer()
+		{
+		}
+
+		public int Compare(ScoreRecord? x, ScoreRecord? y)
+		{
+			if (Nulls(x, y) is { } order) return order;
+
+			var byPassed = y!.Value.IsPassed.CompareTo(x!.Value.IsPassed);
+			if (byPassed != 0) return byPassed;
+
+			var byCombo = y.Value.LastState.MaxCombo.CompareTo(x.Value.LastState.MaxCombo);
+			return byCombo != 0 ? byCombo : ScoreComparer.Instance.Compare(x, y);
+		}
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[33,3,33,4,1],[34,4,36,59,1],[36,59,36,81,1],[36,81,37,34,1],[37,34,37,59,0],[37,59,38,31,1],[38,31,38,53,0],[38,53,39,10,1],[39,10,39,103,0],[39,103,40,6,1],[48,3,48,4,1],[49,4,51,59,1],[51,59,51,85,1],[51,85,52,34,1],[52,34,52,48,0],[52,48,53,31,1],[53,31,53,55,0],[53,55,54,10,1],[54,10,54,103,0],[54,103,55,6,1],[62,3,62,4,0],[63,4,63,31,0],[63,31,63,62,0],[63,62,63,64,0],[70,3,70,4,0],[71,4,72,95,0],[77,2,77,3,0],[78,3,78,29,0],[78,30,78,39,0],[79,3,79,17,0],[79,18,79,28,0],[80,3,80,17,0],[80,18,80,27,0],[81,3,81,15,0],[82,2,82,3,0],[86,3,86,57,1],[88,3,88,26,1],[89,3,89,4,1],[90,3,90,4,1],[93,3,93,4,0],[94,4,94,33,0],[94,34,94,47,0],[96,4,96,66,0],[97,4,97,22,0],[97,23,97,39,0],[99,4,99,87,0],[100,4,100,57,0],[101,3,101,4,0],[106,3,106,60,0],[108,3,108,29,0],[109,3,109,4,0],[110,3,110,4,0],[113,3,113,4,0],[114,4,114,33,0],[114,34,114,47,0],[116,4,116,66,0],[117,4,117,22,0],[117,23,117,39,0],[119,4,119,66,0],[122,4,122,24,0],[122,25,122,43,0],[125,4,125,62,0],[126,4,128,28,0],[129,3,129,4,0],[134,3,134,57,0],[136,3,136,26,0],[137,3,137,4,0],[138,3,138,4,0],[141,3,141,4,0],[142,4,142,33,0],[142,34,142,47,0],[144,4,144,66,0],[145,4,145,22,0],[145,23,145,39,0],[147,4,147,83,0],[148,4,148,73,0],[149,3,149,4,0]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Game/PresenceFilter.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Game;
+
+/// &lt;summary&gt;Whose presence and stats an osu! client asks to receive; the values carry the game numbering.&lt;/summary&gt;
+public enum PresenceFilter : byte
+{
+	/// &lt;summary&gt;No one&#39;s presence or stats.&lt;/summary&gt;
+	None = 0,
+
+	/// &lt;summary&gt;Everyone&#39;s presence and stats.&lt;/summary&gt;
+	All = 1,
+
+	/// &lt;summary&gt;Only friends&#39; presence and stats.&lt;/summary&gt;
+	Friends = 2
+}
+
+public static class PresenceFilterExtensions
+{
+	/// &lt;summary&gt;Gets whether a client with this filter receives the presence and stats of a user, who is the client&#39;s own user or its friend or neither.&lt;/summary&gt;
+	public static bool Includes(this PresenceFilter filter, bool isSelf, bool isFriend)
+	{
+		return isSelf || filter switch
+		{
+			PresenceFilter.All =&gt; true,
+			PresenceFilter.Friends =&gt; isFriend,
+			_ =&gt; false
+		};
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[20,2,20,3,0],[21,3,23,26,0],[23,26,23,30,0],[23,30,24,30,0],[24,30,24,38,0],[24,38,25,9,0],[25,9,25,14,0],[25,14,26,5,0],[27,2,27,3,0]]);
+    </script>
+  </body>
+</html>

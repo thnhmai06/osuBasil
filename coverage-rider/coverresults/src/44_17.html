@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Binary/BinaryReaderExtensions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Text;
+
+namespace Basil.Protocol.Game.Stable.Wire.Binary;
+
+internal static class BinaryReaderExtensions
+{
+	public const int MaxStringBytes = 1_048_576;
+
+	extension(BinaryReader reader)
+	{
+		#region Raw
+
+		private byte[] ReadRaw(int length)
+		{
+			var value = reader.ReadBytes(length);
+			return value.Length == length ? value : throw new EndOfStreamException();
+		}
+
+		#endregion
+
+		#region Complex
+
+		public IReadOnlyList&lt;int&gt; ReadInt32List()
+		{
+			var length = reader.ReadUInt16();
+			var values = new int[length];
+
+			for (var i = 0; i &lt; length; i++)
+				values[i] = reader.ReadInt32();
+
+			return values;
+		}
+
+		public string ReadOsuString()
+		{
+			const int maxLengthBytes = 5;
+
+			var exists = reader.ReadSByte() == 0x0B;
+			if (!exists) return &quot;&quot;;
+
+			var length = 0;
+			for (var index = 0;; index++)
+			{
+				if (index == maxLengthBytes)
+					throw new InvalidDataException(&quot;The osu! string length needs more than five bytes.&quot;);
+
+				var b = reader.ReadSByte();
+				length |= (b &amp; 0x7F) &lt;&lt; (index * 7);
+				if ((b &amp; 0x80) == 0) break;
+			}
+
+			if (length is &lt; 0 or &gt; MaxStringBytes)
+				throw new InvalidDataException(&quot;The osu! string length is out of range.&quot;);
+
+			var bytes = reader.ReadRaw(length);
+			return Encoding.UTF8.GetString(bytes);
+		}
+
+		#endregion
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,3,14,4,1],[15,4,15,41,1],[16,4,16,77,1],[24,3,24,4,1],[25,4,25,37,1],[26,4,26,33,1],[28,9,28,18,1],[28,20,28,30,1],[28,32,28,35,1],[29,5,29,36,1],[31,4,31,18,1],[35,3,35,4,1],[38,4,38,44,1],[39,4,39,16,1],[39,17,39,27,1],[41,4,41,19,1],[42,9,42,22,1],[42,25,42,32,1],[43,4,43,5,1],[44,5,44,33,1],[45,6,45,91,1],[47,5,47,32,1],[48,5,48,41,1],[49,5,49,25,1],[49,26,49,32,1],[50,4,50,5,1],[52,4,52,42,1],[53,5,53,79,1],[55,4,55,39,1],[56,4,56,42,1]]);
+    </script>
+  </body>
+</html>

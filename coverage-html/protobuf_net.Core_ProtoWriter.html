@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE,chrome=1" />
+<link href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAn1BMVEUAAADCAAAAAAA3yDfUAAA3yDfUAAA8PDzr6+sAAAD4+Pg3yDeQkJDTAADt7e3V1dU3yDdCQkIAAADbMTHUAABBykHUAAA2yDY3yDfr6+vTAAB3diDR0dGYcHDUAAAjhiPSAAA3yDeuAADUAAA3yDf////OCALg9+BLzktBuzRelimzKgv87+/dNTVflSn1/PWz6rO126g5yDlYniy0KgwjJ0TyAAAAI3RSTlMABAj0WD6rJcsN7X1HzMqUJyYW+/X08+bltqSeaVRBOy0cE+citBEAAADBSURBVDjLlczXEoIwFIThJPYGiL0XiL3r+z+bBOJs9JDMuLffP8v+Gxfc6aIyDQVjQcnqnvRDEQwLJYtXpZT+YhDHKIjLbS+OUeT4TjkKi6OwOArq+yeKXD9uDqQQbcOjyCy0e6bTojZSftX+U6zUQ7OuittDu1k0WHqRFfdXQijgjKfF6ZwAikvmKD6OQjmKWUcDigkztm5FZN05nMON9ZcoinlBmTNnAUdBnRbUUbgdBZwWbkcBpwXcVsBtxfjb31j1QB5qeebOAAAAAElFTkSuQmCC" rel="icon" type="image/x-icon" />
+<title>ProtoBuf.ProtoWriter - Coverage Report</title>
+<link rel="stylesheet" type="text/css" href="report.css" />
+</head><body><div class="container"><div class="containerleft">
+<h1><a href="index.html" class="back">&lt;</a> Summary</h1>
+<div class="card-group">
+<div class="card">
+<div class="card-header">Information</div>
+<div class="card-body">
+<div class="table">
+<table>
+<tr>
+<th>Class:</th>
+<td class="limit-width " title="ProtoBuf.ProtoWriter">ProtoBuf.ProtoWriter</td>
+</tr>
+<tr>
+<th>Assembly:</th>
+<td class="limit-width " title="protobuf-net.Core">protobuf-net.Core</td>
+</tr>
+<tr>
+<th>File(s):</th>
+<td class="overflow-wrap"><a href="#_1protobufnetCoreProtoWriterBufferWritercs" class="navigatetohash">File 1: /_1/protobuf-net.Core/ProtoWriter.BufferWriter.cs</a><br /><a href="#_1protobufnetCoreProtoWritercs" class="navigatetohash">File 2: /_1/protobuf-net.Core/ProtoWriter.cs</a><br /><a href="#_1protobufnetCoreProtoWriterNullcs" class="navigatetohash">File 3: /_1/protobuf-net.Core/ProtoWriter.Null.cs</a><br /><a href="#_1protobufnetCoreProtoWriterStatecs" class="navigatetohash">File 4: /_1/protobuf-net.Core/ProtoWriter.State.cs</a><br /><a href="#_1protobufnetCoreProtoWriterStateWriteMethodscs" class="navigatetohash">File 5: /_1/protobuf-net.Core/ProtoWriter.State.WriteMethods.cs</a><br /><a href="#_1protobufnetCoreProtoWriterStreamcs" class="navigatetohash">File 6: /_1/protobuf-net.Core/ProtoWriter.Stream.cs</a></td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="card-group">
+<div class="card">
+<div class="card-header">Line coverage</div>
+<div class="card-body">
+<div class="large cardpercentagebar cardpercentagebar100">0%</div>
+<div class="table">
+<table>
+<tr>
+<th>Covered lines:</th>
+<td class="limit-width right" title="0">0</td>
+</tr>
+<tr>
+<th>Uncovered lines:</th>
+<td class="limit-width right" title="1040">1040</td>
+</tr>
+<tr>
+<th>Coverable lines:</th>
+<td class="limit-width right" title="1040">1040</td>
+</tr>
+<tr>
+<th>Total lines:</th>
+<td class="limit-width right" title="2984">2984</td>
+</tr>
+<tr>
+<th>Line coverage:</th>
+<td class="limit-width right" title="0 of 1040">0%</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Branch coverage</div>
+<div class="card-body">
+<div class="large cardpercentagebar cardpercentagebar100">0%</div>
+<div class="table">
+<table>
+<tr>
+<th>Covered branches:</th>
+<td class="limit-width right" title="0">0</td>
+</tr>
+<tr>
+<th>Total branches:</th>
+<td class="limit-width right" title="523">523</td>
+</tr>
+<tr>
+<th>Branch coverage:</th>
+<td class="limit-width right" title="0 of 523">0%</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="card">
+<div class="card-header">Method coverage</div>
+<div class="card-body">
+<div class="center">
+<p>Feature is only available for sponsors</p>
+<a class="pro-button" href="https://reportgenerator.io/pro" target="_blank">Upgrade to PRO version</a>
+</div>
+</div>
+</div>
+</div>
+<h1>Metrics</h1>
+<div class="table-responsive">
+<table class="overview table-fixed">
+<colgroup>
+<col class="column-min-200" />
+<col class="column105" />
+<col class="column105" />
+<col class="column105" />
+<col class="column105" />
+</colgroup>
+<thead><tr><th>Method</th><th>Branch coverage <a href="https://en.wikipedia.org/wiki/Code_coverage" target="_blank"><i class="icon-info-circled"></i></a></th><th>Crap Score <a href="https://googletesting.blogspot.de/2011/02/this-code-is-crap.html" target="_blank"><i class="icon-info-circled"></i></a></th><th>Cyclomatic complexity <a href="https://en.wikipedia.org/wiki/Cyclomatic_complexity" target="_blank"><i class="icon-info-circled"></i></a></th><th>Line coverage <a href="https://en.wikipedia.org/wiki/Code_coverage" target="_blank"><i class="icon-info-circled"></i></a></th></tr></thead>
+<tbody>
+<tr><td title="Create(System.Buffers.IBufferWriter`1&lt;System.Byte&gt;,ProtoBuf.Meta.TypeModel,System.Object)"><a href="#file0_line21" class="navigatetohash">File 1: Create(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="CreateBufferWriterProtoWriter(System.Buffers.IBufferWriter`1&lt;System.Byte&gt;,ProtoBuf.Meta.TypeModel,System.Object)"><a href="#file0_line28" class="navigatetohash">File 1: CreateBufferWriterProtoWriter(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)"><a href="#file0_line37" class="navigatetohash">File 1: Init(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title=".ctor()"><a href="#file0_line43" class="navigatetohash">File 1: .ctor()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ClearKnownObjects()"><a href="#file0_line49" class="navigatetohash">File 1: ClearKnownObjects()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Dispose()"><a href="#file0_line55" class="navigatetohash">File 1: Dispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Cleanup()"><a href="#file0_line62" class="navigatetohash">File 1: Cleanup()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="DefaultState()"><a href="#file0_line69" class="navigatetohash">File 1: DefaultState()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_ImplDemandFlushOnDispose()"><a href="#file0_line73" class="navigatetohash">File 1: get_ImplDemandFlushOnDispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="TryFlush(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file0_line77" class="navigatetohash">File 1: TryFlush(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><a href="#file0_line104" class="navigatetohash">File 1: ImplWriteFixed32(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><a href="#file0_line110" class="navigatetohash">File 1: ImplWriteFixed64(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><a href="#file0_line116" class="navigatetohash">File 1: ImplWriteString(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="FallbackWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><a href="#file0_line122" class="navigatetohash">File 1: FallbackWriteString(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="GetBuffer(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file0_line146" class="navigatetohash">File 1: GetBuffer(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><a href="#file0_line175" class="navigatetohash">File 1: ImplWriteBytes(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><a href="#file0_line181" class="navigatetohash">File 1: ImplWriteBytes(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="FallbackWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><a href="#file0_line201" class="navigatetohash">File 1: FallbackWriteBytes(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><a href="#file0_line220" class="navigatetohash">File 1: ImplWriteVarint32(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><a href="#file0_line226" class="navigatetohash">File 1: ImplWriteVarint64(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)"><a href="#file0_line233" class="navigatetohash">File 1: WriteMessage(...)</a></td><td>0%</td><td>56</td><td>7</td><td>0%</td></tr>
+<tr><td title="WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file0_line250" class="navigatetohash">File 1: WriteWrappedItem(...)</a></td><td>0%</td><td>110</td><td>10</td><td>0%</td></tr>
+<tr><td title="WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><a href="#file0_line286" class="navigatetohash">File 1: WriteWrappedCollection(...)</a></td><td>0%</td><td>110</td><td>10</td><td>0%</td></tr>
+<tr><td title="WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><a href="#file0_line322" class="navigatetohash">File 1: WriteWrappedMap(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file0_line357" class="navigatetohash">File 1: WriteSubType(...)</a></td><td>0%</td><td>30</td><td>5</td><td>0%</td></tr>
+<tr><td title="WriteWithLengthPrefix(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle)"><a href="#file0_line372" class="navigatetohash">File 1: WriteWithLengthPrefix(...)</a></td><td>0%</td><td>182</td><td>13</td><td>0%</td></tr>
+<tr><td title="WriteWithLengthPrefix(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file0_line411" class="navigatetohash">File 1: WriteWithLengthPrefix(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><a href="#file0_line428" class="navigatetohash">File 1: ImplEndLengthPrefixedSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)"><a href="#file0_line432" class="navigatetohash">File 1: ImplStartLengthPrefixedSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)"><a href="#file0_line438" class="navigatetohash">File 1: ImplCopyRawFromStream(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="System.IDisposable.Dispose()"><a href="#file1_line34" class="navigatetohash">File 2: System.IDisposable.Dispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteFieldHeader(System.Int32,ProtoBuf.WireType,ProtoBuf.ProtoWriter)"><a href="#file1_line60" class="navigatetohash">File 2: WriteFieldHeader(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.Byte[],ProtoBuf.ProtoWriter)"><a href="#file1_line67" class="navigatetohash">File 2: WriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.Byte[],System.Int32,System.Int32,ProtoBuf.ProtoWriter)"><a href="#file1_line74" class="navigatetohash">File 2: WriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="StartSubItem(System.Object,ProtoBuf.ProtoWriter)"><a href="#file1_line88" class="navigatetohash">File 2: StartSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="PreSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object)"><a href="#file1_line92" class="navigatetohash">File 2: PreSubItem(...)</a></td><td>0%</td><td>110</td><td>10</td><td>0%</td></tr>
+<tr><td title="CheckRecursionStackAndPush(System.Object)"><a href="#file1_line107" class="navigatetohash">File 2: CheckRecursionStackAndPush(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="PopRecursionStack()"><a href="#file1_line122" class="navigatetohash">File 2: PopRecursionStack()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="EndSubItem(ProtoBuf.SubItemToken,ProtoBuf.ProtoWriter)"><a href="#file1_line132" class="navigatetohash">File 2: EndSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="PostSubItem(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file1_line136" class="navigatetohash">File 2: PostSubItem(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title=".ctor()"><a href="#file1_line145" class="navigatetohash">File 2: .ctor()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title=".ctor(ProtoBuf.NetObjectCache)"><a href="#file1_line148" class="navigatetohash">File 2: .ctor(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)"><a href="#file1_line160" class="navigatetohash">File 2: Init(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title=".ctor(System.Int64,System.Int32,ProtoBuf.WireType)"><a href="#file1_line176" class="navigatetohash">File 2: .ctor(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ResetWriteState()"><a href="#file1_line186" class="navigatetohash">File 2: ResetWriteState()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="SetWriteState(ProtoBuf.ProtoWriter/WriteState)"><a href="#file1_line194" class="navigatetohash">File 2: SetWriteState(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_Context()"><a href="#file1_line203" class="navigatetohash">File 2: get_Context()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Dispose()"><a href="#file1_line237" class="navigatetohash">File 2: Dispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Cleanup()"><a href="#file1_line242" class="navigatetohash">File 2: Cleanup()</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="ClearKnownObjects()"><a href="#file1_line253" class="navigatetohash">File 2: ClearKnownObjects()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)"><a href="#file1_line262" class="navigatetohash">File 2: WriteMessage(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><a href="#file1_line271" class="navigatetohash">File 2: WriteWrappedCollection(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><a href="#file1_line280" class="navigatetohash">File 2: WriteWrappedMap(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteEmptyWrappedItem(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file1_line295" class="navigatetohash">File 2: WriteEmptyWrappedItem(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file1_line313" class="navigatetohash">File 2: WriteWrappedItem(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file1_line325" class="navigatetohash">File 2: WriteSubType(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Abandon()"><a href="#file1_line334" class="navigatetohash">File 2: Abandon()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="GetPosition(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file1_line339" class="navigatetohash">File 2: GetPosition(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Advance(System.Int64)"><a href="#file1_line343" class="navigatetohash">File 2: Advance(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="AdvanceAndReset(System.Int32)"><a href="#file1_line346" class="navigatetohash">File 2: AdvanceAndReset(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="AdvanceAndReset(System.Int64)"><a href="#file1_line351" class="navigatetohash">File 2: AdvanceAndReset(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Close()"><a href="#file1_line360" class="navigatetohash">File 2: Close()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_Depth()"><a href="#file1_line362" class="navigatetohash">File 2: get_Depth()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="CheckClear(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file1_line367" class="navigatetohash">File 2: CheckClear(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="get_Model()"><a href="#file1_line376" class="navigatetohash">File 2: get_Model()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="set_Model(ProtoBuf.Meta.TypeModel)"><a href="#file1_line377" class="navigatetohash">File 2: set_Model(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title=".cctor()"><a href="#file1_line383" class="navigatetohash">File 2: .cctor()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Zig(System.Int32)"><a href="#file1_line388" class="navigatetohash">File 2: Zig(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Zig(System.Int64)"><a href="#file1_line394" class="navigatetohash">File 2: Zig(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteString(System.String,ProtoBuf.ProtoWriter)"><a href="#file1_line401" class="navigatetohash">File 2: WriteString(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUInt64(System.UInt64,ProtoBuf.ProtoWriter)"><a href="#file1_line428" class="navigatetohash">File 2: WriteUInt64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteInt64(System.Int64,ProtoBuf.ProtoWriter)"><a href="#file1_line435" class="navigatetohash">File 2: WriteInt64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUInt32(System.UInt32,ProtoBuf.ProtoWriter)"><a href="#file1_line442" class="navigatetohash">File 2: WriteUInt32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteInt16(System.Int16,ProtoBuf.ProtoWriter)"><a href="#file1_line449" class="navigatetohash">File 2: WriteInt16(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUInt16(System.UInt16,ProtoBuf.ProtoWriter)"><a href="#file1_line456" class="navigatetohash">File 2: WriteUInt16(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteByte(System.Byte,ProtoBuf.ProtoWriter)"><a href="#file1_line463" class="navigatetohash">File 2: WriteByte(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteSByte(System.SByte,ProtoBuf.ProtoWriter)"><a href="#file1_line470" class="navigatetohash">File 2: WriteSByte(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteInt32(System.Int32,ProtoBuf.ProtoWriter)"><a href="#file1_line476" class="navigatetohash">File 2: WriteInt32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteDouble(System.Double,ProtoBuf.ProtoWriter)"><a href="#file1_line483" class="navigatetohash">File 2: WriteDouble(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteSingle(System.Single,ProtoBuf.ProtoWriter)"><a href="#file1_line490" class="navigatetohash">File 2: WriteSingle(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ThrowEnumException(ProtoBuf.ProtoWriter,System.Object)"><a href="#file1_line497" class="navigatetohash">File 2: ThrowEnumException(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBoolean(System.Boolean,ProtoBuf.ProtoWriter)"><a href="#file1_line504" class="navigatetohash">File 2: WriteBoolean(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="AppendExtensionData(ProtoBuf.IExtensible,ProtoBuf.ProtoWriter)"><a href="#file1_line511" class="navigatetohash">File 2: AppendExtensionData(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="SetPackedField(System.Int32,ProtoBuf.ProtoWriter)"><a href="#file1_line522" class="navigatetohash">File 2: SetPackedField(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ClearPackedField(System.Int32,ProtoBuf.ProtoWriter)"><a href="#file1_line530" class="navigatetohash">File 2: ClearPackedField(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WritePackedPrefix(System.Int32,ProtoBuf.WireType,ProtoBuf.ProtoWriter)"><a href="#file1_line538" class="navigatetohash">File 2: WritePackedPrefix(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="SerializeType(System.Type)"><a href="#file1_line542" class="navigatetohash">File 2: SerializeType(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_BufferSize()"><a href="#file1_line552" class="navigatetohash">File 2: get_BufferSize()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="set_BufferSize(System.Int32)"><a href="#file1_line553" class="navigatetohash">File 2: set_BufferSize(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteType(System.Type,ProtoBuf.ProtoWriter)"><a href="#file1_line585" class="navigatetohash">File 2: WriteType(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="MeasureRepeated(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><a href="#file1_line590" class="navigatetohash">File 2: MeasureRepeated(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="MeasureMap(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><a href="#file1_line617" class="navigatetohash">File 2: MeasureMap(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="MeasureAny(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file1_line646" class="navigatetohash">File 2: MeasureAny(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Measure(ProtoBuf.ProtoWriter/NullProtoWriter,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file1_line658" class="navigatetohash">File 2: Measure(...)</a></td><td>0%</td><td>272</td><td>16</td><td>0%</td></tr>
+<tr><td title="Measure(ProtoBuf.ProtoWriter/NullProtoWriter,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file1_line696" class="navigatetohash">File 2: Measure(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="CreateNull(ProtoBuf.Meta.TypeModel,System.Object,System.Int64)"><a href="#file2_line14" class="navigatetohash">File 3: CreateNull(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="DefaultState()"><a href="#file2_line18" class="navigatetohash">File 3: DefaultState()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="CreateNullProtoWriter(ProtoBuf.Meta.TypeModel,System.Object,System.Int64)"><a href="#file2_line22" class="navigatetohash">File 3: CreateNullProtoWriter(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title=".ctor()"><a href="#file2_line30" class="navigatetohash">File 3: .ctor()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title=".ctor(ProtoBuf.NetObjectCache)"><a href="#file2_line34" class="navigatetohash">File 3: .ctor(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Dispose()"><a href="#file2_line41" class="navigatetohash">File 3: Dispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_ImplDemandFlushOnDispose()"><a href="#file2_line45" class="navigatetohash">File 3: get_ImplDemandFlushOnDispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)"><a href="#file2_line49" class="navigatetohash">File 3: ImplCopyRawFromStream(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="CheckOversized(System.Int64,System.Int64)"><a href="#file2_line69" class="navigatetohash">File 3: CheckOversized(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="CheckOversized(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file2_line75" class="navigatetohash">File 3: CheckOversized(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)"><a href="#file2_line81" class="navigatetohash">File 3: WriteMessage(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file2_line87" class="navigatetohash">File 3: WriteWrappedItem(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><a href="#file2_line92" class="navigatetohash">File 3: WriteWrappedCollection(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><a href="#file2_line98" class="navigatetohash">File 3: WriteWrappedMap(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="AdvanceSubMessage(ProtoBuf.ProtoWriter/State&amp;,System.Int64,ProtoBuf.PrefixStyle)"><a href="#file2_line105" class="navigatetohash">File 3: AdvanceSubMessage(...)</a></td><td>0%</td><td>110</td><td>10</td><td>0%</td></tr>
+<tr><td title="WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file2_line142" class="navigatetohash">File 3: WriteSubType(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)"><a href="#file2_line149" class="navigatetohash">File 3: ImplStartLengthPrefixedSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><a href="#file2_line155" class="navigatetohash">File 3: ImplEndLengthPrefixedSubItem(...)</a></td><td>0%</td><td>30</td><td>5</td><td>0%</td></tr>
+<tr><td title="ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><a href="#file2_line177" class="navigatetohash">File 3: ImplWriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><a href="#file2_line179" class="navigatetohash">File 3: ImplWriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><a href="#file2_line181" class="navigatetohash">File 3: ImplWriteFixed32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><a href="#file2_line183" class="navigatetohash">File 3: ImplWriteFixed64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><a href="#file2_line185" class="navigatetohash">File 3: ImplWriteString(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><a href="#file2_line188" class="navigatetohash">File 3: ImplWriteVarint32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><a href="#file2_line191" class="navigatetohash">File 3: ImplWriteVarint64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="TryFlush(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file2_line193" class="navigatetohash">File 3: TryFlush(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="MeasureInt32(System.Int32)"><a href="#file2_line198" class="navigatetohash">File 3: MeasureInt32(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="MeasureUInt32(System.UInt32)"><a href="#file2_line204" class="navigatetohash">File 3: MeasureUInt32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="MeasureInt64(System.Int64)"><a href="#file2_line217" class="navigatetohash">File 3: MeasureInt64(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="MeasureUInt64(System.UInt64)"><a href="#file2_line223" class="navigatetohash">File 3: MeasureUInt64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_IsActive()"><a href="#file3_line22" class="navigatetohash">File 4: get_IsActive()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title=".ctor(ProtoBuf.ProtoWriter)"><a href="#file3_line30" class="navigatetohash">File 4: .ctor(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_Remaining()"><a href="#file3_line39" class="navigatetohash">File 4: get_Remaining()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Init(System.Memory`1&lt;System.Byte&gt;)"><a href="#file3_line47" class="navigatetohash">File 4: Init(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Flush()"><a href="#file3_line57" class="navigatetohash">File 4: Flush()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ConsiderWritten()"><a href="#file3_line65" class="navigatetohash">File 4: ConsiderWritten()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="LocalWriteFixed32(System.UInt32)"><a href="#file3_line75" class="navigatetohash">File 4: LocalWriteFixed32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ReverseLast32()"><a href="#file3_line81" class="navigatetohash">File 4: ReverseLast32()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="LocalAdvance(System.Int32)"><a href="#file3_line86" class="navigatetohash">File 4: LocalAdvance(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="LocalWriteBytes(System.ReadOnlySpan`1&lt;System.Byte&gt;)"><a href="#file3_line92" class="navigatetohash">File 4: LocalWriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="LocalWriteFixed64(System.UInt64)"><a href="#file3_line100" class="navigatetohash">File 4: LocalWriteFixed64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="LocalWriteString(System.String)"><a href="#file3_line109" class="navigatetohash">File 4: LocalWriteString(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="LocalWriteVarint64(System.UInt64)"><a href="#file3_line130" class="navigatetohash">File 4: LocalWriteVarint64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteVarint64(System.UInt64,System.Span`1&lt;System.Byte&gt;,System.Int32)"><a href="#file3_line139" class="navigatetohash">File 4: WriteVarint64(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ReadFrom(System.IO.Stream)"><a href="#file3_line152" class="navigatetohash">File 4: ReadFrom(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="LocalWriteVarint32(System.UInt32)"><a href="#file3_line183" class="navigatetohash">File 4: LocalWriteVarint32(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteString(System.Int32,System.String,ProtoBuf.StringMap)"><a href="#file4_line21" class="navigatetohash">File 5: WriteString(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteStringWithLengthPrefix(System.String,ProtoBuf.StringMap)"><a href="#file4_line32" class="navigatetohash">File 5: WriteStringWithLengthPrefix(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteString(System.String,ProtoBuf.StringMap)"><a href="#file4_line49" class="navigatetohash">File 5: WriteString(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteType(System.Type)"><a href="#file4_line65" class="navigatetohash">File 5: WriteType(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteFieldHeader(System.Int32,ProtoBuf.WireType)"><a href="#file4_line73" class="navigatetohash">File 5: WriteFieldHeader(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="WriteInt32Varint(System.Int32,System.Int32)"><a href="#file4_line122" class="navigatetohash">File 5: WriteInt32Varint(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteInt32VarintImpl(System.Int32)"><a href="#file4_line128" class="navigatetohash">File 5: WriteInt32VarintImpl(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteInt32(System.Int32)"><a href="#file4_line144" class="navigatetohash">File 5: WriteInt32(...)</a></td><td>0%</td><td>110</td><td>10</td><td>0%</td></tr>
+<tr><td title="WriteSByte(System.SByte)"><a href="#file4_line170" class="navigatetohash">File 5: WriteSByte(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteInt16(System.Int16)"><a href="#file4_line175" class="navigatetohash">File 5: WriteInt16(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUInt16(System.UInt16)"><a href="#file4_line180" class="navigatetohash">File 5: WriteUInt16(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteByte(System.Byte)"><a href="#file4_line185" class="navigatetohash">File 5: WriteByte(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBoolean(System.Boolean)"><a href="#file4_line190" class="navigatetohash">File 5: WriteBoolean(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteIntPtr(System.IntPtr)"><a href="#file4_line196" class="navigatetohash">File 5: WriteIntPtr(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUIntPtr(System.UIntPtr)"><a href="#file4_line202" class="navigatetohash">File 5: WriteUIntPtr(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUInt32(System.UInt32)"><a href="#file4_line209" class="navigatetohash">File 5: WriteUInt32(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="WriteDouble(System.Double)"><a href="#file4_line235" class="navigatetohash">File 5: WriteDouble(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="WriteSingle(System.Single)"><a href="#file4_line261" class="navigatetohash">File 5: WriteSingle(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="WriteInt64(System.Int64)"><a href="#file4_line282" class="navigatetohash">File 5: WriteInt64(...)</a></td><td>0%</td><td>110</td><td>10</td><td>0%</td></tr>
+<tr><td title="WriteUInt64(System.UInt64)"><a href="#file4_line310" class="navigatetohash">File 5: WriteUInt64(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="WriteMessage(ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line336" class="navigatetohash">File 5: WriteMessage(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteMessage(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line345" class="navigatetohash">File 5: WriteMessage(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="WriteGroup(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line357" class="navigatetohash">File 5: WriteGroup(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="WriteAny(System.Int32,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line369" class="navigatetohash">File 5: WriteAny(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="AssertWrappedAndGetWireType(ProtoBuf.Serializers.SerializerFeatures&amp;,System.Boolean&amp;)"><a href="#file4_line375" class="navigatetohash">File 5: AssertWrappedAndGetWireType(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteWrapped(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line402" class="navigatetohash">File 5: WriteWrapped(...)</a></td><td>0%</td><td>156</td><td>12</td><td>0%</td></tr>
+<tr><td title="WriteAny(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line433" class="navigatetohash">File 5: WriteAny(...)</a></td><td>0%</td><td>342</td><td>18</td><td>0%</td></tr>
+<tr><td title="WriteSubType(T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file4_line470" class="navigatetohash">File 5: WriteSubType(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteSubType(System.Int32,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file4_line478" class="navigatetohash">File 5: WriteSubType(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteBaseType(T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><a href="#file4_line488" class="navigatetohash">File 5: WriteBaseType(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="get_Model()"><a href="#file4_line490" class="navigatetohash">File 5: get_Model()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="GetSerializer()"><a href="#file4_line496" class="navigatetohash">File 5: GetSerializer()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_WireType()"><a href="#file4_line500" class="navigatetohash">File 5: get_WireType()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="set_WireType(ProtoBuf.WireType)"><a href="#file4_line501" class="navigatetohash">File 5: set_WireType(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_Depth()"><a href="#file4_line504" class="navigatetohash">File 5: get_Depth()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_FieldNumber()"><a href="#file4_line508" class="navigatetohash">File 5: get_FieldNumber()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="set_FieldNumber(System.Int32)"><a href="#file4_line509" class="navigatetohash">File 5: set_FieldNumber(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="GetPosition()"><a href="#file4_line512" class="navigatetohash">File 5: GetPosition()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="GetWriter()"><a href="#file4_line514" class="navigatetohash">File 5: GetWriter()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_Context()"><a href="#file4_line519" class="navigatetohash">File 5: get_Context()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><a href="#file4_line526" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>0%</td><td>156</td><td>12</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.ArraySegment`1&lt;System.Byte&gt;)"><a href="#file4_line556" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.Byte[])"><a href="#file4_line563" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(TStorage,ProtoBuf.Serializers.IMemoryConverter`2&lt;TStorage,System.Byte&gt;)"><a href="#file4_line570" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.Memory`1&lt;System.Byte&gt;)"><a href="#file4_line579" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.ReadOnlyMemory`1&lt;System.Byte&gt;)"><a href="#file4_line585" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteBytes(System.ReadOnlySpan`1&lt;System.Byte&gt;)"><a href="#file4_line592" class="navigatetohash">File 5: WriteBytes(...)</a></td><td>0%</td><td>156</td><td>12</td><td>0%</td></tr>
+<tr><td title="SerializeRoot(T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line626" class="navigatetohash">File 5: SerializeRoot(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WriteAsRoot(T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><a href="#file4_line647" class="navigatetohash">File 5: WriteAsRoot(...)</a></td><td>0%</td><td>210</td><td>14</td><td>0%</td></tr>
+<tr><td title="Abandon()"><a href="#file4_line701" class="navigatetohash">File 5: Abandon()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="CheckClear()"><a href="#file4_line703" class="navigatetohash">File 5: CheckClear()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="WritePackedPrefix(System.Int32,ProtoBuf.WireType)"><a href="#file4_line711" class="navigatetohash">File 5: WritePackedPrefix(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="WriteObject(System.Object,System.Type,ProtoBuf.PrefixStyle,System.Int32)"><a href="#file4_line770" class="navigatetohash">File 5: WriteObject(...)</a></td><td>0%</td><td>210</td><td>14</td><td>0%</td></tr>
+<tr><td title="WriteHeaderCore(System.Int32,ProtoBuf.WireType)"><a href="#file4_line806" class="navigatetohash">File 5: WriteHeaderCore(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="StartSubItem(System.Object)"><a href="#file4_line818" class="navigatetohash">File 5: StartSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Dispose()"><a href="#file4_line825" class="navigatetohash">File 5: Dispose()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="StartSubItem(System.Object,ProtoBuf.PrefixStyle)"><a href="#file4_line833" class="navigatetohash">File 5: StartSubItem(...)</a></td><td>0%</td><td>56</td><td>7</td><td>0%</td></tr>
+<tr><td title="EndSubItem(ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><a href="#file4_line867" class="navigatetohash">File 5: EndSubItem(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="Close()"><a href="#file4_line886" class="navigatetohash">File 5: Close()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="EndSubItem(ProtoBuf.SubItemToken)"><a href="#file4_line896" class="navigatetohash">File 5: EndSubItem(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="AppendExtensionData(ProtoBuf.IExtensible)"><a href="#file4_line903" class="navigatetohash">File 5: AppendExtensionData(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="AppendExtensionDataImpl(ProtoBuf.IExtension)"><a href="#file4_line913" class="navigatetohash">File 5: AppendExtensionDataImpl(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="AppendExtensionData(ProtoBuf.ITypedExtensible,System.Type)"><a href="#file4_line939" class="navigatetohash">File 5: AppendExtensionData(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="ThrowInvalidSerializationOperation()"><a href="#file4_line951" class="navigatetohash">File 5: ThrowInvalidSerializationOperation()</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ThrowTooDeep(System.Int32)"><a href="#file4_line956" class="navigatetohash">File 5: ThrowTooDeep(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="SetPackedField(System.Int32)"><a href="#file4_line966" class="navigatetohash">File 5: SetPackedField(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ClearPackedField(System.Int32)"><a href="#file4_line976" class="navigatetohash">File 5: ClearPackedField(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ThrowEnumException(System.Object)"><a href="#file4_line991" class="navigatetohash">File 5: ThrowEnumException(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="InitializeFrom(ProtoBuf.ProtoWriter)"><a href="#file4_line996" class="navigatetohash">File 5: InitializeFrom(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="CopyBack(ProtoBuf.ProtoWriter)"><a href="#file4_line998" class="navigatetohash">File 5: CopyBack(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="GetLengthHits(System.Int32&amp;)"><a href="#file4_line1002" class="navigatetohash">File 5: GetLengthHits(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="Create(System.IO.Stream,ProtoBuf.Meta.TypeModel,ProtoBuf.SerializationContext)"><a href="#file5_line21" class="navigatetohash">File 6: Create(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Create(System.IO.Stream,ProtoBuf.Meta.TypeModel,System.Object)"><a href="#file5_line33" class="navigatetohash">File 6: Create(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="DefaultState()"><a href="#file5_line40" class="navigatetohash">File 6: DefaultState()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="get_ImplDemandFlushOnDispose()"><a href="#file5_line45" class="navigatetohash">File 6: get_ImplDemandFlushOnDispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title=".ctor()"><a href="#file5_line47" class="navigatetohash">File 6: .ctor()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="CreateStreamProtoWriter(System.IO.Stream,ProtoBuf.Meta.TypeModel,System.Object)"><a href="#file5_line50" class="navigatetohash">File 6: CreateStreamProtoWriter(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)"><a href="#file5_line62" class="navigatetohash">File 6: Init(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Dispose()"><a href="#file5_line69" class="navigatetohash">File 6: Dispose()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="Cleanup()"><a href="#file5_line75" class="navigatetohash">File 6: Cleanup()</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="IncrementedAndReset(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter)"><a href="#file5_line84" class="navigatetohash">File 6: IncrementedAndReset(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="TryFlush(ProtoBuf.ProtoWriter/State&amp;)"><a href="#file5_line91" class="navigatetohash">File 6: TryFlush(...)</a></td><td>0%</td><td>42</td><td>6</td><td>0%</td></tr>
+<tr><td title="DemandSpace(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter,ProtoBuf.ProtoWriter/State&amp;)"><a href="#file5_line103" class="navigatetohash">File 6: DemandSpace(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="TryFlushOrResize(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter,ProtoBuf.ProtoWriter/State&amp;)"><a href="#file5_line111" class="navigatetohash">File 6: TryFlushOrResize(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><a href="#file5_line126" class="navigatetohash">File 6: ImplWriteBytes(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><a href="#file5_line177" class="navigatetohash">File 6: ImplWriteBytes(...)</a></td><td>0%</td><td>72</td><td>8</td><td>0%</td></tr>
+<tr><td title="ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><a href="#file5_line223" class="navigatetohash">File 6: ImplWriteString(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="WriteUInt32ToBuffer(System.UInt32,System.Byte[],System.Int32)"><a href="#file5_line231" class="navigatetohash">File 6: WriteUInt32ToBuffer(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><a href="#file5_line236" class="navigatetohash">File 6: ImplWriteFixed32(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><a href="#file5_line242" class="navigatetohash">File 6: ImplWriteFixed64(...)</a></td><td>100%</td><td>2</td><td>1</td><td>0%</td></tr>
+<tr><td title="ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><a href="#file5_line252" class="navigatetohash">File 6: ImplWriteVarint64(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><a href="#file5_line265" class="navigatetohash">File 6: ImplWriteVarint32(...)</a></td><td>0%</td><td>6</td><td>2</td><td>0%</td></tr>
+<tr><td title="ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)"><a href="#file5_line278" class="navigatetohash">File 6: ImplCopyRawFromStream(...)</a></td><td>0%</td><td>156</td><td>12</td><td>0%</td></tr>
+<tr><td title="ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)"><a href="#file5_line322" class="navigatetohash">File 6: ImplStartLengthPrefixedSubItem(...)</a></td><td>0%</td><td>20</td><td>4</td><td>0%</td></tr>
+<tr><td title="ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><a href="#file5_line346" class="navigatetohash">File 6: ImplEndLengthPrefixedSubItem(...)</a></td><td>0%</td><td>210</td><td>14</td><td>0%</td></tr>
+</tbody>
+</table>
+</div>
+<h1>File(s)</h1>
+<h2 id="_1protobufnetCoreProtoWriterBufferWritercs">/_1/protobuf-net.Core/ProtoWriter.BufferWriter.cs</h2>
+<p>File &#39;/_1/protobuf-net.Core/ProtoWriter.BufferWriter.cs&#39; does not exist (any more).</p>
+<h2 id="_1protobufnetCoreProtoWritercs">/_1/protobuf-net.Core/ProtoWriter.cs</h2>
+<p>File &#39;/_1/protobuf-net.Core/ProtoWriter.cs&#39; does not exist (any more).</p>
+<h2 id="_1protobufnetCoreProtoWriterNullcs">/_1/protobuf-net.Core/ProtoWriter.Null.cs</h2>
+<p>File &#39;/_1/protobuf-net.Core/ProtoWriter.Null.cs&#39; does not exist (any more).</p>
+<h2 id="_1protobufnetCoreProtoWriterStatecs">/_1/protobuf-net.Core/ProtoWriter.State.cs</h2>
+<p>File &#39;/_1/protobuf-net.Core/ProtoWriter.State.cs&#39; does not exist (any more).</p>
+<h2 id="_1protobufnetCoreProtoWriterStateWriteMethodscs">/_1/protobuf-net.Core/ProtoWriter.State.WriteMethods.cs</h2>
+<p>File &#39;/_1/protobuf-net.Core/ProtoWriter.State.WriteMethods.cs&#39; does not exist (any more).</p>
+<h2 id="_1protobufnetCoreProtoWriterStreamcs">/_1/protobuf-net.Core/ProtoWriter.Stream.cs</h2>
+<p>File &#39;/_1/protobuf-net.Core/ProtoWriter.Stream.cs&#39; does not exist (any more).</p>
+<div class="footer">Generated by: ReportGenerator 5.6.3.0<br />12/9/2026 - 2:19:19 PM<br /><a href="https://github.com/danielpalme/ReportGenerator">GitHub</a> | <a href="https://reportgenerator.io">reportgenerator.io</a></div></div>
+<div class="containerright">
+<div class="containerrightfixed">
+<h1>Methods/Properties</h1>
+<a href="#file0_line21" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - Create(System.Buffers.IBufferWriter`1&lt;System.Byte&gt;,ProtoBuf.Meta.TypeModel,System.Object)"><i class="icon-cube"></i>Create(System.Buffers.IBufferWriter`1&lt;System.Byte&gt;,ProtoBuf.Meta.TypeModel,System.Object)</a><br />
+<a href="#file0_line28" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - CreateBufferWriterProtoWriter(System.Buffers.IBufferWriter`1&lt;System.Byte&gt;,ProtoBuf.Meta.TypeModel,System.Object)"><i class="icon-cube"></i>CreateBufferWriterProtoWriter(System.Buffers.IBufferWriter`1&lt;System.Byte&gt;,ProtoBuf.Meta.TypeModel,System.Object)</a><br />
+<a href="#file0_line37" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)"><i class="icon-cube"></i>Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)</a><br />
+<a href="#file0_line43" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - .ctor()"><i class="icon-cube"></i>.ctor()</a><br />
+<a href="#file0_line49" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ClearKnownObjects()"><i class="icon-cube"></i>ClearKnownObjects()</a><br />
+<a href="#file0_line55" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - Dispose()"><i class="icon-cube"></i>Dispose()</a><br />
+<a href="#file0_line62" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - Cleanup()"><i class="icon-cube"></i>Cleanup()</a><br />
+<a href="#file0_line69" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - DefaultState()"><i class="icon-cube"></i>DefaultState()</a><br />
+<a href="#file0_line73" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - get_ImplDemandFlushOnDispose()"><i class="icon-wrench"></i>get_ImplDemandFlushOnDispose()</a><br />
+<a href="#file0_line77" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - TryFlush(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>TryFlush(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file0_line104" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><i class="icon-cube"></i>ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)</a><br />
+<a href="#file0_line110" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><i class="icon-cube"></i>ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)</a><br />
+<a href="#file0_line116" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><i class="icon-cube"></i>ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)</a><br />
+<a href="#file0_line122" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - FallbackWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><i class="icon-cube"></i>FallbackWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)</a><br />
+<a href="#file0_line146" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - GetBuffer(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>GetBuffer(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file0_line175" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)</a><br />
+<a href="#file0_line181" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)</a><br />
+<a href="#file0_line201" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - FallbackWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>FallbackWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)</a><br />
+<a href="#file0_line220" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><i class="icon-cube"></i>ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)</a><br />
+<a href="#file0_line226" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><i class="icon-cube"></i>ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)</a><br />
+<a href="#file0_line233" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)"><i class="icon-cube"></i>WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)</a><br />
+<a href="#file0_line250" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file0_line286" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><i class="icon-cube"></i>WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)</a><br />
+<a href="#file0_line322" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><i class="icon-cube"></i>WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)</a><br />
+<a href="#file0_line357" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file0_line372" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteWithLengthPrefix(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>WriteWithLengthPrefix(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file0_line411" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - WriteWithLengthPrefix(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteWithLengthPrefix(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file0_line428" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file0_line432" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file0_line438" class="navigatetohash percentagebar percentagebar0" title="File 1: Line coverage: 0% - ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)"><i class="icon-cube"></i>ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)</a><br />
+<a href="#file1_line34" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - System.IDisposable.Dispose()"><i class="icon-cube"></i>System.IDisposable.Dispose()</a><br />
+<a href="#file1_line60" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteFieldHeader(System.Int32,ProtoBuf.WireType,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteFieldHeader(System.Int32,ProtoBuf.WireType,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line67" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteBytes(System.Byte[],ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteBytes(System.Byte[],ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line74" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteBytes(System.Byte[],System.Int32,System.Int32,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteBytes(System.Byte[],System.Int32,System.Int32,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line88" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - StartSubItem(System.Object,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>StartSubItem(System.Object,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line92" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - PreSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object)"><i class="icon-cube"></i>PreSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object)</a><br />
+<a href="#file1_line107" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - CheckRecursionStackAndPush(System.Object)"><i class="icon-cube"></i>CheckRecursionStackAndPush(System.Object)</a><br />
+<a href="#file1_line122" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - PopRecursionStack()"><i class="icon-cube"></i>PopRecursionStack()</a><br />
+<a href="#file1_line132" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - EndSubItem(ProtoBuf.SubItemToken,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>EndSubItem(ProtoBuf.SubItemToken,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line136" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - PostSubItem(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>PostSubItem(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file1_line145" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - .ctor()"><i class="icon-cube"></i>.ctor()</a><br />
+<a href="#file1_line148" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - .ctor(ProtoBuf.NetObjectCache)"><i class="icon-cube"></i>.ctor(ProtoBuf.NetObjectCache)</a><br />
+<a href="#file1_line160" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)"><i class="icon-cube"></i>Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)</a><br />
+<a href="#file1_line176" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - .ctor(System.Int64,System.Int32,ProtoBuf.WireType)"><i class="icon-cube"></i>.ctor(System.Int64,System.Int32,ProtoBuf.WireType)</a><br />
+<a href="#file1_line186" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - ResetWriteState()"><i class="icon-cube"></i>ResetWriteState()</a><br />
+<a href="#file1_line194" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - SetWriteState(ProtoBuf.ProtoWriter/WriteState)"><i class="icon-cube"></i>SetWriteState(ProtoBuf.ProtoWriter/WriteState)</a><br />
+<a href="#file1_line203" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - get_Context()"><i class="icon-wrench"></i>get_Context()</a><br />
+<a href="#file1_line237" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Dispose()"><i class="icon-cube"></i>Dispose()</a><br />
+<a href="#file1_line242" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Cleanup()"><i class="icon-cube"></i>Cleanup()</a><br />
+<a href="#file1_line253" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - ClearKnownObjects()"><i class="icon-cube"></i>ClearKnownObjects()</a><br />
+<a href="#file1_line262" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)"><i class="icon-cube"></i>WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)</a><br />
+<a href="#file1_line271" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><i class="icon-cube"></i>WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)</a><br />
+<a href="#file1_line280" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><i class="icon-cube"></i>WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)</a><br />
+<a href="#file1_line295" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteEmptyWrappedItem(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>WriteEmptyWrappedItem(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file1_line313" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file1_line325" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file1_line334" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Abandon()"><i class="icon-cube"></i>Abandon()</a><br />
+<a href="#file1_line339" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - GetPosition(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>GetPosition(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file1_line343" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Advance(System.Int64)"><i class="icon-cube"></i>Advance(System.Int64)</a><br />
+<a href="#file1_line346" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - AdvanceAndReset(System.Int32)"><i class="icon-cube"></i>AdvanceAndReset(System.Int32)</a><br />
+<a href="#file1_line351" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - AdvanceAndReset(System.Int64)"><i class="icon-cube"></i>AdvanceAndReset(System.Int64)</a><br />
+<a href="#file1_line360" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Close()"><i class="icon-cube"></i>Close()</a><br />
+<a href="#file1_line362" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - get_Depth()"><i class="icon-wrench"></i>get_Depth()</a><br />
+<a href="#file1_line367" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - CheckClear(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>CheckClear(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file1_line376" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - get_Model()"><i class="icon-wrench"></i>get_Model()</a><br />
+<a href="#file1_line377" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - set_Model(ProtoBuf.Meta.TypeModel)"><i class="icon-wrench"></i>set_Model(ProtoBuf.Meta.TypeModel)</a><br />
+<a href="#file1_line383" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - .cctor()"><i class="icon-cube"></i>.cctor()</a><br />
+<a href="#file1_line388" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Zig(System.Int32)"><i class="icon-cube"></i>Zig(System.Int32)</a><br />
+<a href="#file1_line394" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Zig(System.Int64)"><i class="icon-cube"></i>Zig(System.Int64)</a><br />
+<a href="#file1_line401" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteString(System.String,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteString(System.String,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line428" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteUInt64(System.UInt64,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteUInt64(System.UInt64,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line435" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteInt64(System.Int64,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteInt64(System.Int64,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line442" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteUInt32(System.UInt32,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteUInt32(System.UInt32,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line449" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteInt16(System.Int16,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteInt16(System.Int16,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line456" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteUInt16(System.UInt16,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteUInt16(System.UInt16,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line463" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteByte(System.Byte,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteByte(System.Byte,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line470" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteSByte(System.SByte,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteSByte(System.SByte,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line476" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteInt32(System.Int32,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteInt32(System.Int32,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line483" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteDouble(System.Double,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteDouble(System.Double,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line490" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteSingle(System.Single,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteSingle(System.Single,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line497" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - ThrowEnumException(ProtoBuf.ProtoWriter,System.Object)"><i class="icon-cube"></i>ThrowEnumException(ProtoBuf.ProtoWriter,System.Object)</a><br />
+<a href="#file1_line504" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteBoolean(System.Boolean,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteBoolean(System.Boolean,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line511" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - AppendExtensionData(ProtoBuf.IExtensible,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>AppendExtensionData(ProtoBuf.IExtensible,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line522" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - SetPackedField(System.Int32,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>SetPackedField(System.Int32,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line530" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - ClearPackedField(System.Int32,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>ClearPackedField(System.Int32,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line538" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WritePackedPrefix(System.Int32,ProtoBuf.WireType,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WritePackedPrefix(System.Int32,ProtoBuf.WireType,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line542" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - SerializeType(System.Type)"><i class="icon-cube"></i>SerializeType(System.Type)</a><br />
+<a href="#file1_line552" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - get_BufferSize()"><i class="icon-wrench"></i>get_BufferSize()</a><br />
+<a href="#file1_line553" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - set_BufferSize(System.Int32)"><i class="icon-wrench"></i>set_BufferSize(System.Int32)</a><br />
+<a href="#file1_line585" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - WriteType(System.Type,ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>WriteType(System.Type,ProtoBuf.ProtoWriter)</a><br />
+<a href="#file1_line590" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - MeasureRepeated(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><i class="icon-cube"></i>MeasureRepeated(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)</a><br />
+<a href="#file1_line617" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - MeasureMap(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><i class="icon-cube"></i>MeasureMap(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)</a><br />
+<a href="#file1_line646" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - MeasureAny(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>MeasureAny(ProtoBuf.ProtoWriter/NullProtoWriter,System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file1_line658" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Measure(ProtoBuf.ProtoWriter/NullProtoWriter,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>Measure(ProtoBuf.ProtoWriter/NullProtoWriter,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file1_line696" class="navigatetohash percentagebar percentagebar0" title="File 2: Line coverage: 0% - Measure(ProtoBuf.ProtoWriter/NullProtoWriter,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>Measure(ProtoBuf.ProtoWriter/NullProtoWriter,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file2_line14" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - CreateNull(ProtoBuf.Meta.TypeModel,System.Object,System.Int64)"><i class="icon-cube"></i>CreateNull(ProtoBuf.Meta.TypeModel,System.Object,System.Int64)</a><br />
+<a href="#file2_line18" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - DefaultState()"><i class="icon-cube"></i>DefaultState()</a><br />
+<a href="#file2_line22" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - CreateNullProtoWriter(ProtoBuf.Meta.TypeModel,System.Object,System.Int64)"><i class="icon-cube"></i>CreateNullProtoWriter(ProtoBuf.Meta.TypeModel,System.Object,System.Int64)</a><br />
+<a href="#file2_line30" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - .ctor()"><i class="icon-cube"></i>.ctor()</a><br />
+<a href="#file2_line34" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - .ctor(ProtoBuf.NetObjectCache)"><i class="icon-cube"></i>.ctor(ProtoBuf.NetObjectCache)</a><br />
+<a href="#file2_line41" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - Dispose()"><i class="icon-cube"></i>Dispose()</a><br />
+<a href="#file2_line45" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - get_ImplDemandFlushOnDispose()"><i class="icon-wrench"></i>get_ImplDemandFlushOnDispose()</a><br />
+<a href="#file2_line49" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)"><i class="icon-cube"></i>ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)</a><br />
+<a href="#file2_line69" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - CheckOversized(System.Int64,System.Int64)"><i class="icon-cube"></i>CheckOversized(System.Int64,System.Int64)</a><br />
+<a href="#file2_line75" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - CheckOversized(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>CheckOversized(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file2_line81" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)"><i class="icon-cube"></i>WriteMessage(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;,ProtoBuf.PrefixStyle,System.Boolean)</a><br />
+<a href="#file2_line87" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteWrappedItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file2_line92" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)"><i class="icon-cube"></i>WriteWrappedCollection(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.RepeatedSerializer`2&lt;TCollection,TItem&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TItem&gt;)</a><br />
+<a href="#file2_line98" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)"><i class="icon-cube"></i>WriteWrappedMap(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.Serializers.SerializerFeatures,TCollection,ProtoBuf.Serializers.MapSerializer`3&lt;TCollection,TKey,TValue&gt;,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.SerializerFeatures,ProtoBuf.Serializers.ISerializer`1&lt;TKey&gt;,ProtoBuf.Serializers.ISerializer`1&lt;TValue&gt;)</a><br />
+<a href="#file2_line105" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - AdvanceSubMessage(ProtoBuf.ProtoWriter/State&amp;,System.Int64,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>AdvanceSubMessage(ProtoBuf.ProtoWriter/State&amp;,System.Int64,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file2_line142" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteSubType(ProtoBuf.ProtoWriter/State&amp;,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file2_line149" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file2_line155" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file2_line177" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)</a><br />
+<a href="#file2_line179" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)</a><br />
+<a href="#file2_line181" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><i class="icon-cube"></i>ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)</a><br />
+<a href="#file2_line183" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><i class="icon-cube"></i>ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)</a><br />
+<a href="#file2_line185" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><i class="icon-cube"></i>ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)</a><br />
+<a href="#file2_line188" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><i class="icon-cube"></i>ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)</a><br />
+<a href="#file2_line191" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><i class="icon-cube"></i>ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)</a><br />
+<a href="#file2_line193" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - TryFlush(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>TryFlush(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file2_line198" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - MeasureInt32(System.Int32)"><i class="icon-cube"></i>MeasureInt32(System.Int32)</a><br />
+<a href="#file2_line204" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - MeasureUInt32(System.UInt32)"><i class="icon-cube"></i>MeasureUInt32(System.UInt32)</a><br />
+<a href="#file2_line217" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - MeasureInt64(System.Int64)"><i class="icon-cube"></i>MeasureInt64(System.Int64)</a><br />
+<a href="#file2_line223" class="navigatetohash percentagebar percentagebar0" title="File 3: Line coverage: 0% - MeasureUInt64(System.UInt64)"><i class="icon-cube"></i>MeasureUInt64(System.UInt64)</a><br />
+<a href="#file3_line22" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - get_IsActive()"><i class="icon-wrench"></i>get_IsActive()</a><br />
+<a href="#file3_line30" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - .ctor(ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>.ctor(ProtoBuf.ProtoWriter)</a><br />
+<a href="#file3_line39" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - get_Remaining()"><i class="icon-wrench"></i>get_Remaining()</a><br />
+<a href="#file3_line47" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - Init(System.Memory`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>Init(System.Memory`1&lt;System.Byte&gt;)</a><br />
+<a href="#file3_line57" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - Flush()"><i class="icon-cube"></i>Flush()</a><br />
+<a href="#file3_line65" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - ConsiderWritten()"><i class="icon-cube"></i>ConsiderWritten()</a><br />
+<a href="#file3_line75" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalWriteFixed32(System.UInt32)"><i class="icon-cube"></i>LocalWriteFixed32(System.UInt32)</a><br />
+<a href="#file3_line81" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - ReverseLast32()"><i class="icon-cube"></i>ReverseLast32()</a><br />
+<a href="#file3_line86" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalAdvance(System.Int32)"><i class="icon-cube"></i>LocalAdvance(System.Int32)</a><br />
+<a href="#file3_line92" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalWriteBytes(System.ReadOnlySpan`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>LocalWriteBytes(System.ReadOnlySpan`1&lt;System.Byte&gt;)</a><br />
+<a href="#file3_line100" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalWriteFixed64(System.UInt64)"><i class="icon-cube"></i>LocalWriteFixed64(System.UInt64)</a><br />
+<a href="#file3_line109" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalWriteString(System.String)"><i class="icon-cube"></i>LocalWriteString(System.String)</a><br />
+<a href="#file3_line130" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalWriteVarint64(System.UInt64)"><i class="icon-cube"></i>LocalWriteVarint64(System.UInt64)</a><br />
+<a href="#file3_line139" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - WriteVarint64(System.UInt64,System.Span`1&lt;System.Byte&gt;,System.Int32)"><i class="icon-cube"></i>WriteVarint64(System.UInt64,System.Span`1&lt;System.Byte&gt;,System.Int32)</a><br />
+<a href="#file3_line152" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - ReadFrom(System.IO.Stream)"><i class="icon-cube"></i>ReadFrom(System.IO.Stream)</a><br />
+<a href="#file3_line183" class="navigatetohash percentagebar percentagebar0" title="File 4: Line coverage: 0% - LocalWriteVarint32(System.UInt32)"><i class="icon-cube"></i>LocalWriteVarint32(System.UInt32)</a><br />
+<a href="#file4_line21" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteString(System.Int32,System.String,ProtoBuf.StringMap)"><i class="icon-cube"></i>WriteString(System.Int32,System.String,ProtoBuf.StringMap)</a><br />
+<a href="#file4_line32" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteStringWithLengthPrefix(System.String,ProtoBuf.StringMap)"><i class="icon-cube"></i>WriteStringWithLengthPrefix(System.String,ProtoBuf.StringMap)</a><br />
+<a href="#file4_line49" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteString(System.String,ProtoBuf.StringMap)"><i class="icon-cube"></i>WriteString(System.String,ProtoBuf.StringMap)</a><br />
+<a href="#file4_line65" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteType(System.Type)"><i class="icon-cube"></i>WriteType(System.Type)</a><br />
+<a href="#file4_line73" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteFieldHeader(System.Int32,ProtoBuf.WireType)"><i class="icon-cube"></i>WriteFieldHeader(System.Int32,ProtoBuf.WireType)</a><br />
+<a href="#file4_line122" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteInt32Varint(System.Int32,System.Int32)"><i class="icon-cube"></i>WriteInt32Varint(System.Int32,System.Int32)</a><br />
+<a href="#file4_line128" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteInt32VarintImpl(System.Int32)"><i class="icon-cube"></i>WriteInt32VarintImpl(System.Int32)</a><br />
+<a href="#file4_line144" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteInt32(System.Int32)"><i class="icon-cube"></i>WriteInt32(System.Int32)</a><br />
+<a href="#file4_line170" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteSByte(System.SByte)"><i class="icon-cube"></i>WriteSByte(System.SByte)</a><br />
+<a href="#file4_line175" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteInt16(System.Int16)"><i class="icon-cube"></i>WriteInt16(System.Int16)</a><br />
+<a href="#file4_line180" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteUInt16(System.UInt16)"><i class="icon-cube"></i>WriteUInt16(System.UInt16)</a><br />
+<a href="#file4_line185" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteByte(System.Byte)"><i class="icon-cube"></i>WriteByte(System.Byte)</a><br />
+<a href="#file4_line190" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBoolean(System.Boolean)"><i class="icon-cube"></i>WriteBoolean(System.Boolean)</a><br />
+<a href="#file4_line196" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteIntPtr(System.IntPtr)"><i class="icon-cube"></i>WriteIntPtr(System.IntPtr)</a><br />
+<a href="#file4_line202" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteUIntPtr(System.UIntPtr)"><i class="icon-cube"></i>WriteUIntPtr(System.UIntPtr)</a><br />
+<a href="#file4_line209" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteUInt32(System.UInt32)"><i class="icon-cube"></i>WriteUInt32(System.UInt32)</a><br />
+<a href="#file4_line235" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteDouble(System.Double)"><i class="icon-cube"></i>WriteDouble(System.Double)</a><br />
+<a href="#file4_line261" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteSingle(System.Single)"><i class="icon-cube"></i>WriteSingle(System.Single)</a><br />
+<a href="#file4_line282" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteInt64(System.Int64)"><i class="icon-cube"></i>WriteInt64(System.Int64)</a><br />
+<a href="#file4_line310" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteUInt64(System.UInt64)"><i class="icon-cube"></i>WriteUInt64(System.UInt64)</a><br />
+<a href="#file4_line336" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteMessage(ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteMessage(ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line345" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteMessage(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteMessage(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line357" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteGroup(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteGroup(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line369" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteAny(System.Int32,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteAny(System.Int32,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line375" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - AssertWrappedAndGetWireType(ProtoBuf.Serializers.SerializerFeatures&amp;,System.Boolean&amp;)"><i class="icon-cube"></i>AssertWrappedAndGetWireType(ProtoBuf.Serializers.SerializerFeatures&amp;,System.Boolean&amp;)</a><br />
+<a href="#file4_line402" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteWrapped(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteWrapped(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line433" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteAny(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteAny(System.Int32,ProtoBuf.Serializers.SerializerFeatures,T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line470" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteSubType(T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteSubType(T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line478" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteSubType(System.Int32,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteSubType(System.Int32,T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line488" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBaseType(T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteBaseType(T,ProtoBuf.Serializers.ISubTypeSerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line490" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - get_Model()"><i class="icon-wrench"></i>get_Model()</a><br />
+<a href="#file4_line496" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - GetSerializer()"><i class="icon-cube"></i>GetSerializer()</a><br />
+<a href="#file4_line500" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - get_WireType()"><i class="icon-wrench"></i>get_WireType()</a><br />
+<a href="#file4_line501" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - set_WireType(ProtoBuf.WireType)"><i class="icon-wrench"></i>set_WireType(ProtoBuf.WireType)</a><br />
+<a href="#file4_line504" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - get_Depth()"><i class="icon-wrench"></i>get_Depth()</a><br />
+<a href="#file4_line508" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - get_FieldNumber()"><i class="icon-wrench"></i>get_FieldNumber()</a><br />
+<a href="#file4_line509" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - set_FieldNumber(System.Int32)"><i class="icon-wrench"></i>set_FieldNumber(System.Int32)</a><br />
+<a href="#file4_line512" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - GetPosition()"><i class="icon-cube"></i>GetPosition()</a><br />
+<a href="#file4_line514" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - GetWriter()"><i class="icon-cube"></i>GetWriter()</a><br />
+<a href="#file4_line519" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - get_Context()"><i class="icon-wrench"></i>get_Context()</a><br />
+<a href="#file4_line526" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>WriteBytes(System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)</a><br />
+<a href="#file4_line556" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(System.ArraySegment`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>WriteBytes(System.ArraySegment`1&lt;System.Byte&gt;)</a><br />
+<a href="#file4_line563" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(System.Byte[])"><i class="icon-cube"></i>WriteBytes(System.Byte[])</a><br />
+<a href="#file4_line570" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(TStorage,ProtoBuf.Serializers.IMemoryConverter`2&lt;TStorage,System.Byte&gt;)"><i class="icon-cube"></i>WriteBytes(TStorage,ProtoBuf.Serializers.IMemoryConverter`2&lt;TStorage,System.Byte&gt;)</a><br />
+<a href="#file4_line579" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(System.Memory`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>WriteBytes(System.Memory`1&lt;System.Byte&gt;)</a><br />
+<a href="#file4_line585" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(System.ReadOnlyMemory`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>WriteBytes(System.ReadOnlyMemory`1&lt;System.Byte&gt;)</a><br />
+<a href="#file4_line592" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteBytes(System.ReadOnlySpan`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>WriteBytes(System.ReadOnlySpan`1&lt;System.Byte&gt;)</a><br />
+<a href="#file4_line626" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - SerializeRoot(T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>SerializeRoot(T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line647" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteAsRoot(T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)"><i class="icon-cube"></i>WriteAsRoot(T,ProtoBuf.Serializers.ISerializer`1&lt;T&gt;)</a><br />
+<a href="#file4_line701" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - Abandon()"><i class="icon-cube"></i>Abandon()</a><br />
+<a href="#file4_line703" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - CheckClear()"><i class="icon-cube"></i>CheckClear()</a><br />
+<a href="#file4_line711" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WritePackedPrefix(System.Int32,ProtoBuf.WireType)"><i class="icon-cube"></i>WritePackedPrefix(System.Int32,ProtoBuf.WireType)</a><br />
+<a href="#file4_line770" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteObject(System.Object,System.Type,ProtoBuf.PrefixStyle,System.Int32)"><i class="icon-cube"></i>WriteObject(System.Object,System.Type,ProtoBuf.PrefixStyle,System.Int32)</a><br />
+<a href="#file4_line806" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - WriteHeaderCore(System.Int32,ProtoBuf.WireType)"><i class="icon-cube"></i>WriteHeaderCore(System.Int32,ProtoBuf.WireType)</a><br />
+<a href="#file4_line818" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - StartSubItem(System.Object)"><i class="icon-cube"></i>StartSubItem(System.Object)</a><br />
+<a href="#file4_line825" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - Dispose()"><i class="icon-cube"></i>Dispose()</a><br />
+<a href="#file4_line833" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - StartSubItem(System.Object,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>StartSubItem(System.Object,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file4_line867" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - EndSubItem(ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>EndSubItem(ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file4_line886" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - Close()"><i class="icon-cube"></i>Close()</a><br />
+<a href="#file4_line896" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - EndSubItem(ProtoBuf.SubItemToken)"><i class="icon-cube"></i>EndSubItem(ProtoBuf.SubItemToken)</a><br />
+<a href="#file4_line903" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - AppendExtensionData(ProtoBuf.IExtensible)"><i class="icon-cube"></i>AppendExtensionData(ProtoBuf.IExtensible)</a><br />
+<a href="#file4_line913" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - AppendExtensionDataImpl(ProtoBuf.IExtension)"><i class="icon-cube"></i>AppendExtensionDataImpl(ProtoBuf.IExtension)</a><br />
+<a href="#file4_line939" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - AppendExtensionData(ProtoBuf.ITypedExtensible,System.Type)"><i class="icon-cube"></i>AppendExtensionData(ProtoBuf.ITypedExtensible,System.Type)</a><br />
+<a href="#file4_line951" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - ThrowInvalidSerializationOperation()"><i class="icon-cube"></i>ThrowInvalidSerializationOperation()</a><br />
+<a href="#file4_line956" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - ThrowTooDeep(System.Int32)"><i class="icon-cube"></i>ThrowTooDeep(System.Int32)</a><br />
+<a href="#file4_line966" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - SetPackedField(System.Int32)"><i class="icon-cube"></i>SetPackedField(System.Int32)</a><br />
+<a href="#file4_line976" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - ClearPackedField(System.Int32)"><i class="icon-cube"></i>ClearPackedField(System.Int32)</a><br />
+<a href="#file4_line991" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - ThrowEnumException(System.Object)"><i class="icon-cube"></i>ThrowEnumException(System.Object)</a><br />
+<a href="#file4_line996" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - InitializeFrom(ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>InitializeFrom(ProtoBuf.ProtoWriter)</a><br />
+<a href="#file4_line998" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - CopyBack(ProtoBuf.ProtoWriter)"><i class="icon-cube"></i>CopyBack(ProtoBuf.ProtoWriter)</a><br />
+<a href="#file4_line1002" class="navigatetohash percentagebar percentagebar0" title="File 5: Line coverage: 0% - GetLengthHits(System.Int32&amp;)"><i class="icon-cube"></i>GetLengthHits(System.Int32&amp;)</a><br />
+<a href="#file5_line21" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - Create(System.IO.Stream,ProtoBuf.Meta.TypeModel,ProtoBuf.SerializationContext)"><i class="icon-cube"></i>Create(System.IO.Stream,ProtoBuf.Meta.TypeModel,ProtoBuf.SerializationContext)</a><br />
+<a href="#file5_line33" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - Create(System.IO.Stream,ProtoBuf.Meta.TypeModel,System.Object)"><i class="icon-cube"></i>Create(System.IO.Stream,ProtoBuf.Meta.TypeModel,System.Object)</a><br />
+<a href="#file5_line40" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - DefaultState()"><i class="icon-cube"></i>DefaultState()</a><br />
+<a href="#file5_line45" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - get_ImplDemandFlushOnDispose()"><i class="icon-wrench"></i>get_ImplDemandFlushOnDispose()</a><br />
+<a href="#file5_line47" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - .ctor()"><i class="icon-cube"></i>.ctor()</a><br />
+<a href="#file5_line50" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - CreateStreamProtoWriter(System.IO.Stream,ProtoBuf.Meta.TypeModel,System.Object)"><i class="icon-cube"></i>CreateStreamProtoWriter(System.IO.Stream,ProtoBuf.Meta.TypeModel,System.Object)</a><br />
+<a href="#file5_line62" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)"><i class="icon-cube"></i>Init(ProtoBuf.Meta.TypeModel,System.Object,System.Boolean)</a><br />
+<a href="#file5_line69" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - Dispose()"><i class="icon-cube"></i>Dispose()</a><br />
+<a href="#file5_line75" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - Cleanup()"><i class="icon-cube"></i>Cleanup()</a><br />
+<a href="#file5_line84" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - IncrementedAndReset(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter)"><i class="icon-cube"></i>IncrementedAndReset(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter)</a><br />
+<a href="#file5_line91" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - TryFlush(ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>TryFlush(ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file5_line103" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - DemandSpace(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter,ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>DemandSpace(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter,ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file5_line111" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - TryFlushOrResize(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter,ProtoBuf.ProtoWriter/State&amp;)"><i class="icon-cube"></i>TryFlushOrResize(System.Int32,ProtoBuf.ProtoWriter/StreamProtoWriter,ProtoBuf.ProtoWriter/State&amp;)</a><br />
+<a href="#file5_line126" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.ReadOnlySpan`1&lt;System.Byte&gt;)</a><br />
+<a href="#file5_line177" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)"><i class="icon-cube"></i>ImplWriteBytes(ProtoBuf.ProtoWriter/State&amp;,System.Buffers.ReadOnlySequence`1&lt;System.Byte&gt;)</a><br />
+<a href="#file5_line223" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)"><i class="icon-cube"></i>ImplWriteString(ProtoBuf.ProtoWriter/State&amp;,System.String,System.Int32)</a><br />
+<a href="#file5_line231" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - WriteUInt32ToBuffer(System.UInt32,System.Byte[],System.Int32)"><i class="icon-cube"></i>WriteUInt32ToBuffer(System.UInt32,System.Byte[],System.Int32)</a><br />
+<a href="#file5_line236" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><i class="icon-cube"></i>ImplWriteFixed32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)</a><br />
+<a href="#file5_line242" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><i class="icon-cube"></i>ImplWriteFixed64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)</a><br />
+<a href="#file5_line252" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)"><i class="icon-cube"></i>ImplWriteVarint64(ProtoBuf.ProtoWriter/State&amp;,System.UInt64)</a><br />
+<a href="#file5_line265" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)"><i class="icon-cube"></i>ImplWriteVarint32(ProtoBuf.ProtoWriter/State&amp;,System.UInt32)</a><br />
+<a href="#file5_line278" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)"><i class="icon-cube"></i>ImplCopyRawFromStream(ProtoBuf.ProtoWriter/State&amp;,System.IO.Stream)</a><br />
+<a href="#file5_line322" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>ImplStartLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,System.Object,ProtoBuf.PrefixStyle)</a><br />
+<a href="#file5_line346" class="navigatetohash percentagebar percentagebar0" title="File 6: Line coverage: 0% - ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)"><i class="icon-cube"></i>ImplEndLengthPrefixedSubItem(ProtoBuf.ProtoWriter/State&amp;,ProtoBuf.SubItemToken,ProtoBuf.PrefixStyle)</a><br />
+<br/></div>
+</div></div>
+<script type="text/javascript" src="class.js"></script>
+</body></html>

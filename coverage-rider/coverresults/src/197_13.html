@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Content/ContentReference.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Content;
+
+/// &lt;summary&gt;A reference to a content asset: either an absolute http or https address, or a canonical relative asset path.&lt;/summary&gt;
+public readonly record struct ContentReference : IParsable&lt;ContentReference&gt;, IFormattable
+{
+	/// &lt;summary&gt;Creates a reference to an online address.&lt;/summary&gt;
+	/// &lt;param name=&quot;address&quot;&gt;An absolute http or https address.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The address is not an absolute http or https address.&lt;/exception&gt;
+	public ContentReference(Uri address)
+	{
+		ArgumentNullException.ThrowIfNull(address);
+		if (!address.IsHttp())
+			throw new ArgumentException(&quot;The address must be absolute with an http or https scheme.&quot;, nameof(address));
+		Value = address.AbsoluteUri;
+	}
+
+	/// &lt;summary&gt;Creates a reference to a stored asset.&lt;/summary&gt;
+	/// &lt;param name=&quot;path&quot;&gt;A canonical relative asset path.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The path is blank or is not a canonical relative asset path.&lt;/exception&gt;
+	public ContentReference(string path)
+	{
+		ArgumentException.ThrowIfNullOrWhiteSpace(path);
+		if (!PathValidation.TryNormalizePath(path, out var canonical))
+			throw new ArgumentException(&quot;The path must be a canonical relative asset path.&quot;, nameof(path));
+		Value = canonical;
+	}
+
+	/// &lt;summary&gt;The address or the path the reference holds; &lt;see langword=&quot;null&quot; /&gt; only on a default value.&lt;/summary&gt;
+	public string Value { get; }
+
+	/// &lt;summary&gt;The file name the reference ends in, which names the asset to the people who manage it.&lt;/summary&gt;
+	public string FileName =&gt; Path.GetFileName(Value);
+
+	/// &lt;summary&gt;Whether the reference names a stored asset rather than an online address.&lt;/summary&gt;
+	public bool IsOffline =&gt; Value is not null &amp;&amp; !IsOnline(Value);
+
+	public string ToString(string? format, IFormatProvider? formatProvider)
+	{
+		if (!string.IsNullOrEmpty(format) &amp;&amp; format != &quot;G&quot;)
+			throw new FormatException($&quot;The &#39;{format}&#39; format is not supported.&quot;);
+
+		return ToString();
+	}
+
+	/// &lt;summary&gt;Reads a reference from text: an http or https address, or else a canonical relative asset path.&lt;/summary&gt;
+	/// &lt;param name=&quot;s&quot;&gt;The text to read.&lt;/param&gt;
+	/// &lt;param name=&quot;provider&quot;&gt;Ignored.&lt;/param&gt;
+	/// &lt;returns&gt;The reference.&lt;/returns&gt;
+	/// &lt;exception cref=&quot;FormatException&quot;&gt;The text is neither.&lt;/exception&gt;
+	public static ContentReference Parse(string s, IFormatProvider? provider)
+	{
+		ArgumentNullException.ThrowIfNull(s);
+		try
+		{
+			return IsOnline(s)
+				? new ContentReference(new Uri(s, UriKind.Absolute))
+				: new ContentReference(s);
+		}
+		catch (ArgumentException exception)
+		{
+			throw new FormatException(&quot;The text is not a canonical asset reference.&quot;, exception);
+		}
+	}
+
+	/// &lt;summary&gt;Reads a reference from text like &lt;see cref=&quot;Parse&quot; /&gt; but reports failure instead of throwing.&lt;/summary&gt;
+	/// &lt;param name=&quot;s&quot;&gt;The text to read.&lt;/param&gt;
+	/// &lt;param name=&quot;provider&quot;&gt;Ignored.&lt;/param&gt;
+	/// &lt;param name=&quot;result&quot;&gt;The reference, or a default value on failure.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the text was read.&lt;/returns&gt;
+	public static bool TryParse([NotNullWhen(true)] string? s, IFormatProvider? provider, out ContentReference result)
+	{
+		result = default;
+		if (string.IsNullOrWhiteSpace(s)) return false;
+
+		if (IsOnline(s))
+		{
+			if (!Uri.TryCreate(s, UriKind.Absolute, out var address) || !address.IsHttp()) return false;
+
+			result = new ContentReference(address);
+			return true;
+		}
+
+		if (!PathValidation.TryNormalizePath(s, out _)) return false;
+
+		result = new ContentReference(s);
+		return true;
+	}
+
+	/// &lt;summary&gt;Reads a reference from text like &lt;see cref=&quot;Parse&quot; /&gt;.&lt;/summary&gt;
+	/// &lt;param name=&quot;text&quot;&gt;The text to read.&lt;/param&gt;
+	public static explicit operator ContentReference(string text)
+	{
+		return Parse(text, CultureInfo.InvariantCulture);
+	}
+
+	/// &lt;summary&gt;Creates a reference to an online address.&lt;/summary&gt;
+	/// &lt;param name=&quot;address&quot;&gt;An absolute http or https address.&lt;/param&gt;
+	public static explicit operator ContentReference(Uri address)
+	{
+		return new ContentReference(address);
+	}
+
+	/// &lt;summary&gt;Gets the address or path of a reference as text.&lt;/summary&gt;
+	/// &lt;param name=&quot;reference&quot;&gt;The reference.&lt;/param&gt;
+	public static explicit operator string(ContentReference reference)
+	{
+		return reference.ToString();
+	}
+
+	/// &lt;summary&gt;Gets the address or path, or an empty text on a default value.&lt;/summary&gt;
+	public override string ToString()
+	{
+		return Value ?? string.Empty;
+	}
+
+	private static bool IsOnline(string s)
+	{
+		return Uri.TryCreate(s, UriKind.Absolute, out var u) &amp;&amp; u.IsHttp();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,2,14,3,0],[15,3,15,46,0],[16,3,16,25,0],[17,4,17,111,0],[18,3,18,31,0],[19,2,19,3,0],[25,2,25,3,0],[26,3,26,51,0],[27,3,27,65,0],[28,4,28,99,0],[29,3,29,21,0],[30,2,30,3,0],[33,24,33,28,0],[36,28,36,51,0],[39,27,39,64,0],[42,2,42,3,0],[43,3,43,54,0],[44,4,44,74,0],[46,3,46,21,0],[47,2,47,3,0],[55,2,55,3,0],[56,3,56,40,0],[58,3,58,4,0],[59,4,61,31,0],[63,3,63,38,0],[64,3,64,4,0],[65,4,65,89,0],[67,2,67,3,0],[75,2,75,3,0],[76,3,76,20,0],[77,3,77,36,0],[77,37,77,50,0],[79,3,79,19,0],[80,3,80,4,0],[81,4,81,82,0],[81,83,81,96,0],[83,4,83,43,0],[84,4,84,16,0],[87,3,87,50,0],[87,51,87,64,0],[89,3,89,36,0],[90,3,90,15,0],[91,2,91,3,0],[96,2,96,3,0],[97,3,97,52,0],[98,2,98,3,0],[103,2,103,3,0],[104,3,104,40,0],[105,2,105,3,0],[110,2,110,3,0],[111,3,111,31,0],[112,2,112,3,0],[116,2,116,3,0],[117,3,117,32,0],[118,2,118,3,0],[121,2,121,3,0],[122,3,122,70,0],[123,2,123,3,0]]);
+    </script>
+  </body>
+</html>

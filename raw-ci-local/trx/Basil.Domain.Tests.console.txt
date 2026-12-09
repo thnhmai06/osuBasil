@@ -1,0 +1,40 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Domain/bin/Release/net11.0/Basil.Domain.Tests.dll (net11.0|x64)
+failed Basil.Domain.Tests.Game.GameModsTests.BB_165_UndefinedBitOutsideEnum_IsInvalid (113ms)
+  from /mnt/shared/Development/osuBasil/tests/Domain/bin/Release/net11.0/Basil.Domain.Tests.dll (net11.0|x64)
+  Expected undefinedBit.IsValid(GameMode.Standard) to be False because BB-165, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Domain.Tests.Game.GameModsTests.BB_165_UndefinedBitOutsideEnum_IsInvalid() in /mnt/shared/Development/osuBasil/tests/Domain/Game/GameModsTests.cs:193
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+failed Basil.Domain.Tests.Game.GameModsTests.BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly (1ms)
+  from /mnt/shared/Development/osuBasil/tests/Domain/bin/Release/net11.0/Basil.Domain.Tests.dll (net11.0|x64)
+  Expected mods.RemoveInvalidMods(GameMode.Standard) to be GameMods.Nightcore {value: 512} because BB-147, but found GameMods.HalfTime|Nightcore {value: 768}.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)
+    at Basil.Domain.Tests.Game.GameModsTests.BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly() in /mnt/shared/Development/osuBasil/tests/Domain/Game/GameModsTests.cs:179
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+/mnt/shared/Development/osuBasil/tests/Domain/bin/Release/net11.0/Basil.Domain.Tests.dll (net11.0|x64) failed with 2 error(s) [+407/x2/?0] (2s 475ms)
+Exit code: 2
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Domain.Tests.trx
+
+Test run summary: Failed!
+  total: 409
+  failed: 2
+  succeeded: 407
+  skipped: 0
+  duration: 3s 921ms
+Test run completed with non-success exit code: 2. At least one test failed. See: https://aka.ms/testingplatform/exitcodes

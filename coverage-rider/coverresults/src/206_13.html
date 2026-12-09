@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Chat/GeneralChannelRecord.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Chat;
+
+/// &lt;summary&gt;A stored general channel: its name and its settings.&lt;/summary&gt;
+/// &lt;remarks&gt;Two records are equal when their names are equal, ignoring case.&lt;/remarks&gt;
+public sealed class GeneralChannelRecord : IEquatable&lt;GeneralChannelRecord&gt;
+{
+	/// &lt;summary&gt;The name of the channel.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidChannelNameException&quot;&gt;The value is not a valid channel name.&lt;/exception&gt;
+	public required string Name
+	{
+		get;
+		init
+		{
+			if (!IsValidName(value))
+				throw new InvalidChannelNameException();
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The settings of the channel.&lt;/summary&gt;
+	public required GeneralChannelData Value { get; init; }
+
+	public bool Equals(GeneralChannelRecord? other)
+	{
+		return other is not null &amp;&amp; StringComparer.OrdinalIgnoreCase.Equals(Name, other.Name);
+	}
+
+	/// &lt;summary&gt;Checks whether a text is a valid channel name: at least two characters, starting with &lt;c&gt;#&lt;/c&gt;, with no whitespace, comma or NUL character.&lt;/summary&gt;
+	/// &lt;param name=&quot;name&quot;&gt;The text to check.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the name is valid.&lt;/returns&gt;
+	public static bool IsValidName(string? name)
+	{
+		return !string.IsNullOrEmpty(name) &amp;&amp; name.Length &gt;= 2 &amp;&amp; name[0] == &#39;#&#39; &amp;&amp; !name.Any(char.IsWhiteSpace) &amp;&amp;
+		       !name.Contains(&#39;,&#39;) &amp;&amp; !name.Contains(&#39;\0&#39;);
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is GeneralChannelRecord other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return StringComparer.OrdinalIgnoreCase.GetHashCode(Name);
+	}
+}
+
+/// &lt;summary&gt;The settings of a general channel.&lt;/summary&gt;
+public sealed class GeneralChannelData
+{
+	/// &lt;summary&gt;The topic of the channel; empty by default.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidChannelTopicException&quot;&gt;The value holds a NUL character.&lt;/exception&gt;
+	public string Topic
+	{
+		get;
+		set
+		{
+			ArgumentNullException.ThrowIfNull(value);
+			if (!IsValidTopic(value))
+				throw new InvalidChannelTopicException();
+			field = value;
+		}
+	} = string.Empty;
+
+	/// &lt;summary&gt;The privileges a user needs to read the channel; &lt;see cref=&quot;UserPrivileges.None&quot; /&gt; by default, which lets everyone read.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidChannelPrivilegesException&quot;&gt;The value is not a defined combination.&lt;/exception&gt;
+	public UserPrivileges ReadPrivileges
+	{
+		get;
+		set =&gt; field = IsValidPrivileges(value)
+			? value
+			: throw new InvalidChannelPrivilegesException();
+	} = UserPrivileges.None;
+
+	/// &lt;summary&gt;The privileges a user needs to write to the channel; &lt;see cref=&quot;UserPrivileges.None&quot; /&gt; by default, which lets everyone write.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidChannelPrivilegesException&quot;&gt;The value is not a defined combination.&lt;/exception&gt;
+	public UserPrivileges WritePrivileges
+	{
+		get;
+		set =&gt; field = IsValidPrivileges(value)
+			? value
+			: throw new InvalidChannelPrivilegesException();
+	} = UserPrivileges.None;
+
+	/// &lt;summary&gt;Whether users join the channel automatically when they sign in.&lt;/summary&gt;
+	public bool AutoJoin { get; set; }
+
+	/// &lt;summary&gt;Whether the channel is listed; it is by default.&lt;/summary&gt;
+	public bool Visible { get; set; } = true;
+
+	/// &lt;summary&gt;Creates the settings of a new channel; a value not given takes its default: no topic, readable and writable by everyone, not joined automatically, listed.&lt;/summary&gt;
+	/// &lt;param name=&quot;topic&quot;&gt;The topic, or &lt;see langword=&quot;null&quot;/&gt; for none.&lt;/param&gt;
+	/// &lt;param name=&quot;readPrivileges&quot;&gt;The privileges needed to read, or &lt;see langword=&quot;null&quot;/&gt; for none.&lt;/param&gt;
+	/// &lt;param name=&quot;writePrivileges&quot;&gt;The privileges needed to write, or &lt;see langword=&quot;null&quot;/&gt; for none.&lt;/param&gt;
+	/// &lt;param name=&quot;autoJoin&quot;&gt;Whether users join automatically, or &lt;see langword=&quot;null&quot;/&gt; for no.&lt;/param&gt;
+	/// &lt;param name=&quot;visible&quot;&gt;Whether the channel is listed, or &lt;see langword=&quot;null&quot;/&gt; for yes.&lt;/param&gt;
+	/// &lt;exception cref=&quot;InvalidChannelTopicException&quot;&gt;The topic holds a NUL character.&lt;/exception&gt;
+	/// &lt;exception cref=&quot;InvalidChannelPrivilegesException&quot;&gt;A privilege value is not a defined combination.&lt;/exception&gt;
+	public static GeneralChannelData Of(string? topic, UserPrivileges? readPrivileges, UserPrivileges? writePrivileges,
+		bool? autoJoin, bool? visible)
+	{
+		return new GeneralChannelData
+		{
+			Topic = topic ?? string.Empty,
+			ReadPrivileges = readPrivileges ?? UserPrivileges.None,
+			WritePrivileges = writePrivileges ?? UserPrivileges.None,
+			AutoJoin = autoJoin ?? false,
+			Visible = visible ?? true
+		};
+	}
+
+	/// &lt;summary&gt;Checks whether a text can be a topic: it is not &lt;see langword=&quot;null&quot; /&gt; and holds no NUL character.&lt;/summary&gt;
+	/// &lt;param name=&quot;topic&quot;&gt;The text to check.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the topic is valid.&lt;/returns&gt;
+	public static bool IsValidTopic(string? topic)
+	{
+		return topic is not null &amp;&amp; !topic.HasNul();
+	}
+
+	/// &lt;summary&gt;Checks whether a value is a defined combination of privileges.&lt;/summary&gt;
+	/// &lt;param name=&quot;privileges&quot;&gt;The value to check.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the value is valid.&lt;/returns&gt;
+	public static bool IsValidPrivileges(UserPrivileges privileges)
+	{
+		return privileges.IsValid();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,3,14,7,0],[16,3,16,4,0],[17,4,17,28,0],[18,5,18,45,0],[19,4,19,18,0],[20,3,20,4,0],[24,45,24,49,0],[24,50,24,55,0],[27,2,27,3,0],[28,3,28,89,0],[29,2,29,3,0],[35,2,35,3,0],[36,3,37,54,0],[38,2,38,3,0],[41,2,41,3,0],[42,3,42,61,0],[43,2,43,3,0],[46,2,46,3,0],[47,3,47,61,0],[48,2,48,3,0],[58,3,58,7,0],[60,3,60,4,0],[61,4,61,45,0],[62,4,62,29,0],[63,5,63,46,0],[64,4,64,18,0],[65,3,65,4,0],[66,6,66,18,0],[72,3,72,7,0],[73,10,75,51,0],[76,6,76,25,0],[82,3,82,7,0],[83,10,85,51,0],[86,6,86,25,0],[89,25,89,29,0],[89,30,89,34,0],[92,24,92,28,0],[92,29,92,33,0],[92,38,92,42,0],[104,2,104,3,0],[105,3,112,5,0],[113,2,113,3,0],[119,2,119,3,0],[120,3,120,47,0],[121,2,121,3,0],[127,2,127,3,0],[128,3,128,31,0],[129,2,129,3,0]]);
+    </script>
+  </body>
+</html>

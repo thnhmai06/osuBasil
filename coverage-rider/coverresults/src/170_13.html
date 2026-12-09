@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomRounds.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+using Basil.Domain.Multiplayer.Report.Rounds;
+using Basil.Domain.Scores;
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;How the round in progress moved on after a player left or changed.&lt;/summary&gt;
+/// &lt;param name=&quot;Round&quot;&gt;The round in progress.&lt;/param&gt;
+/// &lt;param name=&quot;AllLoaded&quot;&gt;Whether every playing player has now loaded, announced once per round.&lt;/param&gt;
+/// &lt;param name=&quot;AllSkipped&quot;&gt;Whether every playing player has now skipped the intro, announced once per round.&lt;/param&gt;
+/// &lt;param name=&quot;Completed&quot;&gt;Whether the round ended because no player was left playing.&lt;/param&gt;
+/// &lt;param name=&quot;Dropped&quot;&gt;The indexes of the slots whose players never loaded the beatmap in time and no longer take part; empty otherwise.&lt;/param&gt;
+public sealed record RoomRoundProgress(Round Round, bool AllLoaded, bool AllSkipped, bool Completed,
+	IReadOnlyList&lt;int&gt;? Dropped = null);
+
+/// &lt;summary&gt;What a player&#39;s report changed in the round.&lt;/summary&gt;
+/// &lt;param name=&quot;Round&quot;&gt;The round the report belongs to; the ended round when the report ended it.&lt;/param&gt;
+/// &lt;param name=&quot;Slot&quot;&gt;The index of the reporting player&#39;s slot.&lt;/param&gt;
+/// &lt;param name=&quot;All&quot;&gt;Whether the report completed the step for every playing player: the last one to load or skip the intro, or the last one to finish, which ends the round.&lt;/param&gt;
+public readonly record struct RoundSignal(Round Round, int Slot, bool All);
+
+/// &lt;summary&gt;The settlement of a finished round.&lt;/summary&gt;
+/// &lt;param name=&quot;Round&quot;&gt;The settled round.&lt;/param&gt;
+/// &lt;param name=&quot;Result&quot;&gt;The result of the round, or &lt;see langword=&quot;null&quot;/&gt; when no score was received.&lt;/param&gt;
+/// &lt;param name=&quot;Missing&quot;&gt;The players whose score never arrived.&lt;/param&gt;
+public sealed record RoundDecision(Round Round, RoundResult? Result, IReadOnlyList&lt;UserRecord&gt; Missing);
+
+/// &lt;summary&gt;The rounds of a room: starting, running and ending them, and settling the scores of the last one.&lt;/summary&gt;
+public sealed class RoomRounds
+{
+	private readonly Room _room;
+
+	internal RoomRounds(Room room)
+	{
+		_room = room;
+	}
+
+	/// &lt;summary&gt;Gets the most recently started round, or &lt;see langword=&quot;null&quot;/&gt; when none has started.&lt;/summary&gt;
+	public Round? LastRound { get; internal set; }
+
+	/// &lt;summary&gt;Gets the round in progress, or &lt;see langword=&quot;null&quot;/&gt; when none is running.&lt;/summary&gt;
+	public Round? CurrentRound =&gt; LastRound is { EndedAt: null } round ? round : null;
+
+	/// &lt;summary&gt;Gets whether a round is in progress.&lt;/summary&gt;
+	public bool InProgress =&gt; CurrentRound is not null;
+
+	private DateTimeOffset? FirstLoadedAt { get; set; }
+
+	private bool AllLoadedAnnounced { get; set; }
+
+	private bool AllSkippedAnnounced { get; set; }
+
+	/// &lt;summary&gt;Gets the score settlement of the last round, or &lt;see langword=&quot;null&quot;/&gt; when none has started.&lt;/summary&gt;
+	public RoundSettlement? Settlement { get; internal set; }
+
+	/// &lt;summary&gt;Tells whether a round could start now, without starting it; refused when the room is closed, a round is in progress, or the room has no beatmap.&lt;/summary&gt;
+	public RoomActionResult CheckStart()
+	{
+		if (_room.IsClosed) return RoomActionResult.RoomClosed;
+		if (InProgress) return RoomActionResult.InProgress;
+		return _room.Settings.Beatmap is null ? RoomActionResult.NoBeatmap : RoomActionResult.Ok;
+	}
+
+	/// &lt;summary&gt;Starts a round on the room&#39;s beatmap with every seated player who has it; refused when the room is closed, a round is in progress, or the room has no beatmap.&lt;/summary&gt;
+	/// &lt;remarks&gt;The round ends at once when no player takes part. Starting also settles the previous round if it was not settled yet.&lt;/remarks&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time the round starts.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the new round, the players taking part, and the settlement of the previous round when this start settled it, otherwise &lt;see langword=&quot;null&quot;/&gt;.&lt;/returns&gt;
+	public (RoomActionResult Outcome, Round? Round, IReadOnlyList&lt;UserRecord&gt; Players, RoundDecision? Previous) StartRound(
+		DateTimeOffset now)
+	{
+		if (CheckStart() is var refusal and not RoomActionResult.Ok) return (refusal, null, [], null);
+
+		var (round, players, previous) = BeginRound(now);
+		return (RoomActionResult.Ok, round, players, previous);
+	}
+
+	/// &lt;summary&gt;Ends the round in progress as aborted; refused when the room is closed or no round is in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time the round ends.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and the aborted round.&lt;/returns&gt;
+	public (RoomActionResult Outcome, Round? Round) AbortRound(DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (!InProgress) return (RoomActionResult.NotInProgress, null);
+
+		return (RoomActionResult.Ok, EndCurrentRound(true, now));
+	}
+
+	/// &lt;summary&gt;Records that a player has loaded the beatmap; refused when the room is closed or the player is not playing in the round in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player who loaded.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time the player loaded; the first load of a round starts the wait for the others.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and a signal, which is &lt;see langword=&quot;null&quot;/&gt; when the player had already loaded; its &lt;c&gt;All&lt;/c&gt; is true only for the report that completes the set.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoundSignal? Signal) MarkLoaded(UserRecord player, DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (!TryGetPlayingSlot(player, out var round, out var slot)) return (RoomActionResult.NotPlaying, null);
+		if (slot.Loaded is true) return (RoomActionResult.Ok, null);
+
+		slot.Loaded = true;
+		FirstLoadedAt ??= now;
+		if (!AllLoadedAnnounced &amp;&amp;
+		    _room.Slots.Where(s =&gt; s.Status is RoomSlotStatus.Playing).All(s =&gt; s.Loaded is true))
+		{
+			AllLoadedAnnounced = true;
+			return (RoomActionResult.Ok, new RoundSignal(round, slot.Index, true));
+		}
+
+		return (RoomActionResult.Ok, new RoundSignal(round, slot.Index, false));
+	}
+
+	/// &lt;summary&gt;Records that a player skipped the intro; refused when the room is closed or the player is not playing in the round in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player who skipped.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and a signal, which is &lt;see langword=&quot;null&quot;/&gt; when the player had already skipped; its &lt;c&gt;All&lt;/c&gt; is true only for the report that completes the set.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoundSignal? Signal) SkipIntro(UserRecord player)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (!TryGetPlayingSlot(player, out var round, out var slot)) return (RoomActionResult.NotPlaying, null);
+		if (slot.IntroSkipped is true) return (RoomActionResult.Ok, null);
+
+		slot.IntroSkipped = true;
+		if (!AllSkippedAnnounced &amp;&amp;
+		    _room.Slots.Where(s =&gt; s.Status is RoomSlotStatus.Playing).All(s =&gt; s.IntroSkipped is true))
+		{
+			AllSkippedAnnounced = true;
+			return (RoomActionResult.Ok, new RoundSignal(round, slot.Index, true));
+		}
+
+		return (RoomActionResult.Ok, new RoundSignal(round, slot.Index, false));
+	}
+
+	/// &lt;summary&gt;Records that a player failed the beatmap; refused when the room is closed or the player is not playing in the round in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player who failed.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and a signal for the player.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoundSignal? Signal) ReportFailed(UserRecord player)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (!TryGetPlayingSlot(player, out var round, out var slot)) return (RoomActionResult.NotPlaying, null);
+
+		return (RoomActionResult.Ok, new RoundSignal(round, slot.Index, false));
+	}
+
+	/// &lt;summary&gt;Records that a player finished the beatmap, ending the round when no player is left playing; refused when the room is closed or the player is not playing in the round in progress.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player who finished.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time the player finished, used as the end of the round when it ends.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome and a signal whose &lt;c&gt;All&lt;/c&gt; is true when this report ended the round.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoundSignal? Signal) ReportCompleted(UserRecord player, DateTimeOffset now)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null);
+		if (!TryGetPlayingSlot(player, out var round, out var slot)) return (RoomActionResult.NotPlaying, null);
+
+		slot.SetStatus(RoomSlotStatus.Complete);
+		Settlement?.Complete(player);
+		if (_room.Slots.Any(s =&gt; s.Status is RoomSlotStatus.Playing))
+			return (RoomActionResult.Ok, new RoundSignal(round, slot.Index, false));
+
+		var ended = EndCurrentRound(false, now)!;
+		return (RoomActionResult.Ok, new RoundSignal(ended, slot.Index, true));
+	}
+
+	private bool TryGetPlayingSlot(UserRecord player, [MaybeNullWhen(false)] out Round round,
+		[MaybeNullWhen(false)] out RoomSlot slot)
+	{
+		if (CurrentRound is { } current &amp;&amp;
+		    _room.Slots.Find(player) is { Status: RoomSlotStatus.Playing } playing)
+		{
+			round = current;
+			slot = playing;
+			return true;
+		}
+
+		round = null;
+		slot = null;
+		return false;
+	}
+
+	/// &lt;summary&gt;Ends the round in progress and returns every playing or finished slot to not ready.&lt;/summary&gt;
+	/// &lt;param name=&quot;aborted&quot;&gt;Whether the round ends early rather than by being played out; an aborted round also closes its settlement.&lt;/param&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time the round ends.&lt;/param&gt;
+	/// &lt;returns&gt;The ended round, or &lt;see langword=&quot;null&quot;/&gt; when none was in progress.&lt;/returns&gt;
+	internal Round? EndCurrentRound(bool aborted, DateTimeOffset now)
+	{
+		if (CurrentRound is not { } round) return null;
+
+		round.EndedAt = now;
+		round.Aborted = aborted;
+		_room.Slots.ResetPlayerStatus();
+		if (aborted) Settlement?.Close();
+		return round;
+	}
+
+	private (Round Round, IReadOnlyList&lt;UserRecord&gt; Players, RoundDecision? Previous) BeginRound(DateTimeOffset now)
+	{
+		var round = new Round
+		{
+			Index = (LastRound?.Index ?? 0) + 1,
+			Match = _room.Match,
+			BeatmapHash = _room.Settings.Beatmap!.Value.Hash,
+			Settings = _room.Settings.Editable.Clone(),
+			StartedAt = now,
+			EndedAt = null
+		};
+		LastRound = round;
+		AllLoadedAnnounced = false;
+		AllSkippedAnnounced = false;
+		FirstLoadedAt = null;
+
+		var players = new List&lt;UserRecord&gt;();
+		foreach (var slot in _room.Slots.Where(s =&gt; s.Player is not null &amp;&amp; s.Status is not RoomSlotStatus.NoMap))
+		{
+			slot.SetStatus(RoomSlotStatus.Playing);
+			players.Add(slot.Player!);
+		}
+
+		var previous = Settle().Decision;
+		Settlement?.Close();
+		Settlement = new RoundSettlement(round, players.Select(player =&gt; (player, _room.Slots.Find(player)?.Team)));
+		if (players.Count == 0) EndCurrentRound(false, now);
+		return (round, players, previous);
+	}
+
+	/// &lt;summary&gt;Moves the round in progress on after a seat changed: ends it when nobody is left playing, and reports a first all-loaded or all-skipped state.&lt;/summary&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the change.&lt;/param&gt;
+	/// &lt;returns&gt;What changed, or &lt;see langword=&quot;null&quot;/&gt; when no round is in progress or nothing new happened.&lt;/returns&gt;
+	internal RoomRoundProgress? Advance(DateTimeOffset now)
+	{
+		if (CurrentRound is not { } round) return null;
+
+		var playing = _room.Slots.Where(s =&gt; s.Status is RoomSlotStatus.Playing).ToList();
+		if (playing.Count == 0)
+		{
+			EndCurrentRound(false, now);
+			return new RoomRoundProgress(round, false, false, true);
+		}
+
+		var allLoaded = !AllLoadedAnnounced &amp;&amp; playing.All(s =&gt; s.Loaded is true);
+		if (allLoaded) AllLoadedAnnounced = true;
+
+		var allSkipped = !AllSkippedAnnounced &amp;&amp; playing.All(s =&gt; s.IntroSkipped is true);
+		if (allSkipped) AllSkippedAnnounced = true;
+
+		return allLoaded || allSkipped ? new RoomRoundProgress(round, allLoaded, allSkipped, false) : null;
+	}
+
+	/// &lt;summary&gt;Stops the round in progress waiting for players who have not loaded the beatmap &lt;see cref=&quot;RoomRules.LoadTimeout&quot;/&gt; after the first player loaded, or after the round started when nobody has loaded: they return to not ready and no score is awaited from them.&lt;/summary&gt;
+	/// &lt;remarks&gt;The round ends when nobody is left playing. Nothing happens before the timeout or when every playing player has loaded.&lt;/remarks&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The time of the check.&lt;/param&gt;
+	/// &lt;returns&gt;What changed, or &lt;see langword=&quot;null&quot;/&gt; when no round is in progress or nobody was dropped.&lt;/returns&gt;
+	public RoomRoundProgress? DropUnloaded(DateTimeOffset now)
+	{
+		if (CurrentRound is not { } round || now - (FirstLoadedAt ?? round.StartedAt) &lt; RoomRules.LoadTimeout) return null;
+
+		var dropped = _room.Slots.Where(s =&gt; s is { Status: RoomSlotStatus.Playing, Loaded: not true }).ToList();
+		if (dropped.Count == 0) return null;
+
+		foreach (var slot in dropped)
+		{
+			Settlement?.Leave(slot.Player!);
+			slot.SetStatus(RoomSlotStatus.NotReady);
+		}
+
+		var indexes = dropped.Select(s =&gt; s.Index).ToList();
+		var progress = Advance(now);
+		return progress is null
+			? new RoomRoundProgress(round, false, false, false, indexes)
+			: progress with { Dropped = indexes };
+	}
+
+	/// &lt;summary&gt;Accepts a player&#39;s score for the last round; refused when the room is closed or the settlement does not await a score from that player for that beatmap.&lt;/summary&gt;
+	/// &lt;param name=&quot;score&quot;&gt;The submitted score.&lt;/param&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player who submitted it.&lt;/param&gt;
+	/// &lt;returns&gt;The outcome, the settlement the score joined, and the recorded round score.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoundSettlement? Settlement, RoundScore? Score) ReceiveScore(ScoreRecord score,
+		UserRecord player)
+	{
+		if (_room.IsClosed) return (RoomActionResult.RoomClosed, null, null);
+		if (Settlement is not { } settlement || !settlement.Awaits(player, out var team) ||
+		    settlement.Round.BeatmapHash != score.Value.BeatmapHash)
+			return (RoomActionResult.RoundMismatch, null, null);
+
+		var roundScore = new RoundScore(score, settlement.Round, team);
+		settlement.AddScore(roundScore);
+		return (RoomActionResult.Ok, settlement, roundScore);
+	}
+
+	/// &lt;summary&gt;Gets whether the last round&#39;s settlement still awaits a score from a player for a beatmap.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;beatmap&quot;&gt;The hash of the beatmap the score would be for.&lt;/param&gt;
+	public bool AwaitsScore(UserRecord player, Md5Hash beatmap)
+	{
+		return !_room.IsClosed &amp;&amp; Settlement is { } settlement &amp;&amp; settlement.Round.BeatmapHash == beatmap &amp;&amp;
+		       settlement.Awaits(player, out _);
+	}
+
+	/// &lt;summary&gt;Settles the last round: closes its settlement and decides its result; refused when there is no settlement, its round is still running or it is already closed.&lt;/summary&gt;
+	/// &lt;returns&gt;The outcome and the decision, which is &lt;see langword=&quot;null&quot;/&gt; when no player took part.&lt;/returns&gt;
+	public (RoomActionResult Outcome, RoundDecision? Decision) Settle()
+	{
+		if (Settlement is not { } settlement) return (RoomActionResult.NotInProgress, null);
+		if (settlement.Round.EndedAt is null) return (RoomActionResult.InProgress, null);
+		if (settlement.Closed) return (RoomActionResult.RoundMismatch, null);
+
+		return (RoomActionResult.Ok, Decide(settlement));
+	}
+
+	private static RoundDecision? Decide(RoundSettlement settlement)
+	{
+		var missing = settlement.Missing.ToList();
+		settlement.Close();
+		if (!settlement.HasParticipants) return null;
+
+		var result = RoundResult.Decide(settlement.Round, settlement.Scores);
+		settlement.Round.Result = result;
+		return new RoundDecision(settlement.Round, result, missing);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[22,43,22,54,1],[22,43,22,54,0],[22,56,22,64,1],[22,56,22,64,0],[22,66,22,74,1],[22,66,22,74,0],[35,2,35,32,1],[36,2,36,3,1],[37,3,37,16,1],[38,2,38,3,1],[41,28,41,32,1],[41,33,41,46,1],[44,32,44,83,1],[47,28,47,52,1],[49,42,49,46,1],[49,47,49,51,1],[51,36,51,40,1],[51,41,51,45,1],[53,37,53,41,1],[53,42,53,46,1],[56,39,56,43,1],[56,44,56,57,1],[60,2,60,3,1],[61,3,61,22,1],[61,23,61,58,1],[62,3,62,18,1],[62,19,62,54,0],[63,3,63,92,1],[64,2,64,3,1],[72,2,72,3,1],[73,3,73,63,1],[73,64,73,97,0],[75,3,75,52,1],[76,3,76,58,1],[77,2,77,3,1],[83,2,83,3,1],[84,3,84,22,1],[84,23,84,66,1],[85,3,85,19,1],[85,20,85,66,1],[87,3,87,60,1],[88,2,88,3,1],[95,2,95,3,1],[96,3,96,22,1],[96,23,96,66,1],[97,3,97,63,1],[97,64,97,107,1],[98,3,98,27,1],[98,28,98,63,1],[100,3,100,22,1],[101,3,101,25,1],[102,3,103,30,1],[103,30,103,64,1],[103,64,103,75,1],[103,75,103,91,1],[103,91,103,93,1],[104,3,104,4,1],[105,4,105,30,1],[106,4,106,75,1],[109,3,109,75,1],[110,2,110,3,1],[116,2,116,3,1],[117,3,117,22,1],[117,23,117,66,1],[118,3,118,63,1],[118,64,118,107,1],[119,3,119,33,1],[119,34,119,69,1],[121,3,121,28,1],[122,3,123,30,1],[123,30,123,64,1],[123,64,123,75,1],[123,75,123,97,1],[123,97,123,99,1],[124,3,124,4,1],[125,4,125,31,1],[126,4,126,75,1],[129,3,129,75,1],[130,2,130,3,1],[136,2,136,3,1],[137,3,137,22,1],[137,23,137,66,1],[138,3,138,63,1],[138,64,138,107,1],[140,3,140,75,1],[141,2,141,3,1],[148,2,148,3,1],[149,3,149,22,1],[149,23,149,66,1],[150,3,150,63,1],[150,64,150,107,1],[152,3,152,43,1],[153,3,153,32,1],[154,3,154,28,1],[154,28,154,62,1],[154,62,154,64,1],[155,4,155,76,1],[157,3,157,44,1],[158,3,158,74,1],[159,2,159,3,1],[163,2,163,3,1],[164,3,165,78,1],[166,3,166,4,1],[167,4,167,20,1],[168,4,168,19,1],[169,4,169,16,1],[172,3,172,16,1],[173,3,173,15,1],[174,3,174,16,1],[175,2,175,3,1],[182,2,182,3,1],[183,3,183,37,1],[183,38,183,50,1],[185,3,185,23,1],[186,3,186,27,1],[187,3,187,35,1],[188,3,188,15,1],[188,16,188,36,1],[189,3,189,16,1],[190,2,190,3,1],[193,2,193,3,1],[194,3,202,5,1],[203,3,203,21,1],[204,3,204,30,1],[205,3,205,31,1],[206,3,206,24,1],[208,3,208,40,1],[209,3,209,10,1],[209,12,209,20,1],[209,21,209,23,1],[209,24,209,47,1],[209,47,209,107,1],[209,107,209,108,1],[210,3,210,4,1],[211,4,211,43,1],[212,4,212,30,1],[213,3,213,4,1],[215,3,215,36,1],[216,3,216,23,1],[217,3,217,68,1],[217,68,217,108,1],[217,108,217,111,1],[218,3,218,26,1],[218,27,218,55,1],[219,3,219,37,1],[220,2,220,3,1],[226,2,226,3,1],[227,3,227,37,1],[227,38,227,50,1],[229,3,229,40,1],[229,40,229,74,1],[229,74,229,85,1],[230,3,230,26,1],[231,3,231,4,1],[232,4,232,32,1],[233,4,233,60,1],[236,3,236,59,1],[236,59,236,75,1],[236,75,236,77,1],[237,3,237,17,1],[237,18,237,44,1],[239,3,239,61,1],[239,61,239,83,1],[239,83,239,85,1],[240,3,240,18,1],[240,19,240,46,1],[242,3,242,102,1],[243,2,243,3,1],[250,2,250,3,1],[251,3,251,105,1],[251,106,251,118,1],[253,3,253,40,1],[253,40,253,97,1],[253,97,253,108,1],[254,3,254,26,1],[254,27,254,39,1],[256,3,256,10,1],[256,12,256,20,1],[256,21,256,23,1],[256,24,256,31,1],[257,3,257,4,1],[258,4,258,36,1],[259,4,259,44,1],[260,3,260,4,1],[262,3,262,37,1],[262,37,262,44,1],[262,44,262,55,1],[263,3,263,31,1],[264,3,266,42,1],[267,2,267,3,1],[275,2,275,3,1],[276,3,276,22,1],[276,23,276,72,1],[277,3,278,63,1],[279,4,279,56,1],[281,3,281,66,1],[282,3,282,35,1],[283,3,283,56,1],[284,2,284,3,1],[290,2,290,3,1],[291,3,292,43,1],[293,2,293,3,1],[298,2,298,3,1],[299,3,299,40,1],[299,41,299,87,1],[300,3,300,40,1],[300,41,300,84,1],[301,3,301,25,1],[301,26,301,72,1],[303,3,303,52,1],[304,2,304,3,1],[307,2,307,3,1],[308,3,308,45,1],[309,3,309,22,1],[310,3,310,35,1],[310,36,310,48,1],[312,3,312,72,1],[313,3,313,36,1],[314,3,314,63,1],[315,2,315,3,1]]);
+    </script>
+  </body>
+</html>

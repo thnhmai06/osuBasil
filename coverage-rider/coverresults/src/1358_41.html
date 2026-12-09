@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Irc/IrcCapabilities.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Irc;
+
+/// &lt;summary&gt;The IRCv3 capability negotiation and SASL encodings.&lt;/summary&gt;
+public static class IrcCapabilities
+{
+	/// &lt;summary&gt;The SASL mechanism the server speaks.&lt;/summary&gt;
+	public const string SaslMechanism = &quot;PLAIN&quot;;
+
+	/// &lt;summary&gt;The capability name of SASL.&lt;/summary&gt;
+	public const string Sasl = &quot;sasl&quot;;
+
+	/// &lt;summary&gt;The longest &lt;c&gt;AUTHENTICATE&lt;/c&gt; chunk; a chunk of exactly this length says more follows.&lt;/summary&gt;
+	public const int AuthenticateChunk = 400;
+
+	private const int ValuesSince = 302;
+
+	/// &lt;summary&gt;Writes the capability list of a &lt;c&gt;CAP LS&lt;/c&gt; answer.&lt;/summary&gt;
+	/// &lt;param name=&quot;capabilities&quot;&gt;The capabilities on offer.&lt;/param&gt;
+	/// &lt;param name=&quot;version&quot;&gt;The version the client gave with &lt;c&gt;LS&lt;/c&gt;; from 302 on, capabilities carry their values.&lt;/param&gt;
+	public static string Offer(IEnumerable&lt;string&gt; capabilities, int version)
+	{
+		return string.Join(&#39; &#39;, capabilities.Select(cap =&gt;
+			cap == Sasl &amp;&amp; version &gt;= ValuesSince ? $&quot;{Sasl}={SaslMechanism}&quot; : cap));
+	}
+
+	/// &lt;summary&gt;Decodes the data of a SASL &lt;c&gt;PLAIN&lt;/c&gt; exchange.&lt;/summary&gt;
+	/// &lt;param name=&quot;payload&quot;&gt;The base64 text the client sent, chunks joined.&lt;/param&gt;
+	/// &lt;param name=&quot;account&quot;&gt;The account name it carried.&lt;/param&gt;
+	/// &lt;param name=&quot;key&quot;&gt;The password it carried.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot;/&gt; when the data is well formed and names an account and a password.&lt;/returns&gt;
+	public static bool TryDecodePlain(string payload, out string account, out string key)
+	{
+		account = key = string.Empty;
+		try
+		{
+			var parts = System.Text.Encoding.UTF8.GetString(Convert.FromBase64String(payload)).Split(&#39;\0&#39;);
+			if (parts.Length != 3) return false;
+			(account, key) = (parts[1], parts[2]);
+			return account.Length &gt; 0 &amp;&amp; key.Length &gt; 0;
+		}
+		catch (FormatException)
+		{
+			return false;
+		}
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[21,2,21,3,1],[22,3,23,4,1],[23,4,23,75,1],[23,75,23,78,1],[24,2,24,3,1],[32,2,32,3,1],[33,3,33,32,1],[35,3,35,4,1],[36,4,36,99,1],[37,4,37,26,1],[37,27,37,40,1],[38,4,38,42,1],[39,4,39,48,1],[41,3,41,26,1],[42,3,42,4,1],[43,4,43,17,1],[45,2,45,3,1]]);
+    </script>
+  </body>
+</html>

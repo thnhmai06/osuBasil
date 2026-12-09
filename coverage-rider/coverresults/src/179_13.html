@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Report/Rounds/RoundScore.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+using Basil.Domain.Scores;
+
+namespace Basil.Domain.Multiplayer.Report.Rounds;
+
+/// &lt;summary&gt;A score submitted in a round, with the team the player was on.&lt;/summary&gt;
+public readonly record struct RoundScore
+{
+	/// &lt;summary&gt;Creates a round score.&lt;/summary&gt;
+	/// &lt;param name=&quot;score&quot;&gt;The score.&lt;/param&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round it was played in.&lt;/param&gt;
+	/// &lt;param name=&quot;team&quot;&gt;The player&#39;s team; required in a team mode and absent otherwise.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;A team is given in head-to-head mode, or missing in a team mode.&lt;/exception&gt;
+	public RoundScore(ScoreRecord score, Round round, GameTeam? team)
+	{
+		var isTeamMode = round.Settings.TeamType.IsTeamMode();
+		if (isTeamMode != team is not null)
+			throw new ArgumentException(
+				isTeamMode
+					? &quot;All scores must belong to a team in team-versus mode.&quot;
+					: &quot;All scores must not belong to a team in head-to-head mode.&quot;,
+				nameof(team));
+
+		Score = score;
+		Round = round;
+		Team = team;
+	}
+
+	/// &lt;summary&gt;Gets the score.&lt;/summary&gt;
+	public ScoreRecord Score { get; }
+
+	/// &lt;summary&gt;Gets the round the score was played in.&lt;/summary&gt;
+	public Round Round { get; }
+
+	/// &lt;summary&gt;Gets the player&#39;s team, or &lt;see langword=&quot;null&quot;/&gt; in head-to-head mode.&lt;/summary&gt;
+	public GameTeam? Team { get; }
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[15,2,15,3,1],[16,3,16,57,1],[17,3,17,38,1],[18,4,22,19,0],[24,3,24,17,1],[25,3,25,17,1],[26,3,26,15,1],[27,2,27,3,1],[30,29,30,33,1],[33,23,33,27,1],[36,26,36,30,0]]);
+    </script>
+  </body>
+</html>

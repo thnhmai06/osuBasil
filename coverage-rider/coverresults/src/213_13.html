@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Beatmaps/BeatmapMetadata.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Beatmaps;
+
+/// &lt;summary&gt;What identifies and describes one difficulty of a beatmapset.&lt;/summary&gt;
+public sealed class BeatmapMetadata
+{
+	/// &lt;summary&gt;The name of the difficulty, such as &quot;Insane&quot;; neither empty nor containing a NUL character.&lt;/summary&gt;
+	public required string VersionName
+	{
+		get;
+		init =&gt; field = string.IsNullOrWhiteSpace(value)
+			? throw new ArgumentException(&quot;Name cannot be empty.&quot;, nameof(value))
+			: value.ThrowIfHasNul();
+	}
+
+	/// &lt;summary&gt;The game mode the beatmap is played in.&lt;/summary&gt;
+	public required GameMode Mode
+	{
+		get;
+		init =&gt; field = value.ThrowIfInvalid();
+	}
+
+	/// &lt;summary&gt;The difficulty values of the beatmap; null until they have been calculated.&lt;/summary&gt;
+	public BeatmapDifficulty? Difficulty { get; init; }
+
+	/// &lt;summary&gt;How many hit objects the beatmap has, of the kinds its mode uses; every number is zero until the difficulty has been calculated.&lt;/summary&gt;
+	public required BeatmapObjectCount ObjectCount { get; init; }
+}
+
+/// &lt;summary&gt;The number of hit objects in a beatmap, shared by every mode.&lt;/summary&gt;
+public abstract class BeatmapObjectCount
+{
+	/// &lt;summary&gt;The number of hit objects.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Total
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The highest combo a play can reach.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int MaxCombo
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;Creates a count with every number at zero, of the kind the mode uses.&lt;/summary&gt;
+	/// &lt;param name=&quot;mode&quot;&gt;The game mode of the beatmap.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;&lt;paramref name=&quot;mode&quot;/&gt; is not a defined mode.&lt;/exception&gt;
+	public static BeatmapObjectCount Empty(GameMode mode)
+	{
+		return mode switch
+		{
+			GameMode.Standard =&gt; new OsuObjectCount(),
+			GameMode.Taiko =&gt; new TaikoObjectCount(),
+			GameMode.Catch =&gt; new CatchObjectCount(),
+			GameMode.Mania =&gt; new ManiaObjectCount(),
+			_ =&gt; throw new ArgumentOutOfRangeException(nameof(mode), mode, &quot;Unknown game mode.&quot;)
+		};
+	}
+}
+
+/// &lt;summary&gt;The hit objects of a standard-mode beatmap.&lt;/summary&gt;
+public sealed class OsuObjectCount : BeatmapObjectCount
+{
+	/// &lt;summary&gt;The number of hit circles.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Circles
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of sliders.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Sliders
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of spinners.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Spinners
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+}
+
+/// &lt;summary&gt;The hit objects of a taiko beatmap.&lt;/summary&gt;
+public sealed class TaikoObjectCount : BeatmapObjectCount
+{
+	/// &lt;summary&gt;The number of single drum hits.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Hits
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of drum rolls.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int DrumRolls
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of dendens, the spinners of taiko.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Dendens
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+}
+
+/// &lt;summary&gt;The hit objects of a catch beatmap.&lt;/summary&gt;
+public sealed class CatchObjectCount : BeatmapObjectCount
+{
+	/// &lt;summary&gt;The number of fruits.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Fruits
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of droplets.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Droplets
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of tiny droplets.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int TinyDroplets
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of bananas.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Bananas
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+}
+
+/// &lt;summary&gt;The hit objects of a mania beatmap.&lt;/summary&gt;
+public sealed class ManiaObjectCount : BeatmapObjectCount
+{
+	/// &lt;summary&gt;The number of single notes.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int Notes
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The number of hold notes.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentOutOfRangeException&quot;&gt;The value is negative.&lt;/exception&gt;
+	public int HoldNotes
+	{
+		get;
+		set
+		{
+			ArgumentOutOfRangeException.ThrowIfNegative(value);
+			field = value;
+		}
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[12,3,12,7,0],[13,11,15,27,0],[21,3,21,7,0],[22,11,22,41,0],[26,41,26,45,0],[26,46,26,51,0],[29,51,29,55,0],[29,56,29,61,0],[39,3,39,7,0],[41,3,41,4,0],[42,4,42,55,0],[43,4,43,18,0],[44,3,44,4,0],[51,3,51,7,0],[53,3,53,4,0],[54,4,54,55,0],[55,4,55,18,0],[56,3,56,4,0],[63,2,63,3,0],[64,3,66,25,0],[66,25,66,45,0],[66,45,67,22,0],[67,22,67,44,0],[67,44,68,22,0],[68,22,68,44,0],[68,44,69,22,0],[69,22,69,44,0],[69,44,70,9,0],[70,9,70,88,0],[70,88,71,5,0],[72,2,72,3,0],[82,3,82,7,0],[84,3,84,4,0],[85,4,85,55,0],[86,4,86,18,0],[87,3,87,4,0],[94,3,94,7,0],[96,3,96,4,0],[97,4,97,55,0],[98,4,98,18,0],[99,3,99,4,0],[106,3,106,7,0],[108,3,108,4,0],[109,4,109,55,0],[110,4,110,18,0],[111,3,111,4,0],[122,3,122,7,0],[124,3,124,4,0],[125,4,125,55,0],[126,4,126,18,0],[127,3,127,4,0],[134,3,134,7,0],[136,3,136,4,0],[137,4,137,55,0],[138,4,138,18,0],[139,3,139,4,0],[146,3,146,7,0],[148,3,148,4,0],[149,4,149,55,0],[150,4,150,18,0],[151,3,151,4,0],[162,3,162,7,0],[164,3,164,4,0],[165,4,165,55,0],[166,4,166,18,0],[167,3,167,4,0],[174,3,174,7,0],[176,3,176,4,0],[177,4,177,55,0],[178,4,178,18,0],[179,3,179,4,0],[186,3,186,7,0],[188,3,188,4,0],[189,4,189,55,0],[190,4,190,18,0],[191,3,191,4,0],[198,3,198,7,0],[200,3,200,4,0],[201,4,201,55,0],[202,4,202,18,0],[203,3,203,4,0],[214,3,214,7,0],[216,3,216,4,0],[217,4,217,55,0],[218,4,218,18,0],[219,3,219,4,0],[226,3,226,7,0],[228,3,228,4,0],[229,4,229,55,0],[230,4,230,18,0],[231,3,231,4,0]]);
+    </script>
+  </body>
+</html>

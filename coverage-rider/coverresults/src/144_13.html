@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Spectating/ScoreFrame.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Scores;
+
+namespace Basil.Domain.Spectating;
+
+/// &lt;summary&gt;A snapshot of the standing of a play while it is being watched.&lt;/summary&gt;
+/// &lt;param name=&quot;Time&quot;&gt;The time since the start of the song.&lt;/param&gt;
+/// &lt;param name=&quot;Id&quot;&gt;The index of the last hit object judged.&lt;/param&gt;
+/// &lt;param name=&quot;State&quot;&gt;The hit counts, score and combo at this moment.&lt;/param&gt;
+/// &lt;param name=&quot;Health&quot;&gt;The health bar of the player, as the client reports it; its range is not checked.&lt;/param&gt;
+/// &lt;param name=&quot;TagByte&quot;&gt;The game&#39;s tag-mode flags for this frame; not decoded.&lt;/param&gt;
+/// &lt;param name=&quot;Sv2Portion&quot;&gt;The ScoreV2 split of the score; null when the play is not scored with ScoreV2.&lt;/param&gt;
+public readonly record struct ScoreFrame(
+	TimeSpan Time,
+	int Id,
+	ScoreState State,
+	int Health,
+	int TagByte,
+	ScoreV2Portion? Sv2Portion);
+
+/// &lt;summary&gt;The parts of a ScoreV2 score.&lt;/summary&gt;
+/// &lt;param name=&quot;Combo&quot;&gt;The portion earned from combo.&lt;/param&gt;
+/// &lt;param name=&quot;Bonus&quot;&gt;The portion earned from bonus.&lt;/param&gt;
+public readonly record struct ScoreV2Portion(double Combo, double Bonus);
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[13,2,13,15,1],[13,2,13,15,0],[14,2,14,8,1],[14,2,14,8,0],[15,2,15,18,1],[15,2,15,18,0],[16,2,16,12,1],[16,2,16,12,0],[17,2,17,13,1],[17,2,17,13,0],[18,2,18,28,1],[18,2,18,28,0],[23,46,23,58,1],[23,46,23,58,0],[23,60,23,72,1],[23,60,23,72,0]]);
+    </script>
+  </body>
+</html>

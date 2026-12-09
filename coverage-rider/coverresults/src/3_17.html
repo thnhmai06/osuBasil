@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Client/OsuVersionExtensions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Basil.Domain.Client;
+
+namespace Basil.Protocol.Game.Stable.Models.Client;
+
+public static partial class OsuVersionExtensions
+{
+	public static OsuVersion Parse(string text)
+	{
+		return TryParse(text, out var version) ? version : throw new FormatException($&quot;Invalid client build: {text}&quot;);
+	}
+
+	public static bool TryParse([NotNullWhen(true)] string? text, out OsuVersion version)
+	{
+		version = default;
+		if (text is null) return false;
+
+		var match = BuildPattern().Match(text);
+		if (!match.Success) return false;
+
+		if (!DateOnly.TryParseExact(match.Groups[&quot;date&quot;].Value, &quot;yyyyMMdd&quot;, CultureInfo.InvariantCulture,
+			    DateTimeStyles.None, out var date))
+			return false;
+
+		var revisionGroup = match.Groups[&quot;revision&quot;];
+		int? revision = null;
+		if (revisionGroup.Success)
+		{
+			if (!int.TryParse(revisionGroup.Value, NumberStyles.None, CultureInfo.InvariantCulture,
+				    out var parsedRevision))
+				return false;
+
+			revision = parsedRevision;
+		}
+
+		var streamGroup = match.Groups[&quot;stream&quot;];
+		var stream = OsuVersionStream.Stable;
+		if (streamGroup.Success &amp;&amp; !Enum.TryParse(streamGroup.Value, true, out stream))
+			return false;
+
+		version = new OsuVersion(date, revision, stream);
+		return true;
+	}
+
+	public static string ToText(this OsuVersion version)
+	{
+		var date = version.Date.ToString(&quot;yyyyMMdd&quot;, CultureInfo.InvariantCulture);
+		var revision = version.Revision is null ? string.Empty : $&quot;.{version.Revision}&quot;;
+		var stream = version.Stream == OsuVersionStream.Stable
+			? string.Empty
+			: version.Stream.ToString().ToLowerInvariant();
+
+		return $&quot;b{date}{revision}{stream}&quot;;
+	}
+
+	[GeneratedRegex(
+		@&quot;^(?:b)?(?&lt;date&gt;[0-9]{8})(?:\.(?&lt;revision&gt;[0-9]))?(?&lt;stream&gt;beta|cuttingedge|dev|tourney)?\z&quot;)]
+	private static partial Regex BuildPattern();
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[11,2,11,3,1],[12,3,12,113,1],[13,2,13,3,1],[16,2,16,3,1],[17,3,17,21,1],[18,3,18,20,1],[18,21,18,34,1],[20,3,20,42,1],[21,3,21,22,1],[21,23,21,36,1],[23,3,24,43,1],[25,4,25,17,1],[27,3,27,48,1],[28,3,28,24,1],[29,3,29,29,1],[30,3,30,4,1],[31,4,32,33,1],[33,5,33,18,0],[35,4,35,30,1],[36,3,36,4,1],[38,3,38,44,1],[39,3,39,40,1],[40,3,40,82,1],[41,4,41,17,0],[43,3,43,52,1],[44,3,44,15,1],[45,2,45,3,1],[48,2,48,3,1],[49,3,49,78,1],[50,3,50,83,1],[51,3,53,51,1],[55,3,55,39,1],[56,2,56,3,1]]);
+    </script>
+  </body>
+</html>

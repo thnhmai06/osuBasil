@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Spectating;
+using Basil.Protocol.Game.Stable.Models.Beatmaps;
+using Basil.Protocol.Game.Stable.Models.Multiplayer;
+using Basil.Protocol.Game.Stable.Wire.Binary;
+
+namespace Basil.Protocol.Game.Stable.Wire.Packets;
+
+public sealed partial class PacketWriter
+{
+	public const int SlotCount = 16;
+
+	private readonly BinaryWriter _writer;
+
+	public PacketWriter(Stream stream)
+	{
+		if (!stream.CanSeek)
+			throw new ArgumentException(&quot;The stream must be seekable.&quot;, nameof(stream));
+
+		_writer = new BinaryWriter(stream);
+	}
+
+	private void Wrap(ServerPacketType packetType, Action writePayload)
+	{
+		var stream = _writer.BaseStream;
+
+		_writer.Write((ushort)packetType);
+		_writer.Write((byte)0); // padding
+		_writer.Write(0); // length placeholder, patched below
+		var payloadStart = stream.Position;
+
+		writePayload();
+
+		var payloadLength = checked((int)(stream.Position - payloadStart));
+		var endPosition = stream.Position;
+		stream.Position = payloadStart - sizeof(int);
+		_writer.Write(payloadLength);
+		stream.Position = endPosition;
+	}
+
+	// packet id: 5
+	public void LoginReply(int userId)
+	{
+		Wrap(ServerPacketType.UserId, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 7
+	public void SendMessage(string sender, string msg, string recipient, int senderId)
+	{
+		Wrap(ServerPacketType.SendMessage,
+			() =&gt; WriteMessagePayload(sender, msg, recipient, senderId));
+	}
+
+	// packet id: 8
+	public void Pong()
+	{
+		Wrap(ServerPacketType.Pong, () =&gt; { });
+	}
+
+	// packet id: 11
+	public void UserStats(
+		int userId,
+		int action,
+		string infoText,
+		string mapMd5,
+		int mods,
+		int mode,
+		int mapId,
+		long rankedScore,
+		double accuracy,
+		int plays,
+		long totalScore,
+		int globalRank,
+		int pp)
+	{
+		Wrap(ServerPacketType.UserStats, () =&gt;
+		{
+			_writer.Write(userId);
+			_writer.Write(checked((byte)action));
+			_writer.WriteOsuString(infoText);
+			_writer.WriteOsuString(mapMd5);
+			_writer.Write(mods);
+			_writer.Write(checked((byte)mode));
+			_writer.Write(mapId);
+			_writer.Write(rankedScore);
+			_writer.Write((float)(accuracy / 100.0));
+			_writer.Write(plays);
+			_writer.Write(totalScore);
+			_writer.Write(globalRank);
+			_writer.Write(checked((ushort)pp));
+		});
+	}
+
+	// packet id: 12
+	public void Logout(int userId)
+	{
+		Wrap(ServerPacketType.UserLogout, () =&gt;
+		{
+			_writer.Write(userId);
+			_writer.Write((byte)0);
+		});
+	}
+
+	// packet id: 13
+	public void SpectatorJoined(int userId)
+	{
+		Wrap(ServerPacketType.SpectatorJoined, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 14
+	public void SpectatorLeft(int userId)
+	{
+		Wrap(ServerPacketType.SpectatorLeft, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 15
+	public void SpectateFrames(byte[] rawData)
+	{
+		Wrap(ServerPacketType.SpectateFrames, () =&gt; _writer.Write(rawData));
+	}
+
+	// packet id: 19
+	public void VersionUpdate()
+	{
+		Wrap(ServerPacketType.VersionUpdate, () =&gt; { });
+	}
+
+	// packet id: 22
+	public void SpectatorCantSpectate(int userId)
+	{
+		Wrap(ServerPacketType.SpectatorCantSpectate, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 23
+	public void GetAttention()
+	{
+		Wrap(ServerPacketType.GetAttention, () =&gt; { });
+	}
+
+	// packet id: 24
+	public void Notification(string msg)
+	{
+		Wrap(ServerPacketType.Notification, () =&gt; _writer.WriteOsuString(msg));
+	}
+
+	// packet id: 26
+	public void UpdateMatch(RoomPacket room, bool sendPassword = true)
+	{
+		Wrap(ServerPacketType.UpdateMatch, () =&gt; WriteMatchPayload(room, sendPassword));
+	}
+
+	// packet id: 27
+	public void NewMatch(RoomPacket room, bool sendPassword = true)
+	{
+		Wrap(ServerPacketType.NewMatch, () =&gt; WriteMatchPayload(room, sendPassword));
+	}
+
+	// packet id: 28
+	public void DisposeMatch(int matchId)
+	{
+		Wrap(ServerPacketType.DisposeMatch, () =&gt; _writer.Write(matchId));
+	}
+
+	// packet id: 36
+	public void MatchJoinSuccess(RoomPacket room)
+	{
+		Wrap(ServerPacketType.MatchJoinSuccess, () =&gt; WriteMatchPayload(room, true));
+	}
+
+	// packet id: 37
+	public void MatchJoinFail()
+	{
+		Wrap(ServerPacketType.MatchJoinFail, () =&gt; { });
+	}
+
+	// packet id: 42
+	public void FellowSpectatorJoined(int userId)
+	{
+		Wrap(ServerPacketType.FellowSpectatorJoined, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 43
+	public void FellowSpectatorLeft(int userId)
+	{
+		Wrap(ServerPacketType.FellowSpectatorLeft, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 46
+	public void MatchStart(RoomPacket room, bool sendPassword = true)
+	{
+		Wrap(ServerPacketType.MatchStart, () =&gt; WriteMatchPayload(room, sendPassword));
+	}
+
+	// packet id: 48
+	public void MatchScoreUpdate(ScoreFrame frame)
+	{
+		Wrap(ServerPacketType.MatchScoreUpdate, () =&gt; WriteScoreFramePayload(frame));
+	}
+
+	// packet id: 50
+	public void MatchTransferHost()
+	{
+		Wrap(ServerPacketType.MatchTransferHost, () =&gt; { });
+	}
+
+	// packet id: 53
+	public void MatchAllPlayersLoaded()
+	{
+		Wrap(ServerPacketType.MatchAllPlayersLoaded, () =&gt; { });
+	}
+
+	// packet id: 57
+	public void MatchPlayerFailed(int slotId)
+	{
+		Wrap(ServerPacketType.MatchPlayerFailed, () =&gt; _writer.Write(slotId));
+	}
+
+	// packet id: 58
+	public void MatchComplete()
+	{
+		Wrap(ServerPacketType.MatchComplete, () =&gt; { });
+	}
+
+	// packet id: 61
+	public void MatchSkip()
+	{
+		Wrap(ServerPacketType.MatchSkip, () =&gt; { });
+	}
+
+	// packet id: 64
+	public void ChannelJoin(string name)
+	{
+		Wrap(ServerPacketType.ChannelJoinSuccess, () =&gt; _writer.WriteOsuString(name));
+	}
+
+	// packet id: 65
+	public void ChannelInfo(string name, string topic, int playerCount)
+	{
+		Wrap(ServerPacketType.ChannelInfo, () =&gt; WriteChannelPayload(name, topic, playerCount));
+	}
+
+	// packet id: 66
+	public void ChannelKick(string name)
+	{
+		Wrap(ServerPacketType.ChannelKick, () =&gt; _writer.WriteOsuString(name));
+	}
+
+	// packet id: 67
+	public void ChannelAutoJoin(string name, string topic, int playerCount)
+	{
+		Wrap(ServerPacketType.ChannelAutoJoin, () =&gt; WriteChannelPayload(name, topic, playerCount));
+	}
+
+	// packet id: 71
+	public void Privileges(int privileges)
+	{
+		Wrap(ServerPacketType.Privileges, () =&gt; _writer.Write(privileges));
+	}
+
+	// packet id: 72
+	public void FriendsList(IReadOnlyList&lt;int&gt; friends)
+	{
+		Wrap(ServerPacketType.FriendsList, () =&gt; _writer.WriteInt32List(friends));
+	}
+
+	// packet id: 75
+	public void ProtocolVersion(int version)
+	{
+		Wrap(ServerPacketType.ProtocolVersion, () =&gt; _writer.Write(version));
+	}
+
+	// packet id: 76
+	public void MainMenuIcon(string iconUrl, string onclickUrl)
+	{
+		Wrap(ServerPacketType.MainMenuIcon, () =&gt; _writer.WriteOsuString($&quot;{iconUrl}|{onclickUrl}&quot;));
+	}
+
+	// packet id: 80 (deprecated)
+	public void Monitor()
+	{
+		Wrap(ServerPacketType.Monitor, () =&gt; { });
+	}
+
+	// packet id: 81
+	public void MatchPlayerSkipped(int userId)
+	{
+		Wrap(ServerPacketType.MatchPlayerSkipped, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 83
+	public void UserPresence(
+		int userId,
+		string name,
+		int utcOffset,
+		int countryCode,
+		int stablePrivileges,
+		int mode,
+		double longitude,
+		double latitude,
+		int globalRank)
+	{
+		Wrap(ServerPacketType.UserPresence, () =&gt;
+		{
+			_writer.Write(userId);
+			_writer.WriteOsuString(name);
+			_writer.Write(checked((byte)(utcOffset + 24)));
+			_writer.Write(checked((byte)countryCode));
+			_writer.Write(checked((byte)((stablePrivileges &amp; 0x1F) | (mode &lt;&lt; 5))));
+			_writer.Write((float)longitude);
+			_writer.Write((float)latitude);
+			_writer.Write(globalRank);
+		});
+	}
+
+	// packet id: 86
+	public void RestartServer(int ms)
+	{
+		Wrap(ServerPacketType.Restart, () =&gt; _writer.Write(ms));
+	}
+
+	// packet id: 88
+	public void MatchInvite(int playerId, string playerName, string message, string targetName)
+	{
+		Wrap(ServerPacketType.MatchInvite,
+			() =&gt; WriteMessagePayload(playerName, message, targetName, playerId));
+	}
+
+	// packet id: 89
+	public void ChannelInfoEnd()
+	{
+		Wrap(ServerPacketType.ChannelInfoEnd, () =&gt; { });
+	}
+
+	// packet id: 91
+	public void MatchChangePassword(string newPassword)
+	{
+		Wrap(ServerPacketType.MatchChangePassword, () =&gt; _writer.WriteOsuString(newPassword));
+	}
+
+	// packet id: 92
+	public void SilenceEnd(int delta)
+	{
+		Wrap(ServerPacketType.SilenceEnd, () =&gt; _writer.Write(delta));
+	}
+
+	// packet id: 94
+	public void UserSilenced(int userId)
+	{
+		Wrap(ServerPacketType.UserSilenced, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 95 (unused, kept for parity)
+	public void UserPresenceSingle(int userId)
+	{
+		Wrap(ServerPacketType.UserPresenceSingle, () =&gt; _writer.Write(userId));
+	}
+
+	// packet id: 96 (unused, kept for parity)
+	public void UserPresenceBundle(IReadOnlyList&lt;int&gt; userIds)
+	{
+		Wrap(ServerPacketType.UserPresenceBundle, () =&gt; _writer.WriteInt32List(userIds));
+	}
+
+	// packet id: 100
+	public void UserDmBlocked(string target)
+	{
+		Wrap(ServerPacketType.UserDmBlocked, () =&gt; WriteMessagePayload(&quot;&quot;, &quot;&quot;, target, 0));
+	}
+
+	// packet id: 101
+	public void TargetSilenced(string target)
+	{
+		Wrap(ServerPacketType.TargetIsSilenced, () =&gt; WriteMessagePayload(&quot;&quot;, &quot;&quot;, target, 0));
+	}
+
+	// packet id: 102
+	public void VersionUpdateForced()
+	{
+		Wrap(ServerPacketType.VersionUpdateForced, () =&gt; { });
+	}
+
+	// packet id: 103
+	public void SwitchServer(int t)
+	{
+		Wrap(ServerPacketType.SwitchServer, () =&gt; _writer.Write(t));
+	}
+
+	// packet id: 104
+	public void AccountRestricted()
+	{
+		Wrap(ServerPacketType.AccountRestricted, () =&gt; { });
+	}
+
+	// packet id: 105 (deprecated)
+	public void Rtx(string msg)
+	{
+		Wrap(ServerPacketType.Rtx, () =&gt; _writer.WriteOsuString(msg));
+	}
+
+	// packet id: 106
+	public void MatchAbort()
+	{
+		Wrap(ServerPacketType.MatchAbort, () =&gt; { });
+	}
+
+	// packet id: 107
+	public void SwitchTournamentServer(string ip)
+	{
+		Wrap(ServerPacketType.SwitchTournamentServer, () =&gt; _writer.WriteOsuString(ip));
+	}
+
+	// packet id: 10
+	public void HandleIrcQuit(string name)
+	{
+		Wrap(ServerPacketType.HandleIrcQuit, () =&gt; _writer.WriteOsuString(name));
+	}
+
+	// packet id: 45
+	public void AllPlayersLoaded()
+	{
+		Wrap(ServerPacketType.AllPlayersLoaded, () =&gt; { });
+	}
+
+	// packet id: 62 (unused, kept for parity)
+	public void Unauthorized()
+	{
+		Wrap(ServerPacketType.Unauthorized, () =&gt; { });
+	}
+
+	// packet id: 69
+	public void BeatmapInfoReply(IReadOnlyList&lt;BeatmapInfoResponse&gt; maps)
+	{
+		Wrap(ServerPacketType.BeatmapInfoReply, () =&gt;
+		{
+			_writer.Write(maps.Count);
+			foreach (var map in maps)
+			{
+				_writer.Write(map.Index);
+				_writer.Write(map.MapId);
+				_writer.Write(map.MapSetId);
+				_writer.Write(map.ThreadId);
+				_writer.Write(map.RankedStatus);
+				_writer.Write(map.GradeOsu);
+				_writer.Write(map.GradeCatch);
+				_writer.Write(map.GradeTaiko);
+				_writer.Write(map.GradeMania);
+				_writer.WriteOsuString(map.Checksum);
+			}
+		});
+	}
+
+	public static byte[] Build(Action&lt;PacketWriter&gt; write)
+	{
+		using var stream = new MemoryStream();
+		write(new PacketWriter(stream));
+		return stream.ToArray();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,2,14,36,1],[15,2,15,3,1],[16,3,16,23,1],[17,4,17,80,1],[19,3,19,38,1],[20,2,20,3,1],[23,2,23,3,1],[24,3,24,35,1],[26,3,26,37,1],[27,3,27,26,1],[28,3,28,20,1],[29,3,29,38,1],[31,3,31,18,1],[33,3,33,70,1],[34,3,34,37,1],[35,3,35,48,1],[36,3,36,32,1],[37,3,37,33,1],[38,2,38,3,1],[42,2,42,3,1],[43,3,43,39,1],[43,39,43,60,1],[43,60,43,62,1],[44,2,44,3,1],[48,2,48,3,1],[49,3,50,10,1],[50,10,50,63,1],[50,63,50,65,1],[51,2,51,3,1],[55,2,55,3,1],[56,3,56,37,1],[56,37,56,38,1],[56,38,56,39,1],[56,39,56,40,1],[56,40,56,42,1],[57,2,57,3,1],[74,2,74,3,1],[75,3,76,3,1],[76,3,76,4,1],[76,4,77,4,1],[77,4,77,26,1],[77,26,78,4,1],[78,4,78,41,1],[78,41,79,4,1],[79,4,79,37,1],[79,37,80,4,1],[80,4,80,35,1],[80,35,81,4,1],[81,4,81,24,1],[81,24,82,4,1],[82,4,82,39,1],[82,39,83,4,1],[83,4,83,25,1],[83,25,84,4,1],[84,4,84,31,1],[84,31,85,4,1],[85,4,85,45,1],[85,45,86,4,1],[86,4,86,25,1],[86,25,87,4,1],[87,4,87,30,1],[87,30,88,4,1],[88,4,88,30,1],[88,30,89,4,1],[89,4,89,39,1],[89,39,90,3,1],[90,3,90,4,1],[90,4,90,6,1],[91,2,91,3,1],[95,2,95,3,1],[96,3,97,3,1],[97,3,97,4,1],[97,4,98,4,1],[98,4,98,26,1],[98,26,99,4,1],[99,4,99,27,1],[99,27,100,3,1],[100,3,100,4,1],[100,4,100,6,1],[101,2,101,3,1],[105,2,105,3,1],[106,3,106,48,1],[106,48,106,69,1],[106,69,106,71,1],[107,2,107,3,1],[111,2,111,3,1],[112,3,112,46,1],[112,46,112,67,1],[112,67,112,69,1],[113,2,113,3,1],[117,2,117,3,1],[118,3,118,47,1],[118,47,118,69,1],[118,69,118,71,1],[119,2,119,3,1],[123,2,123,3,1],[124,3,124,46,1],[124,46,124,47,1],[124,47,124,48,1],[124,48,124,49,1],[124,49,124,51,1],[125,2,125,3,1],[129,2,129,3,1],[130,3,130,54,1],[130,54,130,75,1],[130,75,130,77,1],[131,2,131,3,1],[135,2,135,3,1],[136,3,136,45,1],[136,45,136,46,1],[136,46,136,47,1],[136,47,136,48,1],[136,48,136,50,1],[137,2,137,3,1],[141,2,141,3,1],[142,3,142,45,1],[142,45,142,72,1],[142,72,142,74,1],[143,2,143,3,1],[147,2,147,3,1],[148,3,148,44,1],[148,44,148,81,1],[148,81,148,83,1],[149,2,149,3,1],[153,2,153,3,1],[154,3,154,41,1],[154,41,154,78,1],[154,78,154,80,1],[155,2,155,3,1],[159,2,159,3,1],[160,3,160,45,1],[160,45,160,67,1],[160,67,160,69,1],[161,2,161,3,1],[165,2,165,3,1],[166,3,166,49,1],[166,49,166,78,1],[166,78,166,80,1],[167,2,167,3,1],[171,2,171,3,1],[172,3,172,46,1],[172,46,172,47,1],[172,47,172,48,1],[172,48,172,49,1],[172,49,172,51,1],[173,2,173,3,1],[177,2,177,3,1],[178,3,178,54,1],[178,54,178,75,1],[178,75,178,77,1],[179,2,179,3,1],[183,2,183,3,1],[184,3,184,52,1],[184,52,184,73,1],[184,73,184,75,1],[185,2,185,3,1],[189,2,189,3,1],[190,3,190,43,1],[190,43,190,80,1],[190,80,190,82,1],[191,2,191,3,1],[195,2,195,3,1],[196,3,196,49,1],[196,49,196,78,1],[196,78,196,80,1],[197,2,197,3,1],[201,2,201,3,1],[202,3,202,50,1],[202,50,202,51,1],[202,51,202,52,1],[202,52,202,53,1],[202,53,202,55,1],[203,2,203,3,1],[207,2,207,3,1],[208,3,208,54,1],[208,54,208,55,1],[208,55,208,56,1],[208,56,208,57,1],[208,57,208,59,1],[209,2,209,3,1],[213,2,213,3,1],[214,3,214,50,1],[214,50,214,71,1],[214,71,214,73,1],[215,2,215,3,1],[219,2,219,3,1],[220,3,220,46,1],[220,46,220,47,1],[220,47,220,48,1],[220,48,220,49,1],[220,49,220,51,1],[221,2,221,3,1],[225,2,225,3,1],[226,3,226,42,1],[226,42,226,43,1],[226,43,226,44,1],[226,44,226,45,1],[226,45,226,47,1],[227,2,227,3,1],[231,2,231,3,1],[232,3,232,51,1],[232,51,232,79,1],[232,79,232,81,1],[233,2,233,3,1],[237,2,237,3,1],[238,3,238,44,1],[238,44,238,89,1],[238,89,238,91,1],[239,2,239,3,1],[243,2,243,3,1],[244,3,244,44,1],[244,44,244,72,1],[244,72,244,74,1],[245,2,245,3,1],[249,2,249,3,1],[250,3,250,48,1],[250,48,250,93,1],[250,93,250,95,1],[251,2,251,3,1],[255,2,255,3,1],[256,3,256,43,1],[256,43,256,68,1],[256,68,256,70,1],[257,2,257,3,1],[261,2,261,3,1],[262,3,262,44,1],[262,44,262,75,1],[262,75,262,77,1],[263,2,263,3,1],[267,2,267,3,1],[268,3,268,48,1],[268,48,268,70,1],[268,70,268,72,1],[269,2,269,3,1],[273,2,273,3,1],[274,3,274,45,1],[274,45,274,94,1],[274,94,274,96,1],[275,2,275,3,1],[279,2,279,3,1],[280,3,280,40,1],[280,40,280,41,1],[280,41,280,42,1],[280,42,280,43,1],[280,43,280,45,1],[281,2,281,3,1],[285,2,285,3,1],[286,3,286,51,1],[286,51,286,72,1],[286,72,286,74,1],[287,2,287,3,1],[300,2,300,3,1],[301,3,302,3,1],[302,3,302,4,1],[302,4,303,4,1],[303,4,303,26,1],[303,26,304,4,1],[304,4,304,33,1],[304,33,305,4,1],[305,4,305,51,1],[305,51,306,4,1],[306,4,306,46,1],[306,46,307,4,1],[307,4,307,76,1],[307,76,308,4,1],[308,4,308,36,1],[308,36,309,4,1],[309,4,309,35,1],[309,35,310,4,1],[310,4,310,30,1],[310,30,311,3,1],[311,3,311,4,1],[311,4,311,6,1],[312,2,312,3,1],[316,2,316,3,1],[317,3,317,40,1],[317,40,317,57,1],[317,57,317,59,1],[318,2,318,3,1],[322,2,322,3,1],[323,3,324,10,1],[324,10,324,72,1],[324,72,324,74,1],[325,2,325,3,1],[329,2,329,3,1],[330,3,330,47,1],[330,47,330,48,1],[330,48,330,49,1],[330,49,330,50,1],[330,50,330,52,1],[331,2,331,3,1],[335,2,335,3,1],[336,3,336,52,1],[336,52,336,87,1],[336,87,336,89,1],[337,2,337,3,1],[341,2,341,3,1],[342,3,342,43,1],[342,43,342,63,1],[342,63,342,65,1],[343,2,343,3,1],[347,2,347,3,1],[348,3,348,45,1],[348,45,348,66,1],[348,66,348,68,1],[349,2,349,3,1],[353,2,353,3,1],[354,3,354,51,1],[354,51,354,72,1],[354,72,354,74,1],[355,2,355,3,1],[359,2,359,3,1],[360,3,360,51,1],[360,51,360,82,1],[360,82,360,84,1],[361,2,361,3,1],[365,2,365,3,1],[366,3,366,46,1],[366,46,366,84,1],[366,84,366,86,1],[367,2,367,3,1],[371,2,371,3,1],[372,3,372,49,1],[372,49,372,87,1],[372,87,372,89,1],[373,2,373,3,1],[377,2,377,3,1],[378,3,378,52,1],[378,52,378,53,1],[378,53,378,54,1],[378,54,378,55,1],[378,55,378,57,1],[379,2,379,3,1],[383,2,383,3,1],[384,3,384,45,1],[384,45,384,61,1],[384,61,384,63,1],[385,2,385,3,1],[389,2,389,3,1],[390,3,390,50,1],[390,50,390,51,1],[390,51,390,52,1],[390,52,390,53,1],[390,53,390,55,1],[391,2,391,3,1],[395,2,395,3,1],[396,3,396,36,1],[396,36,396,63,1],[396,63,396,65,1],[397,2,397,3,1],[401,2,401,3,1],[402,3,402,43,1],[402,43,402,44,1],[402,44,402,45,1],[402,45,402,46,1],[402,46,402,48,1],[403,2,403,3,1],[407,2,407,3,1],[408,3,408,55,1],[408,55,408,81,1],[408,81,408,83,1],[409,2,409,3,1],[413,2,413,3,1],[414,3,414,46,1],[414,46,414,74,1],[414,74,414,76,1],[415,2,415,3,1],[419,2,419,3,1],[420,3,420,49,1],[420,49,420,50,1],[420,50,420,51,1],[420,51,420,52,1],[420,52,420,54,1],[421,2,421,3,1],[425,2,425,3,1],[426,3,426,45,1],[426,45,426,46,1],[426,46,426,47,1],[426,47,426,48,1],[426,48,426,50,1],[427,2,427,3,1],[431,2,431,3,1],[432,3,433,3,1],[433,3,433,4,1],[433,4,434,4,1],[434,4,434,30,1],[434,30,435,4,1],[435,4,435,11,1],[435,11,435,13,1],[435,13,435,20,1],[435,20,435,21,1],[435,21,435,23,1],[435,23,435,24,1],[435,24,435,28,1],[435,28,436,4,1],[436,4,436,5,1],[436,5,437,5,1],[437,5,437,30,1],[437,30,438,5,1],[438,5,438,30,1],[438,30,439,5,1],[439,5,439,33,1],[439,33,440,5,1],[440,5,440,33,1],[440,33,441,5,1],[441,5,441,37,1],[441,37,442,5,1],[442,5,442,33,1],[442,33,443,5,1],[443,5,443,35,1],[443,35,444,5,1],[444,5,444,35,1],[444,35,445,5,1],[445,5,445,35,1],[445,35,446,5,1],[446,5,446,42,1],[446,42,447,4,1],[447,4,447,5,1],[447,5,448,3,1],[448,3,448,4,1],[448,4,448,6,1],[449,2,449,3,1],[452,2,452,3,1],[453,3,453,41,1],[454,3,454,35,1],[455,3,455,27,1],[456,2,456,3,1]]);
+    </script>
+  </body>
+</html>

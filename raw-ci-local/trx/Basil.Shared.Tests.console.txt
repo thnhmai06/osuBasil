@@ -1,0 +1,122 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+failed Basil.Shared.Tests.ConcurrentSetTests.SymmetricExceptWith_DuplicateElementsInOther_AreIgnored (6ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected set to be a collection with 1 item(s), but {1, 2}
+  contains 1 item(s) more than
+  {1}.
+  
+  With configuration:
+  - Use declared types and members
+  - Compare enums by value
+  - Compare tuples by their properties
+  - Compare anonymous types by their properties
+  - Compare records by their members
+  - Include non-browsable members
+  - Include all non-private properties
+  - Include all non-private fields
+  - Match member by name (or throw)
+  - Be strict about the order of items in byte arrays
+  - Without automatic conversion.
+  
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.CollectingAssertionStrategy.ThrowIfAny(IDictionary`2 context)
+    at FluentAssertions.Execution.AssertionScope.Dispose()
+    at FluentAssertions.Equivalency.EquivalencyValidator.AssertEquality(Comparands comparands, EquivalencyValidationContext context)
+    at FluentAssertions.Equivalency.EquivalencyValidator.AssertEquality(Comparands comparands, EquivalencyValidationContext context)
+    at FluentAssertions.Collections.GenericCollectionAssertions`3.BeEquivalentTo[TExpectation](IEnumerable`1 expectation, Func`2 config, String because, Object[] becauseArgs)
+    at FluentAssertions.Collections.GenericCollectionAssertions`3.BeEquivalentTo[TExpectation](IEnumerable`1 expectation, String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.ConcurrentSetTests.SymmetricExceptWith_DuplicateElementsInOther_AreIgnored() in /mnt/shared/Development/osuBasil/tests/Shared/ConcurrentSetTests.cs:90
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+failed Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "LPT².osz") (81ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(String caseId, String input) in /mnt/shared/Development/osuBasil/tests/Shared/PathValidationTests.cs:156
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+failed Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "LPT¹") (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(String caseId, String input) in /mnt/shared/Development/osuBasil/tests/Shared/PathValidationTests.cs:156
+    at InvokeStub_PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+failed Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "COM¹") (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(String caseId, String input) in /mnt/shared/Development/osuBasil/tests/Shared/PathValidationTests.cs:156
+    at InvokeStub_PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+failed Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "COM³") (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(String caseId, String input) in /mnt/shared/Development/osuBasil/tests/Shared/PathValidationTests.cs:156
+    at InvokeStub_PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+failed Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "COM².txt") (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(String caseId, String input) in /mnt/shared/Development/osuBasil/tests/Shared/PathValidationTests.cs:156
+    at InvokeStub_PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+failed Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "LPT³") (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64)
+  Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+    at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)
+    at FluentAssertions.Execution.TestFrameworkProvider.Throw(String message)
+    at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(Func`1 failReasonFunc)
+    at FluentAssertions.Execution.AssertionScope.FailWith(String message, Object[] args)
+    at FluentAssertions.Primitives.BooleanAssertions`1.BeFalse(String because, Object[] becauseArgs)
+    at Basil.Shared.Tests.PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(String caseId, String input) in /mnt/shared/Development/osuBasil/tests/Shared/PathValidationTests.cs:156
+    at InvokeStub_PathValidationTests.BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+/mnt/shared/Development/osuBasil/tests/Shared/bin/Release/net11.0/Basil.Shared.Tests.dll (net11.0|x64) failed with 7 error(s) [+145/x7/?0] (2s 082ms)
+Exit code: 2
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Shared.Tests.trx
+
+Test run summary: Failed!
+  total: 152
+  failed: 7
+  succeeded: 145
+  skipped: 0
+  duration: 2s 801ms
+Test run completed with non-success exit code: 2. At least one test failed. See: https://aka.ms/testingplatform/exitcodes

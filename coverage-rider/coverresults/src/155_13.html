@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Scores/SubmissionInputs.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Client;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Scores;
+
+/// &lt;summary&gt;The hashes of the beatmap a play was made on, as the server knows them.&lt;/summary&gt;
+/// &lt;param name=&quot;Hash&quot;&gt;The hash of the beatmap file.&lt;/param&gt;
+/// &lt;param name=&quot;StoryboardHash&quot;&gt;The hash of the beatmap&#39;s storyboard, or &lt;see langword=&quot;null&quot; /&gt; when it has none.&lt;/param&gt;
+public sealed record BeatmapChecksums(Md5Hash Hash, Md5Hash? StoryboardHash);
+
+/// &lt;summary&gt;What the submitting client reported about itself and the beatmap it played.&lt;/summary&gt;
+/// &lt;param name=&quot;ClientHash&quot;&gt;The client hash text the client sent.&lt;/param&gt;
+/// &lt;param name=&quot;Fingerprint&quot;&gt;The fingerprint the client sent.&lt;/param&gt;
+/// &lt;param name=&quot;UninstallId&quot;&gt;The uninstall identifier the client sent.&lt;/param&gt;
+/// &lt;param name=&quot;DiskSignature&quot;&gt;The disk signature the client sent.&lt;/param&gt;
+/// &lt;param name=&quot;VersionDate&quot;&gt;The client version as a date, &lt;c&gt;yyyyMMdd&lt;/c&gt;.&lt;/param&gt;
+/// &lt;param name=&quot;BeatmapHash&quot;&gt;The hash of the beatmap the client says it played.&lt;/param&gt;
+public sealed record SubmittedClient(
+	string ClientHash,
+	ClientFingerprint Fingerprint,
+	string UninstallId,
+	string DiskSignature,
+	string VersionDate,
+	Md5Hash BeatmapHash);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

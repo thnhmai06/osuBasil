@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/PasswordRules.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;The rules a password must follow.&lt;/summary&gt;
+public static class PasswordRules
+{
+	/// &lt;summary&gt;The fewest characters a password has.&lt;/summary&gt;
+	public const int MinLength = 8;
+
+	/// &lt;summary&gt;The most characters a password has.&lt;/summary&gt;
+	public const int MaxLength = 128;
+
+	/// &lt;summary&gt;Checks that a password is neither shorter than &lt;see cref=&quot;MinLength&quot; /&gt; nor longer than &lt;see cref=&quot;MaxLength&quot; /&gt;.&lt;/summary&gt;
+	/// &lt;param name=&quot;password&quot;&gt;The plain text password.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the password follows the rules.&lt;/returns&gt;
+	public static bool IsValid(string password)
+	{
+		return password.Length is &gt;= MinLength and &lt;= MaxLength;
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[16,2,16,3,1],[17,3,17,59,1],[18,2,18,3,1]]);
+    </script>
+  </body>
+</html>

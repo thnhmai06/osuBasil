@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Report/Rounds/RoundResult.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Collections.Frozen;
+using System.Diagnostics.CodeAnalysis;
+using Basil.Domain.Game;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Multiplayer.Report.Rounds;
+
+/// &lt;summary&gt;The outcome of a round: who won and by how much.&lt;/summary&gt;
+public abstract class RoundResult : IEquatable&lt;RoundResult&gt;
+{
+	/// &lt;summary&gt;Gets the round the result belongs to.&lt;/summary&gt;
+	public required Round Round { get; init; }
+
+	/// &lt;summary&gt;Gets the difference in the win condition&#39;s metric between the winner and the runner-up; 0 for a draw.&lt;/summary&gt;
+	public double WinMargin { get; protected init; }
+
+	/// &lt;summary&gt;Gets whether no side won: the win margin is nearly 0.&lt;/summary&gt;
+	public bool IsDraw =&gt; WinMargin.NearlyEqual(0);
+
+	/// &lt;summary&gt;Gets the scores of the round in ranking order.&lt;/summary&gt;
+	public abstract IEnumerable&lt;RoundScore&gt; Scores { get; }
+
+	/// &lt;summary&gt;Decides the result of a round from its scores, as head to head or by team according to the round&#39;s settings.&lt;/summary&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round.&lt;/param&gt;
+	/// &lt;param name=&quot;scores&quot;&gt;The scores received.&lt;/param&gt;
+	/// &lt;returns&gt;The result, or &lt;see langword=&quot;null&quot;/&gt; when there are no scores.&lt;/returns&gt;
+	public static RoundResult? Decide(Round round, IReadOnlyCollection&lt;RoundScore&gt; scores)
+	{
+		return scores.Count == 0
+			? null
+			: round.Settings.TeamType.IsTeamMode()
+				? TeamVersusResult.Decide(round, scores)
+				: HeadToHeadResult.Decide(round, scores);
+	}
+
+	public bool Equals(RoundResult? other)
+	{
+		return other is not null &amp;&amp; Round.Equals(other.Round);
+	}
+
+	public override bool Equals(object? obj)
+	{
+		if (obj is null) return false;
+		return obj is RoundResult result &amp;&amp; Equals(result);
+	}
+
+	public override int GetHashCode()
+	{
+		return Round.GetHashCode();
+	}
+
+	/// &lt;summary&gt;Orders scores from best to worst by the win condition.&lt;/summary&gt;
+	/// &lt;param name=&quot;scores&quot;&gt;The scores.&lt;/param&gt;
+	/// &lt;param name=&quot;condition&quot;&gt;The win condition.&lt;/param&gt;
+	protected static List&lt;RoundScore&gt; SortedScoresOf(IReadOnlyCollection&lt;RoundScore&gt; scores, GameWinCondition condition)
+	{
+		return [.. scores.OrderBy(score =&gt; score.Score, condition.ToComparer())];
+	}
+
+	/// &lt;summary&gt;Gets how far the best score is ahead of the runner-up in the win condition&#39;s metric; differences that are nearly zero count as 0.&lt;/summary&gt;
+	/// &lt;param name=&quot;best&quot;&gt;The best score.&lt;/param&gt;
+	/// &lt;param name=&quot;runnerUp&quot;&gt;The second-best score.&lt;/param&gt;
+	/// &lt;param name=&quot;condition&quot;&gt;The win condition.&lt;/param&gt;
+	protected static double MarginOf(RoundScore best, RoundScore runnerUp, GameWinCondition condition)
+	{
+		var difference = condition.GetMetricScore(best.Score.Value) - condition.GetMetricScore(runnerUp.Score.Value);
+		return difference.NearlyEqual(0) ? 0 : difference;
+	}
+}
+
+/// &lt;summary&gt;The result of a round where every player competes alone.&lt;/summary&gt;
+public sealed class HeadToHeadResult : RoundResult
+{
+	/// &lt;summary&gt;Creates a head-to-head result.&lt;/summary&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round.&lt;/param&gt;
+	/// &lt;param name=&quot;scores&quot;&gt;The scores of the round.&lt;/param&gt;
+	/// &lt;param name=&quot;winMargin&quot;&gt;How far the winner is ahead; nearly 0 for a draw.&lt;/param&gt;
+	/// &lt;param name=&quot;winnerId&quot;&gt;The id of the winning user, or &lt;see langword=&quot;null&quot;/&gt; for a draw.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The round is in a team mode, or a score belongs to another round.&lt;/exception&gt;
+	[SetsRequiredMembers]
+	public HeadToHeadResult(
+		Round round, IReadOnlyCollection&lt;RoundScore&gt; scores, double winMargin, int? winnerId)
+	{
+		Round = round;
+
+		if (round.Settings.TeamType.IsTeamMode())
+			throw new ArgumentException(&quot;A head-to-head round result requires head-to-head-mode round.&quot;, nameof(round));
+
+		if (scores.Any(score =&gt; !score.Round.Equals(round)))
+			throw new ArgumentException(&quot;All scores must belong to this round.&quot;, nameof(scores));
+
+		Scores = SortedScoresOf(scores, round.Settings.WinCondition);
+		WinMargin = winMargin;
+		WinnerId = winnerId;
+	}
+
+	/// &lt;summary&gt;Gets the scores of the round, the best play first by the win condition.&lt;/summary&gt;
+	public override IEnumerable&lt;RoundScore&gt; Scores { get; }
+
+	/// &lt;summary&gt;Gets the id of the winning user, or &lt;see langword=&quot;null&quot;/&gt; for a draw.&lt;/summary&gt;
+	public int? WinnerId { get; }
+
+	/// &lt;summary&gt;Decides a head-to-head round: passed plays rank ahead of failed ones, and the best play wins unless it ties the runner-up; a tie in combo, or in accuracy at 100%, goes to the higher total score and its margin is the total-score difference.&lt;/summary&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round.&lt;/param&gt;
+	/// &lt;param name=&quot;scores&quot;&gt;The scores received.&lt;/param&gt;
+	internal new static HeadToHeadResult Decide(Round round, IReadOnlyCollection&lt;RoundScore&gt; scores)
+	{
+		var condition = round.Settings.WinCondition;
+		var ordered = SortedScoresOf(scores, condition);
+		// Passed plays sort first, so the ranked plays are a prefix of the order.
+		var passedCount = ordered.Count(score =&gt; score.Score.Value.IsPassed);
+		var rankedCount = passedCount &gt; 0 ? passedCount : ordered.Count;
+
+		var margin = rankedCount switch
+		{
+			0 =&gt; 0,
+			1 =&gt; condition.GetMetricScore(ordered[0].Score.Value),
+			_ =&gt; MarginOf(ordered[0], ordered[1], condition)
+		};
+		// Equal combo, or equal accuracy at 100%, goes to the higher total score.
+		var tieBroken = rankedCount &gt; 1 &amp;&amp; margin.NearlyEqual(0) &amp;&amp; condition.BreaksTieByScore(ordered[0].Score.Value) &amp;&amp;
+		                ordered[0].Score.Value.LastState.TotalScore != ordered[1].Score.Value.LastState.TotalScore;
+		if (tieBroken)
+			margin = Math.Abs(
+				(double)ordered[0].Score.Value.LastState.TotalScore - ordered[1].Score.Value.LastState.TotalScore);
+		var winnerId = rankedCount != 0 &amp;&amp; (rankedCount == 1 || tieBroken || !margin.NearlyEqual(0))
+			? ordered[0].Score.Value.UserId
+			: null;
+
+		return new HeadToHeadResult(round, scores, margin, winnerId);
+	}
+}
+
+/// &lt;summary&gt;The result of a round played between teams.&lt;/summary&gt;
+public sealed class TeamVersusResult : RoundResult
+{
+	private static readonly GameTeam[] Teams = Enum.GetValues&lt;GameTeam&gt;();
+
+	/// &lt;summary&gt;Creates a team result.&lt;/summary&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round.&lt;/param&gt;
+	/// &lt;param name=&quot;winMargin&quot;&gt;How far the winning team is ahead; nearly 0 for a draw.&lt;/param&gt;
+	/// &lt;param name=&quot;winner&quot;&gt;The winning team, or &lt;see langword=&quot;null&quot;/&gt; for a draw.&lt;/param&gt;
+	/// &lt;param name=&quot;teamScores&quot;&gt;The score of every team.&lt;/param&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The round is not in a team mode, or a team has no score entry.&lt;/exception&gt;
+	[SetsRequiredMembers]
+	public TeamVersusResult(Round round, double winMargin, GameTeam? winner,
+		IReadOnlyDictionary&lt;GameTeam, RoundTeamScore&gt; teamScores)
+	{
+		Round = round;
+
+		if (!round.Settings.TeamType.IsTeamMode())
+			throw new ArgumentException(&quot;A team round result requires team-mode round.&quot;, nameof(round));
+
+		if (Teams.Any(team =&gt; !teamScores.ContainsKey(team)))
+			throw new ArgumentException(&quot;A team round result requires a score for every team.&quot;, nameof(teamScores));
+
+		TeamScores = teamScores.ToFrozenDictionary();
+		Winner = winner;
+		WinMargin = winMargin;
+	}
+
+	/// &lt;summary&gt;Gets the score of every team.&lt;/summary&gt;
+	public FrozenDictionary&lt;GameTeam, RoundTeamScore&gt; TeamScores { get; }
+
+	// The winner first, then the rest in enum order (a draw is all in enum order).
+	public override IEnumerable&lt;RoundScore&gt; Scores =&gt; TeamScores
+		.OrderBy(team =&gt; team.Key == Winner ? 0 : 1)
+		.ThenBy(team =&gt; team.Key)
+		.SelectMany(team =&gt; team.Value.Select(score =&gt; new RoundScore(score, Round, team.Key)));
+
+	/// &lt;summary&gt;Gets the winning team, or &lt;see langword=&quot;null&quot;/&gt; for a draw.&lt;/summary&gt;
+	public GameTeam? Winner { get; }
+
+	/// &lt;summary&gt;Decides a team round: teams are compared by the value of their players who passed, and only when no one passed on either side by their total value; equal values are a draw, and a team that is alone with scores wins by its passed value (its total value when no one passed).&lt;/summary&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round.&lt;/param&gt;
+	/// &lt;param name=&quot;scores&quot;&gt;The scores received.&lt;/param&gt;
+	internal new static TeamVersusResult Decide(Round round, IReadOnlyCollection&lt;RoundScore&gt; scores)
+	{
+		var condition = round.Settings.WinCondition;
+		var teamScores = Teams.ToFrozenDictionary(
+			team =&gt; team,
+			team =&gt; RoundTeamScore.Decide(
+				condition, scores.Where(score =&gt; score.Team == team).Select(score =&gt; score.Score).ToArray()));
+		var rankedTeams = Teams.Where(team =&gt; teamScores[team].Count &gt; 0).ToList();
+
+		GameTeam? winner = null;
+		double margin = 0;
+		switch (rankedTeams.Count)
+		{
+			case 1:
+				winner = rankedTeams[0];
+				var alone = teamScores[winner.Value];
+				margin = alone.PassedScore.NearlyEqual(0) ? alone.TotalScore : alone.PassedScore;
+				break;
+			case &gt; 1:
+			{
+				var first = teamScores[rankedTeams[0]];
+				var second = teamScores[rankedTeams[1]];
+				// Only players who passed count towards their team; the total decides only when nobody passed on either side.
+				var difference = first.PassedScore.NearlyEqual(0) &amp;&amp; second.PassedScore.NearlyEqual(0)
+					? first.TotalScore - second.TotalScore
+					: first.PassedScore - second.PassedScore;
+				if (!difference.NearlyEqual(0))
+				{
+					winner = difference &gt; 0 ? rankedTeams[0] : rankedTeams[1];
+					margin = Math.Abs(difference);
+				}
+
+				break;
+			}
+		}
+
+		return new TeamVersusResult(round, margin, winner, teamScores);
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[12,32,12,36,1],[12,37,12,42,1],[15,28,15,32,0],[15,33,15,48,1],[18,24,18,48,0],[28,2,28,3,1],[29,3,33,46,1],[34,2,34,3,1],[37,2,37,3,1],[38,3,38,57,1],[39,2,39,3,1],[42,2,42,3,1],[43,3,43,19,1],[43,20,43,33,0],[44,3,44,54,1],[45,2,45,3,1],[48,2,48,3,0],[49,3,49,30,0],[50,2,50,3,0],[56,2,56,3,1],[57,3,57,38,1],[57,38,57,49,0],[57,49,57,76,1],[58,2,58,3,1],[65,2,65,3,0],[66,3,66,112,0],[67,3,67,53,0],[68,2,68,3,0],[81,2,82,88,1],[83,2,83,3,1],[84,3,84,17,1],[86,3,86,44,1],[87,4,87,112,0],[89,3,89,27,1],[89,27,89,53,1],[89,53,89,55,1],[90,4,90,89,0],[92,3,92,64,1],[93,3,93,25,1],[94,3,94,23,1],[95,2,95,3,1],[98,51,98,55,0],[101,25,101,29,0],[107,2,107,3,1],[108,3,108,47,1],[109,3,109,51,1],[111,3,111,44,1],[111,44,111,70,1],[111,70,111,72,1],[112,3,112,67,1],[114,3,116,9,1],[116,9,116,10,0],[116,10,117,9,1],[117,9,117,57,1],[117,57,118,9,1],[118,9,118,52,0],[118,52,119,5,1],[121,3,122,110,1],[123,3,123,17,1],[124,4,125,104,0],[126,3,128,11,1],[130,3,130,64,1],[131,2,131,3,1],[137,2,137,72,0],[146,2,147,60,0],[148,2,148,3,0],[149,3,149,17,0],[151,3,151,45,0],[152,4,152,96,0],[154,3,154,25,0],[154,25,154,54,0],[154,54,154,56,0],[155,4,155,108,0],[157,3,157,48,0],[158,3,158,19,0],[159,3,159,25,0],[160,2,160,3,0],[163,65,163,69,0],[166,52,167,20,0],[167,20,167,46,0],[167,46,168,19,0],[168,19,168,27,0],[168,27,169,23,0],[169,23,169,50,0],[169,50,169,88,0],[169,88,169,89,0],[169,89,169,90,0],[172,28,172,32,0],[178,2,178,3,0],[179,3,179,47,0],[180,3,181,12,0],[181,12,181,16,0],[181,16,182,12,0],[182,12,183,38,0],[183,38,183,56,0],[183,56,183,74,0],[183,74,183,85,0],[183,85,183,97,0],[183,97,183,99,0],[184,3,184,41,0],[184,41,184,67,0],[184,67,184,78,0],[186,3,186,27,0],[187,3,187,21,0],[188,3,188,29,0],[191,5,191,29,0],[192,5,192,42,0],[193,5,193,86,0],[194,5,194,11,0],[196,4,196,5,0],[197,5,197,44,0],[198,5,198,45,0],[200,5,202,47,0],[203,5,203,36,0],[204,5,204,6,0],[205,6,205,64,0],[206,6,206,36,0],[207,5,207,6,0],[209,5,209,11,0],[213,3,213,66,0],[214,2,214,3,0]]);
+    </script>
+  </body>
+</html>

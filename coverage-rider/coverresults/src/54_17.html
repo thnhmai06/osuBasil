@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Multiplayer/RoomSlotPacket.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Models.Multiplayer;
+
+public sealed record RoomSlotPacket(int Status, int Team, int Mods, int? PlayerId)
+{
+	private const int HasPlayerMask = 0b0111_1100;
+
+	public bool HasPlayer =&gt; HasPlayerStatus(Status);
+
+	internal static bool HasPlayerStatus(int status)
+	{
+		return (status &amp; HasPlayerMask) != 0;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[7,27,7,50,1],[10,2,10,3,1],[11,3,11,40,1],[12,2,12,3,1]]);
+    </script>
+  </body>
+</html>

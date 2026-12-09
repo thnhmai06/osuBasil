@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Web/SubmissionReply.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Models.Web;
+
+/// &lt;summary&gt;The answer to an accepted score submission: the charts the client shows after a play.&lt;/summary&gt;
+/// &lt;param name=&quot;BeatmapId&quot;&gt;The beatmap id, or 0 when the server does not have the beatmap.&lt;/param&gt;
+/// &lt;param name=&quot;BeatmapsetId&quot;&gt;The beatmapset id, or 0.&lt;/param&gt;
+/// &lt;param name=&quot;ApprovedAt&quot;&gt;When the beatmapset was last approved, or &lt;see langword=&quot;null&quot;/&gt;.&lt;/param&gt;
+/// &lt;param name=&quot;Beatmap&quot;&gt;The chart of the beatmap.&lt;/param&gt;
+/// &lt;param name=&quot;Overall&quot;&gt;The chart of the player&#39;s overall standing.&lt;/param&gt;
+public sealed record SubmissionReply(
+	int BeatmapId,
+	int BeatmapsetId,
+	DateTimeOffset? ApprovedAt,
+	SubmissionChart Beatmap,
+	SubmissionChart Overall);
+
+/// &lt;summary&gt;One chart of a &lt;see cref=&quot;SubmissionReply&quot;/&gt;.&lt;/summary&gt;
+/// &lt;param name=&quot;Id&quot;&gt;The chart id the client keys it by.&lt;/param&gt;
+/// &lt;param name=&quot;Name&quot;&gt;The title the client shows.&lt;/param&gt;
+/// &lt;param name=&quot;Entries&quot;&gt;The rows, each with a before and an after value.&lt;/param&gt;
+/// &lt;param name=&quot;OnlineScoreId&quot;&gt;The id of the stored score, or &lt;see langword=&quot;null&quot;/&gt; when the chart carries none.&lt;/param&gt;
+public sealed record SubmissionChart(
+	string Id,
+	string Name,
+	IReadOnlyList&lt;ChartEntry&gt; Entries,
+	long? OnlineScoreId);
+
+/// &lt;summary&gt;One row of a chart; a missing or zero value is left empty on the wire.&lt;/summary&gt;
+/// &lt;param name=&quot;Name&quot;&gt;The row name, such as &lt;c&gt;rankedScore&lt;/c&gt;.&lt;/param&gt;
+/// &lt;param name=&quot;Before&quot;&gt;The value before the play.&lt;/param&gt;
+/// &lt;param name=&quot;After&quot;&gt;The value after the play.&lt;/param&gt;
+/// &lt;param name=&quot;Kind&quot;&gt;How the values are written.&lt;/param&gt;
+public sealed record ChartEntry(string Name, double? Before, double? After, ChartValueKind Kind = ChartValueKind.Whole);
+
+/// &lt;summary&gt;How a chart value is written.&lt;/summary&gt;
+public enum ChartValueKind
+{
+	/// &lt;summary&gt;A whole number.&lt;/summary&gt;
+	Whole,
+
+	/// &lt;summary&gt;A number with up to two decimals, at least one.&lt;/summary&gt;
+	Fixed
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

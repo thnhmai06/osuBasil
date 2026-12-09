@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Chat/Message.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+
+namespace Basil.Domain.Chat;
+
+/// &lt;summary&gt;A chat message and who wrote it.&lt;/summary&gt;
+public sealed record Message
+{
+	/// &lt;summary&gt;The most characters a message can hold; a longer text is cut to this length.&lt;/summary&gt;
+	public const int MaxLength = 2000;
+
+	/// &lt;summary&gt;The user who wrote the message.&lt;/summary&gt;
+	public required UserRecord Author { get; init; }
+
+	/// &lt;summary&gt;The text of the message: not empty and without control characters other than tab and line breaks.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;EmptyMessageException&quot;&gt;The value is empty.&lt;/exception&gt;
+	/// &lt;exception cref=&quot;InvalidMessageException&quot;&gt;The value holds a disallowed control character.&lt;/exception&gt;
+	public required string Content
+	{
+		get;
+		init
+		{
+			ArgumentNullException.ThrowIfNull(value);
+			if (value.Length == 0) throw new EmptyMessageException();
+			if (!IsValidContent(value)) throw new InvalidMessageException();
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The moment the message was sent.&lt;/summary&gt;
+	public required DateTimeOffset Timestamp { get; init; }
+
+	/// &lt;summary&gt;Whether the message is an action (a &quot;/me&quot; message), shown as what the author does rather than says; false by default.&lt;/summary&gt;
+	public bool IsAction { get; init; } = false;
+
+	/// &lt;summary&gt;Whether the message is a notice rather than an ordinary message; false by default.&lt;/summary&gt;
+	public bool IsNotice { get; init; } = false;
+
+	/// &lt;summary&gt;Cuts a text to &lt;see cref=&quot;MaxLength&quot;/&gt; characters.&lt;/summary&gt;
+	/// &lt;param name=&quot;text&quot;&gt;The text to cut.&lt;/param&gt;
+	/// &lt;returns&gt;The text to use as content, and whether it was cut.&lt;/returns&gt;
+	public static (string Content, bool Truncated) Truncate(string text)
+	{
+		return text.Length &gt; MaxLength ? (text[..MaxLength], true) : (text, false);
+	}
+
+	/// &lt;summary&gt;Checks whether a text can be the content of a message.&lt;/summary&gt;
+	/// &lt;param name=&quot;text&quot;&gt;The text to check.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the text is not empty and holds no disallowed control character.&lt;/returns&gt;
+	public static bool IsValidContent(string text)
+	{
+		return text.Length &gt; 0 &amp;&amp; !text.Any(c =&gt; char.IsControl(c) &amp;&amp; c is not (&#39;\t&#39; or &#39;\n&#39; or &#39;\r&#39;));
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[12,38,12,42,0],[12,43,12,48,0],[19,3,19,7,0],[21,3,21,4,0],[22,4,22,45,0],[23,4,23,26,0],[23,27,23,61,0],[24,4,24,31,0],[24,32,24,68,0],[25,4,25,18,0],[26,3,26,4,0],[30,45,30,49,0],[30,50,30,55,0],[33,25,33,29,0],[33,30,33,35,0],[33,40,33,45,0],[36,25,36,29,0],[36,30,36,35,0],[36,40,36,45,0],[42,2,42,3,0],[43,3,43,78,0],[44,2,44,3,0],[50,2,50,3,0],[51,3,51,44,0],[51,44,51,96,0],[51,96,51,98,0],[52,2,52,3,0]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,143 @@
+{
+  "test": "smoke",
+  "pilot": false,
+  "reportName": "smoke-s20261125",
+  "startedAtUtc": "20261207-223204",
+  "runStartedAt": "2026-12-07T22:32:04.396411+00:00",
+  "seed": 20261125,
+  "endpoint": {
+    "connect": "172.29.0.5",
+    "port": 8443,
+    "domain": "basil.local"
+  },
+  "ircPort": 6697,
+  "targetSessions": 100,
+  "basilCores": 4,
+  "lockoutAborted": false,
+  "serverRestarted": false,
+  "verdict": {
+    "exitCode": 0,
+    "sloMet": true,
+    "runBroken": false,
+    "failedThresholds": 0,
+    "cpuMaxPercent": 31.09,
+    "cpuSteadyP95Percent": 7.37,
+    "cpuSteps": [
+      {
+        "index": 1,
+        "name": "smoke",
+        "targetSessions": 33,
+        "p95CpuPercent": 7.37
+      }
+    ],
+    "cpuLimitPercent": 80,
+    "cpuBroken": false
+  },
+  "usersOnline": {
+    "target": 100,
+    "peak": 38,
+    "baseline": 3,
+    "final": 3
+  },
+  "plan": {
+    "warmUpSeconds": 0,
+    "tailSeconds": 10,
+    "totalSeconds": 145,
+    "steps": [
+      {
+        "index": 1,
+        "name": "smoke",
+        "targetSessions": 33,
+        "startSeconds": 0,
+        "steadyStartSeconds": 15,
+        "endSeconds": 135
+      }
+    ]
+  },
+  "accountPoolMisses": 0,
+  "serverChecks": [
+    {
+      "name": "matches have finished rounds",
+      "passed": true,
+      "detail": "2 matches with finished rounds (need 2), 0 without."
+    },
+    {
+      "name": "each score is stored exactly once",
+      "passed": true,
+      "detail": "261 submissions accepted, 261 scores stored, 0 duplicates."
+    },
+    {
+      "name": "no session or room is left over",
+      "passed": true,
+      "detail": "0 open rooms of the load accounts, 3 users online (before the run: 3), 0 rooms by diagnostics."
+    }
+  ],
+  "outcomes": {
+    "edge": {
+      "refused": 5
+    },
+    "getscores": {
+      "ok": 444
+    },
+    "irc": {
+      "ok": 15
+    },
+    "login": {
+      "ok": 48,
+      "refused": 5
+    },
+    "logout": {
+      "ok": 15
+    },
+    "poll": {
+      "ok": 4324
+    },
+    "replay": {
+      "ok": 216
+    },
+    "rest": {
+      "ok": 13,
+      "refused": 10
+    },
+    "room": {
+      "ok": 8
+    },
+    "sse": {
+      "ok": 4
+    },
+    "submit": {
+      "ok": 261,
+      "refused": 5
+    }
+  },
+  "totals": {
+    "ok": 5348,
+    "refused": 25,
+    "throttled": 0,
+    "shed": 0,
+    "error": 0
+  },
+  "server": {
+    "samples": 156,
+    "avgCpuPercent": 4.53,
+    "maxCpuPercent": 31.09,
+    "maxWorkingSetMb": 404.93,
+    "maxGcHeapMb": 122.98,
+    "maxThreadPoolPending": 5,
+    "maxExceptionsPerSec": 67.01,
+    "peakUsersOnline": 38,
+    "peakOpenRooms": 2,
+    "peakRoundsInProgress": 2,
+    "peakLiveStreams": 0,
+    "maxStableP95Ms": 42.97,
+    "maxIrcP95Ms": 141.66,
+    "maxDbP95Us": 2826,
+    "maxEventsPending": 1,
+    "totalEventFailures": 0,
+    "restartDetected": false,
+    "baselineUsersOnline": 3,
+    "finalUsersOnline": 3,
+    "finalOpenRooms": 0
+  },
+  "failedThresholds": []
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Web/DirectSet.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Models.Web;
+
+/// &lt;summary&gt;A beatmapset as an osu!direct list shows it.&lt;/summary&gt;
+/// &lt;param name=&quot;Id&quot;&gt;The beatmapset id.&lt;/param&gt;
+/// &lt;param name=&quot;Artist&quot;&gt;The artist.&lt;/param&gt;
+/// &lt;param name=&quot;Title&quot;&gt;The title.&lt;/param&gt;
+/// &lt;param name=&quot;Creator&quot;&gt;The mapper.&lt;/param&gt;
+/// &lt;param name=&quot;RankedStatus&quot;&gt;The ranked status number.&lt;/param&gt;
+/// &lt;param name=&quot;UpdatedAt&quot;&gt;When the set last changed.&lt;/param&gt;
+/// &lt;param name=&quot;HasVideo&quot;&gt;Whether the set has a video.&lt;/param&gt;
+/// &lt;param name=&quot;Difficulties&quot;&gt;The difficulties, easiest first, or &lt;see langword=&quot;null&quot;/&gt; when the list does not show them.&lt;/param&gt;
+public sealed record DirectSet(
+	int Id,
+	string Artist,
+	string Title,
+	string Creator,
+	int RankedStatus,
+	DateTimeOffset UpdatedAt,
+	bool HasVideo,
+	IReadOnlyList&lt;DirectDifficulty&gt;? Difficulties);
+
+/// &lt;summary&gt;One difficulty of a &lt;see cref=&quot;DirectSet&quot;/&gt;.&lt;/summary&gt;
+public sealed record DirectDifficulty(
+	double Stars,
+	string Name,
+	double CircleSize,
+	double OverallDifficulty,
+	double ApproachRate,
+	double HealthDrain,
+	int Mode);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

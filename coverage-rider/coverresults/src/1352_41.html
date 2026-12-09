@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Irc/Models/IrcMessage.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Diagnostics.CodeAnalysis;
+using System.Globalization;
+
+namespace Basil.Protocol.Irc.Models;
+
+public sealed record IrcMessage(string Command, string? Prefix = null, params IReadOnlyList&lt;string&gt; Parameters)
+	: IParsable&lt;IrcMessage&gt;, IFormattable
+{
+	public IReadOnlyList&lt;IrcTag&gt; Tags { get; init; } = [];
+
+	public bool ForceTrailing { get; init; }
+
+	public bool Equals(IrcMessage? other)
+	{
+		return other is not null
+		       &amp;&amp; string.Equals(Command, other.Command, StringComparison.Ordinal)
+		       &amp;&amp; string.Equals(Prefix, other.Prefix, StringComparison.Ordinal)
+		       &amp;&amp; Tags.SequenceEqual(other.Tags)
+		       &amp;&amp; Parameters.SequenceEqual(other.Parameters, StringComparer.Ordinal);
+	}
+
+	public string ToString(
+		string? format = null,
+		IFormatProvider? formatProvider = null)
+	{
+		EnsureSingleLine(Command, nameof(Command));
+
+		if (Prefix is not null)
+			EnsureSingleLine(Prefix, nameof(Prefix));
+
+		for (var i = 0; i &lt; Parameters.Count; i++)
+		{
+			var parameter = Parameters[i];
+
+			EnsureSingleLine(parameter, nameof(Parameters));
+
+			if (i &lt; Parameters.Count - 1
+			    &amp;&amp; (parameter.Length == 0 || parameter.Contains(&#39; &#39;) || parameter.StartsWith(&#39;:&#39;)))
+				throw new ArgumentException(
+					&quot;A parameter that is not the last one must be non-empty, must not contain a space and must not start with a colon.&quot;);
+		}
+
+		var line = Prefix is null ? Command : $&quot;:{Prefix} {Command}&quot;;
+		if (Tags.Count &gt; 0)
+			line = $&quot;@{string.Join(&#39;;&#39;, Tags.Select(tag =&gt; tag.ToString()))} {line}&quot;;
+
+		for (var i = 0; i &lt; Parameters.Count; i++)
+		{
+			var parameter = Parameters[i];
+			var isLast = i == Parameters.Count - 1;
+
+			line += isLast &amp;&amp; (ForceTrailing || parameter.Contains(&#39; &#39;) || parameter.StartsWith(&#39;:&#39;) ||
+			                   parameter.Length == 0)
+				? $&quot; :{parameter}&quot;
+				: $&quot; {parameter}&quot;;
+		}
+
+		return line;
+	}
+
+	public static IrcMessage Parse(string s, IFormatProvider? provider)
+	{
+		return TryParse(s, provider, out var message)
+			? message
+			: throw new FormatException($&quot;Malformed IRC line: \&quot;{s}\&quot;&quot;);
+	}
+
+	public static bool TryParse(
+		[NotNullWhen(true)] string? s,
+		IFormatProvider? provider,
+		[MaybeNullWhen(false)] out IrcMessage result)
+	{
+		result = null;
+
+		if (string.IsNullOrEmpty(s))
+			return false;
+
+		if (s.AsSpan().IndexOfAny(&#39;\r&#39;, &#39;\n&#39;, &#39;\0&#39;) &gt;= 0)
+			return false;
+
+		var rest = s;
+		IrcTag[] tags = [];
+
+		if (rest[0] == &#39;@&#39;)
+		{
+			var tagEnd = rest.IndexOf(&#39; &#39;);
+			if (tagEnd &lt; 0)
+				return false;
+
+			tags = [.. rest[1..tagEnd].Split(&#39;;&#39;, StringSplitOptions.RemoveEmptyEntries).Select(IrcTag.Parse)];
+			rest = rest[(tagEnd + 1)..].TrimStart(&#39; &#39;);
+		}
+
+		if (rest.Length == 0)
+			return false;
+
+		string? prefix = null;
+
+		if (rest[0] == &#39;:&#39;)
+		{
+			var spaceIndex = rest.IndexOf(&#39; &#39;);
+			if (spaceIndex &lt;= 1)
+				return false;
+
+			prefix = rest[1..spaceIndex];
+			rest = rest[(spaceIndex + 1)..];
+		}
+
+		string? trailing = null;
+
+		var colonIndex = rest.IndexOf(&quot; :&quot;, StringComparison.Ordinal);
+		if (colonIndex &gt;= 0)
+		{
+			trailing = rest[(colonIndex + 2)..];
+			rest = rest[..colonIndex];
+		}
+		else if (rest.StartsWith(&#39;:&#39;))
+		{
+			trailing = rest[1..];
+			rest = string.Empty;
+		}
+
+		var tokens = rest.Split(&#39; &#39;, StringSplitOptions.RemoveEmptyEntries);
+		if (tokens.Length == 0)
+			return false;
+
+		var parameters = new List&lt;string&gt;(tokens.Length);
+
+		for (var i = 1; i &lt; tokens.Length; i++)
+			parameters.Add(tokens[i]);
+
+		if (trailing is not null)
+			parameters.Add(trailing);
+
+		result = new IrcMessage(tokens[0].ToUpperInvariant(), prefix, parameters) { Tags = tags };
+		return true;
+	}
+
+	public string? Tag(string key)
+	{
+		return Tags.FirstOrDefault(tag =&gt; tag.Key == key) is { } found ? found.Value ?? string.Empty : null;
+	}
+
+	public IrcMessage WithTag(string key, string? value = null)
+	{
+		return this with { Tags = [.. Tags, new IrcTag(key, value)] };
+	}
+
+	public override int GetHashCode()
+	{
+		var hash = new HashCode();
+		hash.Add(Command, StringComparer.Ordinal);
+		hash.Add(Prefix, StringComparer.Ordinal);
+
+		foreach (var tag in Tags)
+			hash.Add(tag);
+
+		foreach (var parameter in Parameters)
+			hash.Add(parameter, StringComparer.Ordinal);
+
+		return hash.ToHashCode();
+	}
+
+	private static void EnsureSingleLine(string value, string paramName)
+	{
+		if (value.AsSpan().IndexOfAny(&#39;\r&#39;, &#39;\n&#39;, &#39;\0&#39;) &gt;= 0)
+			throw new ArgumentException(
+				&quot;An IRC line may not contain a carriage return, a line feed or a null character.&quot;,
+				paramName);
+	}
+
+	public static IrcMessage Numeric(
+		string serverName, IrcNumericReply numericReply, string target, params string[] args)
+	{
+		var code = ((int)numericReply).ToString(&quot;D3&quot;, CultureInfo.InvariantCulture);
+		string[] parameters = [target, .. args];
+
+		return new IrcMessage(code, serverName, parameters);
+	}
+
+	public static IrcMessage Privmsg(IrcUserPrefix senderPrefix, string target, string text)
+	{
+		return new IrcMessage(&quot;PRIVMSG&quot;, senderPrefix.ToString(), target, text);
+	}
+
+	public static IrcMessage Notice(IrcUserPrefix senderPrefix, string target, string text)
+	{
+		return new IrcMessage(&quot;NOTICE&quot;, senderPrefix.ToString(), target, text);
+	}
+
+	public static IrcMessage Join(IrcUserPrefix userPrefix, string channel)
+	{
+		return new IrcMessage(&quot;JOIN&quot;, userPrefix.ToString(), channel);
+	}
+
+	public static IrcMessage Part(IrcUserPrefix userPrefix, string channel, string? reason = null)
+	{
+		return new IrcMessage(&quot;PART&quot;, userPrefix.ToString(), reason is null ? [channel] : [channel, reason]);
+	}
+
+	public static IrcMessage Topic(IrcUserPrefix userPrefix, string channel, string topic)
+	{
+		return new IrcMessage(&quot;TOPIC&quot;, userPrefix.ToString(), channel, topic);
+	}
+
+	public static IrcMessage Quit(IrcUserPrefix userPrefix, string reason)
+	{
+		return new IrcMessage(&quot;QUIT&quot;, userPrefix.ToString(), reason);
+	}
+
+	public static IrcMessage Ping(string token)
+	{
+		return new IrcMessage(&quot;PING&quot;, null, token);
+	}
+
+	public static IrcMessage Pong(string token)
+	{
+		return new IrcMessage(&quot;PONG&quot;, null, token);
+	}
+
+	public static IrcMessage Join(IrcUserPrefix userPrefix, string channel, string account, string realName)
+	{
+		return new IrcMessage(IrcVerb.Join, userPrefix.ToString(), channel, account, realName);
+	}
+
+	public static IrcMessage Kick(string serverName, string channel, string target, string reason)
+	{
+		return new IrcMessage(IrcVerb.Kick, serverName, channel, target, reason);
+	}
+
+	public static IrcMessage NickChange(string oldNick, string newNick)
+	{
+		return new IrcMessage(IrcVerb.Nick, oldNick, newNick);
+	}
+
+	public static IrcMessage Away(IrcUserPrefix userPrefix, string? text)
+	{
+		return new IrcMessage(IrcVerb.Away, userPrefix.ToString(), text is null ? [] : [text]) { ForceTrailing = true };
+	}
+
+	public static IrcMessage Error(string text)
+	{
+		return new IrcMessage(IrcVerb.Error, null, text);
+	}
+
+	public static IrcMessage Cap(string serverName, string target, string subcommand, string capabilities)
+	{
+		return new IrcMessage(IrcVerb.Cap, serverName, target, subcommand, capabilities) { ForceTrailing = true };
+	}
+
+	public static IrcMessage Authenticate(string data)
+	{
+		return new IrcMessage(IrcVerb.Authenticate, null, data);
+	}
+
+	public static IrcMessage Fail(string serverName, string command, string code, string context, string description)
+	{
+		return new IrcMessage(IrcVerb.Fail, serverName, command, code, context, description);
+	}
+
+	public static IrcMessage ServerNotice(string serverName, string target, string text)
+	{
+		return new IrcMessage(IrcVerb.Notice, serverName, target, text);
+	}
+
+	public static IrcMessage ServerPing(string serverName)
+	{
+		return new IrcMessage(IrcVerb.Ping, null, serverName) { ForceTrailing = true };
+	}
+
+	public static IrcMessage ServerPong(string serverName, string token)
+	{
+		return new IrcMessage(IrcVerb.Pong, serverName, serverName, token) { ForceTrailing = true };
+	}
+
+	public override string ToString()
+	{
+		return ToString();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[9,38,9,42,1],[9,43,9,48,1],[9,53,9,55,1],[11,30,11,34,1],[11,35,11,40,1],[14,2,14,3,1],[15,3,19,80,1],[20,2,20,3,1],[25,2,25,3,1],[26,3,26,46,1],[28,3,28,26,1],[29,4,29,45,1],[31,8,31,17,1],[31,19,31,39,1],[31,41,31,44,1],[32,3,32,4,1],[33,4,33,34,1],[35,4,35,52,1],[37,4,38,91,1],[39,5,40,123,1],[41,3,41,4,1],[43,3,43,64,1],[44,3,44,22,1],[45,4,45,51,1],[45,51,45,65,1],[45,65,45,77,1],[47,8,47,17,1],[47,19,47,39,1],[47,41,47,44,1],[48,3,48,4,1],[49,4,49,34,1],[50,4,50,43,1],[52,4,55,23,1],[56,3,56,4,1],[58,3,58,15,1],[59,2,59,3,1],[62,2,62,3,1],[63,3,65,64,1],[66,2,66,3,1],[72,2,72,3,1],[73,3,73,17,1],[75,3,75,31,1],[76,4,76,17,1],[78,3,78,52,1],[79,4,79,17,1],[81,3,81,16,1],[82,3,82,22,1],[84,3,84,22,1],[85,3,85,4,1],[86,4,86,35,1],[87,4,87,19,1],[88,5,88,18,1],[90,4,90,103,1],[91,4,91,47,1],[92,3,92,4,1],[94,3,94,24,1],[95,4,95,17,1],[97,3,97,25,1],[99,3,99,22,1],[100,3,100,4,1],[101,4,101,39,1],[102,4,102,24,1],[103,5,103,18,1],[105,4,105,33,1],[106,4,106,36,1],[107,3,107,4,1],[109,3,109,27,1],[111,3,111,65,1],[112,3,112,23,1],[113,3,113,4,1],[114,4,114,40,1],[115,4,115,30,1],[116,3,116,4,1],[117,8,117,33,1],[118,3,118,4,1],[119,4,119,25,1],[120,4,120,24,1],[121,3,121,4,1],[123,3,123,71,1],[124,3,124,26,1],[125,4,125,17,1],[127,3,127,52,1],[129,8,129,17,1],[129,19,129,36,1],[129,38,129,41,1],[130,4,130,30,1],[132,3,132,28,1],[133,4,133,29,1],[135,3,135,93,1],[136,3,136,15,1],[137,2,137,3,1],[140,2,140,3,1],[141,3,141,37,1],[141,37,141,51,1],[141,51,141,103,1],[142,2,142,3,1],[145,2,145,3,1],[146,3,146,65,1],[147,2,147,3,1],[150,2,150,3,1],[151,3,151,29,1],[152,3,152,45,1],[153,3,153,44,1],[155,3,155,10,1],[155,12,155,19,1],[155,20,155,22,1],[155,23,155,27,1],[156,4,156,18,1],[158,3,158,10,1],[158,12,158,25,1],[158,26,158,28,1],[158,29,158,39,1],[159,4,159,48,1],[161,3,161,28,1],[162,2,162,3,1],[165,2,165,3,1],[166,3,166,56,1],[167,4,169,16,1],[170,2,170,3,1],[174,2,174,3,1],[175,3,175,79,1],[176,3,176,43,1],[178,3,178,55,1],[179,2,179,3,1],[182,2,182,3,1],[183,3,183,75,1],[184,2,184,3,1],[187,2,187,3,1],[188,3,188,74,1],[189,2,189,3,1],[192,2,192,3,1],[193,3,193,65,1],[194,2,194,3,1],[197,2,197,3,1],[198,3,198,104,1],[199,2,199,3,1],[202,2,202,3,1],[203,3,203,73,1],[204,2,204,3,1],[207,2,207,3,1],[208,3,208,64,1],[209,2,209,3,1],[212,2,212,3,1],[213,3,213,46,1],[214,2,214,3,1],[217,2,217,3,1],[218,3,218,46,1],[219,2,219,3,1],[222,2,222,3,1],[223,3,223,90,1],[224,2,224,3,1],[227,2,227,3,1],[228,3,228,76,1],[229,2,229,3,1],[232,2,232,3,1],[233,3,233,57,1],[234,2,234,3,1],[237,2,237,3,1],[238,3,238,115,1],[239,2,239,3,1],[242,2,242,3,1],[243,3,243,52,1],[244,2,244,3,1],[247,2,247,3,1],[248,3,248,109,1],[249,2,249,3,1],[252,2,252,3,1],[253,3,253,59,1],[254,2,254,3,1],[257,2,257,3,1],[258,3,258,88,1],[259,2,259,3,1],[262,2,262,3,1],[263,3,263,67,1],[264,2,264,3,1],[267,2,267,3,1],[268,3,268,82,1],[269,2,269,3,1],[272,2,272,3,1],[273,3,273,95,1],[274,2,274,3,1],[277,2,277,3,1],[278,3,278,21,1],[279,2,279,3,1]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+Running tests from /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/bin/Release/net11.0/Basil.Protocol.Game.Stable.Tests.dll (net11.0|x64)
+failed Basil.Protocol.Game.Stable.Tests.PacketWriterTests.BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(pp: 65536) (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/bin/Release/net11.0/Basil.Protocol.Game.Stable.Tests.dll (net11.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.OverflowException : Arithmetic operation resulted in an overflow.
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.<>c__DisplayClass7_0.<UserStats>b__0() in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:77
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.Wrap(ServerPacketType packetType, Action writePayload) in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:31
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.UserStats(Int32 userId, Int32 action, String infoText, String mapMd5, Int32 mods, Int32 mode, Int32 mapId, Int64 rankedScore, Double accuracy, Int32 plays, Int64 totalScore, Int32 globalRank, Int32 pp) in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:75
+    at Basil.Protocol.Game.Stable.Tests.PacketWriterTests.<>c__DisplayClass61_0.<UserStatsWithPp>b__0(PacketWriter writer) in /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/PacketWriterTests.cs:623
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.Build(Action`1 write) in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:454
+    at Basil.Protocol.Game.Stable.Tests.PacketWriterTests.UserStatsWithPp(Int32 pp) in /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/PacketWriterTests.cs:623
+    at Basil.Protocol.Game.Stable.Tests.PacketWriterTests.BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(Int32 pp) in /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/PacketWriterTests.cs:91
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+failed Basil.Protocol.Game.Stable.Tests.PacketWriterTests.BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(pp: 70000) (0ms)
+  from /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/bin/Release/net11.0/Basil.Protocol.Game.Stable.Tests.dll (net11.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.OverflowException : Arithmetic operation resulted in an overflow.
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.<>c__DisplayClass7_0.<UserStats>b__0() in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:77
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.Wrap(ServerPacketType packetType, Action writePayload) in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:31
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.UserStats(Int32 userId, Int32 action, String infoText, String mapMd5, Int32 mods, Int32 mode, Int32 mapId, Int64 rankedScore, Double accuracy, Int32 plays, Int64 totalScore, Int32 globalRank, Int32 pp) in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:75
+    at Basil.Protocol.Game.Stable.Tests.PacketWriterTests.<>c__DisplayClass61_0.<UserStatsWithPp>b__0(PacketWriter writer) in /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/PacketWriterTests.cs:623
+    at Basil.Protocol.Game.Stable.Wire.Packets.PacketWriter.Build(Action`1 write) in /mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Wire/Packets/PacketWriter.cs:454
+    at Basil.Protocol.Game.Stable.Tests.PacketWriterTests.UserStatsWithPp(Int32 pp) in /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/PacketWriterTests.cs:623
+    at Basil.Protocol.Game.Stable.Tests.PacketWriterTests.BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(Int32 pp) in /mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/PacketWriterTests.cs:91
+    at InvokeStub_PacketWriterTests.BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(Object, Span`1)
+    at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+/mnt/shared/Development/osuBasil/tests/Protocol/Game.Stable/bin/Release/net11.0/Basil.Protocol.Game.Stable.Tests.dll (net11.0|x64) failed with 2 error(s) [+222/x2/?0] (2s 201ms)
+Exit code: 2
+
+  In process file artifacts produced:
+    - /home/haith/Desktop/osuBasil/Testing/Results/raw-ci-local/trx/Basil.Protocol.Game.Stable.Tests.trx
+
+Test run summary: Failed!
+  total: 224
+  failed: 2
+  succeeded: 222
+  skipped: 0
+  duration: 3s 257ms
+Test run completed with non-success exit code: 2. At least one test failed. See: https://aka.ms/testingplatform/exitcodes

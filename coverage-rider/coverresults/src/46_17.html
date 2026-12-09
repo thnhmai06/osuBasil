@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Web/LeaderboardReply.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Models.Web;
+
+/// &lt;summary&gt;The leaderboard of a beatmap as the client lists it.&lt;/summary&gt;
+/// &lt;param name=&quot;RankedStatus&quot;&gt;The ranked status number of the beatmapset.&lt;/param&gt;
+/// &lt;param name=&quot;BeatmapId&quot;&gt;The beatmap id.&lt;/param&gt;
+/// &lt;param name=&quot;BeatmapsetId&quot;&gt;The beatmapset id.&lt;/param&gt;
+/// &lt;param name=&quot;BeatmapName&quot;&gt;The full name of the beatmap shown above the list.&lt;/param&gt;
+/// &lt;param name=&quot;Rows&quot;&gt;The scores, best first.&lt;/param&gt;
+/// &lt;param name=&quot;PersonalBest&quot;&gt;The asking player&#39;s own best score, or &lt;see langword=&quot;null&quot;/&gt; when there is none.&lt;/param&gt;
+public sealed record LeaderboardReply(
+	int RankedStatus,
+	int BeatmapId,
+	int BeatmapsetId,
+	string BeatmapName,
+	IReadOnlyList&lt;LeaderboardRow&gt; Rows,
+	LeaderboardRow? PersonalBest = null);
+
+/// &lt;summary&gt;One score of a leaderboard.&lt;/summary&gt;
+public sealed record LeaderboardRow(
+	long ScoreId,
+	string PlayerName,
+	long TotalScore,
+	int MaxCombo,
+	int Num50,
+	int Num100,
+	int Num300,
+	int NumMiss,
+	int NumKatu,
+	int NumGeki,
+	bool FullCombo,
+	int Mods,
+	int PlayerId,
+	int Rank,
+	long UnixTime);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

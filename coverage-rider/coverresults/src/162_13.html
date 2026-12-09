@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/WantedRoomSettings.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Beatmaps;
+using Basil.Domain.Game;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;The full settings a client wants a room to have; the room works out what differs from its own.&lt;/summary&gt;
+/// &lt;param name=&quot;Name&quot;&gt;The wanted room name.&lt;/param&gt;
+/// &lt;param name=&quot;Mods&quot;&gt;The wanted mods.&lt;/param&gt;
+/// &lt;param name=&quot;Freemods&quot;&gt;Whether players choose their own mods.&lt;/param&gt;
+/// &lt;param name=&quot;Beatmap&quot;&gt;The wanted beatmap, or &lt;see langword=&quot;null&quot;/&gt; when the client names none.&lt;/param&gt;
+/// &lt;param name=&quot;Mode&quot;&gt;The wanted game mode, or &lt;see langword=&quot;null&quot;/&gt; when the client names none.&lt;/param&gt;
+/// &lt;param name=&quot;TeamType&quot;&gt;The wanted team type, or &lt;see langword=&quot;null&quot;/&gt; when the client names none.&lt;/param&gt;
+/// &lt;param name=&quot;WinCondition&quot;&gt;The wanted win condition, or &lt;see langword=&quot;null&quot;/&gt; when the client names none.&lt;/param&gt;
+public sealed record WantedRoomSettings(
+	string Name,
+	GameMods Mods,
+	bool Freemods,
+	BeatmapReference? Beatmap = null,
+	GameMode? Mode = null,
+	GameTeamType? TeamType = null,
+	GameWinCondition? WinCondition = null);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

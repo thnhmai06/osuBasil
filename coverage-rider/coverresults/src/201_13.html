@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Client/ClientFlags.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Client;
+
+/// &lt;summary&gt;The detection flags an osu! client reports with a score or a client check; each set bit is one sign the client noticed.&lt;/summary&gt;
+[Flags]
+public enum ClientFlags : uint
+{
+	#region Legacy
+
+	/// &lt;summary&gt;The client noticed nothing.&lt;/summary&gt;
+	Clean = 0,
+
+	/// &lt;summary&gt;The client detected a speed hack.&lt;/summary&gt;
+	SpeedHackDetected = 1 &lt;&lt; 1,
+
+	/// &lt;summary&gt;The mod value of a play does not match the mods the client had; not a sign of cheating.&lt;/summary&gt;
+	IncorrectModValue = 1 &lt;&lt; 2,
+
+	/// &lt;summary&gt;More than one osu! client was running.&lt;/summary&gt;
+	MultipleOsuClients = 1 &lt;&lt; 3,
+
+	/// &lt;summary&gt;A checksum of the client failed.&lt;/summary&gt;
+	ChecksumFailure = 1 &lt;&lt; 4,
+
+	/// &lt;summary&gt;The checksum of the Flashlight mod was incorrect.&lt;/summary&gt;
+	FlashlightChecksumIncorrect = 1 &lt;&lt; 5,
+
+	/// &lt;summary&gt;The checksum of the osu! executable was incorrect.&lt;/summary&gt;
+	OsuExecutableChecksum = 1 &lt;&lt; 6,
+
+	/// &lt;summary&gt;Expected processes were missing from the client&#39;s process list.&lt;/summary&gt;
+	MissingProcessesInList = 1 &lt;&lt; 7,
+
+	/// &lt;summary&gt;The Flashlight image was tampered with.&lt;/summary&gt;
+	FlashlightImageHack = 1 &lt;&lt; 8,
+
+	/// &lt;summary&gt;A spinner hack was detected.&lt;/summary&gt;
+	SpinnerHack = 1 &lt;&lt; 9,
+
+	/// &lt;summary&gt;The client window was transparent.&lt;/summary&gt;
+	TransparentWindow = 1 &lt;&lt; 10,
+
+	/// &lt;summary&gt;Keys were pressed faster than a human can press them.&lt;/summary&gt;
+	FastPress = 1 &lt;&lt; 11,
+
+	/// &lt;summary&gt;Raw mouse input disagreed with the cursor the client saw.&lt;/summary&gt;
+	RawMouseDiscrepancy = 1 &lt;&lt; 12,
+
+	/// &lt;summary&gt;Raw keyboard input disagreed with the keys the client saw.&lt;/summary&gt;
+	RawKeyboardDiscrepancy = 1 &lt;&lt; 13,
+
+	#endregion
+
+	#region LastFmFlags
+
+	/// &lt;summary&gt;The client was started with the loader flag set.&lt;/summary&gt;
+	RunWithLdFlag = 1 &lt;&lt; 14,
+
+	/// &lt;summary&gt;A console window was open next to the client.&lt;/summary&gt;
+	ConsoleOpen = 1 &lt;&lt; 15,
+
+	/// &lt;summary&gt;The client had more threads than expected.&lt;/summary&gt;
+	ExtraThreads = 1 &lt;&lt; 16,
+
+	/// &lt;summary&gt;An assembly flagged as a cheat was loaded into the client.&lt;/summary&gt;
+	HqAssembly = 1 &lt;&lt; 17,
+
+	/// &lt;summary&gt;A file flagged as a cheat was found by the client.&lt;/summary&gt;
+	HqFile = 1 &lt;&lt; 18,
+
+	/// &lt;summary&gt;Registry entries flagged as a cheat were found by the client.&lt;/summary&gt;
+	RegistryEdits = 1 &lt;&lt; 19,
+
+	/// &lt;summary&gt;An SDL2 library was loaded into the client.&lt;/summary&gt;
+	Sdl2Library = 1 &lt;&lt; 20,
+
+	/// &lt;summary&gt;An OpenSSL library was loaded into the client.&lt;/summary&gt;
+	OpenSslLibrary = 1 &lt;&lt; 21,
+
+	/// &lt;summary&gt;The AQN menu sample was found by the client.&lt;/summary&gt;
+	AqnMenuSample = 1 &lt;&lt; 22,
+
+	#endregion
+}
+
+/// &lt;summary&gt;Helpers for reading &lt;see cref=&quot;ClientFlags&quot; /&gt;.&lt;/summary&gt;
+public static class ClientFlagsExtensions
+{
+	extension(ClientFlags flags)
+	{
+		/// &lt;summary&gt;Gets the names of the flags that are set, in declaration order, without &lt;see cref=&quot;ClientFlags.Clean&quot; /&gt;.&lt;/summary&gt;
+		/// &lt;returns&gt;One name per set flag; empty when none is set.&lt;/returns&gt;
+		public IReadOnlyList&lt;string&gt; SignNames()
+		{
+			return
+			[
+				.. Enum.GetValues&lt;ClientFlags&gt;()
+					.Where(sign =&gt; sign != ClientFlags.Clean &amp;&amp; flags.HasFlag(sign))
+					.Select(sign =&gt; sign.ToString())
+			];
+		}
+	}
+}
+
+/// &lt;summary&gt;Named groups of &lt;see cref=&quot;ClientFlags&quot; /&gt;.&lt;/summary&gt;
+public static class ClientFlagsGroups
+{
+	/// &lt;summary&gt;The flags that point to cheating, as opposed to those that only describe the client&#39;s environment.&lt;/summary&gt;
+	public const ClientFlags CheatSigns = ClientFlags.SpeedHackDetected |
+	                                   ClientFlags.MultipleOsuClients | ClientFlags.ChecksumFailure |
+	                                   ClientFlags.FlashlightChecksumIncorrect | ClientFlags.OsuExecutableChecksum |
+	                                   ClientFlags.MissingProcessesInList | ClientFlags.FlashlightImageHack |
+	                                   ClientFlags.SpinnerHack | ClientFlags.TransparentWindow |
+	                                   ClientFlags.FastPress | ClientFlags.RawMouseDiscrepancy |
+	                                   ClientFlags.RawKeyboardDiscrepancy | ClientFlags.HqAssembly |
+	                                   ClientFlags.HqFile | ClientFlags.RegistryEdits;
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[93,3,93,4,0],[94,4,97,21,0],[97,21,97,69,0],[97,69,98,22,0],[98,22,98,37,0],[98,37,99,6,0]]);
+    </script>
+  </body>
+</html>

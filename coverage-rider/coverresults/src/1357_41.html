@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Irc/IrcIsupport.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Irc;
+
+/// &lt;summary&gt;Writes the &lt;c&gt;ISUPPORT&lt;/c&gt; tokens a server announces.&lt;/summary&gt;
+public static class IrcIsupport
+{
+	/// &lt;summary&gt;The tokens a server announces.&lt;/summary&gt;
+	/// &lt;param name=&quot;network&quot;&gt;The network name.&lt;/param&gt;
+	/// &lt;param name=&quot;nickLength&quot;&gt;The longest nickname the server takes.&lt;/param&gt;
+	public static string[] Tokens(string network, int nickLength)
+	{
+		return
+		[
+			&quot;CASEMAPPING=ascii&quot;, &quot;CHANTYPES=#&quot;, &quot;PREFIX=(ov)@+&quot;, &quot;CHANMODES=,,,&quot;, $&quot;NETWORK={network}&quot;,
+			$&quot;NICKLEN={nickLength}&quot;, &quot;MODES=1&quot;, &quot;MAXTARGETS=1&quot;, $&quot;LINELEN={IrcWire.MaxBodyBytes}&quot;
+		];
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,2,10,3,1],[11,3,15,5,1],[16,2,16,3,1]]);
+    </script>
+  </body>
+</html>

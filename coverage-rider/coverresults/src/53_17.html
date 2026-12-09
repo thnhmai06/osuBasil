@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Multiplayer/RoomStatePacket.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Models.Multiplayer;
+
+public sealed record RoomStatePacket(
+	int Id,
+	bool InProgress,
+	int Powerplay,
+	int Mods,
+	string Name,
+	string Password,
+	string MapName,
+	int MapId,
+	string MapMd5,
+	IReadOnlyList&lt;int&gt; SlotStatuses,
+	IReadOnlyList&lt;int&gt; SlotTeams,
+	IReadOnlyList&lt;int&gt; SlotIds,
+	int HostId,
+	int Mode,
+	int WinCondition,
+	int TeamType,
+	bool FreeMods,
+	IReadOnlyList&lt;int&gt; SlotMods,
+	int Seed);
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

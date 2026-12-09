@@ -1,0 +1,1183 @@
+Tests (959 tests) Failed: 15 tests failed
+  Unit (959 tests) Failed: 15 tests failed
+    Basil.Domain.Tests (409 tests) Failed: 2 tests failed
+      Basil.Domain.Tests (409 tests) Failed: 2 tests failed
+        Game (148 tests) Failed: 2 tests failed
+          GameModsMutationTests (61 tests) Success
+            M1_DOM_01_EveryAcronym_NamesItsMod (31 tests) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "1K", expected: Key1) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "2K", expected: Key2) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "3K", expected: Key3) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "4K", expected: Key4) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "5K", expected: Key5) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "6K", expected: Key6) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "7K", expected: Key7) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "8K", expected: Key8) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "9K", expected: Key9) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "AP", expected: Autopilot) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "AU", expected: Autoplay) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "CN", expected: Cinema) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "CO", expected: KeyCoop) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "DT", expected: DoubleTime) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "EZ", expected: Easy) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "FI", expected: FadeIn) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "FL", expected: Flashlight) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "HD", expected: Hidden) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "HR", expected: HardRock) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "HT", expected: HalfTime) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "MR", expected: Mirror) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "NC", expected: Nightcore) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "NF", expected: NoFail) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "PF", expected: Perfect) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "RN", expected: Random) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "RX", expected: Relax) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "SD", expected: SuddenDeath) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "SO", expected: SpunOut) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "TD", expected: TouchScreen) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "TP", expected: Target) Success
+              M1_DOM_01_EveryAcronym_NamesItsMod(acronym: "V2", expected: ScoreV2) Success
+            M1_DOM_02_EveryNowPlayingToken_NamesItsMod (30 tests) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "-Easy", mode: Standard, expected: Easy) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "-HalfTime", mode: Standard, expected: HalfTime) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "-NoFail", mode: Standard, expected: NoFail) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "-SpunOut", mode: Standard, expected: SpunOut) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+DoubleTime", mode: Standard, expected: DoubleTime) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+Flashlight", mode: Standard, expected: Flashlight) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+HardRock", mode: Standard, expected: HardRock) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+Hidden", mode: Standard, expected: Hidden) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+Nightcore", mode: Standard, expected: Nightcore) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+Perfect", mode: Standard, expected: Perfect) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "+SuddenDeath", mode: Standard, expected: SuddenDeath) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|10K|", mode: Mania, expected: Key5 | KeyCoop) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|12K|", mode: Mania, expected: Key6 | KeyCoop) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|14K|", mode: Mania, expected: Key7 | KeyCoop) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|16K|", mode: Mania, expected: Key8 | KeyCoop) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|18K|", mode: Mania, expected: Key9 | KeyCoop) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|1K|", mode: Mania, expected: Key1) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|2K|", mode: Mania, expected: Key2) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|3K|", mode: Mania, expected: Key3) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|4K|", mode: Mania, expected: Key4) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|5K|", mode: Mania, expected: Key5) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|6K|", mode: Mania, expected: Key6) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|7K|", mode: Mania, expected: Key7) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|8K|", mode: Mania, expected: Key8) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|9K|", mode: Mania, expected: Key9) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|Autoplay|", mode: Standard, expected: Autoplay) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "|Cinema|", mode: Standard, expected: Cinema) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "~Autopilot~", mode: Standard, expected: Autopilot) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "~Relax~", mode: Standard, expected: Relax) Success
+              M1_DOM_02_EveryNowPlayingToken_NamesItsMod(token: "~Target~", mode: Standard, expected: Target) Success
+          GameModsTests (87 tests) Failed: One or more child tests failed: 2 tests failed
+            BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods (8 tests) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: DoubleTime | HalfTime, mode: Standard, expected: DoubleTime) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: DoubleTime | Nightcore, mode: Standard, expected: Nightcore) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: Easy | HardRock, mode: Standard, expected: Easy) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: Hidden | FadeIn, mode: Mania, expected: Hidden) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: NoFail | Relax, mode: Standard, expected: Relax) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: NoFail | SuddenDeath | Perfect, mode: Standard, expected: NoFail) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: Relax | Key4, mode: Mania, expected: Key4) Success
+              BanchoPort_RemoveInvalidMods_RemovesIncompatibleMods(mods: SpunOut | Autopilot, mode: Standard, expected: SpunOut) Success
+            BB_134_135_CommonModsAndCanonicalPairs_ValidInEveryMode (4 tests) Success
+              BB_134_135_CommonModsAndCanonicalPairs_ValidInEveryMode(mode: Catch) Success
+              BB_134_135_CommonModsAndCanonicalPairs_ValidInEveryMode(mode: Mania) Success
+              BB_134_135_CommonModsAndCanonicalPairs_ValidInEveryMode(mode: Standard) Success
+              BB_134_135_CommonModsAndCanonicalPairs_ValidInEveryMode(mode: Taiko) Success
+            BB_136_To_170_ModeSpecificMods_Validity (36 tests) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-136", mode: Standard, mods: Autopilot, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-136", mode: Standard, mods: Relax, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-136", mode: Standard, mods: SpunOut, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-136", mode: Standard, mods: Target, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-136", mode: Standard, mods: TouchScreen, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-137", mode: Standard, mods: FadeIn, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-137", mode: Standard, mods: Key4, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-137", mode: Standard, mods: KeyCoop, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-137", mode: Standard, mods: Mirror, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-137", mode: Standard, mods: Random, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-138", mode: Taiko, mods: Hidden | DoubleTime, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-138", mode: Taiko, mods: Relax, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-139", mode: Taiko, mods: Autopilot, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-139", mode: Taiko, mods: FadeIn, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-139", mode: Taiko, mods: Key4, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-139", mode: Taiko, mods: SpunOut, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-139", mode: Taiko, mods: Target, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-140", mode: Catch, mods: HardRock | Perfect, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-140", mode: Catch, mods: Relax, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-141", mode: Catch, mods: Autopilot, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-141", mode: Catch, mods: Key7, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-141", mode: Catch, mods: SpunOut, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-142", mode: Mania, mods: FadeIn, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-142", mode: Mania, mods: Key5 | KeyCoop, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-142", mode: Mania, mods: Mirror, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-142", mode: Mania, mods: Random, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-143", mode: Mania, mods: Relax, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-144", mode: Mania, mods: Autopilot, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-144", mode: Mania, mods: SpunOut, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-144", mode: Mania, mods: Target, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-166", mode: Catch, mods: KeyCoop, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-166", mode: Taiko, mods: KeyCoop, expectedValid: False) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-167", mode: Standard, mods: DoubleTime | Nightcore | Autopilot, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-168", mode: Standard, mods: NoFail | Easy | Hidden | Flashlight | SpunOut, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-169", mode: Mania, mods: NoFail | HardRock | DoubleTime | Key4 | ScoreV2 | Mirror, expectedValid: True) Success
+              BB_136_To_170_ModeSpecificMods_Validity(caseId: "BB-170", mode: Standard, mods: TouchScreen | HardRock | DoubleTime, expectedValid: True) Success
+            BB_145_To_155_ConflictingMods_InvalidAndResolved (18 tests) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-145", mode: Standard, mods: Easy | HardRock, expectedResolved: Easy) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-146", mode: Standard, mods: DoubleTime | HalfTime, expectedResolved: DoubleTime) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-146", mode: Standard, mods: HalfTime | Nightcore, expectedResolved: Nightcore) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-148", mode: Standard, mods: NoFail | Perfect, expectedResolved: NoFail) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-148", mode: Standard, mods: NoFail | SuddenDeath, expectedResolved: NoFail) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-149", mode: Standard, mods: NoFail | Relax, expectedResolved: Relax) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-149", mode: Standard, mods: Relax | Perfect, expectedResolved: Relax) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-149", mode: Standard, mods: SuddenDeath | Relax, expectedResolved: Relax) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-150", mode: Standard, mods: Autopilot | Perfect, expectedResolved: Autopilot) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-150", mode: Standard, mods: NoFail | Autopilot, expectedResolved: Autopilot) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-150", mode: Standard, mods: SuddenDeath | Autopilot, expectedResolved: Autopilot) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-151", mode: Standard, mods: Relax | Autopilot, expectedResolved: Relax) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-151", mode: Standard, mods: SpunOut | Autopilot, expectedResolved: SpunOut) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-152", mode: Standard, mods: SpunOut | Perfect | Cinema, expectedResolved: Cinema) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-152", mode: Standard, mods: SuddenDeath | Relax | Autoplay, expectedResolved: Autoplay) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-154", mode: Mania, mods: Hidden | FadeIn, expectedResolved: Hidden) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-155", mode: Mania, mods: Flashlight | FadeIn, expectedResolved: Flashlight) Success
+              BB_145_To_155_ConflictingMods_InvalidAndResolved(caseId: "BB-155", mode: Mania, mods: Hidden | Flashlight, expectedResolved: Flashlight) Success
+            BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly Failed: Expected mods.RemoveInvalidMods(GameMode.Standard) to be GameMods.Nightcore {value: 512} because BB-147, but found GameMods.HalfTime|Nightcore {value: 768}.
+            BB_153_TargetCombinedWithOtherMod_IsInvalid Success
+            BB_156_BanchoPort_RemoveInvalidMods_KeepsFirstManiaKeyMod Success
+            BB_157_ThrowIfInvalid_AcceptsValidAndThrowsOnConflict Success
+            BB_158_159_ReduceToDifficulty_MapsNightcoreToDoubleTimeAndDropsNonDifficultyMods Success
+            BB_160_161_FromModString_LenientParsing (6 tests) Success
+              BB_160_161_FromModString_LenientParsing(caseId: "BB-160", input: "", expected: NoMod) Success
+              BB_160_161_FromModString_LenientParsing(caseId: "BB-160", input: "EzFlV2", expected: Easy | Flashlight | ScoreV2) Success
+              BB_160_161_FromModString_LenientParsing(caseId: "BB-160", input: "HDDT", expected: Hidden | DoubleTime) Success
+              BB_160_161_FromModString_LenientParsing(caseId: "BB-160", input: "hdhr", expected: Hidden | HardRock) Success
+              BB_160_161_FromModString_LenientParsing(caseId: "BB-161", input: "HDX", expected: Hidden) Success
+              BB_160_161_FromModString_LenientParsing(caseId: "BB-161", input: "HDXX", expected: Hidden) Success
+            BB_162_171_TryParseStrict_ValidInputs (5 tests) Success
+              BB_162_171_TryParseStrict_ValidInputs(caseId: "BB-162", input: "", expected: NoMod) Success
+              BB_162_171_TryParseStrict_ValidInputs(caseId: "BB-162", input: "4kco", expected: Key4 | KeyCoop) Success
+              BB_162_171_TryParseStrict_ValidInputs(caseId: "BB-162", input: "HDDT", expected: Hidden | DoubleTime) Success
+              BB_162_171_TryParseStrict_ValidInputs(caseId: "BB-162", input: "NM", expected: NoMod) Success
+              BB_162_171_TryParseStrict_ValidInputs(caseId: "BB-171", input: "NMHD", expected: Hidden) Success
+            BB_163_TryParseStrict_InvalidInputsReportFirstUnknownToken (3 tests) Success
+              BB_163_TryParseStrict_InvalidInputsReportFirstUnknownToken(caseId: "BB-163", input: "12", expectedUnknown: "12") Success
+              BB_163_TryParseStrict_InvalidInputsReportFirstUnknownToken(caseId: "BB-163", input: "HDXX", expectedUnknown: "XX") Success
+              BB_163_TryParseStrict_InvalidInputsReportFirstUnknownToken(caseId: "BB-163", input: "X", expectedUnknown: "X") Success
+            BB_164_BanchoPort_FromNowPlayingString_FiltersForMode Success
+            BB_165_UndefinedBitOutsideEnum_IsInvalid Failed: Expected undefinedBit.IsValid(GameMode.Standard) to be False because BB-165, but found True.
+        Multiplayer.Room (82 tests) Success
+          CountdownMarksMutationTests (1 test) Success
+            M1_DOM_05_CountdownMarks_OnlyThoseShorterThanTheCountdown Success
+          RoomMutationTests (25 tests) Success
+            M1_DOM_20_ArrangeSlots_MovesPlayersAndLocks Success
+            M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing (7 tests) Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "duplicate index") Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "index 0") Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "index 17") Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "player missing") Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "player on locked slot") Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "player twice") Success
+              M1_DOM_21_ArrangeSlots_InvalidArrangementChangesNothing(flaw: "stranger instead") Success
+            M1_DOM_22_ReadyAndMapChanges_ReportTheChangedSlot Success
+            M1_DOM_23_OccupiedSlotsAreNotOpen Success
+            M1_DOM_24_ReseatResetsTheSlotButKeepsTheTeam_AndLockIsIdempotent Success
+            M1_DOM_25_ClosedRoom_RefusesEveryAction Success
+            M1_DOM_26_RunningRound_RefusesArrangementLockAndSettings Success
+            M1_DOM_27_LockSlotRefusals_DoNotReportALock Success
+            M1_DOM_28_MembersCanBeAddedRemovedBannedAndUnbanned Success
+            M1_DOM_29_SeatedPlayerIsNotRemovable_ABanVacates_AndManagersAreNotBanned Success
+            M1_DOM_30_HostMovesOnlyToASeatedPlayer Success
+            M1_DOM_31_OfKeepsTheRolesOfAnExistingMember Success
+            M1_DOM_32_TagTypes_ExistOnlyInStandard Success
+            M1_DOM_33_NewBeatmapUnreadiesPlayers_OtherChangesDoNot Success
+            M1_DOM_34_Freemods_SpeedModsStayWithTheRoom_OthersWithThePlayers Success
+            M1_DOM_35_ModeChangeStripsModsTheModeDoesNotAllow Success
+            M1_DOM_36_ChangeTowards_NamesOnlyTheDifferences Success
+            M1_DOM_37_TeamChanges_NeedATeamMode_AndReportTheChangedSlot Success
+            M1_DOM_38_PlayerMods_ReportTheChangedSlotOnce Success
+          RoomRefereesTests (4 tests) Success
+            BB_44_45_46_48_49_TournamentRoom_RefereeCapacityBoundaries Success
+            BB_47_AddReferee_Creator_ReturnsIsCreator Success
+            BB_50_NormalRoom_AddReferee_ReturnsNotTournament Success
+            CreatorAndReferees_CannotBeKickedOrBanned Success
+          RoomRulesAndLifecycleTests (21 tests) Success
+            BB_218_To_224_NormalRoom_VisibilityFollowsParticipation (6 tests) Success
+              BB_218_To_224_NormalRoom_VisibilityFollowsParticipation(caseId: "BB-218", effective: Player, seated: False, expectedVisible: False) Success
+              BB_218_To_224_NormalRoom_VisibilityFollowsParticipation(caseId: "BB-219", effective: Player, seated: True, expectedVisible: True) Success
+              BB_218_To_224_NormalRoom_VisibilityFollowsParticipation(caseId: "BB-221", effective: Player | Tournament, seated: True, expectedVisible: True) Success
+              BB_218_To_224_NormalRoom_VisibilityFollowsParticipation(caseId: "BB-222", effective: Player | Tournament, seated: False, expectedVisible: False) Success
+              BB_218_To_224_NormalRoom_VisibilityFollowsParticipation(caseId: "BB-223", effective: Player | Moderator, seated: False, expectedVisible: False) Success
+              BB_218_To_224_NormalRoom_VisibilityFollowsParticipation(caseId: "BB-224", effective: Player | Owner, seated: True, expectedVisible: True) Success
+            BB_227_To_236_TournamentRoom_VisibilityAndInvolvement (6 tests) Success
+              BB_227_To_236_TournamentRoom_VisibilityAndInvolvement(caseId: "BB-227", isPrivate: False, seated: False, effective: Player, expectedInvolves: False, expectedCanView: True) Success
+              BB_227_To_236_TournamentRoom_VisibilityAndInvolvement(caseId: "BB-228", isPrivate: True, seated: False, effective: Player, expectedInvolves: False, expectedCanView: False) Success
+              BB_227_To_236_TournamentRoom_VisibilityAndInvolvement(caseId: "BB-229", isPrivate: True, seated: True, effective: Player, expectedInvolves: True, expectedCanView: True) Success
+              BB_227_To_236_TournamentRoom_VisibilityAndInvolvement(caseId: "BB-234", isPrivate: True, seated: False, effective: Player | Tournament, expectedInvolves: True, expectedCanView: True) Success
+              BB_227_To_236_TournamentRoom_VisibilityAndInvolvement(caseId: "BB-235", isPrivate: True, seated: False, effective: Player | Moderator, expectedInvolves: False, expectedCanView: False) Success
+              BB_227_To_236_TournamentRoom_VisibilityAndInvolvement(caseId: "BB-236", isPrivate: True, seated: False, effective: Player | Owner, expectedInvolves: False, expectedCanView: False) Success
+            BB_232_233_237_CreatorAndReferee_InvolvementRequiresPlayerWithoutTournament Success
+            MatchLifecycle_TeamVsJoin_HostDepartureTransfersHost_LastLeaveEmpties Success
+            NR_2_NormalRoom_EmptyPasswordMatchesAny_AndPrivateChangeRefused Success
+            RoomCtor_KindAndMatchMismatch_ThrowsArgumentException Success
+            RoomKind_Normal_HasNoMatch_ForcesPublic_AndHostIsManager Success
+            RoomKind_Tournament_RequiresMatch_AndModeratorsAreManagers Success
+            StartRound_OnlyIncludesPlayersWithBeatmap_LeavesNoMapPlayerInNoMap Success
+            TR_5_TournamentRoom_EmptyPasswordOnCreateOrConfigure_ThrowsInvalidRoomSettings Success
+            TR_6_TournamentRoom_NonEmptyPasswordChange_UpdatesAndChecksMatch Success
+          RoomSlotsAndLockTests (17 tests) Success
+            BB_29_30_35_SlotIndexOutOfRange_ThrowsOnIndexer_AndReturnsSlotNotOpen (3 tests) Success
+              BB_29_30_35_SlotIndexOutOfRange_ThrowsOnIndexer_AndReturnsSlotNotOpen(caseId: "BB-29", index: 0) Success
+              BB_29_30_35_SlotIndexOutOfRange_ThrowsOnIndexer_AndReturnsSlotNotOpen(caseId: "BB-30", index: -1) Success
+              BB_29_30_35_SlotIndexOutOfRange_ThrowsOnIndexer_AndReturnsSlotNotOpen(caseId: "BB-35", index: 17) Success
+            BB_31_To_34_SlotIndexInRange_IndexesAndMovesToTarget (4 tests) Success
+              BB_31_To_34_SlotIndexInRange_IndexesAndMovesToTarget(caseId: "BB-31", targetIndex: 1) Success
+              BB_31_To_34_SlotIndexInRange_IndexesAndMovesToTarget(caseId: "BB-32", targetIndex: 2) Success
+              BB_31_To_34_SlotIndexInRange_IndexesAndMovesToTarget(caseId: "BB-33", targetIndex: 15) Success
+              BB_31_To_34_SlotIndexInRange_IndexesAndMovesToTarget(caseId: "BB-34", targetIndex: 16) Success
+            BB_36_39_Resize_Outside2To16_ThrowsInvalidRoomSettings (2 tests) Success
+              BB_36_39_Resize_Outside2To16_ThrowsInvalidRoomSettings(caseId: "BB-36", size: 1) Success
+              BB_36_39_Resize_Outside2To16_ThrowsInvalidRoomSettings(caseId: "BB-39", size: 17) Success
+            BB_37_38_Resize_At2And16_OpensExactSlotCount Success
+            BB_40_41_Seat_Accepts16thPlayer_AndRefuses17thWithFull Success
+            BB_42_ResizeDown_KeepsPlayerInSlot16_AndLeavesOneOpenSlot Success
+            BB_43_LockSlot_EnforcesBounds_BlocksOwnSlot_AndEvictsOtherPlayer Success
+            DropUnloaded_Uses60sLoadTimeoutWithFakeTimeProvider Success
+            NR_3_NR_4_FreemodSplitsHostMods_AndStripsPlayerSpeedMods Success
+            RoomSlotLock_BlocksPlayerSelfMoveAndTeamToggle_AllowsManagerMove Success
+            RoundLock_BlocksGameplayAndSlotChanges_AllowsNamePasswordAndPrivacy Success
+          RoundMutationTests (14 tests) Success
+            M1_DOM_06_StartNeedsBeatmap_AndNumbersRoundsFromOne Success
+            M1_DOM_07_AllLoadedAndAllSkipped_AreAnnouncedOncePerRound Success
+            M1_DOM_08_RoundEndsWhenTheLastPlayerFinishes Success
+            M1_DOM_09_ScoresAreAcceptedOncePerAwaitedPlayer_ThenDecidedOnce Success
+            M1_DOM_10_LeaverBeforeFinishingOwesNoScore_FinishedLeaverStillDoes Success
+            M1_DOM_11_NobodyToPlay_EndsAtOnceWithoutResult Success
+            M1_DOM_12_NextRoundDecidesThePreviousOne Success
+            M1_DOM_13_LoadTimeoutRunsFromTheFirstLoad Success
+            M1_DOM_14_LoadTimeoutRunsFromTheStartWhenNobodyLoaded Success
+            M1_DOM_15_DroppingTheLastUnloaded_AnnouncesAllLoadedAgainInANewRound Success
+            M1_DOM_16_LeavingCanCompleteTheAllLoadedAndAllSkippedStates Success
+            M1_DOM_17_AnnouncedStatesAreNotRepeatedWhenAPlayerLeaves Success
+            M1_DOM_18_ClosingAbortsTheRound_AndRefusesRoundActions Success
+            M1_DOM_19_RoundActionsOutsideARound_AreNotPlaying Success
+        Scores (43 tests) Success
+          AccuracyMutationTests (2 tests) Success
+            M1_DOM_03_ManiaAccuracy_WeighsEveryJudgement (2 tests) Success
+              M1_DOM_03_ManiaAccuracy_WeighsEveryJudgement(mods: NoMod, expected: 52.777777777777779) Success
+              M1_DOM_03_ManiaAccuracy_WeighsEveryJudgement(mods: ScoreV2, expected: 52.185792349726775) Success
+          GradeAndAccuracyTests (41 tests) Success
+            BB_275_276_Mania_Normal300Gives100InScoreV1_AndLessThan100InScoreV2 Success
+            Grade_EnumIsOrderedFromWorstToBest Success
+            HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes (21 tests) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Catch, mods: NoMod, n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 0) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Catch, mods: NoMod, n300: 50, n100: 25, n50: 25, ngeki: 10, nkatu: 0, nmiss: 0, expectedAccuracy: 100) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Catch, mods: NoMod, n300: 70, n100: 10, n50: 5, ngeki: 99, nkatu: 10, nmiss: 5, expectedAccuracy: 85) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Catch, mods: NoMod, n300: 9801, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 199, expectedAccuracy: 98.010000000000005) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: NoMod, n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 0) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: NoMod, n300: 1, n100: 3, n50: 0, ngeki: 1, nkatu: 3, nmiss: 2, expectedAccuracy: 50) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: NoMod, n300: 50, n100: 0, n50: 0, ngeki: 50, nkatu: 0, nmiss: 0, expectedAccuracy: 100) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: ScoreV2, n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 0) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: ScoreV2, n300: 0, n100: 0, n50: 0, ngeki: 100, nkatu: 0, nmiss: 0, expectedAccuracy: 100) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: ScoreV2, n300: 1, n100: 0, n50: 0, ngeki: 99, nkatu: 0, nmiss: 0, expectedAccuracy: 99.983606557377044) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Mania, mods: ScoreV2, n300: 61, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 98.360655737704917) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Standard, mods: NoMod, n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 0) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Standard, mods: NoMod, n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 10, expectedAccuracy: 0) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Standard, mods: NoMod, n300: 100, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 100) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Standard, mods: NoMod, n300: 6, n100: 3, n50: 0, ngeki: 0, nkatu: 0, nmiss: 1, expectedAccuracy: 70) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Standard, mods: NoMod, n300: 60, n100: 15, n50: 15, ngeki: 99, nkatu: 88, nmiss: 10, expectedAccuracy: 67.5) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Standard, mods: NoMod, n300: 8, n100: 1, n50: 1, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 85) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Taiko, mods: NoMod, n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 0) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Taiko, mods: NoMod, n300: 0, n100: 4, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 50) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Taiko, mods: NoMod, n300: 100, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0, expectedAccuracy: 100) Success
+              HitCounts_CalculateAccuracy_MatchesHandWrittenPairsAcrossFourModes(mode: Taiko, mods: NoMod, n300: 7, n100: 2, n50: 5, ngeki: 9, nkatu: 8, nmiss: 1, expectedAccuracy: 80) Success
+            HitCounts_NegativeCount_ThrowsArgumentOutOfRange (6 tests) Success
+              HitCounts_NegativeCount_ThrowsArgumentOutOfRange(n300: -1, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0) Success
+              HitCounts_NegativeCount_ThrowsArgumentOutOfRange(n300: 0, n100: -1, n50: 0, ngeki: 0, nkatu: 0, nmiss: 0) Success
+              HitCounts_NegativeCount_ThrowsArgumentOutOfRange(n300: 0, n100: 0, n50: -1, ngeki: 0, nkatu: 0, nmiss: 0) Success
+              HitCounts_NegativeCount_ThrowsArgumentOutOfRange(n300: 0, n100: 0, n50: 0, ngeki: -1, nkatu: 0, nmiss: 0) Success
+              HitCounts_NegativeCount_ThrowsArgumentOutOfRange(n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: -1, nmiss: 0) Success
+              HitCounts_NegativeCount_ThrowsArgumentOutOfRange(n300: 0, n100: 0, n50: 0, ngeki: 0, nkatu: 0, nmiss: -1) Success
+            HitCounts_UndefinedMode_ThrowsArgumentOutOfRange Success
+            ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy (10 tests) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: A) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: B) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: C) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: D) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: F) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: N) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: S) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: Sh) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: X) Success
+              ScoreData_AcceptsEveryDefinedGrade_AndExposesCalculatedAccuracy(grade: Xh) Success
+            ScoreData_UndefinedGradeOrNegativePerformancePoints_ThrowsArgumentOutOfRange Success
+        Sessions (21 tests) Success
+          SessionRulesTests (21 tests) Success
+            BB_51_To_53_Stable_Before10s_IsActiveAndRefusesGiveWay (3 tests) Success
+              BB_51_To_53_Stable_Before10s_IsActiveAndRefusesGiveWay(caseId: "BB-51", elapsedMs: 0) Success
+              BB_51_To_53_Stable_Before10s_IsActiveAndRefusesGiveWay(caseId: "BB-52", elapsedMs: 9000) Success
+              BB_51_To_53_Stable_Before10s_IsActiveAndRefusesGiveWay(caseId: "BB-53", elapsedMs: 9999) Success
+            BB_54_To_55_Exclusive_AtOrPast10s_IsReplaceableAndGiveWayReplaces (2 tests) Success
+              BB_54_To_55_Exclusive_AtOrPast10s_IsReplaceableAndGiveWayReplaces(caseId: "BB-54", type: Stable, elapsedMs: 10000) Success
+              BB_54_To_55_Exclusive_AtOrPast10s_IsReplaceableAndGiveWayReplaces(caseId: "BB-55", type: Irc, elapsedMs: 10001) Success
+            BB_56_Stable_At299_999s_HeartbeatExtendsLastActiveAt Success
+            BB_57_58_60_ClientSessions_At300s_ExpireAndTimeOut (3 tests) Success
+              BB_57_58_60_ClientSessions_At300s_ExpireAndTimeOut(caseId: "BB-57", type: Stable) Success
+              BB_57_58_60_ClientSessions_At300s_ExpireAndTimeOut(caseId: "BB-58", type: Irc) Success
+              BB_57_58_60_ClientSessions_At300s_ExpireAndTimeOut(caseId: "BB-60", type: StableTourney) Success
+            BB_57_Stable_At300s_GiveWayEndsWithTimedOut Success
+            BB_59_StableTourney_IsNotExclusiveAndAliveBefore300s Success
+            BB_61_To_62_ApiSession_Before8Hours_RemainsAlive (2 tests) Success
+              BB_61_To_62_ApiSession_Before8Hours_RemainsAlive(caseId: "BB-61", elapsedMs: 300000) Success
+              BB_61_To_62_ApiSession_Before8Hours_RemainsAlive(caseId: "BB-62", elapsedMs: 28799999) Success
+            BB_63_To_64_ApiSession_AtOrPast8Hours_Expires (2 tests) Success
+              BB_63_To_64_ApiSession_AtOrPast8Hours_Expires(caseId: "BB-63", elapsedMs: 28800000) Success
+              BB_63_To_64_ApiSession_AtOrPast8Hours_Expires(caseId: "BB-64", elapsedMs: 28800001) Success
+            BB_65_EndedSession_RemainsEndedAcrossTimeAdvances Success
+            BB_66_Stable_ExpirySlidesAfterHeartbeat Success
+            SessionRules_TypeLimitsAndExclusivity (4 tests) Success
+              SessionRules_TypeLimitsAndExclusivity(type: Api, expectedExpirySeconds: 28800, expectedExclusive: False) Success
+              SessionRules_TypeLimitsAndExclusivity(type: Irc, expectedExpirySeconds: 300, expectedExclusive: True) Success
+              SessionRules_TypeLimitsAndExclusivity(type: Stable, expectedExpirySeconds: 300, expectedExclusive: True) Success
+              SessionRules_TypeLimitsAndExclusivity(type: StableTourney, expectedExpirySeconds: 300, expectedExclusive: False) Success
+        Users (52 tests) Success
+          PasswordRulesTests (9 tests) Success
+            BB_21_To_28_PasswordRules_ShortAndMinBoundaries (6 tests) Success
+              BB_21_To_28_PasswordRules_ShortAndMinBoundaries(caseId: "BB-21", password: "", expected: False) Success
+              BB_21_To_28_PasswordRules_ShortAndMinBoundaries(caseId: "BB-22", password: "aB3$eF7", expected: False) Success
+              BB_21_To_28_PasswordRules_ShortAndMinBoundaries(caseId: "BB-23", password: "aB3$eF78", expected: True) Success
+              BB_21_To_28_PasswordRules_ShortAndMinBoundaries(caseId: "BB-24", password: "aB3$eF789", expected: True) Success
+              BB_21_To_28_PasswordRules_ShortAndMinBoundaries(caseId: "BB-28", password: "        ", expected: True) Success
+              BB_21_To_28_PasswordRules_ShortAndMinBoundaries(caseId: "BB-28", password: "aaaaaaaa", expected: True) Success
+            BB_25_To_27_PasswordRules_MaxLengthBoundaries (3 tests) Success
+              BB_25_To_27_PasswordRules_MaxLengthBoundaries(caseId: "BB-25", length: 127, expected: True) Success
+              BB_25_To_27_PasswordRules_MaxLengthBoundaries(caseId: "BB-26", length: 128, expected: True) Success
+              BB_25_To_27_PasswordRules_MaxLengthBoundaries(caseId: "BB-27", length: 129, expected: False) Success
+          UserPrivilegesAndDataTests (42 tests) Success
+            BB_103_To_116_UserData_ValidName_NormalizesAsExpected (7 tests) Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-103", name: "abc", normalized: "abc") Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-104", name: "Abcdef123456789", normalized: "abcdef123456789") Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-105", name: "[a-b c1]", normalized: "[a-b_c1]") Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-106", name: "Bancho Bot", normalized: "bancho_bot") Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-106", name: "bancho_bot", normalized: "bancho_bot") Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-116", name: "_peppy_", normalized: "_peppy_") Success
+              BB_103_To_116_UserData_ValidName_NormalizesAsExpected(caseId: "BB-116", name: "a__b", normalized: "a__b") Success
+            BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull (14 tests) Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-107", invalid: "ab") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-108", invalid: "") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-108", invalid: "a") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-109", invalid: "Abcdef1234567890") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-111", invalid: " peppy") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-111", invalid: "pep  py") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-111", invalid: "peppy ") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-113", invalid: "12345") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-114", invalid: "a.b") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-114", invalid: "a@b") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-114", invalid: "a/b") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-114", invalid: "pep\tpy") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-115", invalid: "Tuấn") Success
+              BB_107_To_115_UserData_InvalidName_ThrowsAndTryNormalizeReturnsNull(caseId: "BB-115", invalid: "あいう") Success
+            BB_110_UserData_NullName_ThrowsArgumentNullException Success
+            BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange (7 tests) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: Developer) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: Moderator | Supporter | Owner | Developer | Tournament) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: Moderator) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: None) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: Owner) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: Supporter) Success
+              BB_216_UserData_PrivilegesWithoutPlayer_ThrowsArgumentOutOfRange(withoutPlayer: Tournament) Success
+            BB_216_UserData_UndefinedPrivilegeBit_ThrowsArgumentOutOfRange Success
+            CheckSignIn_BasilBot_ReturnsDenied Success
+            CheckSignIn_DeletedAccount_ReturnsAccountDeleted Success
+            CheckSignIn_NormalLiveUser_ReturnsOk Success
+            Privileges_DefaultAndStaffSetsMatchSpec Success
+            Privileges_NoFlagImpliesAnyOtherFlag Success
+            Privileges_ReadsEveryTournamentMatch_OnlyForTournament (7 tests) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: Developer, expected: False) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: Moderator, expected: False) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: None, expected: False) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: Owner, expected: False) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: Player, expected: False) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: Supporter, expected: False) Success
+              Privileges_ReadsEveryTournamentMatch_OnlyForTournament(held: Tournament, expected: True) Success
+          UserRecordMutationTests (1 test) Success
+            M1_DOM_04_UserRecord_IdDeletionAndSilenceBoundaries Success
+        UserAuthorityTests (63 tests) Success
+          BB_192_To_206_Covers_MatchesDecisionTable (15 tests) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-192", actor: Player | Owner, target: Player | Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-193", actor: Player | Owner, target: Player | Moderator, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-194", actor: Player | Owner, target: Player | Developer, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-195", actor: Player | Owner, target: Player | Tournament, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-196", actor: Player | Owner, target: Player | Owner, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-197", actor: Player | Moderator, target: Player | Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-198", actor: Player | Moderator, target: Player | Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-199", actor: Player | Moderator, target: Player | Developer, expected: False) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-200", actor: Player | Moderator, target: Player | Tournament, expected: False) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-201", actor: Player | Moderator, target: Player | Owner, expected: False) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-202", actor: Player | Moderator, target: Player | Supporter | Tournament, expected: False) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-203", actor: Player | Developer, target: Player | Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-204", actor: Player | Tournament, target: Player | Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-205", actor: Player | Supporter, target: Player | Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesDecisionTable(caseId: "BB-206", actor: None, target: Player | Owner, expected: False) Success
+          BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix (36 tests) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Developer, target: Developer, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Developer, target: Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Developer, target: Owner, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Developer, target: Player, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Developer, target: Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Developer, target: Tournament, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Moderator, target: Developer, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Moderator, target: Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Moderator, target: Owner, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Moderator, target: Player, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Moderator, target: Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Moderator, target: Tournament, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Owner, target: Developer, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Owner, target: Moderator, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Owner, target: Owner, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Owner, target: Player, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Owner, target: Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Owner, target: Tournament, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Player, target: Developer, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Player, target: Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Player, target: Owner, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Player, target: Player, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Player, target: Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Player, target: Tournament, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Supporter, target: Developer, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Supporter, target: Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Supporter, target: Owner, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Supporter, target: Player, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Supporter, target: Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Supporter, target: Tournament, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Tournament, target: Developer, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Tournament, target: Moderator, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Tournament, target: Owner, expected: False) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Tournament, target: Player, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Tournament, target: Supporter, expected: True) Success
+            BB_192_To_206_Covers_MatchesFullSixBySixPrivilegeMatrix(actor: Tournament, target: Tournament, expected: False) Success
+          Everyone_CoversAPlayerThatHoldsNoStaffPrivilege (4 tests) Success
+            Everyone_CoversAPlayerThatHoldsNoStaffPrivilege(actor: Moderator) Success
+            Everyone_CoversAPlayerThatHoldsNoStaffPrivilege(actor: None) Success
+            Everyone_CoversAPlayerThatHoldsNoStaffPrivilege(actor: Owner) Success
+            Everyone_CoversAPlayerThatHoldsNoStaffPrivilege(actor: Player) Success
+          Owner_CoversEveryStaffAccount (4 tests) Success
+            Owner_CoversEveryStaffAccount(staff: Developer) Success
+            Owner_CoversEveryStaffAccount(staff: Moderator) Success
+            Owner_CoversEveryStaffAccount(staff: Owner) Success
+            Owner_CoversEveryStaffAccount(staff: Tournament) Success
+          WithoutOwner_CoversNoStaffAccount (4 tests) Success
+            WithoutOwner_CoversNoStaffAccount(staff: Developer) Success
+            WithoutOwner_CoversNoStaffAccount(staff: Moderator) Success
+            WithoutOwner_CoversNoStaffAccount(staff: Owner) Success
+            WithoutOwner_CoversNoStaffAccount(staff: Tournament) Success
+    Basil.Protocol.Game.Stable.Tests (224 tests) Failed: 2 tests failed
+      Basil.Protocol.Game.Stable.Tests (224 tests) Failed: 2 tests failed
+        Models (63 tests) Success
+          Authentication (18 tests) Success
+            LoginRequestTests (18 tests) Success
+              BP_57_Parse_ReadsEveryFieldOfBodyEndingWithNewline Success
+              LR_BR_01_ParseString_ZeroBooleanFlagsAndZeroUtcOffset_ReturnsFalseFlags Success
+              LR_BR_02_ParseString_ExtraPipeBeyondFiveFields_KeepsFifthFieldWithTrailingSegment Success
+              LR_BR_03_ParseString_InvalidOsuVersionField_ThrowsFormatException Success
+              LR_BR_04_ParseString_InvalidFingerprintField_ThrowsFormatException Success
+              LR_BR_05_ParseString_FingerprintWithoutTrailingColon_ThrowsFormatException Success
+              LR_PB_01_ParseSpan_ValidUtf8Bytes_ReturnsLoginRequest Success
+              LR_PB_02_ParseSpan_InvalidUtf8Bytes_ThrowsFormatException Success
+              LR_PB_03_ParseSpan_ValidUtf8ButMalformedBody_ThrowsFormatExceptionWithoutDecoderFallback Success
+              LR_PS_01_ParseString_ValidBodyWithTrailingNewline_ReturnsLoginRequest Success
+              LR_PS_02_ParseString_LineCountNotEqualThree_ThrowsFormatException (3 tests) Success
+                LR_PS_02_ParseString_LineCountNotEqualThree_ThrowsFormatException(body: "") Success
+                LR_PS_02_ParseString_LineCountNotEqualThree_ThrowsFormatException(body: "cmyui\npassword-md5") Success
+                LR_PS_02_ParseString_LineCountNotEqualThree_ThrowsFormatException(body: "cmyui\npassword-md5\n") Success
+              LR_PS_03_ParseString_FieldCountNotEqualFive_ThrowsFormatException (2 tests) Success
+                LR_PS_03_ParseString_FieldCountNotEqualFive_ThrowsFormatException(thirdLine: "20240102") Success
+                LR_PS_03_ParseString_FieldCountNotEqualFive_ThrowsFormatException(thirdLine: "20240102|0|1|aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1.2."···) Success
+              LR_PS_04_ParseString_InvalidUtcOffset_ThrowsFormatException (3 tests) Success
+                LR_PS_04_ParseString_InvalidUtcOffset_ThrowsFormatException(utcOffset: " 5") Success
+                LR_PS_04_ParseString_InvalidUtcOffset_ThrowsFormatException(utcOffset: "") Success
+                LR_PS_04_ParseString_InvalidUtcOffset_ThrowsFormatException(utcOffset: "abc") Success
+          Client (19 tests) Success
+            ClientFingerprintExtensionsTests (4 tests) Success
+              BP_60_TryParse_KeepsAdapterListAndIsNotWine Success
+              BP_61_TryParse_DetectsWineSentinel Success
+              BP_62_TryParse_RejectsAdapterListWithoutTrailingDot Success
+              BP_63_ToText_KeepsWineSentinelWithoutTrailingDot Success
+            ClientTextMutationTests (11 tests) Success
+              M1_GS_50_ClientSerial_ReadsBothPartsAndWritesThemBack Success
+              M1_GS_51_ClientSerial_WithoutTwoParts_IsRejected (2 tests) Success
+                M1_GS_51_ClientSerial_WithoutTwoParts_IsRejected(text: "nopipe") Success
+                M1_GS_51_ClientSerial_WithoutTwoParts_IsRejected(text: null) Success
+              M1_GS_52_ClientSerial_Parse_Malformed_Throws Success
+              M1_GS_53_OsuVersion_Invalid_IsRejected (3 tests) Success
+                M1_GS_53_OsuVersion_Invalid_IsRejected(text: "b20231340") Success
+                M1_GS_53_OsuVersion_Invalid_IsRejected(text: "notabuild") Success
+                M1_GS_53_OsuVersion_Invalid_IsRejected(text: null) Success
+              M1_GS_54_OsuVersion_ToText_WritesTheBuildString (2 tests) Success
+                M1_GS_54_OsuVersion_ToText_WritesTheBuildString(revision: 3, stream: CuttingEdge, text: "b20240102.3cuttingedge") Success
+                M1_GS_54_OsuVersion_ToText_WritesTheBuildString(revision: null, stream: Stable, text: "b20240102") Success
+              M1_GS_55_ClientFingerprint_WrongShape_IsRejected (2 tests) Success
+                M1_GS_55_ClientFingerprint_WrongShape_IsRejected(text: "a:b:c:d:") Success
+                M1_GS_55_ClientFingerprint_WrongShape_IsRejected(text: null) Success
+            OsuVersionExtensionsTests (4 tests) Success
+              BP_58_TryParse_ReadsDateRevisionAndStream (3 tests) Success
+                BP_58_TryParse_ReadsDateRevisionAndStream(text: "b20230814.2cuttingedge", year: 2023, month: 8, day: 14, revision: 2, stream: CuttingEdge) Success
+                BP_58_TryParse_ReadsDateRevisionAndStream(text: "b20230814", year: 2023, month: 8, day: 14, revision: null, stream: Stable) Success
+                BP_58_TryParse_ReadsDateRevisionAndStream(text: "b20230814beta", year: 2023, month: 8, day: 14, revision: null, stream: Beta) Success
+              BP_59_TryParse_RejectsTextThatIsNotABuild Success
+          Scores (26 tests) Success
+            ScoreSubmissionTests (26 tests) Success
+              BP_68_Parse_ReadsBanchoPyStableScorePayload Success
+              SS_BR_01_Parse_MoreThanEighteenFields_ReadsFirstEighteenFields Success
+              SS_DU_06_Parse_FalseAndNonTrueBooleanStrings_SetFlagsToFalse (2 tests) Success
+                SS_DU_06_Parse_FalseAndNonTrueBooleanStrings_SetFlagsToFalse(perfectField: "False", passedField: "False") Success
+                SS_DU_06_Parse_FalseAndNonTrueBooleanStrings_SetFlagsToFalse(perfectField: "true", passedField: "0") Success
+              SS_DU_08_Parse_InvalidTimestamp_ThrowsFormatException (2 tests) Success
+                SS_DU_08_Parse_InvalidTimestamp_ThrowsFormatException(timestampField: "20240102030405") Success
+                SS_DU_08_Parse_InvalidTimestamp_ThrowsFormatException(timestampField: "not-a-date") Success
+              SS_DU_09_Parse_ClientFlagsSpaces_CountsSpacesAndMasksBitFour (5 tests) Success
+                SS_DU_09_Parse_ClientFlagsSpaces_CountsSpacesAndMasksBitFour(flagsField: "", expected: Clean) Success
+                SS_DU_09_Parse_ClientFlagsSpaces_CountsSpacesAndMasksBitFour(flagsField: "20240102       ", expected: 3) Success
+                SS_DU_09_Parse_ClientFlagsSpaces_CountsSpacesAndMasksBitFour(flagsField: "20240102      ", expected: SpeedHackDetected) Success
+                SS_DU_09_Parse_ClientFlagsSpaces_CountsSpacesAndMasksBitFour(flagsField: "20240102    ", expected: Clean) Success
+                SS_DU_09_Parse_ClientFlagsSpaces_CountsSpacesAndMasksBitFour(flagsField: "abc", expected: Clean) Success
+              SS_N_01_Parse_ZeroAndNegativeNumericFields_ReturnsParsedIntegers Success
+              SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException (10 tests) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 10) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 13) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 15) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 3) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 4) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 5) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 6) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 7) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 8) Success
+                SS_N_02_Parse_NonIntegerNumericField_ThrowsFormatException(fieldIndex: 9) Success
+              SS_P_01_Parse_ExactEighteenFields_ReturnsScoreSubmission Success
+              SS_P_02_Parse_FewerThanEighteenFields_ThrowsFormatException (3 tests) Success
+                SS_P_02_Parse_FewerThanEighteenFields_ThrowsFormatException(fieldCount: 0) Success
+                SS_P_02_Parse_FewerThanEighteenFields_ThrowsFormatException(fieldCount: 1) Success
+                SS_P_02_Parse_FewerThanEighteenFields_ThrowsFormatException(fieldCount: 17) Success
+        Wire (70 tests) Success
+          Chat (2 tests) Success
+            ChatActionTests (2 tests) Success
+              M1_GS_40_Action_IsWrittenAndReadBack Success
+              M1_GS_41_PlainText_IsNotAnAction Success
+          Multiplayer (4 tests) Success
+            RoomLinkTests (4 tests) Success
+              BP_65_Embed_WritesChatLinkToRoom (2 tests) Success
+                BP_65_Embed_WritesChatLinkToRoom(name: "party", wireId: 7, password: "", expected: "[osump://7/ party]") Success
+                BP_65_Embed_WritesChatLinkToRoom(name: "party", wireId: 7, password: "secret", expected: "[osump://7/secret party]") Success
+              BP_66_Address_WritesOsumpUrl (2 tests) Success
+                BP_66_Address_WritesOsumpUrl(wireId: 7, password: "", expected: "osump://7/") Success
+                BP_66_Address_WritesOsumpUrl(wireId: 7, password: "secret", expected: "osump://7/secret") Success
+          Packets (43 tests) Success
+            MatchPayloadTests (14 tests) Success
+              BP_15_Password_IsWrittenOnlyWhenTheRoomHasOneAndItIsShared (4 tests) Success
+                BP_15_Password_IsWrittenOnlyWhenTheRoomHasOneAndItIsShared(password: "", sendPassword: False, expectedField: "00") Success
+                BP_15_Password_IsWrittenOnlyWhenTheRoomHasOneAndItIsShared(password: "", sendPassword: True, expectedField: "00") Success
+                BP_15_Password_IsWrittenOnlyWhenTheRoomHasOneAndItIsShared(password: "secret", sendPassword: False, expectedField: "0b00") Success
+                BP_15_Password_IsWrittenOnlyWhenTheRoomHasOneAndItIsShared(password: "secret", sendPassword: True, expectedField: "0b06736563726574") Success
+              BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer (8 tests) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 1, holdsPlayer: False) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 128, holdsPlayer: False) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 16, holdsPlayer: True) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 2, holdsPlayer: False) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 32, holdsPlayer: True) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 4, holdsPlayer: True) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 64, holdsPlayer: True) Success
+                BP_15_PlayerId_IsWrittenOnlyForASlotHoldingAPlayer(status: 8, holdsPlayer: True) Success
+              BP_15_SlotMods_AreWrittenOnlyWithFreeMods (2 tests) Success
+                BP_15_SlotMods_AreWrittenOnlyWithFreeMods(freeMods: False) Success
+                BP_15_SlotMods_AreWrittenOnlyWithFreeMods(freeMods: True) Success
+            PacketReaderTests (22 tests) Success
+              M1_GS_10_ReadHeader_SkipsThePaddingByte Success
+              M1_GS_11_ReadHeader_NegativeLength_IsRejected Success
+              M1_GS_12_Split_ReturnsEveryKnownPacketAndSkipsUnknownIds Success
+              M1_GS_13_Split_TruncatedBody_Throws (3 tests) Success
+                M1_GS_13_Split_TruncatedBody_Throws(hex: "000000030000000102") Success
+                M1_GS_13_Split_TruncatedBody_Throws(hex: "040000000000") Success
+                M1_GS_13_Split_TruncatedBody_Throws(hex: "0400000000000004000000") Success
+              M1_GS_14_Split_NegativeLength_IsRejected Success
+              M1_GS_15_ReadScoreFrame_ReadsFlagsAndScoreV2Portion (2 tests) Success
+                M1_GS_15_ReadScoreFrame_ReadsFlagsAndScoreV2Portion(perfect: False, scoreV2: False, portion: "") Success
+                M1_GS_15_ReadScoreFrame_ReadsFlagsAndScoreV2Portion(perfect: True, scoreV2: True, portion: "000000000000F83F0000000000000440") Success
+              M1_GS_16_ReadReplayFrameBundle_ReadsEveryFrame Success
+              M1_GS_17_PrimitiveReads_ReadLittleEndianValues Success
+              M1_GS_18_ReadChangeActionAndJoinMatch_ReadFieldsInOrder Success
+              M1_GS_19_ReadBeatmapInfoRequest_ReadsNamesThenIds Success
+              M1_GS_20_ReadBeatmapInfoRequest_CountOutOfRange_IsRejected (2 tests) Success
+                M1_GS_20_ReadBeatmapInfoRequest_CountOutOfRange_IsRejected(count: "00000100") Success
+                M1_GS_20_ReadBeatmapInfoRequest_CountOutOfRange_IsRejected(count: "FFFFFFFF") Success
+              M1_GS_21_ReadBeatmapInfoRequest_CountAtTheCap_IsAccepted Success
+              M1_GS_22_OsuString_LengthOverOneByte_RoundTripsAsUleb128 Success
+              M1_GS_23_OsuString_AtTheSizeCap_IsRead Success
+              M1_GS_24_OsuString_BadLength_IsRejected (3 tests) Success
+                M1_GS_24_OsuString_BadLength_IsRejected(hex: "0B8080808008") Success
+                M1_GS_24_OsuString_BadLength_IsRejected(hex: "0B808080808000") Success
+                M1_GS_24_OsuString_BadLength_IsRejected(hex: "0B818040") Success
+              M1_GS_25_OsuString_ShorterThanItsLength_Throws Success
+            PacketWriterMutationTests (5 tests) Success
+              M1_GS_30_Constructor_UnseekableStream_IsRejected Success
+              M1_GS_31_HandleIrcQuit_AllPlayersLoaded_Unauthorized_WriteTheirIds Success
+              M1_GS_32_BeatmapInfoReply_WritesCountThenEachMap Success
+              M1_GS_33_UserPresence_PacksTheModeAboveThePrivileges Success
+              M1_GS_34_MatchScoreUpdate_FullComboWithScoreV2_AppendsThePortions Success
+            RoomPacketRoundTripTests (2 tests) Success
+              BP_64_UpdateMatch_ReadsBackAsTheSameMatch (2 tests) Success
+                BP_64_UpdateMatch_ReadsBackAsTheSameMatch(sendPassword: False, expectedPassword: "") Success
+                BP_64_UpdateMatch_ReadsBackAsTheSameMatch(sendPassword: True, expectedPassword: "secret") Success
+          Security (13 tests) Success
+            ScoreSubmissionCipherTests (13 tests) Success
+              SC_01_Decrypt_ThirtyTwoByteKeyAndValidIv_ReturnsPlaintext Success
+              SC_02_Decrypt_TwentyFourByteKeyAndValidIv_ReturnsPlaintext Success
+              SC_03_Decrypt_UnsupportedKeyLength_ThrowsArgumentException (3 tests) Success
+                SC_03_Decrypt_UnsupportedKeyLength_ThrowsArgumentException(version: "1") Success
+                SC_03_Decrypt_UnsupportedKeyLength_ThrowsArgumentException(version: "2024010") Success
+                SC_03_Decrypt_UnsupportedKeyLength_ThrowsArgumentException(version: "b20240102") Success
+              SC_04_Decrypt_InvalidIvLength_ThrowsArgumentException (3 tests) Success
+                SC_04_Decrypt_InvalidIvLength_ThrowsArgumentException(ivLength: 0) Success
+                SC_04_Decrypt_InvalidIvLength_ThrowsArgumentException(ivLength: 31) Success
+                SC_04_Decrypt_InvalidIvLength_ThrowsArgumentException(ivLength: 33) Success
+              SC_BR_01_Decrypt_EmptyPlaintext_ReturnsEmptyString Success
+              SC_BR_02_Decrypt_InvalidIvBase64_ThrowsFormatException Success
+              SC_BR_03_Decrypt_InvalidCiphertextBase64_ThrowsFormatException Success
+              SC_BR_04_Decrypt_TruncatedCiphertext_ThrowsDataLengthException Success
+              SC_BR_05_Decrypt_WrongVersionPaddingMismatch_ThrowsInvalidCipherTextException Success
+          Web (8 tests) Success
+            OsuWebWriterTests (8 tests) Success
+              M1_GS_01_Leaderboard_WithPersonalBest_ListsItBeforeTheScores Success
+              M1_GS_02_Leaderboard_WithoutPersonalBest_LeavesItsLineEmpty Success
+              M1_GS_03_Leaderboard_WithoutScores_EndsWithTwoEmptyLines Success
+              M1_GS_04_FriendsAndBeatmapInfo_WriteOneLinePerEntry Success
+              M1_GS_05_DirectList_PutsTheHeaderFirstThenEachSet (2 tests) Success
+                M1_GS_05_DirectList_PutsTheHeaderFirstThenEachSet(video: False, line: "5.osz|aIb|title|maker|1|10.0|2024-03-04 05:06:07|5"···) Success
+                M1_GS_05_DirectList_PutsTheHeaderFirstThenEachSet(video: True, line: "5.osz|aIb|title|maker|1|10.0|2024-03-04 05:06:07|5"···) Success
+              M1_GS_06_DirectLine_AppendsCommaSeparatedDifficulties Success
+              M1_GS_07_Submission_WritesBothChartsWithEmptyZeroValues Success
+        PacketWriterTests (91 tests) Failed: One or more child tests failed: 2 tests failed
+          BP_01_LoginReply_WritesUserId (2 tests) Success
+            BP_01_LoginReply_WritesUserId(userId: 0, expected: "0500000400000000000000") Success
+            BP_01_LoginReply_WritesUserId(userId: 2147483647, expected: "05000004000000ffffff7f") Success
+          BP_02_SendMessage_WritesSenderTextRecipientAndSenderId (2 tests) Success
+            BP_02_SendMessage_WritesSenderTextRecipientAndSenderId(sender: "", msg: "", recipient: "", senderId: 0, expected: "0700000700000000000000000000") Success
+            BP_02_SendMessage_WritesSenderTextRecipientAndSenderId(sender: "cmyui", msg: "woah woah crazy!!", recipient: "jacobian", senderId: 32, expected: "070000280000000b05636d7975690b11776f616820776f6168"···) Success
+          BP_03_Pong_WritesHeaderWithEmptyPayload Success
+          BP_05_UserStats_WritesStatsWithAccuracyAsFraction (2 tests) Success
+            BP_05_UserStats_WritesStatsWithAccuracyAsFraction(userId: 0, action: 0, infoText: "", mapMd5: "", mods: 0, mode: 0, mapId: 0, rankedScore: 0, accuracy: 0, plays: 0, totalScore: 0, globalRank: 0, pp: 0, expected: "0b00002e000000000000000000000000000000000000000000"···) Success
+            BP_05_UserStats_WritesStatsWithAccuracyAsFraction(userId: 1001, action: 2, infoText: "gaming", mapMd5: "60b725f10c9c85c70d97880dfe8191b3", mods: 64, mode: 0, mapId: 1723723, rankedScore: 1238917112, accuracy: 92.319999999999993, plays: 3821, totalScore: 3812428392, globalRank: 42, pp: 8291, expected: "0b000056000000e9030000020b0667616d696e670b20363062"···) Success
+          BP_06_Logout_WritesUserIdAndTrailingZeroByte (2 tests) Success
+            BP_06_Logout_WritesUserIdAndTrailingZeroByte(userId: 0, expected: "0c0000050000000000000000") Success
+            BP_06_Logout_WritesUserIdAndTrailingZeroByte(userId: 2147483647, expected: "0c000005000000ffffff7f00") Success
+          BP_07_SpectatorJoined_WritesUserId (2 tests) Success
+            BP_07_SpectatorJoined_WritesUserId(userId: 0, expected: "0d00000400000000000000") Success
+            BP_07_SpectatorJoined_WritesUserId(userId: 2147483647, expected: "0d000004000000ffffff7f") Success
+          BP_08_SpectatorLeft_WritesUserId (2 tests) Success
+            BP_08_SpectatorLeft_WritesUserId(userId: 0, expected: "0e00000400000000000000") Success
+            BP_08_SpectatorLeft_WritesUserId(userId: 2147483647, expected: "0e000004000000ffffff7f") Success
+          BP_09_SpectateFrames_WritesRawFramesUnchanged Success
+          BP_10_VersionUpdate_WritesHeaderWithEmptyPayload Success
+          BP_11_SpectatorCantSpectate_WritesUserId (2 tests) Success
+            BP_11_SpectatorCantSpectate_WritesUserId(userId: 0, expected: "1600000400000000000000") Success
+            BP_11_SpectatorCantSpectate_WritesUserId(userId: 2147483647, expected: "16000004000000ffffff7f") Success
+          BP_12_GetAttention_WritesHeaderWithEmptyPayload Success
+          BP_13_Notification_WritesText (2 tests) Success
+            BP_13_Notification_WritesText(msg: "", expected: "1800000100000000") Success
+            BP_13_Notification_WritesText(msg: "waowww", expected: "180000080000000b0677616f777777") Success
+          BP_14_UpdateMatch_WritesPasswordOnlyWhenAsked (2 tests) Success
+            BP_14_UpdateMatch_WritesPasswordOnlyWhenAsked(sendPassword: False) Success
+            BP_14_UpdateMatch_WritesPasswordOnlyWhenAsked(sendPassword: True) Success
+          BP_16_NewMatch_WritesMatchWithPassword Success
+          BP_17_DisposeMatch_WritesMatchId (2 tests) Success
+            BP_17_DisposeMatch_WritesMatchId(matchId: 0, expected: "1c00000400000000000000") Success
+            BP_17_DisposeMatch_WritesMatchId(matchId: 2147483647, expected: "1c000004000000ffffff7f") Success
+          BP_19_MatchJoinSuccess_WritesMatchWithPassword Success
+          BP_20_MatchJoinFail_WritesHeaderWithEmptyPayload Success
+          BP_21_FellowSpectatorJoined_WritesUserId (2 tests) Success
+            BP_21_FellowSpectatorJoined_WritesUserId(userId: 0, expected: "2a00000400000000000000") Success
+            BP_21_FellowSpectatorJoined_WritesUserId(userId: 2147483647, expected: "2a000004000000ffffff7f") Success
+          BP_22_FellowSpectatorLeft_WritesUserId (2 tests) Success
+            BP_22_FellowSpectatorLeft_WritesUserId(userId: 0, expected: "2b00000400000000000000") Success
+            BP_22_FellowSpectatorLeft_WritesUserId(userId: 2147483647, expected: "2b000004000000ffffff7f") Success
+          BP_23_MatchStart_WritesMatchWithPassword Success
+          BP_24_MatchScoreUpdate_WritesTwentyNineByteScoreFrame (2 tests) Success
+            BP_24_MatchScoreUpdate_WritesTwentyNineByteScoreFrame(timeMs: 0, id: 0, num300: 0, num100: 0, num50: 0, numGeki: 0, numKatu: 0, numMiss: 0, totalScore: 0, currentCombo: 0, maxCombo: 0, health: 0, expected: "3000001d000000000000000000000000000000000000000000"···) Success
+            BP_24_MatchScoreUpdate_WritesTwentyNineByteScoreFrame(timeMs: 38242, id: 28, num300: 320, num100: 48, num50: 2, numGeki: 32, numKatu: 8, numMiss: 3, totalScore: 492392, currentCombo: 39, maxCombo: 122, health: 245, expected: "3000001d000000629500001c40013000020020000800030068"···) Success
+          BP_25_MatchTransferHost_WritesHeaderWithEmptyPayload Success
+          BP_26_MatchAllPlayersLoaded_WritesHeaderWithEmptyPayload Success
+          BP_27_MatchPlayerFailed_WritesSlotId (2 tests) Success
+            BP_27_MatchPlayerFailed_WritesSlotId(slotId: 0, expected: "3900000400000000000000") Success
+            BP_27_MatchPlayerFailed_WritesSlotId(slotId: 2147483647, expected: "39000004000000ffffff7f") Success
+          BP_28_MatchComplete_WritesHeaderWithEmptyPayload Success
+          BP_29_MatchSkip_WritesHeaderWithEmptyPayload Success
+          BP_30_ChannelJoin_WritesChannelName (2 tests) Success
+            BP_30_ChannelJoin_WritesChannelName(name: "", expected: "4000000100000000") Success
+            BP_30_ChannelJoin_WritesChannelName(name: "#osu", expected: "400000060000000b04236f7375") Success
+          BP_31_ChannelInfo_WritesNameTopicAndPlayerCount (2 tests) Success
+            BP_31_ChannelInfo_WritesNameTopicAndPlayerCount(name: "", topic: "", playerCount: 0, expected: "4100000400000000000000") Success
+            BP_31_ChannelInfo_WritesNameTopicAndPlayerCount(name: "#osu", topic: "le topique", playerCount: 123, expected: "410000140000000b04236f73750b0a6c6520746f7069717565"···) Success
+          BP_32_ChannelKick_WritesChannelName (2 tests) Success
+            BP_32_ChannelKick_WritesChannelName(name: "", expected: "4200000100000000") Success
+            BP_32_ChannelKick_WritesChannelName(name: "#osu", expected: "420000060000000b04236f7375") Success
+          BP_33_ChannelAutoJoin_WritesNameTopicAndPlayerCount (2 tests) Success
+            BP_33_ChannelAutoJoin_WritesNameTopicAndPlayerCount(name: "", topic: "", playerCount: 0, expected: "4300000400000000000000") Success
+            BP_33_ChannelAutoJoin_WritesNameTopicAndPlayerCount(name: "#osu", topic: "le topique", playerCount: 123, expected: "430000140000000b04236f73750b0a6c6520746f7069717565"···) Success
+          BP_34_Privileges_WritesPrivilegeBits (2 tests) Success
+            BP_34_Privileges_WritesPrivilegeBits(privileges: 0, expected: "4700000400000000000000") Success
+            BP_34_Privileges_WritesPrivilegeBits(privileges: 2147483647, expected: "47000004000000ffffff7f") Success
+          BP_35_FriendsList_WritesCountThenIds (2 tests) Success
+            BP_35_FriendsList_WritesCountThenIds(friends: [], expected: "480000020000000000") Success
+            BP_35_FriendsList_WritesCountThenIds(friends: [1, 4, 1001], expected: "4800000e00000003000100000004000000e9030000") Success
+          BP_36_ProtocolVersion_WritesVersion (2 tests) Success
+            BP_36_ProtocolVersion_WritesVersion(version: 0, expected: "4b00000400000000000000") Success
+            BP_36_ProtocolVersion_WritesVersion(version: 2147483647, expected: "4b000004000000ffffff7f") Success
+          BP_37_MainMenuIcon_WritesBothUrlsJoinedByPipe (2 tests) Success
+            BP_37_MainMenuIcon_WritesBothUrlsJoinedByPipe(iconUrl: "", onclickUrl: "", expected: "4c0000030000000b017c") Success
+            BP_37_MainMenuIcon_WritesBothUrlsJoinedByPipe(iconUrl: "https://icon-url.ca/a.png", onclickUrl: "https://onclick-url.ca/a.png", expected: "4c0000380000000b3668747470733a2f2f69636f6e2d75726c"···) Success
+          BP_38_Monitor_WritesHeaderWithEmptyPayload Success
+          BP_39_MatchPlayerSkipped_WritesUserId (2 tests) Success
+            BP_39_MatchPlayerSkipped_WritesUserId(userId: 0, expected: "5100000400000000000000") Success
+            BP_39_MatchPlayerSkipped_WritesUserId(userId: 2147483647, expected: "51000004000000ffffff7f") Success
+          BP_40_UserPresence_WritesOffsetPrivilegesAndCoordinates (2 tests) Success
+            BP_40_UserPresence_WritesOffsetPrivilegesAndCoordinates(userId: 0, name: "", utcOffset: 0, countryCode: 0, privileges: 0, mode: 0, longitude: 0, latitude: 0, globalRank: 0, expected: "53000014000000000000000018000000000000000000000000"···) Success
+            BP_40_UserPresence_WritesOffsetPrivilegesAndCoordinates(userId: 1001, name: "cmyui", utcOffset: -5, countryCode: 38, privileges: 31, mode: 0, longitude: 43.768000000000001, latitude: -79.522000000000006, globalRank: 42, expected: "5300001a000000e90300000b05636d79756913261f6f122f42"···) Success
+          BP_41_RestartServer_WritesDelay (2 tests) Success
+            BP_41_RestartServer_WritesDelay(ms: 0, expected: "5600000400000000000000") Success
+            BP_41_RestartServer_WritesDelay(ms: 2147483647, expected: "56000004000000ffffff7f") Success
+          BP_42_MatchInvite_WritesInviteAsMessageFromInviter Success
+          BP_43_ChannelInfoEnd_WritesHeaderWithEmptyPayload Success
+          BP_44_MatchChangePassword_WritesPassword (2 tests) Success
+            BP_44_MatchChangePassword_WritesPassword(password: "", expected: "5b00000100000000") Success
+            BP_44_MatchChangePassword_WritesPassword(password: "newpassword", expected: "5b00000d0000000b0b6e657770617373776f7264") Success
+          BP_45_SilenceEnd_WritesDelta (2 tests) Success
+            BP_45_SilenceEnd_WritesDelta(delta: 0, expected: "5c00000400000000000000") Success
+            BP_45_SilenceEnd_WritesDelta(delta: 2147483647, expected: "5c000004000000ffffff7f") Success
+          BP_46_UserSilenced_WritesUserId (2 tests) Success
+            BP_46_UserSilenced_WritesUserId(userId: 0, expected: "5e00000400000000000000") Success
+            BP_46_UserSilenced_WritesUserId(userId: 2147483647, expected: "5e000004000000ffffff7f") Success
+          BP_47_UserPresenceSingle_WritesUserId (2 tests) Success
+            BP_47_UserPresenceSingle_WritesUserId(userId: 0, expected: "5f00000400000000000000") Success
+            BP_47_UserPresenceSingle_WritesUserId(userId: 2147483647, expected: "5f000004000000ffffff7f") Success
+          BP_48_UserPresenceBundle_WritesCountThenIds (2 tests) Success
+            BP_48_UserPresenceBundle_WritesCountThenIds(userIds: [], expected: "600000020000000000") Success
+            BP_48_UserPresenceBundle_WritesCountThenIds(userIds: [1, 4, 1001], expected: "6000000e00000003000100000004000000e9030000") Success
+          BP_49_UserDmBlocked_WritesMessageWithOnlyRecipient (2 tests) Success
+            BP_49_UserDmBlocked_WritesMessageWithOnlyRecipient(target: "", expected: "6400000700000000000000000000") Success
+            BP_49_UserDmBlocked_WritesMessageWithOnlyRecipient(target: "cover", expected: "6400000d00000000000b05636f76657200000000") Success
+          BP_50_TargetSilenced_WritesMessageWithOnlyRecipient (2 tests) Success
+            BP_50_TargetSilenced_WritesMessageWithOnlyRecipient(target: "", expected: "6500000700000000000000000000") Success
+            BP_50_TargetSilenced_WritesMessageWithOnlyRecipient(target: "cover", expected: "6500000d00000000000b05636f76657200000000") Success
+          BP_51_VersionUpdateForced_WritesHeaderWithEmptyPayload Success
+          BP_52_SwitchServer_WritesValue (2 tests) Success
+            BP_52_SwitchServer_WritesValue(t: 0, expected: "6700000400000000000000") Success
+            BP_52_SwitchServer_WritesValue(t: 2147483647, expected: "67000004000000ffffff7f") Success
+          BP_53_AccountRestricted_WritesHeaderWithEmptyPayload Success
+          BP_54_Rtx_WritesText (2 tests) Success
+            BP_54_Rtx_WritesText(msg: "", expected: "6900000100000000") Success
+            BP_54_Rtx_WritesText(msg: "yoyoo rip rtx", expected: "6900000f0000000b0d796f796f6f2072697020727478") Success
+          BP_55_MatchAbort_WritesHeaderWithEmptyPayload Success
+          BP_56_SwitchTournamentServer_WritesAddress (2 tests) Success
+            BP_56_SwitchTournamentServer_WritesAddress(ip: "", expected: "6b00000100000000") Success
+            BP_56_SwitchTournamentServer_WritesAddress(ip: "61.91.139.24", expected: "6b00000e0000000b0c36312e39312e3133392e3234") Success
+          BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp (2 tests) Failed: One or more child tests failed: 2 tests failed
+            BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(pp: 65536) Failed: System.OverflowException: Arithmetic operation resulted in an overflow.
+            BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp(pp: 70000) Failed: System.OverflowException: Arithmetic operation resulted in an overflow.
+          BP_67_UserStats_PpAtTheU16Cap_IsWrittenAsIs Success
+    Basil.Protocol.Irc.Tests (174 tests) Failed: 4 tests failed
+      Basil.Protocol.Irc.Tests (174 tests) Failed: 4 tests failed
+        CtcpActionTests (12 tests) Success
+          TryRead_NonActionMessages_ReturnsFalseAndPreservesInput (6 tests) Success
+            TryRead_NonActionMessages_ReturnsFalseAndPreservesInput(wire: " \x01ACTION waves\x01") Success
+            TryRead_NonActionMessages_ReturnsFalseAndPreservesInput(wire: "") Success
+            TryRead_NonActionMessages_ReturnsFalseAndPreservesInput(wire: "\x01action waves\x01") Success
+            TryRead_NonActionMessages_ReturnsFalseAndPreservesInput(wire: "\x01ACTION") Success
+            TryRead_NonActionMessages_ReturnsFalseAndPreservesInput(wire: "\x01VERSION\x01") Success
+            TryRead_NonActionMessages_ReturnsFalseAndPreservesInput(wire: "hello") Success
+          TryRead_ValidActionMessage_ReturnsTrueAndExtractsBody (2 tests) Success
+            TryRead_ValidActionMessage_ReturnsTrueAndExtractsBody(wire: "\x01ACTION \x01", expectedBody: "") Success
+            TryRead_ValidActionMessage_ReturnsTrueAndExtractsBody(wire: "\x01ACTION waves hello\x01", expectedBody: "waves hello") Success
+          Write_PlainBody_WrapsWithCtcpActionFraming (3 tests) Success
+            Write_PlainBody_WrapsWithCtcpActionFraming(body: "", expectedWire: "\x01ACTION \x01") Success
+            Write_PlainBody_WrapsWithCtcpActionFraming(body: "scores 100% SS!", expectedWire: "\x01ACTION scores 100% SS!\x01") Success
+            Write_PlainBody_WrapsWithCtcpActionFraming(body: "waves hello", expectedWire: "\x01ACTION waves hello\x01") Success
+          WriteThenTryRead_PreservesOriginalBody Success
+        IrcCapabilitiesTests (22 tests) Failed: One or more child tests failed: 1 test failed
+          Constants_MatchBasilIrcv3Specification Success
+          Offer_EmptyCapabilitiesAndAllAdvertisedCapabilities_FormatsExpectedList Success
+          Offer_NegotiationVersionBoundary302_IncludesSaslMechanismValueFrom302 (4 tests) Success
+            Offer_NegotiationVersionBoundary302_IncludesSaslMechanismValueFrom302(version: 0, expected: "sasl multi-prefix") Success
+            Offer_NegotiationVersionBoundary302_IncludesSaslMechanismValueFrom302(version: 301, expected: "sasl multi-prefix") Success
+            Offer_NegotiationVersionBoundary302_IncludesSaslMechanismValueFrom302(version: 302, expected: "sasl=PLAIN multi-prefix") Success
+            Offer_NegotiationVersionBoundary302_IncludesSaslMechanismValueFrom302(version: 303, expected: "sasl=PLAIN multi-prefix") Success
+          TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse (7 tests) Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "\0\0secret") Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "\0alice\0") Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "\0alice\0sec\0ret") Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "alice") Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "alice\0\0secret") Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "alice\0alice\0") Success
+            TryDecodePlain_InvalidSegmentCountOrEmptyCredentials_ReturnsFalse(raw: "alice\0secret") Success
+          TryDecodePlain_MalformedBase64Payload_ReturnsFalse (4 tests) Success
+            TryDecodePlain_MalformedBase64Payload_ReturnsFalse(payload: "   ") Success
+            TryDecodePlain_MalformedBase64Payload_ReturnsFalse(payload: "") Success
+            TryDecodePlain_MalformedBase64Payload_ReturnsFalse(payload: "===") Success
+            TryDecodePlain_MalformedBase64Payload_ReturnsFalse(payload: "not-base64!") Success
+          TryDecodePlain_MismatchedAuthorizationIdentity_RejectsDelegation Failed: Expected decoded to be False, but found True.
+          TryDecodePlain_ValidRfc4616Payload_ExtractsAccountAndKey (4 tests) Success
+            TryDecodePlain_ValidRfc4616Payload_ExtractsAccountAndKey(authzid: "", authcid: "alice", password: "secret") Success
+            TryDecodePlain_ValidRfc4616Payload_ExtractsAccountAndKey(authzid: "", authcid: "Player One", password: "p@ss_w0rd!2026") Success
+            TryDecodePlain_ValidRfc4616Payload_ExtractsAccountAndKey(authzid: "", authcid: "Tuấn", password: "mật khẩu") Success
+            TryDecodePlain_ValidRfc4616Payload_ExtractsAccountAndKey(authzid: "alice", authcid: "alice", password: "secret") Success
+        IrcIsupportTests (3 tests) Success
+          Tokens_BasilDefaults_MatchDocumentedIrcIsupportTokens Success
+          Tokens_CustomNetworkAndNickLength_UpdatesTokensWithoutWhitespace (2 tests) Success
+            Tokens_CustomNetworkAndNickLength_UpdatesTokensWithoutWhitespace(network: "CustomNet", nickLength: 20) Success
+            Tokens_CustomNetworkAndNickLength_UpdatesTokensWithoutWhitespace(network: "osu!", nickLength: 15) Success
+        IrcLinesTests (16 tests) Failed: One or more child tests failed: 1 test failed
+          BB_01_To_05_ReadAndBodyBytes_MeasuresUntaggedBodyAgainstRfc512WireLimit (5 tests) Success
+            BB_01_To_05_ReadAndBodyBytes_MeasuresUntaggedBodyAgainstRfc512WireLimit(caseId: "BB-01", bodyLength: 509, fitsRfc512WireWithCrLf: True) Success
+            BB_01_To_05_ReadAndBodyBytes_MeasuresUntaggedBodyAgainstRfc512WireLimit(caseId: "BB-02", bodyLength: 510, fitsRfc512WireWithCrLf: True) Success
+            BB_01_To_05_ReadAndBodyBytes_MeasuresUntaggedBodyAgainstRfc512WireLimit(caseId: "BB-03", bodyLength: 511, fitsRfc512WireWithCrLf: False) Success
+            BB_01_To_05_ReadAndBodyBytes_MeasuresUntaggedBodyAgainstRfc512WireLimit(caseId: "BB-04", bodyLength: 512, fitsRfc512WireWithCrLf: False) Success
+            BB_01_To_05_ReadAndBodyBytes_MeasuresUntaggedBodyAgainstRfc512WireLimit(caseId: "BB-05", bodyLength: 513, fitsRfc512WireWithCrLf: False) Success
+          BB_06_BodyBytes_WithAndWithoutTagPrefix_MeasuresBodyOnly (4 tests) Success
+            BB_06_BodyBytes_WithAndWithoutTagPrefix_MeasuresBodyOnly(caseId: "BB-06", prefix: "@ ", bodyLength: 0, expectedBytes: 0) Success
+            BB_06_BodyBytes_WithAndWithoutTagPrefix_MeasuresBodyOnly(caseId: "BB-06", prefix: "@a=b ", bodyLength: 510, expectedBytes: 510) Success
+            BB_06_BodyBytes_WithAndWithoutTagPrefix_MeasuresBodyOnly(caseId: "BB-06", prefix: "@tag1=val1;tag2=val2 ", bodyLength: 0, expectedBytes: 0) Success
+            BB_06_BodyBytes_WithAndWithoutTagPrefix_MeasuresBodyOnly(caseId: "BB-06", prefix: "@tagWithoutSpace", bodyLength: 0, expectedBytes: 16) Success
+          BB_07_ReadAsync_LineTotal8704WireBytesIncludingCrLf_ReturnsNullOverflow Failed: Expected lines to be equal to {<null>} because 8702 + CRLF = 8704 wire bytes exceeds 8703, but {"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…
+          BB_07_ReadAsync_MaxTagPlus510BodyWithCrLfTotal8703Bytes_ReturnsCompleteLine Success
+          BB_08_ReadAsync_LineExceeding8703PayloadBytes_ReturnsNullAndReadsNextLine Success
+          BB_09_To_10_ReadAndBodyBytes_MultiByteUtf8_CountsUtf8BytesNotCharLength (2 tests) Success
+            BB_09_To_10_ReadAndBodyBytes_MultiByteUtf8_CountsUtf8BytesNotCharLength(caseId: "BB-09", runeCount: 170, expectedUtf8Bytes: 510) Success
+            BB_09_To_10_ReadAndBodyBytes_MultiByteUtf8_CountsUtf8BytesNotCharLength(caseId: "BB-10", runeCount: 171, expectedUtf8Bytes: 513) Success
+          ReadAsync_CrLfBareLfEmptyLinesAndChunkedReads_SplitsCleanly Success
+          ReadAsync_LineSpanningMultipleInternal4096ByteReads_PreservesFullContent Success
+        IrcMessageTests (41 tests) Success
+          Equals_And_GetHashCode_CompareCommandPrefixTagsAndParameters Success
+          Factories_CreateExpectedCommandsPrefixesAndParameters Success
+          IM_P_01_Parse_ValidLine_ReturnsMessage Success
+          IM_P_02_Parse_MalformedLine_ThrowsFormatException Success
+          IM_TP_01_TryParse_MinimalCommand_UppercasesCommand Success
+          IM_TP_02_TryParse_NullOrEmpty_ReturnsFalseAndNull (2 tests) Success
+            IM_TP_02_TryParse_NullOrEmpty_ReturnsFalseAndNull(raw: "") Success
+            IM_TP_02_TryParse_NullOrEmpty_ReturnsFalseAndNull(raw: null) Success
+          IM_TP_03_TryParse_ControlCharacters_ReturnFalseAndNull (3 tests) Success
+            IM_TP_03_TryParse_ControlCharacters_ReturnFalseAndNull(raw: "PING\0") Success
+            IM_TP_03_TryParse_ControlCharacters_ReturnFalseAndNull(raw: "PING\n1") Success
+            IM_TP_03_TryParse_ControlCharacters_ReturnFalseAndNull(raw: "PING\r1") Success
+          IM_TP_04_TryParse_TagsWithoutSpace_ReturnsFalseAndNull Success
+          IM_TP_05_TryParse_TagsWithOnlyTrailingSpaces_ReturnsFalseAndNull Success
+          IM_TP_06_TryParse_TagsAndCommand_ParsesTagsAndCommand Success
+          IM_TP_07_TryParse_MalformedPrefix_ReturnsFalseAndNull (2 tests) Success
+            IM_TP_07_TryParse_MalformedPrefix_ReturnsFalseAndNull(raw: ": PING") Success
+            IM_TP_07_TryParse_MalformedPrefix_ReturnsFalseAndNull(raw: ":irc.example") Success
+          IM_TP_08_TryParse_PrefixAndCommand_ParsesPrefixAndCommand Success
+          IM_TP_09_TryParse_CommandAndTrailing_ParsesTrailingParameter (2 tests) Success
+            IM_TP_09_TryParse_CommandAndTrailing_ParsesTrailingParameter(raw: "QUIT :", expectedCommand: "QUIT", expectedParameters: [""]) Success
+            IM_TP_09_TryParse_CommandAndTrailing_ParsesTrailingParameter(raw: "QUIT :Gone to sleep", expectedCommand: "QUIT", expectedParameters: ["Gone to sleep"]) Success
+          IM_TP_10_TryParse_CommandAndMiddleParameters_ParsesParameters Success
+          IM_TP_11_TryParse_TagsPrefixMiddleAndTrailing_ParsesAllParts (2 tests) Success
+            IM_TP_11_TryParse_TagsPrefixMiddleAndTrailing_ParsesAllParts(raw: "@a=1 :alice!a@h PRIVMSG #osu ::hello", expectedPrefix: "alice!a@h", expectedCommand: "PRIVMSG", expectedParameters: ["#osu", ":hello"], expectedTagCount: 1) Success
+            IM_TP_11_TryParse_TagsPrefixMiddleAndTrailing_ParsesAllParts(raw: "@a=1 :alice!a@h PRIVMSG #osu :hello there", expectedPrefix: "alice!a@h", expectedCommand: "PRIVMSG", expectedParameters: ["#osu", "hello there"], expectedTagCount: 1) Success
+          IM_TP_12_TryParse_NoCommandTokens_ReturnsFalseAndNull (3 tests) Success
+            IM_TP_12_TryParse_NoCommandTokens_ReturnsFalseAndNull(raw: "   ") Success
+            IM_TP_12_TryParse_NoCommandTokens_ReturnsFalseAndNull(raw: " :onlytrailing") Success
+            IM_TP_12_TryParse_NoCommandTokens_ReturnsFalseAndNull(raw: ":irc.basil.local ") Success
+          IM_TP_13_TryParse_PrefixFollowedDirectlyByColonTrailing_ReturnsFalseAndNull Success
+          Parse_TrailingParameter_KeepsSpaces Success
+          Tag_And_WithTag_ReadAndAppendWithoutMutatingOriginal Success
+          ToString_ControlCharacters_ThrowArgumentException (5 tests) Success
+            ToString_ControlCharacters_ThrowArgumentException(command: "PI\0NG", prefix: null, parameters: [], expectedParam: "Command") Success
+            ToString_ControlCharacters_ThrowArgumentException(command: "PI\nNG", prefix: null, parameters: [], expectedParam: "Command") Success
+            ToString_ControlCharacters_ThrowArgumentException(command: "PI\rNG", prefix: null, parameters: [], expectedParam: "Command") Success
+            ToString_ControlCharacters_ThrowArgumentException(command: "PING", prefix: "bad\rprefix", parameters: [], expectedParam: "Prefix") Success
+            ToString_ControlCharacters_ThrowArgumentException(command: "PRIVMSG", prefix: null, parameters: ["#osu", "bad\nline"], expectedParam: "Parameters") Success
+          ToString_FormatsTagsPrefixAndParameters (6 tests) Success
+            ToString_FormatsTagsPrefixAndParameters(command: "PING", prefix: null, parameters: ["token"], forceTrailing: True, tagKey: "a", tagValue: "1;2", expected: "@a=1\\:2 PING :token") Success
+            ToString_FormatsTagsPrefixAndParameters(command: "PING", prefix: null, parameters: [], forceTrailing: False, tagKey: null, tagValue: null, expected: "PING") Success
+            ToString_FormatsTagsPrefixAndParameters(command: "PRIVMSG", prefix: "alice!a@h", parameters: ["#osu", "hello"], forceTrailing: False, tagKey: null, tagValue: null, expected: ":alice!a@h PRIVMSG #osu hello") Success
+            ToString_FormatsTagsPrefixAndParameters(command: "PRIVMSG", prefix: "alice", parameters: ["#osu", "hello there"], forceTrailing: False, tagKey: null, tagValue: null, expected: ":alice PRIVMSG #osu :hello there") Success
+            ToString_FormatsTagsPrefixAndParameters(command: "PRIVMSG", prefix: null, parameters: ["#osu", ":hi"], forceTrailing: False, tagKey: null, tagValue: null, expected: "PRIVMSG #osu ::hi") Success
+            ToString_FormatsTagsPrefixAndParameters(command: "PRIVMSG", prefix: null, parameters: ["#osu", ""], forceTrailing: False, tagKey: null, tagValue: null, expected: "PRIVMSG #osu :") Success
+          ToString_InvalidNonLastParameter_ThrowsArgumentException (3 tests) Success
+            ToString_InvalidNonLastParameter_ThrowsArgumentException(middle: ":leadingColon", last: "last") Success
+            ToString_InvalidNonLastParameter_ThrowsArgumentException(middle: "", last: "last") Success
+            ToString_InvalidNonLastParameter_ThrowsArgumentException(middle: "two words", last: "last") Success
+        IrcTagTests (17 tests) Success
+          IT_P_01_Parse_BareKeyWithoutEquals_ReturnsNullValue Success
+          IT_P_02_Parse_EmptyOrTrailingBackslashValue_NormalizesToNull (2 tests) Success
+            IT_P_02_Parse_EmptyOrTrailingBackslashValue_NormalizesToNull(raw: "key=") Success
+            IT_P_02_Parse_EmptyOrTrailingBackslashValue_NormalizesToNull(raw: "key=\\") Success
+          IT_P_03_Parse_KeyWithNonEmptyValue_ReturnsKeyAndValue Success
+          IT_U_02_Parse_PlainValue_ReturnsUnchangedText Success
+          IT_U_03_Parse_TrailingBackslash_DropsDanglingBackslash Success
+          IT_U_04_Parse_EscapedColon_UnescapesToSemicolon Success
+          IT_U_05_Parse_EscapedLowercaseS_UnescapesToSpace Success
+          IT_U_06_Parse_EscapedLowercaseR_UnescapesToCarriageReturn Success
+          IT_U_07_Parse_EscapedLowercaseN_UnescapesToLineFeed Success
+          IT_U_08_Parse_OtherEscapedCharacters_DropsBackslash (2 tests) Success
+            IT_U_08_Parse_OtherEscapedCharacters_DropsBackslash(raw: "k=\\:\\s\\\\\\r\\n\\z", expectedValue: "; \\\r\nz") Success
+            IT_U_08_Parse_OtherEscapedCharacters_DropsBackslash(raw: "k=a\\\\b\\x", expectedValue: "a\\bx") Success
+          ToString_FormatsAndEscapesAllCharacters (4 tests) Success
+            ToString_FormatsAndEscapesAllCharacters(key: "flag", value: "", expected: "flag") Success
+            ToString_FormatsAndEscapesAllCharacters(key: "flag", value: null, expected: "flag") Success
+            ToString_FormatsAndEscapesAllCharacters(key: "k", value: "; \\\r\n", expected: "k=\\:\\s\\\\\\r\\n") Success
+            ToString_FormatsAndEscapesAllCharacters(key: "k", value: "plain", expected: "k=plain") Success
+          ToString_ThenParse_RoundTripsSpecialCharacters Success
+        IrcTextTests (15 tests) Failed: One or more child tests failed: 2 tests failed
+          BB_11_To_12_Lines_AsciiWithin400Bytes_ReturnsSingleChunk Success
+          BB_13_Lines_Ascii401Bytes_SplitsInto400And1 Success
+          BB_14_Lines_397AsciiPlus3ByteUtf8RuneExact400Bytes_ReturnsSingleChunk Success
+          BB_15_Lines_398AsciiPlus3ByteUtf8Rune401Bytes_SplitsBeforeRune Success
+          BB_16_Lines_399AsciiPlus4ByteEmojiAndChar_KeepsSurrogatePairIntact Success
+          BB_17_Lines_LineEndingsAndEmptyLines_RemovesEmptyLines (4 tests) Success
+            BB_17_Lines_LineEndingsAndEmptyLines_RemovesEmptyLines(caseId: "BB-17", input: "", expected: []) Success
+            BB_17_Lines_LineEndingsAndEmptyLines_RemovesEmptyLines(caseId: "BB-17", input: "\r\n\n\r", expected: []) Success
+            BB_17_Lines_LineEndingsAndEmptyLines_RemovesEmptyLines(caseId: "BB-17", input: "a\r\n\nb", expected: ["a", "b"]) Success
+            BB_17_Lines_LineEndingsAndEmptyLines_RemovesEmptyLines(caseId: "BB-17", input: "first\rsecond\nthird", expected: ["first", "second", "third"]) Success
+          BB_18_Limit_AsciiLengthBoundaries_CapsAt450 (3 tests) Success
+            BB_18_Limit_AsciiLengthBoundaries_CapsAt450(caseId: "BB-18", length: 449, expectedLength: 449) Success
+            BB_18_Limit_AsciiLengthBoundaries_CapsAt450(caseId: "BB-18", length: 450, expectedLength: 450) Success
+            BB_18_Limit_AsciiLengthBoundaries_CapsAt450(caseId: "BB-18", length: 451, expectedLength: 450) Success
+          BB_19_Limit_SurrogatePairAtBoundary450_DoesNotLeaveUnpairedHighSurrogate Failed: Expected char.IsHighSurrogate(limited[^1]) to be False because BB-19, but found True.
+          BB_20_Pack_EmptySingleExact400AndMultiLineEntries_PacksWithinLimit Success
+          BB_20_Pack_EntriesTotal401WithSeparatingSpace_SplitsIntoTwoLines Failed: Expected packed to be equal to {"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…
+        IrcUserPrefixTests (19 tests) Success
+          Constructor_UserWithoutHost_ThrowsArgumentException Success
+          IP_P_01_Parse_ValidPrefix_ReturnsPrefix Success
+          IP_P_02_Parse_InvalidPrefix_ThrowsFormatException Success
+          IP_TP_01_TryParse_NullOrEmpty_ReturnsFalse (2 tests) Success
+            IP_TP_01_TryParse_NullOrEmpty_ReturnsFalse(raw: "") Success
+            IP_TP_01_TryParse_NullOrEmpty_ReturnsFalse(raw: null) Success
+          IP_TP_02_TryParse_NickOnly_ExtractsNick (2 tests) Success
+            IP_TP_02_TryParse_NickOnly_ExtractsNick(raw: "Alice") Success
+            IP_TP_02_TryParse_NickOnly_ExtractsNick(raw: "irc.basil.local") Success
+          IP_TP_03_TryParse_LeadingAtWithoutNick_ReturnsFalse Success
+          IP_TP_04_TryParse_NickWithTrailingAt_ReturnsFalse Success
+          IP_TP_05_TryParse_NickAndHost_ExtractsNickAndHost Success
+          IP_TP_06_TryParse_MissingOrMisorderedUserAndHost_ReturnsFalse (3 tests) Success
+            IP_TP_06_TryParse_MissingOrMisorderedUserAndHost_ReturnsFalse(raw: "Alice!@osu.ppy.sh") Success
+            IP_TP_06_TryParse_MissingOrMisorderedUserAndHost_ReturnsFalse(raw: "Alice!ident") Success
+            IP_TP_06_TryParse_MissingOrMisorderedUserAndHost_ReturnsFalse(raw: "Alice@osu.ppy.sh!ident") Success
+          IP_TP_07_TryParse_LeadingBangWithoutNick_ReturnsFalse Success
+          IP_TP_08_TryParse_FullMaskWithTrailingAt_ReturnsFalse Success
+          IP_TP_09_TryParse_FullNickUserHost_ExtractsAllComponents Success
+          ToString_FormatsAllPrefixShapes (3 tests) Success
+            ToString_FormatsAllPrefixShapes(nick: "Alice", user: "ident", host: "osu.ppy.sh", expected: "Alice!ident@osu.ppy.sh") Success
+            ToString_FormatsAllPrefixShapes(nick: "Alice", user: null, host: "osu.ppy.sh", expected: "Alice@osu.ppy.sh") Success
+            ToString_FormatsAllPrefixShapes(nick: "Alice", user: null, host: null, expected: "Alice") Success
+        ProxyProtocolTests (29 tests) Success
+          PP_DU_36_TryParse_Tcp6WithIpv4SourceAddress_ReturnsFalseAndNone Success
+          PP_DU_38_TryParse_Tcp6WithIpv4DestinationAddress_ReturnsFalseAndNone Success
+          PP_IC_01_IsComplete_ValidCrLfSuffix_ReturnsTrue (2 tests) Success
+            PP_IC_01_IsComplete_ValidCrLfSuffix_ReturnsTrue(raw: "\r\n") Success
+            PP_IC_01_IsComplete_ValidCrLfSuffix_ReturnsTrue(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 54321 6697\r\n") Success
+          PP_IC_02_IsComplete_LengthBelowTwo_ReturnsFalse (2 tests) Success
+            PP_IC_02_IsComplete_LengthBelowTwo_ReturnsFalse(raw: "") Success
+            PP_IC_02_IsComplete_LengthBelowTwo_ReturnsFalse(raw: "\n") Success
+          PP_IC_03_IsComplete_SecondLastByteNotCr_ReturnsFalse (2 tests) Success
+            PP_IC_03_IsComplete_SecondLastByteNotCr_ReturnsFalse(raw: "a\n") Success
+            PP_IC_03_IsComplete_SecondLastByteNotCr_ReturnsFalse(raw: "ab") Success
+          PP_IC_04_IsComplete_LastByteNotLf_ReturnsFalse (2 tests) Success
+            PP_IC_04_IsComplete_LastByteNotLf_ReturnsFalse(raw: "\r\r") Success
+            PP_IC_04_IsComplete_LastByteNotLf_ReturnsFalse(raw: "PROXY\rx") Success
+          PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource (2 tests) Success
+            PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource(raw: "PROXY TCP4 127.0.0.1 127.0.0.1 0 65535\r\n", expectedSource: "127.0.0.1") Success
+            PP_TP_01_TryParse_ValidTcp4Header_ReturnsTrueAndSource(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 54321 6697\r\n", expectedSource: "203.0.113.10") Success
+          PP_TP_02_TryParse_Tcp6AtExactMaxLength107_ReturnsTrueAndSource Success
+          PP_TP_02_TryParse_ValidTcp6Header_ReturnsTrueAndSource Success
+          PP_TP_03_TryParse_HeaderOverMaxLength107_ReturnsFalseAndNone Success
+          PP_TP_04_TryParse_MissingCrLf_ReturnsFalseAndNone (2 tests) Success
+            PP_TP_04_TryParse_MissingCrLf_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 80 443") Success
+            PP_TP_04_TryParse_MissingCrLf_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 80 443\n") Success
+          PP_TP_05_TryParse_UnexpectedPartCount_ReturnsFalseAndNone (2 tests) Success
+            PP_TP_05_TryParse_UnexpectedPartCount_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 80 443 extra\r\n") Success
+            PP_TP_05_TryParse_UnexpectedPartCount_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 80\r\n") Success
+          PP_TP_06_TryParse_WrongProtocolPrefix_ReturnsFalseAndNone Success
+          PP_TP_07_TryParse_UnsupportedAddressFamily_ReturnsFalseAndNone Success
+          PP_TP_08_TryParse_InvalidSourceAddress_ReturnsFalseAndNone Success
+          PP_TP_09_TryParse_Tcp4WithIpv6SourceAddress_ReturnsFalseAndNone Success
+          PP_TP_10_TryParse_InvalidDestinationAddress_ReturnsFalseAndNone Success
+          PP_TP_11_TryParse_Tcp4WithIpv6DestinationAddress_ReturnsFalseAndNone Success
+          PP_TP_12_TryParse_InvalidSourcePort_ReturnsFalseAndNone (2 tests) Success
+            PP_TP_12_TryParse_InvalidSourcePort_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 65536 6697\r\n") Success
+            PP_TP_12_TryParse_InvalidSourcePort_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 abc 6697\r\n") Success
+          PP_TP_13_TryParse_InvalidDestinationPort_ReturnsFalseAndNone (2 tests) Success
+            PP_TP_13_TryParse_InvalidDestinationPort_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 80 -1\r\n") Success
+            PP_TP_13_TryParse_InvalidDestinationPort_ReturnsFalseAndNone(raw: "PROXY TCP4 203.0.113.10 10.0.0.5 80 65536\r\n") Success
+    Basil.Shared.Tests (152 tests) Failed: 7 tests failed
+      Basil.Shared.Tests (152 tests) Failed: 7 tests failed
+        ConcurrentSetTests (15 tests) Failed: One or more child tests failed: 1 test failed
+          AddRemoveContainsClear_ManageMembershipAndCount Success
+          ConcurrentMutationsAndToArrayEnumeration_PreserveDisjointOwnership Success
+          IntersectWith_KeepsOnlySharedElements (4 tests) Success
+            IntersectWith_KeepsOnlySharedElements(initial: [], other: [1, 2], expected: []) Success
+            IntersectWith_KeepsOnlySharedElements(initial: [1, 2, 3], other: [2, 3, 4], expected: [2, 3]) Success
+            IntersectWith_KeepsOnlySharedElements(initial: [1, 2], other: [1, 1, 2, 3], expected: [1, 2]) Success
+            IntersectWith_KeepsOnlySharedElements(initial: [1, 2], other: [3, 4], expected: []) Success
+          SetPredicates_MatchIReadOnlySetContract (6 tests) Success
+            SetPredicates_MatchIReadOnlySetContract(initial: [], other: [], isSubset: True, isSuperset: True, isProperSubset: False, isProperSuperset: False, overlaps: False, setEquals: True) Success
+            SetPredicates_MatchIReadOnlySetContract(initial: [1, 2, 3], other: [1, 2], isSubset: False, isSuperset: True, isProperSubset: False, isProperSuperset: True, overlaps: True, setEquals: False) Success
+            SetPredicates_MatchIReadOnlySetContract(initial: [1, 2], other: [1, 2, 3], isSubset: True, isSuperset: False, isProperSubset: True, isProperSuperset: False, overlaps: True, setEquals: False) Success
+            SetPredicates_MatchIReadOnlySetContract(initial: [1, 2], other: [1, 2], isSubset: True, isSuperset: True, isProperSubset: False, isProperSuperset: False, overlaps: True, setEquals: True) Success
+            SetPredicates_MatchIReadOnlySetContract(initial: [1, 2], other: [2, 3], isSubset: False, isSuperset: False, isProperSubset: False, isProperSuperset: False, overlaps: True, setEquals: False) Success
+            SetPredicates_MatchIReadOnlySetContract(initial: [1, 2], other: [3, 4], isSubset: False, isSuperset: False, isProperSubset: False, isProperSuperset: False, overlaps: False, setEquals: False) Success
+          SymmetricExceptWith_DuplicateElementsInOther_AreIgnored Failed: Expected set to be a collection with 1 item(s), but {1, 2}
+          SymmetricExceptWith_UniqueOther_KeepsElementsInExactlyOneSet Success
+          UnionWithAndExceptWith_ModifySetProperly Success
+        Md5HashTests (30 tests) Success
+          BB_101_Equality_DifferentCase_IsEqualWithMatchingHashCode Success
+          BB_102_ComputeAsync_MatchesRfc1321AndRoundTrips (2 tests) Success
+            BB_102_ComputeAsync_MatchesRfc1321AndRoundTrips(caseId: "BB-102", text: "", expected: "d41d8cd98f00b204e9800998ecf8427e") Success
+            BB_102_ComputeAsync_MatchesRfc1321AndRoundTrips(caseId: "BB-102", text: "abc", expected: "900150983cd24fb0d6963f7d28e17f72") Success
+          BB_87_To_88_ParseAndTryParse_ValidHex_NormalizesToLowercase (3 tests) Success
+            BB_87_To_88_ParseAndTryParse_ValidHex_NormalizesToLowercase(caseId: "BB-87", input: "d41d8cd98f00b204e9800998ecf8427e", expected: "d41d8cd98f00b204e9800998ecf8427e") Success
+            BB_87_To_88_ParseAndTryParse_ValidHex_NormalizesToLowercase(caseId: "BB-88", input: "D41d8Cd98F00b204E9800998eCf8427E", expected: "d41d8cd98f00b204e9800998ecf8427e") Success
+            BB_87_To_88_ParseAndTryParse_ValidHex_NormalizesToLowercase(caseId: "BB-88", input: "D41D8CD98F00B204E9800998ECF8427E", expected: "d41d8cd98f00b204e9800998ecf8427e") Success
+          BB_89_Constructor_NullString_ThrowsArgumentNullException Success
+          BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows (15 tests) Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-89", input: null) Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-90", input: "") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-90", input: "d41d8cd98f00b204e9800998ecf8427") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-91", input: "d41d8cd98f00b204e9800998ecf8427e0") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-91", input: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: " d41d8cd98f00b204e9800998ecf8427") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "0xd41d8cd98f00b204e9800998ecf842") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd9-f00b204-9800998ecf8427e") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd98f00b204:9800998ecf8427e") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd98f00b204@9800998ecf8427e") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd98f00b204/9800998ecf8427e") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd98f00b204`9800998ecf8427e") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd98f00b204e9800998ecf8427g") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "d41d8cd98f00b204G9800998ecf8427e") Success
+            BB_89_To_92_ParseAndTryParse_InvalidInput_ReturnsFalseAndThrows(caseId: "BB-92", input: "g41d8cd98f00b204e9800998ecf8427e") Success
+          BB_90_To_92_Constructor_InvalidHex_ThrowsArgumentException (4 tests) Success
+            BB_90_To_92_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-90", input: "") Success
+            BB_90_To_92_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-90", input: "d41d8cd98f00b204e9800998ecf8427") Success
+            BB_90_To_92_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-91", input: "d41d8cd98f00b204e9800998ecf8427e0") Success
+            BB_90_To_92_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-92", input: "g41d8cd98f00b204e9800998ecf8427e") Success
+          BB_93_ByteArrayAndStringRoundTrip_MatchesRfc1321 (3 tests) Success
+            BB_93_ByteArrayAndStringRoundTrip_MatchesRfc1321(caseId: "BB-93", text: "", expected: "d41d8cd98f00b204e9800998ecf8427e") Success
+            BB_93_ByteArrayAndStringRoundTrip_MatchesRfc1321(caseId: "BB-93", text: "abc", expected: "900150983cd24fb0d6963f7d28e17f72") Success
+            BB_93_ByteArrayAndStringRoundTrip_MatchesRfc1321(caseId: "BB-93", text: "message digest", expected: "f96b697d7cb7938d525a2f31aaf161d0") Success
+          EmptyInput_HashesToRfc1321Vector Success
+        PathValidationTests (76 tests) Failed: One or more child tests failed: 6 tests failed
+          BB_67_IsValidPath_Null_ReturnsFalse Success
+          BB_68_TryNormalizeAndIsValid_EmptyOrWhitespace_ReturnsFalse (3 tests) Success
+            BB_68_TryNormalizeAndIsValid_EmptyOrWhitespace_ReturnsFalse(caseId: "BB-68", input: "   ") Success
+            BB_68_TryNormalizeAndIsValid_EmptyOrWhitespace_ReturnsFalse(caseId: "BB-68", input: "") Success
+            BB_68_TryNormalizeAndIsValid_EmptyOrWhitespace_ReturnsFalse(caseId: "BB-68", input: "\t") Success
+          BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods (7 tests) Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-69", input: "a") Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-71", input: "my map.osz") Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-71", input: "sub dir/my map.osu") Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-74", input: ".gitignore") Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-74", input: ".osu") Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-74", input: "a..b.txt") Success
+            BB_69_71_74_CanonicalValidPaths_ReturnTrueOnBothMethods(caseId: "BB-74", input: "sub/.hidden") Success
+          BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse (30 tests) Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-70", input: "a\0b") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-70", input: "a\nb") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-70", input: "a\rb") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-70", input: "a\tb") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-70", input: "a\x01b") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-70", input: "a\x1fb") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-73", input: "dir /file.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-73", input: "dir./a") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-73", input: "dir/file.") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-73", input: "file.") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-75", input: ".") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-75", input: "./.") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-75", input: "/") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-76", input: "..") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-76", input: "../a") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-76", input: "a/..") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-76", input: "a/../b") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-76", input: "a\\..\\b") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-77", input: "/a/b") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-77", input: "\\a\\b") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-77", input: "C:/a") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-77", input: "C:a") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-77", input: "sub/stream:alt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad:name.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad?name.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad*name.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad\"name.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad<name.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad>name.txt") Success
+            BB_70_To_79_DisallowedCharactersTraversalAndEndings_ReturnFalse(caseId: "BB-79", input: "bad|name.txt") Success
+          BB_72_75_78_NonCanonicalValidPaths_NormalizeButFailIsValidPath (5 tests) Success
+            BB_72_75_78_NonCanonicalValidPaths_NormalizeButFailIsValidPath(caseId: "BB-72", input: " a/b.txt ", expectedCanonical: "a/b.txt") Success
+            BB_72_75_78_NonCanonicalValidPaths_NormalizeButFailIsValidPath(caseId: "BB-75", input: "./a/./b", expectedCanonical: "a/b") Success
+            BB_72_75_78_NonCanonicalValidPaths_NormalizeButFailIsValidPath(caseId: "BB-75", input: "a/", expectedCanonical: "a") Success
+            BB_72_75_78_NonCanonicalValidPaths_NormalizeButFailIsValidPath(caseId: "BB-75", input: "a//b", expectedCanonical: "a/b") Success
+            BB_72_75_78_NonCanonicalValidPaths_NormalizeButFailIsValidPath(caseId: "BB-78", input: "dir\\sub\\map.osu", expectedCanonical: "dir/sub/map.osu") Success
+          BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse (13 tests) Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-80", input: "con") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-80", input: "CON") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-80", input: "nul.osu.gz") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-80", input: "NUL") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-80", input: "PRN.txt") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-80", input: "sub/AUX.osz") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-83", input: "COM1.txt") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-83", input: "COM1") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-83", input: "LPT1") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-83", input: "sub/lpt5.osz") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-84", input: "com9.osu") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-84", input: "COM9") Success
+            BB_80_83_84_WindowsReservedDeviceNames_ReturnFalse(caseId: "BB-84", input: "LPT9") Success
+          BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue (11 tests) Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-81", input: "CO") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-81", input: "CONN") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-81", input: "mycon.txt") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-81", input: "NUL1") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-81", input: "PRNX") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-82", input: "COM0.txt") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-82", input: "COM0") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-82", input: "LPT0") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-85", input: "com10.txt") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-85", input: "COM10") Success
+            BB_81_82_85_NeighborsOutsideReservedDeviceNames_ReturnTrue(caseId: "BB-85", input: "LPT10") Success
+          BB_86_WindowsSuperscriptDeviceNames_ReturnFalse (6 tests) Failed: One or more child tests failed: 6 tests failed
+            BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "COM¹") Failed: Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+            BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "COM².txt") Failed: Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+            BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "COM³") Failed: Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+            BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "LPT¹") Failed: Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+            BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "LPT².osz") Failed: Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+            BB_86_WindowsSuperscriptDeviceNames_ReturnFalse(caseId: "BB-86", input: "LPT³") Failed: Expected PathValidation.IsValidPath(input) to be False because BB-86, but found True.
+        Sha256HashTests (23 tests) Success
+          BB_100_ByteArrayConstructor_MatchesFips1804Vector (2 tests) Success
+            BB_100_ByteArrayConstructor_MatchesFips1804Vector(caseId: "BB-100", text: "", expected: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_100_ByteArrayConstructor_MatchesFips1804Vector(caseId: "BB-100", text: "abc", expected: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb4"···) Success
+          BB_101_Equality_DifferentCase_IsEqualWithMatchingHashCode Success
+          BB_102_ComputeAsync_MatchesFips1804AndRoundTrips (2 tests) Success
+            BB_102_ComputeAsync_MatchesFips1804AndRoundTrips(caseId: "BB-102", text: "", expected: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_102_ComputeAsync_MatchesFips1804AndRoundTrips(caseId: "BB-102", text: "abc", expected: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb4"···) Success
+          BB_94_To_95_Constructor_ValidHex_NormalizesToLowercase (4 tests) Success
+            BB_94_To_95_Constructor_ValidHex_NormalizesToLowercase(caseId: "BB-94", input: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···, expected: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_94_To_95_Constructor_ValidHex_NormalizesToLowercase(caseId: "BB-95", input: "0123456789abcdefABCDEF01234567890123456789abcdefAB"···, expected: "0123456789abcdefabcdef01234567890123456789abcdefab"···) Success
+            BB_94_To_95_Constructor_ValidHex_NormalizesToLowercase(caseId: "BB-95", input: "Ba7816Bf8F01CfEa414140De5Dae2223b00361a396177a9cb4"···, expected: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb4"···) Success
+            BB_94_To_95_Constructor_ValidHex_NormalizesToLowercase(caseId: "BB-95", input: "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA4"···, expected: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+          BB_96_Constructor_NullString_ThrowsArgumentNullException Success
+          BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException (13 tests) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-97", input: "") Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-97", input: "d41d8cd98f00b204e9800998ecf8427e") Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-97", input: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-98", input: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: " e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c442-98fc-1c14-9afb-f4c8996fb924-7ae41e4649b93"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c44298fc1c149afbf4c8996fb924:7ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c44298fc1c149afbf4c8996fb924@7ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c44298fc1c149afbf4c8996fb924/7ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c44298fc1c149afbf4c8996fb924`7ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "e3b0c44298fc1c149afbf4c8996fb924G7ae41e4649b934ca4"···) Success
+            BB_97_To_99_Constructor_InvalidHex_ThrowsArgumentException(caseId: "BB-99", input: "z3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca4"···) Success
+        StringExtensionsTests (8 tests) Success
+          HasNul_WithNulCharacter_ReturnsTrueAndThrowIfHasNulThrowsArgumentException (4 tests) Success
+            HasNul_WithNulCharacter_ReturnsTrueAndThrowIfHasNulThrowsArgumentException(input: "\0") Success
+            HasNul_WithNulCharacter_ReturnsTrueAndThrowIfHasNulThrowsArgumentException(input: "\0abc") Success
+            HasNul_WithNulCharacter_ReturnsTrueAndThrowIfHasNulThrowsArgumentException(input: "ab\0cd") Success
+            HasNul_WithNulCharacter_ReturnsTrueAndThrowIfHasNulThrowsArgumentException(input: "abc\0") Success
+          HasNul_WithoutNulCharacter_ReturnsFalseAndThrowIfHasNulReturnsOriginal (4 tests) Success
+            HasNul_WithoutNulCharacter_ReturnsFalseAndThrowIfHasNulReturnsOriginal(input: "") Success
+            HasNul_WithoutNulCharacter_ReturnsFalseAndThrowIfHasNulReturnsOriginal(input: "hello") Success
+            HasNul_WithoutNulCharacter_ReturnsFalseAndThrowIfHasNulReturnsOriginal(input: "line1\r\nline2\t") Success
+            HasNul_WithoutNulCharacter_ReturnsFalseAndThrowIfHasNulReturnsOriginal(input: "Tuấn Phong あいう") Success

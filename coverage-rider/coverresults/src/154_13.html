@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Sessions/Credentials.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Structures.Cryptography;
+
+namespace Basil.Domain.Sessions;
+
+/// &lt;summary&gt;The account a sign-in names together with the password hash it presented.&lt;/summary&gt;
+/// &lt;param name=&quot;User&quot;&gt;The account the sign-in names.&lt;/param&gt;
+/// &lt;param name=&quot;PasswordHash&quot;&gt;The MD5 hash of the password presented.&lt;/param&gt;
+public record Credentials(UserRecord User, Md5Hash PasswordHash);
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Irc/ProxyProtocol.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Net;
+using System.Text;
+
+namespace Basil.Protocol.Irc;
+
+/// &lt;summary&gt;Reads the PROXY protocol version 1 header a reverse proxy sends before the first IRC line.&lt;/summary&gt;
+public static class ProxyProtocol
+{
+	/// &lt;summary&gt;The longest a version 1 header can be, line ending included.&lt;/summary&gt;
+	public const int MaxLength = 107;
+
+	/// &lt;summary&gt;Tells whether the bytes read so far end the header line.&lt;/summary&gt;
+	public static bool IsComplete(ReadOnlySpan&lt;byte&gt; bytes)
+	{
+		return bytes.Length &gt;= 2 &amp;&amp; bytes[^2] == (byte)&#39;\r&#39; &amp;&amp; bytes[^1] == (byte)&#39;\n&#39;;
+	}
+
+	/// &lt;summary&gt;Parses a complete header and returns the address of the client the proxy forwards.&lt;/summary&gt;
+	/// &lt;returns&gt;False when the header is not a valid version 1 header for a TCP connection.&lt;/returns&gt;
+	public static bool TryParse(ReadOnlySpan&lt;byte&gt; header, out IPAddress source)
+	{
+		source = IPAddress.None;
+		if (header.Length &gt; MaxLength || !IsComplete(header)) return false;
+
+		var parts = Encoding.ASCII.GetString(header[..^2]).Split(&#39; &#39;);
+		if (parts.Length != 6 || parts[0] != &quot;PROXY&quot;) return false;
+
+		var family = parts[1] switch
+		{
+			&quot;TCP4&quot; =&gt; System.Net.Sockets.AddressFamily.InterNetwork,
+			&quot;TCP6&quot; =&gt; System.Net.Sockets.AddressFamily.InterNetworkV6,
+			_ =&gt; System.Net.Sockets.AddressFamily.Unknown
+		};
+		if (family == System.Net.Sockets.AddressFamily.Unknown ||
+		    !IPAddress.TryParse(parts[2], out var parsed) || parsed.AddressFamily != family ||
+		    !IPAddress.TryParse(parts[3], out var destination) || destination.AddressFamily != family ||
+		    !ushort.TryParse(parts[4], out _) || !ushort.TryParse(parts[5], out _))
+			return false;
+
+		source = parsed;
+		return true;
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[14,2,14,3,1],[15,3,15,82,1],[16,2,16,3,1],[21,2,21,3,1],[22,3,22,27,1],[23,3,23,56,1],[23,57,23,70,1],[25,3,25,65,1],[26,3,26,48,1],[26,49,26,62,1],[28,3,30,14,1],[30,14,30,59,1],[30,59,31,14,1],[31,14,31,61,1],[31,61,32,9,1],[32,9,32,49,1],[32,49,33,5,1],[34,3,37,78,1],[38,4,38,17,1],[40,3,40,19,1],[41,3,41,15,1],[42,2,42,3,1]]);
+    </script>
+  </body>
+</html>

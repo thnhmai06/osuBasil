@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Report/Matches/MatchEvent.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Users;
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Multiplayer.Report.Matches;
+
+/// &lt;summary&gt;A notable event in a match, such as a player joining or the room closing.&lt;/summary&gt;
+/// &lt;param name=&quot;Match&quot;&gt;The match.&lt;/param&gt;
+/// &lt;param name=&quot;Type&quot;&gt;What happened.&lt;/param&gt;
+/// &lt;param name=&quot;Timestamp&quot;&gt;When it happened.&lt;/param&gt;
+/// &lt;param name=&quot;Actor&quot;&gt;The user who caused it, or &lt;see langword=&quot;null&quot;/&gt; when no user did.&lt;/param&gt;
+/// &lt;param name=&quot;Target&quot;&gt;The user it happened to, or &lt;see langword=&quot;null&quot;/&gt; when it concerns no one in particular.&lt;/param&gt;
+/// &lt;param name=&quot;Detail&quot;&gt;Further text about the event, or &lt;see langword=&quot;null&quot;/&gt;; it cannot contain a NUL character.&lt;/param&gt;
+public sealed record MatchEvent(
+	MatchRecord Match,
+	MatchEventType Type,
+	DateTimeOffset Timestamp,
+	UserRecord? Actor = null,
+	UserRecord? Target = null,
+	string? Detail = null) : IMatchEntry
+{
+	/// &lt;summary&gt;The detail recorded when a room closes because the server stopped.&lt;/summary&gt;
+	public const string ServerStoppedDetail = &quot;Server stopped&quot;;
+
+	/// &lt;summary&gt;Gets further text about the event, or &lt;see langword=&quot;null&quot;/&gt;; a value with a NUL character is refused.&lt;/summary&gt;
+	public string? Detail
+	{
+		get;
+		init =&gt; field = value?.ThrowIfHasNul();
+	} = Detail?.ThrowIfHasNul();
+}
+
+/// &lt;summary&gt;The kind of a match event.&lt;/summary&gt;
+public enum MatchEventType : byte
+{
+	/// &lt;summary&gt;The room was created.&lt;/summary&gt;
+	Created = 0,
+
+	/// &lt;summary&gt;A user was made a referee.&lt;/summary&gt;
+	RefAdded = 1,
+
+	/// &lt;summary&gt;A user stopped being a referee.&lt;/summary&gt;
+	RefRemoved = 2,
+
+	/// &lt;summary&gt;A user became the host.&lt;/summary&gt;
+	HostGranted = 3,
+
+	/// &lt;summary&gt;A player took a slot.&lt;/summary&gt;
+	PlayerJoined = 4,
+
+	/// &lt;summary&gt;A player left their slot.&lt;/summary&gt;
+	PlayerLeft = 5,
+
+	/// &lt;summary&gt;A player was removed from their slot.&lt;/summary&gt;
+	Kicked = 6,
+
+	/// &lt;summary&gt;The room closed.&lt;/summary&gt;
+	Closed = 7
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[27,3,27,7,0],[28,11,28,41,0],[29,6,29,29,0]]);
+    </script>
+  </body>
+</html>

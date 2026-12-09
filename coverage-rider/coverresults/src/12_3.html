@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Shared/Utilities/DurationText.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Globalization;
+
+namespace Basil.Shared.Utilities;
+
+/// &lt;summary&gt;Reads the length of time people type: a positive number and a unit, such as &lt;c&gt;30s&lt;/c&gt;, &lt;c&gt;30m&lt;/c&gt;, &lt;c&gt;12h&lt;/c&gt; or &lt;c&gt;7d&lt;/c&gt;.&lt;/summary&gt;
+public static class DurationText
+{
+	/// &lt;summary&gt;Reads a duration written as a positive number followed by &lt;c&gt;s&lt;/c&gt;, &lt;c&gt;m&lt;/c&gt;, &lt;c&gt;h&lt;/c&gt; or &lt;c&gt;d&lt;/c&gt;, in any letter case.&lt;/summary&gt;
+	/// &lt;param name=&quot;text&quot;&gt;The text to read.&lt;/param&gt;
+	/// &lt;param name=&quot;duration&quot;&gt;The duration, or &lt;see cref=&quot;TimeSpan.Zero&quot;/&gt; when the text is not one.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot;/&gt; when the text is a duration.&lt;/returns&gt;
+	public static bool TryParse(string text, out TimeSpan duration)
+	{
+		duration = TimeSpan.Zero;
+		if (text.Length &lt; 2 ||
+		    !double.TryParse(text[..^1], NumberStyles.Float, CultureInfo.InvariantCulture, out var amount) ||
+		    !(amount &gt; 0))
+			return false;
+
+		var unit = char.ToLowerInvariant(text[^1]) switch
+		{
+			&#39;s&#39; =&gt; TimeSpan.FromSeconds(1),
+			&#39;m&#39; =&gt; TimeSpan.FromMinutes(1),
+			&#39;h&#39; =&gt; TimeSpan.FromHours(1),
+			&#39;d&#39; =&gt; TimeSpan.FromDays(1),
+			_ =&gt; TimeSpan.Zero
+		};
+		if (unit == TimeSpan.Zero) return false;
+
+		duration = unit * amount;
+		return true;
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[13,2,13,3,0],[14,3,14,28,0],[15,3,17,21,0],[18,4,18,17,0],[20,3,22,11,0],[22,11,22,34,0],[22,34,23,11,0],[23,11,23,34,0],[23,34,24,11,0],[24,11,24,32,0],[24,32,25,11,0],[25,11,25,31,0],[25,31,26,9,0],[26,9,26,22,0],[26,22,27,5,0],[28,3,28,29,0],[28,30,28,43,0],[30,3,30,28,0],[31,3,31,15,0],[32,2,32,3,0]]);
+    </script>
+  </body>
+</html>

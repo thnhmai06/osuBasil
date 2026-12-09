@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Content/MenuBanner.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Shared.Utilities;
+
+namespace Basil.Domain.Content;
+
+/// &lt;summary&gt;A banner of the main menu: an image that links to an address, shown during an optional time window.&lt;/summary&gt;
+/// &lt;remarks&gt;Two banners are equal when their images are equal.&lt;/remarks&gt;
+public sealed class MenuBanner : IEquatable&lt;MenuBanner&gt;
+{
+	/// &lt;summary&gt;The image of the banner.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;ArgumentException&quot;&gt;The value is a default reference.&lt;/exception&gt;
+	public required ContentReference Image
+	{
+		get;
+		init =&gt; field = value.Value is null
+			? throw new ArgumentException(&quot;The image must refer to an asset.&quot;, nameof(value))
+			: value;
+	}
+
+	/// &lt;summary&gt;The address the banner links to.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidAddressException&quot;&gt;The value is not an absolute http or https address.&lt;/exception&gt;
+	public required Uri Url
+	{
+		get;
+		set =&gt; field = value.IsHttp() ? value : throw new InvalidAddressException();
+	}
+
+	/// &lt;summary&gt;The moment the banner starts to show, or &lt;see langword=&quot;null&quot; /&gt; when it has no start.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidBannerWindowException&quot;&gt;The value is after &lt;see cref=&quot;EndsAt&quot; /&gt;.&lt;/exception&gt;
+	public required DateTimeOffset? StartsAt
+	{
+		get;
+		set
+		{
+			if (!IsValidWindow(value, EndsAt))
+				throw new InvalidBannerWindowException(value, EndsAt);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The moment the banner stops showing, which is itself no longer included, or &lt;see langword=&quot;null&quot; /&gt; when it has no end.&lt;/summary&gt;
+	/// &lt;exception cref=&quot;InvalidBannerWindowException&quot;&gt;The value is before &lt;see cref=&quot;StartsAt&quot; /&gt;.&lt;/exception&gt;
+	public required DateTimeOffset? EndsAt
+	{
+		get;
+		set
+		{
+			if (!IsValidWindow(StartsAt, value))
+				throw new InvalidBannerWindowException(StartsAt, value);
+			field = value;
+		}
+	}
+
+	/// &lt;summary&gt;The moment the banner was created.&lt;/summary&gt;
+	public required DateTimeOffset CreatedAt { get; init; }
+
+	/// &lt;summary&gt;Checks whether the banner shows at a moment.&lt;/summary&gt;
+	/// &lt;param name=&quot;now&quot;&gt;The moment to check.&lt;/param&gt;
+	/// &lt;returns&gt;&lt;see langword=&quot;true&quot; /&gt; when the moment is inside the window.&lt;/returns&gt;
+	public bool IsCurrent(DateTimeOffset now)
+	{
+		return (StartsAt is null || StartsAt &lt;= now) &amp;&amp; (EndsAt is null || now &lt; EndsAt);
+	}
+
+	private static bool IsValidWindow(DateTimeOffset? startsAt, DateTimeOffset? endsAt)
+	{
+		return !(startsAt &gt; endsAt);
+	}
+
+	public bool Equals(MenuBanner? other)
+	{
+		if (other is null) return false;
+		return Image == other.Image;
+	}
+
+	public override bool Equals(object? obj)
+	{
+		return obj is MenuBanner other &amp;&amp; Equals(other);
+	}
+
+	public override int GetHashCode()
+	{
+		return Image.GetHashCode();
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[13,3,13,7,0],[14,11,16,11,0],[23,3,23,7,0],[24,10,24,78,0],[31,3,31,7,0],[33,3,33,4,0],[34,4,34,38,0],[35,5,35,59,0],[36,4,36,18,0],[37,3,37,4,0],[44,3,44,7,0],[46,3,46,4,0],[47,4,47,40,0],[48,5,48,61,0],[49,4,49,18,0],[50,3,50,4,0],[54,45,54,49,0],[54,50,54,55,0],[60,2,60,3,0],[61,3,61,84,0],[62,2,62,3,0],[65,2,65,3,0],[66,3,66,31,0],[67,2,67,3,0],[70,2,70,3,0],[71,3,71,21,0],[71,22,71,35,0],[72,3,72,31,0],[73,2,73,3,0],[76,2,76,3,0],[77,3,77,51,0],[78,2,78,3,0],[81,2,81,3,0],[82,3,82,30,0],[83,2,83,3,0]]);
+    </script>
+  </body>
+</html>

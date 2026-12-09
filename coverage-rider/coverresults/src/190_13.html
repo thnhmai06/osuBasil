@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Game/GameTeamType.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Game;
+
+/// &lt;summary&gt;How the players of a match are grouped; the values carry the game numbering.&lt;/summary&gt;
+public enum GameTeamType : byte
+{
+	/// &lt;summary&gt;Every player plays for themselves.&lt;/summary&gt;
+	HeadToHead = 0,
+
+	/// &lt;summary&gt;Players take turns on the same play, sharing one result.&lt;/summary&gt;
+	TagCoop = 1,
+
+	/// &lt;summary&gt;Players are split into a blue and a red team.&lt;/summary&gt;
+	TeamVs = 2,
+
+	/// &lt;summary&gt;Two teams, where the players of each team take turns on the same play.&lt;/summary&gt;
+	TagTeamVs = 3
+}
+
+/// &lt;summary&gt;Reads the properties of a &lt;see cref=&quot;GameTeamType&quot;/&gt;.&lt;/summary&gt;
+public static class GameTeamTypeExtensions
+{
+	extension(GameTeamType type)
+	{
+		/// &lt;summary&gt;Tells whether players are split into blue and red teams.&lt;/summary&gt;
+		public bool IsTeamMode()
+		{
+			return type is GameTeamType.TeamVs or GameTeamType.TagTeamVs;
+		}
+
+		/// &lt;summary&gt;Tells whether players take turns on the same play.&lt;/summary&gt;
+		public bool IsTagMode()
+		{
+			return type is GameTeamType.TagCoop or GameTeamType.TagTeamVs;
+		}
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[26,3,26,4,1],[27,4,27,65,1],[32,3,32,4,1],[33,4,33,66,1]]);
+    </script>
+  </body>
+</html>

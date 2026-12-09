@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoundSettlement.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Game;
+using Basil.Domain.Multiplayer.Report.Rounds;
+using Basil.Domain.Users;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;Collects the scores a round&#39;s players submit and tells who is still owed.&lt;/summary&gt;
+public sealed class RoundSettlement
+{
+	private readonly HashSet&lt;UserRecord&gt; _completed = [];
+	private readonly Dictionary&lt;UserRecord, GameTeam?&gt; _participants;
+	private readonly HashSet&lt;UserRecord&gt; _struckOff = [];
+
+	/// &lt;summary&gt;Creates the settlement of a round for the players taking part.&lt;/summary&gt;
+	/// &lt;param name=&quot;round&quot;&gt;The round.&lt;/param&gt;
+	/// &lt;param name=&quot;participants&quot;&gt;The players taking part, each with their team at the start of the round.&lt;/param&gt;
+	internal RoundSettlement(Round round, IEnumerable&lt;(UserRecord Player, GameTeam? Team)&gt; participants)
+	{
+		Round = round;
+		_participants = participants.ToDictionary(p =&gt; p.Player, p =&gt; p.Team);
+	}
+
+	/// &lt;summary&gt;Gets the round being settled.&lt;/summary&gt;
+	public Round Round { get; }
+
+	private readonly List&lt;RoundScore&gt; _scores = [];
+
+	/// &lt;summary&gt;Gets the scores received so far.&lt;/summary&gt;
+	public IReadOnlyList&lt;RoundScore&gt; Scores =&gt; _scores;
+
+	/// &lt;summary&gt;Gets whether the settlement is closed and accepts no more scores.&lt;/summary&gt;
+	public bool Closed { get; private set; }
+
+	/// &lt;summary&gt;Gets whether any player took part in the round.&lt;/summary&gt;
+	public bool HasParticipants =&gt; _participants.Count &gt; 0;
+
+	/// &lt;summary&gt;Gets whether any player finished playing the round.&lt;/summary&gt;
+	public bool HasCompletions =&gt; _completed.Count &gt; 0;
+
+	/// &lt;summary&gt;Records that a participant finished playing; a non-participant is ignored.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	internal void Complete(UserRecord player)
+	{
+		if (_participants.ContainsKey(player)) _completed.Add(player);
+	}
+
+	/// &lt;summary&gt;Strikes a participant who left before finishing, so no score is awaited from them.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	internal void Leave(UserRecord player)
+	{
+		if (_participants.ContainsKey(player) &amp;&amp; !_completed.Contains(player)) _struckOff.Add(player);
+	}
+
+	/// &lt;summary&gt;Records a received score.&lt;/summary&gt;
+	/// &lt;param name=&quot;score&quot;&gt;The score.&lt;/param&gt;
+	internal void AddScore(RoundScore score)
+	{
+		_scores.Add(score);
+	}
+
+	/// &lt;summary&gt;Gets whether a score from a player is still awaited: the settlement is open, the player took part, did not leave before finishing and has not scored yet.&lt;/summary&gt;
+	/// &lt;param name=&quot;player&quot;&gt;The player.&lt;/param&gt;
+	/// &lt;param name=&quot;team&quot;&gt;The player&#39;s team at the start of the round; &lt;see langword=&quot;null&quot;/&gt; in head-to-head or when the player took no part.&lt;/param&gt;
+	public bool Awaits(UserRecord player, out GameTeam? team)
+	{
+		team = null;
+		return !Closed &amp;&amp; _participants.TryGetValue(player, out team) &amp;&amp; !_struckOff.Contains(player) &amp;&amp;
+		       Scores.All(s =&gt; s.Score.Value.UserId != player.Id);
+	}
+
+	/// &lt;summary&gt;Gets the players whose score is still awaited.&lt;/summary&gt;
+	public IEnumerable&lt;UserRecord&gt; Missing =&gt; _participants.Keys.Where(player =&gt; Awaits(player, out _));
+
+	/// &lt;summary&gt;Closes the settlement so it accepts no more scores.&lt;/summary&gt;
+	internal void Close()
+	{
+		Closed = true;
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,2,10,55,1],[12,2,12,55,1],[17,2,17,102,1],[18,2,18,3,1],[19,3,19,17,1],[20,3,20,50,1],[20,50,20,58,1],[20,58,20,65,1],[20,65,20,71,1],[20,71,20,73,1],[21,2,21,3,1],[24,23,24,27,1],[26,2,26,49,1],[29,45,29,52,1],[32,23,32,27,1],[32,28,32,40,1],[35,33,35,56,1],[38,32,38,52,1],[43,2,43,3,1],[44,3,44,41,1],[44,42,44,65,1],[45,2,45,3,1],[50,2,50,3,1],[51,3,51,73,1],[51,74,51,97,1],[52,2,52,3,1],[57,2,57,3,1],[58,3,58,22,1],[59,2,59,3,1],[65,2,65,3,1],[66,3,66,15,1],[67,3,68,26,1],[68,26,68,59,1],[68,59,68,61,1],[69,2,69,3,1],[72,44,72,79,1],[72,79,72,100,1],[72,100,72,101,1],[76,2,76,3,1],[77,3,77,17,1],[78,2,78,3,1]]);
+    </script>
+  </body>
+</html>

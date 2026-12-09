@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Users/Country.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Globalization;
+
+namespace Basil.Domain.Users;
+
+/// &lt;summary&gt;An ISO 3166-1 alpha-2 country code (plus a few special codes), numbered as the osu! client numbers it.&lt;/summary&gt;
+public enum Country : byte
+{
+	/// &lt;summary&gt;Oceania.&lt;/summary&gt;
+	Oc = 1,
+
+	/// &lt;summary&gt;Europe.&lt;/summary&gt;
+	Eu = 2,
+
+	/// &lt;summary&gt;Andorra.&lt;/summary&gt;
+	Ad = 3,
+
+	/// &lt;summary&gt;United Arab Emirates.&lt;/summary&gt;
+	Ae = 4,
+
+	/// &lt;summary&gt;Afghanistan.&lt;/summary&gt;
+	Af = 5,
+
+	/// &lt;summary&gt;Antigua &amp;amp; Barbuda.&lt;/summary&gt;
+	Ag = 6,
+
+	/// &lt;summary&gt;Anguilla.&lt;/summary&gt;
+	Ai = 7,
+
+	/// &lt;summary&gt;Albania.&lt;/summary&gt;
+	Al = 8,
+
+	/// &lt;summary&gt;Armenia.&lt;/summary&gt;
+	Am = 9,
+
+	/// &lt;summary&gt;Netherlands Antilles.&lt;/summary&gt;
+	An = 10,
+
+	/// &lt;summary&gt;Angola.&lt;/summary&gt;
+	Ao = 11,
+
+	/// &lt;summary&gt;Antarctica.&lt;/summary&gt;
+	Aq = 12,
+
+	/// &lt;summary&gt;Argentina.&lt;/summary&gt;
+	Ar = 13,
+
+	/// &lt;summary&gt;American Samoa.&lt;/summary&gt;
+	As = 14,
+
+	/// &lt;summary&gt;Austria.&lt;/summary&gt;
+	At = 15,
+
+	/// &lt;summary&gt;Australia.&lt;/summary&gt;
+	Au = 16,
+
+	/// &lt;summary&gt;Aruba.&lt;/summary&gt;
+	Aw = 17,
+
+	/// &lt;summary&gt;Azerbaijan.&lt;/summary&gt;
+	Az = 18,
+
+	/// &lt;summary&gt;Bosnia &amp;amp; Herzegovina.&lt;/summary&gt;
+	Ba = 19,
+
+	/// &lt;summary&gt;Barbados.&lt;/summary&gt;
+	Bb = 20,
+
+	/// &lt;summary&gt;Bangladesh.&lt;/summary&gt;
+	Bd = 21,
+
+	/// &lt;summary&gt;Belgium.&lt;/summary&gt;
+	Be = 22,
+
+	/// &lt;summary&gt;Burkina Faso.&lt;/summary&gt;
+	Bf = 23,
+
+	/// &lt;summary&gt;Bulgaria.&lt;/summary&gt;
+	Bg = 24,
+
+	/// &lt;summary&gt;Bahrain.&lt;/summary&gt;
+	Bh = 25,
+
+	/// &lt;summary&gt;Burundi.&lt;/summary&gt;
+	Bi = 26,
+
+	/// &lt;summary&gt;Benin.&lt;/summary&gt;
+	Bj = 27,
+
+	/// &lt;summary&gt;Bermuda.&lt;/summary&gt;
+	Bm = 28,
+
+	/// &lt;summary&gt;Brunei.&lt;/summary&gt;
+	Bn = 29,
+
+	/// &lt;summary&gt;Bolivia.&lt;/summary&gt;
+	Bo = 30,
+
+	/// &lt;summary&gt;Brazil.&lt;/summary&gt;
+	Br = 31,
+
+	/// &lt;summary&gt;Bahamas.&lt;/summary&gt;
+	Bs = 32,
+
+	/// &lt;summary&gt;Bhutan.&lt;/summary&gt;
+	Bt = 33,
+
+	/// &lt;summary&gt;Bouvet Island.&lt;/summary&gt;
+	Bv = 34,
+
+	/// &lt;summary&gt;Botswana.&lt;/summary&gt;
+	Bw = 35,
+
+	/// &lt;summary&gt;Belarus.&lt;/summary&gt;
+	By = 36,
+
+	/// &lt;summary&gt;Belize.&lt;/summary&gt;
+	Bz = 37,
+
+	/// &lt;summary&gt;Canada.&lt;/summary&gt;
+	Ca = 38,
+
+	/// &lt;summary&gt;Cocos (Keeling) Islands.&lt;/summary&gt;
+	Cc = 39,
+
+	/// &lt;summary&gt;Congo - Kinshasa.&lt;/summary&gt;
+	Cd = 40,
+
+	/// &lt;summary&gt;Central African Republic.&lt;/summary&gt;
+	Cf = 41,
+
+	/// &lt;summary&gt;Congo - Brazzaville.&lt;/summary&gt;
+	Cg = 42,
+
+	/// &lt;summary&gt;Switzerland.&lt;/summary&gt;
+	Ch = 43,
+
+	/// &lt;summary&gt;C&#244;te d’Ivoire.&lt;/summary&gt;
+	Ci = 44,
+
+	/// &lt;summary&gt;Cook Islands.&lt;/summary&gt;
+	Ck = 45,
+
+	/// &lt;summary&gt;Chile.&lt;/summary&gt;
+	Cl = 46,
+
+	/// &lt;summary&gt;Cameroon.&lt;/summary&gt;
+	Cm = 47,
+
+	/// &lt;summary&gt;China.&lt;/summary&gt;
+	Cn = 48,
+
+	/// &lt;summary&gt;Colombia.&lt;/summary&gt;
+	Co = 49,
+
+	/// &lt;summary&gt;Costa Rica.&lt;/summary&gt;
+	Cr = 50,
+
+	/// &lt;summary&gt;Cuba.&lt;/summary&gt;
+	Cu = 51,
+
+	/// &lt;summary&gt;Cape Verde.&lt;/summary&gt;
+	Cv = 52,
+
+	/// &lt;summary&gt;Christmas Island.&lt;/summary&gt;
+	Cx = 53,
+
+	/// &lt;summary&gt;Cyprus.&lt;/summary&gt;
+	Cy = 54,
+
+	/// &lt;summary&gt;Czechia.&lt;/summary&gt;
+	Cz = 55,
+
+	/// &lt;summary&gt;Germany.&lt;/summary&gt;
+	De = 56,
+
+	/// &lt;summary&gt;Djibouti.&lt;/summary&gt;
+	Dj = 57,
+
+	/// &lt;summary&gt;Denmark.&lt;/summary&gt;
+	Dk = 58,
+
+	/// &lt;summary&gt;Dominica.&lt;/summary&gt;
+	Dm = 59,
+
+	/// &lt;summary&gt;Dominican Republic.&lt;/summary&gt;
+	Do = 60,
+
+	/// &lt;summary&gt;Algeria.&lt;/summary&gt;
+	Dz = 61,
+
+	/// &lt;summary&gt;Ecuador.&lt;/summary&gt;
+	Ec = 62,
+
+	/// &lt;summary&gt;Estonia.&lt;/summary&gt;
+	Ee = 63,
+
+	/// &lt;summary&gt;Egypt.&lt;/summary&gt;
+	Eg = 64,
+
+	/// &lt;summary&gt;Western Sahara.&lt;/summary&gt;
+	Eh = 65,
+
+	/// &lt;summary&gt;Eritrea.&lt;/summary&gt;
+	Er = 66,
+
+	/// &lt;summary&gt;Spain.&lt;/summary&gt;
+	Es = 67,
+
+	/// &lt;summary&gt;Ethiopia.&lt;/summary&gt;
+	Et = 68,
+
+	/// &lt;summary&gt;Finland.&lt;/summary&gt;
+	Fi = 69,
+
+	/// &lt;summary&gt;Fiji.&lt;/summary&gt;
+	Fj = 70,
+
+	/// &lt;summary&gt;Falkland Islands.&lt;/summary&gt;
+	Fk = 71,
+
+	/// &lt;summary&gt;Micronesia.&lt;/summary&gt;
+	Fm = 72,
+
+	/// &lt;summary&gt;Faroe Islands.&lt;/summary&gt;
+	Fo = 73,
+
+	/// &lt;summary&gt;France.&lt;/summary&gt;
+	Fr = 74,
+
+	/// &lt;summary&gt;Metropolitan France.&lt;/summary&gt;
+	Fx = 75,
+
+	/// &lt;summary&gt;Gabon.&lt;/summary&gt;
+	Ga = 76,
+
+	/// &lt;summary&gt;United Kingdom.&lt;/summary&gt;
+	Gb = 77,
+
+	/// &lt;summary&gt;Grenada.&lt;/summary&gt;
+	Gd = 78,
+
+	/// &lt;summary&gt;Georgia.&lt;/summary&gt;
+	Ge = 79,
+
+	/// &lt;summary&gt;French Guiana.&lt;/summary&gt;
+	Gf = 80,
+
+	/// &lt;summary&gt;Ghana.&lt;/summary&gt;
+	Gh = 81,
+
+	/// &lt;summary&gt;Gibraltar.&lt;/summary&gt;
+	Gi = 82,
+
+	/// &lt;summary&gt;Greenland.&lt;/summary&gt;
+	Gl = 83,
+
+	/// &lt;summary&gt;Gambia.&lt;/summary&gt;
+	Gm = 84,
+
+	/// &lt;summary&gt;Guinea.&lt;/summary&gt;
+	Gn = 85,
+
+	/// &lt;summary&gt;Guadeloupe.&lt;/summary&gt;
+	Gp = 86,
+
+	/// &lt;summary&gt;Equatorial Guinea.&lt;/summary&gt;
+	Gq = 87,
+
+	/// &lt;summary&gt;Greece.&lt;/summary&gt;
+	Gr = 88,
+
+	/// &lt;summary&gt;South Georgia &amp;amp; South Sandwich Islands.&lt;/summary&gt;
+	Gs = 89,
+
+	/// &lt;summary&gt;Guatemala.&lt;/summary&gt;
+	Gt = 90,
+
+	/// &lt;summary&gt;Guam.&lt;/summary&gt;
+	Gu = 91,
+
+	/// &lt;summary&gt;Guinea-Bissau.&lt;/summary&gt;
+	Gw = 92,
+
+	/// &lt;summary&gt;Guyana.&lt;/summary&gt;
+	Gy = 93,
+
+	/// &lt;summary&gt;Hong Kong SAR China.&lt;/summary&gt;
+	Hk = 94,
+
+	/// &lt;summary&gt;Heard &amp;amp; McDonald Islands.&lt;/summary&gt;
+	Hm = 95,
+
+	/// &lt;summary&gt;Honduras.&lt;/summary&gt;
+	Hn = 96,
+
+	/// &lt;summary&gt;Croatia.&lt;/summary&gt;
+	Hr = 97,
+
+	/// &lt;summary&gt;Haiti.&lt;/summary&gt;
+	Ht = 98,
+
+	/// &lt;summary&gt;Hungary.&lt;/summary&gt;
+	Hu = 99,
+
+	/// &lt;summary&gt;Indonesia.&lt;/summary&gt;
+	Id = 100,
+
+	/// &lt;summary&gt;Ireland.&lt;/summary&gt;
+	Ie = 101,
+
+	/// &lt;summary&gt;Israel.&lt;/summary&gt;
+	Il = 102,
+
+	/// &lt;summary&gt;India.&lt;/summary&gt;
+	In = 103,
+
+	/// &lt;summary&gt;British Indian Ocean Territory.&lt;/summary&gt;
+	Io = 104,
+
+	/// &lt;summary&gt;Iraq.&lt;/summary&gt;
+	Iq = 105,
+
+	/// &lt;summary&gt;Iran.&lt;/summary&gt;
+	Ir = 106,
+
+	/// &lt;summary&gt;Iceland.&lt;/summary&gt;
+	Is = 107,
+
+	/// &lt;summary&gt;Italy.&lt;/summary&gt;
+	It = 108,
+
+	/// &lt;summary&gt;Jamaica.&lt;/summary&gt;
+	Jm = 109,
+
+	/// &lt;summary&gt;Jordan.&lt;/summary&gt;
+	Jo = 110,
+
+	/// &lt;summary&gt;Japan.&lt;/summary&gt;
+	Jp = 111,
+
+	/// &lt;summary&gt;Kenya.&lt;/summary&gt;
+	Ke = 112,
+
+	/// &lt;summary&gt;Kyrgyzstan.&lt;/summary&gt;
+	Kg = 113,
+
+	/// &lt;summary&gt;Cambodia.&lt;/summary&gt;
+	Kh = 114,
+
+	/// &lt;summary&gt;Kiribati.&lt;/summary&gt;
+	Ki = 115,
+
+	/// &lt;summary&gt;Comoros.&lt;/summary&gt;
+	Km = 116,
+
+	/// &lt;summary&gt;St. Kitts &amp;amp; Nevis.&lt;/summary&gt;
+	Kn = 117,
+
+	/// &lt;summary&gt;North Korea.&lt;/summary&gt;
+	Kp = 118,
+
+	/// &lt;summary&gt;South Korea.&lt;/summary&gt;
+	Kr = 119,
+
+	/// &lt;summary&gt;Kuwait.&lt;/summary&gt;
+	Kw = 120,
+
+	/// &lt;summary&gt;Cayman Islands.&lt;/summary&gt;
+	Ky = 121,
+
+	/// &lt;summary&gt;Kazakhstan.&lt;/summary&gt;
+	Kz = 122,
+
+	/// &lt;summary&gt;Laos.&lt;/summary&gt;
+	La = 123,
+
+	/// &lt;summary&gt;Lebanon.&lt;/summary&gt;
+	Lb = 124,
+
+	/// &lt;summary&gt;St. Lucia.&lt;/summary&gt;
+	Lc = 125,
+
+	/// &lt;summary&gt;Liechtenstein.&lt;/summary&gt;
+	Li = 126,
+
+	/// &lt;summary&gt;Sri Lanka.&lt;/summary&gt;
+	Lk = 127,
+
+	/// &lt;summary&gt;Liberia.&lt;/summary&gt;
+	Lr = 128,
+
+	/// &lt;summary&gt;Lesotho.&lt;/summary&gt;
+	Ls = 129,
+
+	/// &lt;summary&gt;Lithuania.&lt;/summary&gt;
+	Lt = 130,
+
+	/// &lt;summary&gt;Luxembourg.&lt;/summary&gt;
+	Lu = 131,
+
+	/// &lt;summary&gt;Latvia.&lt;/summary&gt;
+	Lv = 132,
+
+	/// &lt;summary&gt;Libya.&lt;/summary&gt;
+	Ly = 133,
+
+	/// &lt;summary&gt;Morocco.&lt;/summary&gt;
+	Ma = 134,
+
+	/// &lt;summary&gt;Monaco.&lt;/summary&gt;
+	Mc = 135,
+
+	/// &lt;summary&gt;Moldova.&lt;/summary&gt;
+	Md = 136,
+
+	/// &lt;summary&gt;Madagascar.&lt;/summary&gt;
+	Mg = 137,
+
+	/// &lt;summary&gt;Marshall Islands.&lt;/summary&gt;
+	Mh = 138,
+
+	/// &lt;summary&gt;North Macedonia.&lt;/summary&gt;
+	Mk = 139,
+
+	/// &lt;summary&gt;Mali.&lt;/summary&gt;
+	Ml = 140,
+
+	/// &lt;summary&gt;Myanmar (Burma).&lt;/summary&gt;
+	Mm = 141,
+
+	/// &lt;summary&gt;Mongolia.&lt;/summary&gt;
+	Mn = 142,
+
+	/// &lt;summary&gt;Macao SAR China.&lt;/summary&gt;
+	Mo = 143,
+
+	/// &lt;summary&gt;Northern Mariana Islands.&lt;/summary&gt;
+	Mp = 144,
+
+	/// &lt;summary&gt;Martinique.&lt;/summary&gt;
+	Mq = 145,
+
+	/// &lt;summary&gt;Mauritania.&lt;/summary&gt;
+	Mr = 146,
+
+	/// &lt;summary&gt;Montserrat.&lt;/summary&gt;
+	Ms = 147,
+
+	/// &lt;summary&gt;Malta.&lt;/summary&gt;
+	Mt = 148,
+
+	/// &lt;summary&gt;Mauritius.&lt;/summary&gt;
+	Mu = 149,
+
+	/// &lt;summary&gt;Maldives.&lt;/summary&gt;
+	Mv = 150,
+
+	/// &lt;summary&gt;Malawi.&lt;/summary&gt;
+	Mw = 151,
+
+	/// &lt;summary&gt;Mexico.&lt;/summary&gt;
+	Mx = 152,
+
+	/// &lt;summary&gt;Malaysia.&lt;/summary&gt;
+	My = 153,
+
+	/// &lt;summary&gt;Mozambique.&lt;/summary&gt;
+	Mz = 154,
+
+	/// &lt;summary&gt;Namibia.&lt;/summary&gt;
+	Na = 155,
+
+	/// &lt;summary&gt;New Caledonia.&lt;/summary&gt;
+	Nc = 156,
+
+	/// &lt;summary&gt;Niger.&lt;/summary&gt;
+	Ne = 157,
+
+	/// &lt;summary&gt;Norfolk Island.&lt;/summary&gt;
+	Nf = 158,
+
+	/// &lt;summary&gt;Nigeria.&lt;/summary&gt;
+	Ng = 159,
+
+	/// &lt;summary&gt;Nicaragua.&lt;/summary&gt;
+	Ni = 160,
+
+	/// &lt;summary&gt;Netherlands.&lt;/summary&gt;
+	Nl = 161,
+
+	/// &lt;summary&gt;Norway.&lt;/summary&gt;
+	No = 162,
+
+	/// &lt;summary&gt;Nepal.&lt;/summary&gt;
+	Np = 163,
+
+	/// &lt;summary&gt;Nauru.&lt;/summary&gt;
+	Nr = 164,
+
+	/// &lt;summary&gt;Niue.&lt;/summary&gt;
+	Nu = 165,
+
+	/// &lt;summary&gt;New Zealand.&lt;/summary&gt;
+	Nz = 166,
+
+	/// &lt;summary&gt;Oman.&lt;/summary&gt;
+	Om = 167,
+
+	/// &lt;summary&gt;Panama.&lt;/summary&gt;
+	Pa = 168,
+
+	/// &lt;summary&gt;Peru.&lt;/summary&gt;
+	Pe = 169,
+
+	/// &lt;summary&gt;French Polynesia.&lt;/summary&gt;
+	Pf = 170,
+
+	/// &lt;summary&gt;Papua New Guinea.&lt;/summary&gt;
+	Pg = 171,
+
+	/// &lt;summary&gt;Philippines.&lt;/summary&gt;
+	Ph = 172,
+
+	/// &lt;summary&gt;Pakistan.&lt;/summary&gt;
+	Pk = 173,
+
+	/// &lt;summary&gt;Poland.&lt;/summary&gt;
+	Pl = 174,
+
+	/// &lt;summary&gt;St. Pierre &amp;amp; Miquelon.&lt;/summary&gt;
+	Pm = 175,
+
+	/// &lt;summary&gt;Pitcairn Islands.&lt;/summary&gt;
+	Pn = 176,
+
+	/// &lt;summary&gt;Puerto Rico.&lt;/summary&gt;
+	Pr = 177,
+
+	/// &lt;summary&gt;Palestinian Territories.&lt;/summary&gt;
+	Ps = 178,
+
+	/// &lt;summary&gt;Portugal.&lt;/summary&gt;
+	Pt = 179,
+
+	/// &lt;summary&gt;Palau.&lt;/summary&gt;
+	Pw = 180,
+
+	/// &lt;summary&gt;Paraguay.&lt;/summary&gt;
+	Py = 181,
+
+	/// &lt;summary&gt;Qatar.&lt;/summary&gt;
+	Qa = 182,
+
+	/// &lt;summary&gt;R&#233;union.&lt;/summary&gt;
+	Re = 183,
+
+	/// &lt;summary&gt;Romania.&lt;/summary&gt;
+	Ro = 184,
+
+	/// &lt;summary&gt;Russia.&lt;/summary&gt;
+	Ru = 185,
+
+	/// &lt;summary&gt;Rwanda.&lt;/summary&gt;
+	Rw = 186,
+
+	/// &lt;summary&gt;Saudi Arabia.&lt;/summary&gt;
+	Sa = 187,
+
+	/// &lt;summary&gt;Solomon Islands.&lt;/summary&gt;
+	Sb = 188,
+
+	/// &lt;summary&gt;Seychelles.&lt;/summary&gt;
+	Sc = 189,
+
+	/// &lt;summary&gt;Sudan.&lt;/summary&gt;
+	Sd = 190,
+
+	/// &lt;summary&gt;Sweden.&lt;/summary&gt;
+	Se = 191,
+
+	/// &lt;summary&gt;Singapore.&lt;/summary&gt;
+	Sg = 192,
+
+	/// &lt;summary&gt;St. Helena.&lt;/summary&gt;
+	Sh = 193,
+
+	/// &lt;summary&gt;Slovenia.&lt;/summary&gt;
+	Si = 194,
+
+	/// &lt;summary&gt;Svalbard &amp;amp; Jan Mayen.&lt;/summary&gt;
+	Sj = 195,
+
+	/// &lt;summary&gt;Slovakia.&lt;/summary&gt;
+	Sk = 196,
+
+	/// &lt;summary&gt;Sierra Leone.&lt;/summary&gt;
+	Sl = 197,
+
+	/// &lt;summary&gt;San Marino.&lt;/summary&gt;
+	Sm = 198,
+
+	/// &lt;summary&gt;Senegal.&lt;/summary&gt;
+	Sn = 199,
+
+	/// &lt;summary&gt;Somalia.&lt;/summary&gt;
+	So = 200,
+
+	/// &lt;summary&gt;Suriname.&lt;/summary&gt;
+	Sr = 201,
+
+	/// &lt;summary&gt;S&#227;o Tom&#233; &amp;amp; Pr&#237;ncipe.&lt;/summary&gt;
+	St = 202,
+
+	/// &lt;summary&gt;El Salvador.&lt;/summary&gt;
+	Sv = 203,
+
+	/// &lt;summary&gt;Syria.&lt;/summary&gt;
+	Sy = 204,
+
+	/// &lt;summary&gt;Eswatini.&lt;/summary&gt;
+	Sz = 205,
+
+	/// &lt;summary&gt;Turks &amp;amp; Caicos Islands.&lt;/summary&gt;
+	Tc = 206,
+
+	/// &lt;summary&gt;Chad.&lt;/summary&gt;
+	Td = 207,
+
+	/// &lt;summary&gt;French Southern Territories.&lt;/summary&gt;
+	Tf = 208,
+
+	/// &lt;summary&gt;Togo.&lt;/summary&gt;
+	Tg = 209,
+
+	/// &lt;summary&gt;Thailand.&lt;/summary&gt;
+	Th = 210,
+
+	/// &lt;summary&gt;Tajikistan.&lt;/summary&gt;
+	Tj = 211,
+
+	/// &lt;summary&gt;Tokelau.&lt;/summary&gt;
+	Tk = 212,
+
+	/// &lt;summary&gt;Turkmenistan.&lt;/summary&gt;
+	Tm = 213,
+
+	/// &lt;summary&gt;Tunisia.&lt;/summary&gt;
+	Tn = 214,
+
+	/// &lt;summary&gt;Tonga.&lt;/summary&gt;
+	To = 215,
+
+	/// &lt;summary&gt;Timor-Leste.&lt;/summary&gt;
+	Tl = 216,
+
+	/// &lt;summary&gt;T&#252;rkiye.&lt;/summary&gt;
+	Tr = 217,
+
+	/// &lt;summary&gt;Trinidad &amp;amp; Tobago.&lt;/summary&gt;
+	Tt = 218,
+
+	/// &lt;summary&gt;Tuvalu.&lt;/summary&gt;
+	Tv = 219,
+
+	/// &lt;summary&gt;Taiwan.&lt;/summary&gt;
+	Tw = 220,
+
+	/// &lt;summary&gt;Tanzania.&lt;/summary&gt;
+	Tz = 221,
+
+	/// &lt;summary&gt;Ukraine.&lt;/summary&gt;
+	Ua = 222,
+
+	/// &lt;summary&gt;Uganda.&lt;/summary&gt;
+	Ug = 223,
+
+	/// &lt;summary&gt;U.S. Outlying Islands.&lt;/summary&gt;
+	Um = 224,
+
+	/// &lt;summary&gt;United States.&lt;/summary&gt;
+	Us = 225,
+
+	/// &lt;summary&gt;Uruguay.&lt;/summary&gt;
+	Uy = 226,
+
+	/// &lt;summary&gt;Uzbekistan.&lt;/summary&gt;
+	Uz = 227,
+
+	/// &lt;summary&gt;Vatican City.&lt;/summary&gt;
+	Va = 228,
+
+	/// &lt;summary&gt;St. Vincent &amp;amp; Grenadines.&lt;/summary&gt;
+	Vc = 229,
+
+	/// &lt;summary&gt;Venezuela.&lt;/summary&gt;
+	Ve = 230,
+
+	/// &lt;summary&gt;British Virgin Islands.&lt;/summary&gt;
+	Vg = 231,
+
+	/// &lt;summary&gt;U.S. Virgin Islands.&lt;/summary&gt;
+	Vi = 232,
+
+	/// &lt;summary&gt;Vietnam.&lt;/summary&gt;
+	Vn = 233,
+
+	/// &lt;summary&gt;Vanuatu.&lt;/summary&gt;
+	Vu = 234,
+
+	/// &lt;summary&gt;Wallis &amp;amp; Futuna.&lt;/summary&gt;
+	Wf = 235,
+
+	/// &lt;summary&gt;Samoa.&lt;/summary&gt;
+	Ws = 236,
+
+	/// &lt;summary&gt;Yemen.&lt;/summary&gt;
+	Ye = 237,
+
+	/// &lt;summary&gt;Mayotte.&lt;/summary&gt;
+	Yt = 238,
+
+	/// &lt;summary&gt;Serbia.&lt;/summary&gt;
+	Rs = 239,
+
+	/// &lt;summary&gt;South Africa.&lt;/summary&gt;
+	Za = 240,
+
+	/// &lt;summary&gt;Zambia.&lt;/summary&gt;
+	Zm = 241,
+
+	/// &lt;summary&gt;Montenegro.&lt;/summary&gt;
+	Me = 242,
+
+	/// &lt;summary&gt;Zimbabwe.&lt;/summary&gt;
+	Zw = 243,
+
+	/// &lt;summary&gt;Unknown country.&lt;/summary&gt;
+	Xx = 244,
+
+	/// &lt;summary&gt;Satellite provider.&lt;/summary&gt;
+	A2 = 245,
+
+	/// &lt;summary&gt;Other country.&lt;/summary&gt;
+	O1 = 246,
+
+	/// &lt;summary&gt;&#197;land Islands.&lt;/summary&gt;
+	Ax = 247,
+
+	/// &lt;summary&gt;Guernsey.&lt;/summary&gt;
+	Gg = 248,
+
+	/// &lt;summary&gt;Isle of Man.&lt;/summary&gt;
+	Im = 249,
+
+	/// &lt;summary&gt;Jersey.&lt;/summary&gt;
+	Je = 250,
+
+	/// &lt;summary&gt;St. Barth&#233;lemy.&lt;/summary&gt;
+	Bl = 251,
+
+	/// &lt;summary&gt;St. Martin.&lt;/summary&gt;
+	Mf = 252
+}
+
+/// &lt;summary&gt;Conversions of a &lt;see cref=&quot;Country&quot;/&gt; to the text forms the system uses.&lt;/summary&gt;
+public static class CountryExtensions
+{
+	extension(Country code)
+	{
+		/// &lt;summary&gt;Gets the lowercase two-letter code of the country.&lt;/summary&gt;
+		/// &lt;returns&gt;The code in lowercase, such as &lt;c&gt;vn&lt;/c&gt;.&lt;/returns&gt;
+		public string ToAcronym()
+		{
+			return code.ToString().ToLowerInvariant();
+		}
+
+		/// &lt;summary&gt;Gets the English name of the country.&lt;/summary&gt;
+		/// &lt;returns&gt;The English name, or the uppercase code when the code has no known name.&lt;/returns&gt;
+		public string Describe()
+		{
+			return code switch
+			{
+				Country.Xx =&gt; &quot;Unknown&quot;,
+				Country.A2 =&gt; &quot;Satellite Provider&quot;,
+				Country.O1 =&gt; &quot;Other Country&quot;,
+				Country.Eu =&gt; &quot;Europe&quot;,
+				Country.Oc =&gt; &quot;Oceania&quot;,
+				Country.An =&gt; &quot;Netherlands Antilles&quot;,
+				Country.Fx =&gt; &quot;Metropolitan France&quot;,
+				_ =&gt; GetRegionName(code)
+			};
+
+			static string GetRegionName(Country code)
+			{
+				try
+				{
+					return new RegionInfo(code.ToString().ToUpperInvariant()).EnglishName;
+				}
+				catch (ArgumentException)
+				{
+					return code.ToString().ToUpperInvariant();
+				}
+			}
+		}
+	}
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[773,3,773,4,0],[774,4,774,46,0],[780,3,780,4,0],[781,4,783,19,0],[783,19,783,28,0],[783,28,784,19,0],[784,19,784,39,0],[784,39,785,19,0],[785,19,785,34,0],[785,34,786,19,0],[786,19,786,27,0],[786,27,787,19,0],[787,19,787,28,0],[787,28,788,19,0],[788,19,788,41,0],[788,41,789,19,0],[789,19,789,40,0],[789,40,790,10,0],[790,10,790,29,0],[790,29,791,6,0],[794,4,794,5,0],[796,5,796,6,0],[797,6,797,76,0],[799,5,799,30,0],[800,5,800,6,0],[801,6,801,48,0],[803,4,803,5,0]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Game.Stable/Models/Web/BeatmapInfoLine.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Protocol.Game.Stable.Models.Web;
+
+/// &lt;summary&gt;One beatmap of the answer to a beatmap info request.&lt;/summary&gt;
+/// &lt;param name=&quot;Index&quot;&gt;The place of the beatmap&#39;s file name in the request.&lt;/param&gt;
+/// &lt;param name=&quot;MapId&quot;&gt;The beatmap id.&lt;/param&gt;
+/// &lt;param name=&quot;MapSetId&quot;&gt;The beatmapset id.&lt;/param&gt;
+/// &lt;param name=&quot;Checksum&quot;&gt;The MD5 of the beatmap.&lt;/param&gt;
+/// &lt;param name=&quot;RankedStatus&quot;&gt;The ranked status number of the beatmapset, in the osu!api numbering.&lt;/param&gt;
+/// &lt;param name=&quot;Grades&quot;&gt;The player&#39;s best grade in each of the four rulesets, in the client&#39;s mode order; &quot;N&quot; when none.&lt;/param&gt;
+public sealed record BeatmapInfoLine(
+	short Index,
+	int MapId,
+	int MapSetId,
+	string Checksum,
+	int RankedStatus,
+	IReadOnlyList&lt;string&gt; Grades);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([]);
+    </script>
+  </body>
+</html>

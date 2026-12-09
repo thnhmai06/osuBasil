@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomSettingsChange.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using Basil.Domain.Beatmaps;
+using Basil.Domain.Game;
+
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;A requested change to a room&#39;s settings; every member left unset keeps its current value.&lt;/summary&gt;
+/// &lt;param name=&quot;Name&quot;&gt;The new room name.&lt;/param&gt;
+/// &lt;param name=&quot;Beatmap&quot;&gt;The new beatmap; cannot be combined with &lt;paramref name=&quot;ClearBeatmap&quot;/&gt;.&lt;/param&gt;
+/// &lt;param name=&quot;Mode&quot;&gt;The new game mode.&lt;/param&gt;
+/// &lt;param name=&quot;Mods&quot;&gt;The new mods; under freemods the speed-changing ones apply to the room and the rest to the caller&#39;s slot.&lt;/param&gt;
+/// &lt;param name=&quot;Freemods&quot;&gt;Whether players choose their own mods.&lt;/param&gt;
+/// &lt;param name=&quot;TeamType&quot;&gt;The new team type.&lt;/param&gt;
+/// &lt;param name=&quot;WinCondition&quot;&gt;The new win condition.&lt;/param&gt;
+/// &lt;param name=&quot;Password&quot;&gt;The new password; empty removes it, which a tournament room refuses.&lt;/param&gt;
+/// &lt;param name=&quot;Size&quot;&gt;The number of usable slots, from &lt;see cref=&quot;RoomRules.MinPlayers&quot;/&gt; to &lt;see cref=&quot;RoomRules.MaxPlayers&quot;/&gt;.&lt;/param&gt;
+/// &lt;param name=&quot;ClearBeatmap&quot;&gt;Whether to remove the beatmap.&lt;/param&gt;
+/// &lt;param name=&quot;IsPrivate&quot;&gt;Whether the room is private.&lt;/param&gt;
+public sealed record RoomSettingsChange(
+	string? Name = null,
+	BeatmapReference? Beatmap = null,
+	GameMode? Mode = null,
+	GameMods? Mods = null,
+	bool? Freemods = null,
+	GameTeamType? TeamType = null,
+	GameWinCondition? WinCondition = null,
+	string? Password = null,
+	int? Size = null,
+	bool ClearBeatmap = false,
+	bool? IsPrivate = null)
+{
+	/// &lt;summary&gt;Creates the change that sets the room&#39;s mods and freemods; a value not given means no mods and freemods off.&lt;/summary&gt;
+	/// &lt;param name=&quot;mods&quot;&gt;The mods to set, or &lt;see langword=&quot;null&quot;/&gt; for none.&lt;/param&gt;
+	/// &lt;param name=&quot;freemods&quot;&gt;Whether players choose their own mods, or &lt;see langword=&quot;null&quot;/&gt; for off.&lt;/param&gt;
+	public static RoomSettingsChange OfMods(GameMods? mods, bool? freemods)
+	{
+		return new RoomSettingsChange(Mods: mods ?? GameMods.NoMod, Freemods: freemods ?? false);
+	}
+
+	/// &lt;summary&gt;Gets whether the change touches something a round plays with: the beatmap, mode, mods, freemods, team type, win condition or size.&lt;/summary&gt;
+	public bool AltersTheRound =&gt; Beatmap is not null || ClearBeatmap || Mode is not null || Mods is not null ||
+	                              Freemods is not null || TeamType is not null || WinCondition is not null || Size is not null;
+}
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[35,2,35,3,0],[36,3,36,92,0],[37,2,37,3,0],[40,32,41,124,1]]);
+    </script>
+  </body>
+</html>

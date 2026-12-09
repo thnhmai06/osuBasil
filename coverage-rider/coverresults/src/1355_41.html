@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Protocol.Irc/IrcText.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+using System.Text;
+
+namespace Basil.Protocol.Irc;
+
+/// &lt;summary&gt;Fits text into IRC lines.&lt;/summary&gt;
+public static class IrcText
+{
+	/// &lt;summary&gt;Splits a text into lines of at most &lt;see cref=&quot;IrcWire.MaxChunkBytes&quot;/&gt; bytes without cutting a character.&lt;/summary&gt;
+	public static IEnumerable&lt;string&gt; Lines(string text)
+	{
+		foreach (var line in text.Split([&#39;\r&#39;, &#39;\n&#39;], StringSplitOptions.RemoveEmptyEntries))
+		{
+			var piece = new StringBuilder();
+			var bytes = 0;
+			foreach (var rune in line.EnumerateRunes())
+			{
+				var size = rune.Utf8SequenceLength;
+				if (bytes + size &gt; IrcWire.MaxChunkBytes)
+				{
+					yield return piece.ToString();
+					piece.Clear();
+					bytes = 0;
+				}
+
+				piece.Append(rune.ToString());
+				bytes += size;
+			}
+
+			if (piece.Length &gt; 0) yield return piece.ToString();
+		}
+	}
+
+	/// &lt;summary&gt;Cuts a chat message to &lt;see cref=&quot;IrcWire.MaxMessageLength&quot;/&gt; characters.&lt;/summary&gt;
+	public static string Limit(string text)
+	{
+		return text.Length &gt; IrcWire.MaxMessageLength ? text[..IrcWire.MaxMessageLength] : text;
+	}
+
+	/// &lt;summary&gt;Packs entries, such as the names of a channel, into space-separated lines of at most &lt;see cref=&quot;IrcWire.MaxChunkBytes&quot;/&gt; characters.&lt;/summary&gt;
+	public static IEnumerable&lt;string&gt; Pack(IEnumerable&lt;string&gt; entries)
+	{
+		var line = new StringBuilder();
+		foreach (var entry in entries)
+		{
+			if (line.Length &gt; 0 &amp;&amp; line.Length + entry.Length &gt; IrcWire.MaxChunkBytes)
+			{
+				yield return line.ToString();
+				line.Clear();
+			}
+
+			if (line.Length &gt; 0) line.Append(&#39; &#39;);
+			line.Append(entry);
+		}
+
+		if (line.Length &gt; 0) yield return line.ToString();
+	}
+}
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[10,2,10,3,1],[11,3,11,10,1],[11,12,11,20,1],[11,21,11,23,1],[11,24,11,87,1],[12,3,12,4,1],[13,4,13,36,1],[14,4,14,18,1],[15,4,15,11,1],[15,13,15,21,1],[15,22,15,24,1],[15,25,15,46,1],[16,4,16,5,1],[17,5,17,40,1],[18,5,18,46,1],[19,5,19,6,1],[20,6,20,36,1],[21,6,21,20,1],[22,6,22,16,1],[23,5,23,6,1],[25,5,25,35,1],[26,5,26,19,1],[27,4,27,5,1],[29,4,29,25,1],[29,26,29,56,1],[30,3,30,4,1],[31,2,31,3,1],[35,2,35,3,1],[36,3,36,91,1],[37,2,37,3,1],[41,2,41,3,1],[42,3,42,34,1],[43,3,43,10,1],[43,12,43,21,1],[43,22,43,24,1],[43,25,43,32,1],[44,3,44,4,1],[45,4,45,78,1],[46,4,46,5,1],[47,5,47,34,1],[48,5,48,18,1],[49,4,49,5,1],[51,4,51,24,1],[51,25,51,42,1],[52,4,52,23,1],[53,3,53,4,1],[55,3,55,23,1],[55,24,55,53,1],[56,2,56,3,1]]);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Multiplayer/Room/RoomExceptions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Multiplayer.Room;
+
+/// &lt;summary&gt;A rule of the multiplayer module was broken: rooms and matches.&lt;/summary&gt;
+public abstract class MultiplayerException(string message) : BasilException(message);
+
+/// &lt;summary&gt;A change to a room&#39;s settings holds a value the room cannot take.&lt;/summary&gt;
+public sealed class InvalidRoomSettingsException() : MultiplayerException(&quot;The room settings are not valid.&quot;);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[4,62,4,85,1],[7,54,7,110,1]]);
+    </script>
+  </body>
+</html>

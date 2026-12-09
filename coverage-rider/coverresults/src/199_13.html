@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <title>/mnt/shared/Development/osuBasil/src/Basil.Domain/Content/ContentExceptions.cs</title>
+    <script type="text/javascript" src="../js/dotcover.sourceview.js"></script>
+    <link rel="stylesheet" type="text/css" href="../css/dotcover.report.css" />
+  </head>
+  <body>
+    <pre id="content" class="source-code">
+namespace Basil.Domain.Content;
+
+/// &lt;summary&gt;A rule of the content module was broken: assets, uploads, FAQ and menu content.&lt;/summary&gt;
+public abstract class ContentException(string message) : BasilException(message);
+
+/// &lt;summary&gt;A rule of the main menu was broken: banners and the icon.&lt;/summary&gt;
+public abstract class MenuException(string message) : ContentException(message);
+
+/// &lt;summary&gt;An address that must be an absolute HTTP or HTTPS URL is not.&lt;/summary&gt;
+public sealed class InvalidAddressException() : MenuException(&quot;The address must be absolute with an http or https scheme.&quot;);
+
+/// &lt;summary&gt;A menu banner window ends before it starts.&lt;/summary&gt;
+public sealed class InvalidBannerWindowException(DateTimeOffset? startsAt, DateTimeOffset? endsAt)
+	: MenuException(&quot;A banner cannot end before it starts.&quot;)
+{
+	/// &lt;summary&gt;The start of the rejected window, or &lt;see langword=&quot;null&quot; /&gt; when it has none.&lt;/summary&gt;
+	public DateTimeOffset? StartsAt { get; } = startsAt;
+
+	/// &lt;summary&gt;The end of the rejected window, or &lt;see langword=&quot;null&quot; /&gt; when it has none.&lt;/summary&gt;
+	public DateTimeOffset? EndsAt { get; } = endsAt;
+}
+
+/// &lt;summary&gt;A rule of the uploads the server accepts was broken.&lt;/summary&gt;
+public abstract class UploadException(string message) : ContentException(message);
+
+/// &lt;summary&gt;An uploaded picture cannot be decoded or has no size.&lt;/summary&gt;
+public sealed class InvalidImageException() : UploadException(&quot;The image cannot be read.&quot;);
+
+/// &lt;summary&gt;An upload is over the size the server accepts for it.&lt;/summary&gt;
+public sealed class UploadTooLargeException(long limit) : UploadException(&quot;The upload is too large.&quot;)
+{
+	/// &lt;summary&gt;The largest size the server accepts, in bytes.&lt;/summary&gt;
+	public long Limit { get; } = limit;
+}
+
+/// &lt;summary&gt;An uploaded picture is wider or taller than the server accepts.&lt;/summary&gt;
+public sealed class ImageDimensionsTooLargeException(int maxSide) : UploadException(&quot;The image is too large in width or height.&quot;)
+{
+	/// &lt;summary&gt;The largest width or height the server accepts, in pixels.&lt;/summary&gt;
+	public int MaxSide { get; } = maxSide;
+}
+
+/// &lt;summary&gt;A rule for the name of a stored piece of content was broken.&lt;/summary&gt;
+public abstract class ContentNameException(string message) : ContentException(message);
+
+/// &lt;summary&gt;A file name cannot be stored: it is empty, holds a path or a forbidden character.&lt;/summary&gt;
+public sealed class InvalidFileNameException() : ContentNameException(&quot;The name is not a valid stored file name.&quot;);
+
+/// &lt;summary&gt;A FAQ entry name, or a part of it, names nothing valid.&lt;/summary&gt;
+public sealed class InvalidFaqNameException() : ContentNameException(&quot;An entry name and each part of it must name something.&quot;);
+
+    </pre>
+    <script type="text/javascript">
+      highlightRanges([[4,58,4,81,0],[7,55,7,80,0],[10,49,10,124,0],[14,4,14,58,0],[17,36,17,40,0],[17,45,17,53,0],[20,34,20,38,0],[20,43,20,49,0],[24,57,24,82,0],[27,47,27,91,0],[30,59,30,102,0],[33,22,33,26,0],[33,31,33,36,0],[37,69,37,130,0],[40,23,40,27,0],[40,32,40,39,0],[44,62,44,87,0],[47,50,47,115,0],[50,49,50,127,0]]);
+    </script>
+  </body>
+</html>
