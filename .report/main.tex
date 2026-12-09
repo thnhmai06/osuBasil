@@ -1,0 +1,43 @@
+% Báo cáo kiểm thử osuBasil (Project 16)
+% Định dạng: Springer LNCS một cột (llncs). Biên dịch: XeLaTeX (latexmk đọc .latexmkrc).
+\documentclass[runningheads]{llncs}
+
+\input{preamble}
+
+\begin{document}
+
+\title{Kiểm thử toàn diện osuBasil}
+\subtitle{Từ unit đến system trên một server osu! viết bằng .NET 11}
+\titlerunning{Kiểm thử toàn diện osuBasil}
+
+% TODO: điền tên thành viên, cách nhau bằng \and
+\author{Thành viên A \and Thành viên B \and Thành viên C \and Thành viên D}
+\authorrunning{Nhóm Project 16}
+\institute{% TODO: tên trường, khoa, môn học
+  Tên trường \\
+  \email{nhom@example.com}}
+
+\maketitle
+
+\begin{abstract}
+% TODO: viết sau cùng, 150--250 từ, gồm bối cảnh, cách làm, kết quả chính (số liệu), kết luận.
+Tóm tắt báo cáo.
+\keywords{Kiểm thử phần mềm \and Unit testing \and Integration testing \and System testing \and Mutation testing \and Performance testing}
+\end{abstract}
+
+\input{sections/01-tong-quan}
+\input{sections/02-boi-canh}
+\input{sections/03-to-chuc}
+\input{sections/04-unit}
+\input{sections/05-integration}
+\input{sections/06-system}
+\input{sections/07-mutation}
+\input{sections/08-tong-ket}
+
+\bibliographystyle{splncs04}
+\bibliography{references}
+
+\appendix
+\input{sections/09-phu-luc}
+
+\end{document}

@@ -1,0 +1,63 @@
+% ---- Ngôn ngữ và phông chữ (XeLaTeX) ----
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{vietnamese}
+\setotherlanguage{english}
+
+% TeX Gyre: Times (Termes) đúng chất LNCS, có đủ dấu tiếng Việt; có sẵn trong TeX Live và Overleaf.
+\setmainfont{texgyretermes}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\setsansfont{texgyreheros}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+\setmonofont{texgyrecursor}[
+  Extension = .otf, UprightFont = *-regular, BoldFont = *-bold,
+  ItalicFont = *-italic, BoldItalicFont = *-bolditalic]
+
+% llncs viết cứng chữ tiếng Anh; polyglossia đặt lại ở \captionsvietnamese nên phải sửa trong đó.
+\gappto\captionsvietnamese{%
+  \renewcommand\abstractname{Tóm tắt}%
+  \renewcommand\figurename{Hình}%
+  \renewcommand\tablename{Bảng}%
+  \renewcommand\refname{Tài liệu tham khảo}%
+  \renewcommand\appendixname{Phụ lục}%
+  \renewcommand\contentsname{Mục lục}%
+  \renewcommand\proofname{Chứng minh}}
+\renewcommand\andname{và}
+\renewcommand\lastandname{\unskip{} và}
+\renewcommand\keywordname{{\bfseries Từ khóa:}}
+\spnewtheorem*{nhanxet}{Nhận xét}{\bfseries}{\upshape}
+
+% ---- Gói dùng chung ----
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage[table]{xcolor}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {.}, group-separator = {\,}}
+\usepackage{enumitem}
+\setlist{nosep, leftmargin=*}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize, breaklines=true, columns=fullflexible,
+  frame=single, framerule=0.4pt, showstringspaces=false}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes, fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xurl}
+\usepackage[hidelinks, unicode]{hyperref}
+
+% ---- Lệnh tắt cho link minh chứng ----
+\newcommand{\repo}{https://github.com/thnhmai06/osuBasil}
+\newcommand{\issue}[1]{\href{\repo/issues/#1}{\##1}}
+\newcommand{\pr}[1]{\href{\repo/pull/#1}{PR~\##1}}
+\newcommand{\srcfile}[1]{\href{\repo/blob/main/#1}{\texttt{#1}}}
+\newcommand{\resultfile}[1]{\href{\repo/blob/test-result/#1}{\texttt{#1}}}
+\newcommand{\finding}[1]{\textbf{#1}}
+\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}

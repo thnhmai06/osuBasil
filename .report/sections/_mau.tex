@@ -1,0 +1,37 @@
+% Mẫu cách viết: chép đoạn cần dùng sang chương của mình. File này không được \input vào main.tex.
+
+\subsection{Kết quả}
+Bảng~\ref{tab:mau-ketqua} là kết quả chạy unit test trên \texttt{main} (\resultfile{raw-ci-local/trx}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Kết quả chạy unit test theo project}\label{tab:mau-ketqua}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Project & Tổng & Pass & Đỏ \\
+    \midrule
+    \texttt{Basil.Domain.Tests}               & 409 & 407 & 2 \\
+    \texttt{Basil.Protocol.Irc.Tests}         & 174 & 170 & 4 \\
+    \midrule
+    Cộng                                      & 583 & 577 & 6 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+Cả 6 test đỏ đều gắn trait \texttt{Finding}; mọi test không gắn finding đều xanh.
+\end{nhanxet}
+
+% Hình: đặt file vào figures/ rồi gọi tên không kèm đuôi.
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.8\linewidth]{ten-hinh}
+%   \caption{Chú thích hình}\label{fig:ten-hinh}
+% \end{figure}
+
+Link minh chứng: issue \issue{55}, \pr{27}, mã nguồn \srcfile{tests/Protocol/Irc},
+tài liệu thiết kế \resultfile{design/black-box.md}, trích dẫn \cite{stryker}.
+
+\begin{lstlisting}
+dotnet test tests/Protocol/Irc -c Release --no-build
+\end{lstlisting}
