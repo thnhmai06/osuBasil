@@ -2,11 +2,11 @@
 % Dàn ý và gợi ý: OUTLINE.md chương 8. Số liệu: README mục 8.1--8.12.
 \section{Performance testing}\label{sec:performance}
 
-Kiểm thử hiệu năng (\emph{performance testing}) được thực hiện từ ngày 07/12 đến 08/12/2026 trên phiên bản mã nguồn tại commit \texttt{d83212dc4} (công việc PF1). Giai đoạn này đo năng lực chịu tải, độ ổn định khi vận hành liên tục, khả năng hồi phục sau quá tải và giới hạn tài nguyên của osuBasil dưới kịch bản mô phỏng một giải đấu thật đang diễn ra.
+Kiểm thử hiệu năng (\emph{performance testing}) được thực hiện từ ngày 07/12 đến 08/12/2026 trên phiên bản mã nguồn tại commit \texttt{d83212dc4} (công việc PF1, \issue{37}, \pr{8}). Giai đoạn này đo năng lực chịu tải, độ ổn định khi vận hành liên tục, khả năng hồi phục sau quá tải và giới hạn tài nguyên của osuBasil dưới kịch bản mô phỏng một giải đấu thật đang diễn ra.
 
 \subsection{Mục tiêu và tiêu chí}\label{sec:performance-1}
 
-Mục tiêu của kiểm thử hiệu năng là xác định ngưỡng tải đồng thời mà osuBasil đáp ứng được cam kết chất lượng dịch vụ (\emph{Service Level Objective} --- SLO) trên toàn bộ các kênh giao tiếp (Bancho HTTP polling, osu!web, REST, SSE và IRC), đồng thời phát hiện sớm các điểm nghẽn tài nguyên hoặc rò rỉ bộ nhớ.
+Mục tiêu của kiểm thử hiệu năng là xác định ngưỡng tải đồng thời mà osuBasil đáp ứng được cam kết chất lượng dịch vụ (\emph{Service Level Objective} --- SLO) theo đặc tả tại \srcfile{plans/spec/load-testing.md} trên toàn bộ các kênh giao tiếp (Bancho HTTP polling, osu!web, REST, SSE và IRC), đồng thời phát hiện sớm các điểm nghẽn tài nguyên hoặc rò rỉ bộ nhớ.
 
 Ba tiêu chí đạt được đặt ra cho giai đoạn này:
 \begin{enumerate}
@@ -18,7 +18,7 @@ Ba tiêu chí đạt được đặt ra cho giai đoạn này:
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Ngưỡng chỉ số hiệu năng và tài nguyên (\texttt{SloThresholds})}\label{tab:perf-slo}
+  \caption{Ngưỡng chỉ số hiệu năng và tài nguyên (\texttt{SloThresholds}, \srcfile{plans/spec/load-testing.md})}\label{tab:perf-slo}
   \begin{tabular}{@{}lc@{}}
     \toprule
     Chỉ số đo & Ngưỡng đạt \\
@@ -35,15 +35,19 @@ Ba tiêu chí đạt được đặt ra cho giai đoạn này:
 \end{table}
 
 \begin{nhanxet}
-Bảng~\ref{tab:perf-slo} tách riêng ngưỡng độ trễ theo đặc thù từng kênh giao tiếp: luồng polling real-time yêu cầu phản hồi nhanh ($\text{p95} \le 200$~ms), trong khi các thao tác nặng về ghi cơ sở dữ liệu và xác thực như nộp replay ($\le 1000$~ms) hoặc đăng nhập ($\le 2000$~ms) có biên độ rộng hơn.
+Bảng~\ref{tab:perf-slo} tách riêng ngưỡng độ trễ theo đặc thù từng kênh giao tiếp: luồng polling real-time yêu cầu phản hồi nhanh ($\mathrm{p95} \le 200$~ms), trong khi các thao tác nặng về ghi cơ sở dữ liệu và xác thực như nộp replay ($\le 1000$~ms) hoặc đăng nhập ($\le 2000$~ms) có biên độ rộng hơn.
 \end{nhanxet}
 
 \subsection{Hướng tiếp cận}\label{sec:performance-2}
 
-Thay vì bắn request đơn lẻ vào từng endpoint riêng biệt, nhóm sử dụng công cụ \textbf{NBomber} để mô phỏng tải hỗn hợp đa giao thức sát với hành vi thực tế của một giải đấu osu!. Điểm cốt lõi của thiết kế là \textbf{dùng chung bộ client giả lập} (\srcfile{tests/Basil.Tests.Shared.Clients}) và lớp biên mạng giả lập (\texttt{SimulatedEdgeFront}) với system test, bảo đảm mọi kịch bản đo tải đều đi qua đúng các luồng giao tiếp đã được kiểm chứng đúng chức năng.
+Thay vì bắn request đơn lẻ vào từng endpoint riêng biệt, nhóm kế thừa khung kiểm thử hiệu năng bằng \textbf{NBomber} và đặc tả tải (\srcfile{plans/spec/load-testing.md}) từ bài kiểm thử phi chức năng thực hiện 3 tuần trước để mô phỏng tải hỗn hợp đa giao thức sát với hành vi thực tế của một giải đấu osu!. So với lần thực hiện 3 tuần trước, đợt kiểm thử này có hai điểm mới cốt lõi:
+\begin{enumerate}
+  \item \textbf{Chạy trên phiên bản mã nguồn hiện tại:} toàn bộ kịch bản được thực thi trên phiên bản tại commit \texttt{d83212dc4} sau khi hệ thống đã hoàn thiện các tính năng và bản sửa lỗi mới nhất.
+  \item \textbf{Dùng chung bộ client giả lập với system test:} các persona tải tái sử dụng trực tiếp bộ client tại \srcfile{tests/Basil.Tests.Shared.Clients} (\texttt{StableClient}, \texttt{OsuWebClient}, \texttt{AssetClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}) và lớp biên mạng giả lập (\texttt{SimulatedEdgeFront}) của system test, bảo đảm mọi kịch bản đo tải đều đi qua đúng các luồng giao tiếp đã được system test xác nhận là đúng chức năng.
+\end{enumerate}
 
-\paragraph{Mô hình tải theo 10 persona (\texttt{WorkloadMix}).}
-Với mỗi mức tải mục tiêu $N$ session, bộ điều phối \texttt{WorkloadMix} phân bổ số lượng người dùng ảo vào 10 vai diễn (\emph{persona}) theo tỷ lệ của một giải đấu thật (Bảng~\ref{tab:perf-personas}). Trong đó, 7 persona \textbf{đóng} duy trì số lượng phiên đồng thời cố định, còn 3 persona \textbf{mở} liên tục tạo phiên mới theo tần suất mỗi phút.
+\paragraph{Mô hình tải theo persona.}
+Với mỗi mức tải mục tiêu $N$ session, bộ điều phối \texttt{WorkloadMix} phân bổ số bản sao của từng vai diễn (\emph{persona}) theo tỷ lệ của một giải đấu đang diễn ra (Bảng~\ref{tab:perf-personas}). Trong đó, 7 persona \textbf{đóng} giữ số người dùng đồng thời cố định, còn 3 persona \textbf{mở} tạo phiên mới theo tốc độ mỗi phút.
 
 \begin{table}[htbp]
   \centering
@@ -54,29 +58,29 @@ Với mỗi mức tải mục tiêu $N$ session, bộ điều phối \texttt{Wor
     \toprule
     Persona & Kiểu & Hành vi mỗi lần lặp \\
     \midrule
-    \texttt{match\_room} & Đóng & Phòng giải đấu 1v1--4v4 (trung bình $\approx 12,8$ session/phòng gồm người chơi, referee IRC/REST, spectator, tourney cluster, overlay), chơi một round \\
-    \texttt{free\_player} & Đóng & Người chơi đơn: xem leaderboard, chơi beatmap, nộp điểm kèm replay, tải replay, chat \\
-    \texttt{casual\_room} & Đóng & Phòng chơi thường trong game, chơi một round \\
-    \texttt{spectator} & Đóng & Theo dõi một người chơi thật trong suốt một round \\
-    \texttt{tourney\_cluster} & Đóng & Cụm client osu!tourney (1 manager và các client con dùng chung tài khoản Tourney) theo dõi trận đấu \\
-    \texttt{overlay\_viewer} & Đóng & Đọc luồng SSE của \texttt{/v1/matches/\{id\}} và \texttt{/v1/rooms/\{id\}} trong một cửa sổ quan sát \\
-    \texttt{irc\_chatter} & Đóng & Người dùng IRC: gửi tin nhắn, gọi \texttt{NAMES}, \texttt{TOPIC}, \texttt{LIST}, \texttt{WHO}, \texttt{WHOIS}, \texttt{AWAY} và một lệnh BasilBot \\
-    \texttt{background} & Mở & Tác vụ nền tần suất thấp: presence, bạn bè, tin nhắn riêng, tìm kiếm, tải beatmap, tải lên avatar/screenshot, đọc REST \\
+    \texttt{match\_room} & Đóng & Phòng giải đấu 1v1--4v4 (trung bình khoảng $12,8$ session mỗi phòng gồm người chơi, referee qua IRC hoặc REST, spectator, tourney cluster, overlay), chơi một round \\
+    \texttt{free\_player} & Đóng & Người chơi đơn: đọc leaderboard, chơi một beatmap, nộp điểm kèm replay, đọc replay, chat \\
+    \texttt{casual\_room} & Đóng & Phòng thường trong game, chơi một round \\
+    \texttt{spectator} & Đóng & Xem một người chơi thật trong một round \\
+    \texttt{tourney\_cluster} & Đóng & Client osu!tourney (một manager và các client con cùng tài khoản Tourney) xem phòng đang diễn ra \\
+    \texttt{overlay\_viewer} & Đóng & Đọc SSE của \texttt{/v1/matches/\{id\}} và \texttt{/v1/rooms/\{id\}} trong một cửa sổ quan sát \\
+    \texttt{irc\_chatter} & Đóng & Người dùng IRC: gửi một dòng, lần lượt \texttt{NAMES}, \texttt{TOPIC}, \texttt{LIST}, \texttt{WHO}, \texttt{WHOIS}, \texttt{AWAY} và một lệnh BasilBot \\
+    \texttt{background} & Mở & Tính năng phụ ở tần suất thấp: presence, bạn bè, tin nhắn riêng, kênh, tìm kiếm, tải beatmap, upload avatar và screenshot, BasilBot, đọc REST \\
     \texttt{churn} & Mở & Đăng nhập và đăng xuất liên tục \\
-    \texttt{edge\_cases} & Mở & Ca cố ý sai: sai mật khẩu, thiếu quyền truy cập, request bị edge từ chối \\
+    \texttt{edge\_cases} & Mở & Ca cố ý sai: sai mật khẩu, thiếu quyền, request bị edge từ chối \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Sự kết hợp giữa 7 persona đóng và 3 persona mở giúp mô phỏng đồng thời trạng thái giữ kết nối dài hạn (phòng đấu, SSE, spectator) lẫn biến động tạo/hủy phiên liên tục (\texttt{churn}) và lưu lượng lỗi biên (\texttt{edge\_cases}).
+Bảng~\ref{tab:perf-personas} kết hợp 7 persona đóng và 3 persona mở để mô phỏng đồng thời trạng thái giữ kết nối dài hạn (phòng giải đấu, SSE, spectator) lẫn biến động tạo và hủy phiên liên tục (\texttt{churn}) cùng lưu lượng lỗi biên (\texttt{edge\_cases}).
 \end{nhanxet}
 
 \paragraph{Cơ chế giám sát và phân loại phản hồi.}
-Trong suốt quá trình chạy, \texttt{DiagnosticsMonitor} thu thập chỉ số nội bộ của server mỗi giây và ghi vào \texttt{server-summary.json}. Đặc biệt, hệ thống phân tách rõ bốn nhóm phản hồi không thành công để tránh đánh đồng cơ chế bảo vệ với lỗi phần mềm: request bị từ chối đúng luật nghiệp vụ (\texttt{refused}), bị giới hạn tần suất (\texttt{throttled}), bị server chủ động cắt giảm khi quá tải (\texttt{shed} --- \emph{load shedding}) được thống kê riêng khỏi lỗi kỹ thuật thực sự (\texttt{error}). Ngưỡng CPU p95 $\le 80\%$ chỉ chấm ở các khoảng tải đã ổn định (sau giai đoạn tăng tải cộng thêm 5 giây).
+Ngưỡng SLO (\texttt{SloThresholds.ForScenario}) gắn vào từng persona theo kênh mà persona đó sử dụng (\texttt{poll}, \texttt{submit}, \texttt{leaderboard}, \texttt{REST}, \texttt{login}) và tỷ lệ lỗi. Trong suốt quá trình chạy, \texttt{DiagnosticsMonitor} lấy mẫu chỉ số nội bộ của server mỗi giây và ghi vào \texttt{server-summary.json} (CPU, bộ nhớ, GC heap, hàng đợi thread pool, số exception mỗi giây; người online, phòng, round, stream; p95 của Stable, IRC, cơ sở dữ liệu; event đang chờ, event lỗi và trạng thái khởi động lại). Ngưỡng CPU p95 $\le 80\%$ chỉ chấm ở các khoảng tải đã ổn định (sau ramp cộng thêm 5 giây). Hệ thống tách riêng request bị từ chối đúng luật (\texttt{refused}), bị giới hạn tốc độ (\texttt{throttled}) và bị server cắt khi quá tải (\texttt{shed} --- \emph{load shedding}) khỏi lỗi kỹ thuật (\texttt{error}), đồng thời ghi kết luận từng run vào \texttt{run-meta.json} (\texttt{sloMet}, \texttt{failedThresholds}, \texttt{cpuBroken}, \texttt{runBroken}).
 
-\paragraph{Bảy loại kịch bản đo tải.}
-Nhóm thiết kế 7 kịch bản với hình dạng tải khác nhau theo thời gian để đánh giá toàn diện server từ mức tải nhẹ đến giới hạn bão hòa và chạy bền 6 giờ (Bảng~\ref{tab:perf-scenarios} và Hình~\ref{fig:perf-pipeline}).
+\paragraph{Các kịch bản đo tải.}
+Nhóm thiết kế 7 loại chạy với hình dạng tải khác nhau theo thời gian để đánh giá server từ mức tải nhẹ đến giới hạn bão hòa và chạy bền 6 giờ (Bảng~\ref{tab:perf-scenarios}, Hình~\ref{fig:perf-load-shapes} và Hình~\ref{fig:perf-pipeline}).
 
 \begin{table}[htbp]
   \centering
@@ -87,19 +91,25 @@ Nhóm thiết kế 7 kịch bản với hình dạng tải khác nhau theo thờ
     \toprule
     Loại chạy & Mục tiêu & Hình dạng tải \\
     \midrule
-    Smoke & Xác nhận hệ thống vận hành đúng dưới tải nhẹ, 0 lỗi & 2 phòng 2v2 (1 referee IRC, 1 referee REST), 20 \texttt{free\_player} và ca biên ($\approx 2$ phút) \\
-    Load & Kiểm tra SLO ở các mức tải cố định & Giữ ổn định lần lượt 500, 1000 và 2000 session \\
-    Stress & Tìm điểm gãy và khả năng tự hồi phục & Tăng bậc $1000 \rightarrow 1250 \rightarrow 1500 \rightarrow 1750 \rightarrow 2000$, sau đó giảm về 500 \\
-    Spike & Kiểm tra phản ứng trước tải tăng vọt đột ngột & Tăng lên 1000 session, mọi phòng giải đấu bắt đầu đồng loạt, sau đó hạ về nền 250 \\
-    Capacity & Xác định năng lực xử lý tối đa & Tăng 8 bậc, mỗi bậc thêm 250 session, từ 250 tới 2000 \\
-    Scalability & Đo hiệu quả mở rộng theo tài nguyên CPU & Chạy lại kịch bản Capacity với server giới hạn 1, 2 và 4 CPU \\
-    Soak & Kiểm tra độ bền và rò rỉ tài nguyên dài hạn & Giữ ổn định 700 session liên tục trong 6 giờ \\
+    Smoke & Xác nhận hệ thống chạy đúng dưới tải nhẹ, 0 lỗi & 2 phòng 2v2 (một referee IRC, một referee REST), 20 người chơi tự do, ca biên; khoảng 2 phút \\
+    Load & Kiểm tra SLO ở mức tải cố định & Giữ 500, 1000 hoặc 2000 session \\
+    Stress & Tìm điểm gãy và khả năng hồi phục & $1000 \rightarrow 1250 \rightarrow 1500 \rightarrow 1750 \rightarrow 2000 \rightarrow$ giảm về 500 \\
+    Spike & Kiểm tra tải vọt đột ngột & Mọi phòng giải đấu bắt đầu cùng lúc theo đồng hồ giải, 1000 session, rồi về nền 250 \\
+    Capacity & Xác định năng lực tối đa & Tăng 8 bậc, mỗi bậc thêm 250, từ 250 tới 2000 \\
+    Scalability & Đo hiệu quả mở rộng theo CPU & Chạy profile capacity với server giới hạn 1, 2, 4 CPU \\
+    Soak & Kiểm tra độ bền và rò rỉ tài nguyên & Giữ 700 session trong 6 giờ \\
     \bottomrule
   \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{perf-load-shapes}
+  \caption{Hình dạng tải theo thời gian của bảy loại kịch bản kiểm thử hiệu năng}\label{fig:perf-load-shapes}
+\end{figure}
+
 \begin{nhanxet}
-Bảy kịch bản bao phủ đủ bốn chiều đánh giá hiệu năng: đúng chức năng dưới tải (Smoke), đáp ứng tải thiết kế (Load), chịu sốc và bão hòa (Stress, Spike, Capacity, Scalability) và độ bền dài hạn (Soak).
+Bảy kịch bản (Bảng~\ref{tab:perf-scenarios} và Hình~\ref{fig:perf-load-shapes}) bao phủ đủ bốn chiều đánh giá hiệu năng: đúng chức năng dưới tải (Smoke), đáp ứng tải thiết kế (Load), chịu sốc và bão hòa (Stress, Spike, Capacity, Scalability) và độ bền dài hạn (Soak).
 \end{nhanxet}
 
 \begin{figure}[htbp]
@@ -109,7 +119,7 @@ Bảy kịch bản bao phủ đủ bốn chiều đánh giá hiệu năng: đún
   \begin{tabular}{c}
     \fbox{\parbox{10.6cm}{\centering
       \textbf{1. Chuẩn bị dữ liệu (\texttt{Seeder}, seed \texttt{20261125})}\\
-      {\scriptsize Gọi API công khai tạo tài khoản, đặt lại rate limit, xuất \texttt{accounts.csv} và \texttt{world-data.json}}
+      {\scriptsize Kiểm tra health, tạo tài khoản qua API công khai, khôi phục rate limit, ghi \texttt{accounts.csv} và \texttt{world-data.json}}
     }} \\[10pt]
     $\downarrow$ \\[4pt]
     \fbox{\parbox{4.9cm}{\centering
@@ -130,22 +140,26 @@ Bảy kịch bản bao phủ đủ bốn chiều đánh giá hiệu năng: đún
   \caption{Luồng thực thi và giám sát tự động một phiên kiểm thử hiệu năng}\label{fig:perf-pipeline}
 \end{figure}
 
+\begin{nhanxet}
+Quy trình khép kín trong Hình~\ref{fig:perf-pipeline} tự động hóa hoàn toàn từ khâu khởi tạo dữ liệu qua API công khai đến chấm điểm SLO và xuất các tệp JSON minh chứng (\resultfile{performance/}), không có thao tác thủ công trong suốt quá trình đo.
+\end{nhanxet}
+
 \subsection{Quá trình thực hiện}\label{sec:performance-3}
 
-Công việc PF1 được quản lý qua \issue{37} và đưa vào nhánh chính thông qua \pr{8} (thay thế \pr{38} đã đóng trước đó). Quy trình triển khai gồm bốn phần chính:
+Công việc PF1 được quản lý qua \issue{37} và đưa kết quả vào nhánh chính thông qua \pr{8} (thay thế \pr{38} đã đóng trước đó). Quy trình triển khai gồm bốn phần chính:
 
 \begin{enumerate}
-  \item \textbf{Xây dựng dữ liệu nền tất định (\texttt{Seeder}):} mã nguồn được cài đặt tại \srcfile{tests/Basil.Tests.Shared.Environment}. Trước mỗi lần chạy, \texttt{Seeder} kiểm tra trạng thái \texttt{health}, tạo tài khoản qua API công khai, đặt lại bộ đếm giới hạn tốc độ và ghi danh sách tài khoản ra \texttt{accounts.csv} cùng dữ liệu bản đồ/phòng mẫu ra \texttt{world-data.json}. Toàn bộ 10 lần chạy dùng chung hạt giống \texttt{20261125} để bảo đảm khả năng tái lập.
-  \item \textbf{Cài đặt mô hình tải và ngưỡng SLO:} tổ chức trong \srcfile{tests/Basil.Tests.Shared.Workload} và ứng dụng độc lập \srcfile{tests/Basil.Tests.LoadTests} (tách khỏi runner xUnit). Hàm \texttt{SloThresholds.\allowbreak ForScenario} ánh xạ ngưỡng độ trễ riêng cho từng kênh mà mỗi persona sử dụng.
-  \item \textbf{Tích hợp giám sát tài nguyên và hậu kiểm:} \texttt{DiagnosticsMonitor} ghi nhận đồng thời chỉ số phần cứng (CPU, working set, GC heap, hàng đợi thread pool) và chỉ số nghiệp vụ (số người online, số phòng, round, stream, event chờ/lỗi). Riêng kịch bản Smoke chạy thêm \texttt{SmokeChecks} sau khi kết thúc để xác minh mọi trận đấu đều hoàn tất round, mọi điểm số được lưu duy nhất một lần và không còn phiên hay phòng tồn đọng.
-  \item \textbf{Thực thi tuần tự 10 lần chạy và lưu minh chứng:} nhóm chạy lần lượt từ Smoke, Load (500, 1000, 2000), Stress, Spike, Capacity, Scalability (1 và 2 CPU) đến Soak 6 giờ; xuất báo cáo Markdown, \texttt{run-meta.json} và \texttt{server-summary.json} vào thư mục \resultfile{performance/}.
+  \item \textbf{Xây dựng dữ liệu nền tất định (\texttt{Seeder}):} cài đặt tại \srcfile{tests/Basil.Tests.Shared.Environment}. Trước mỗi lần chạy, \texttt{Seeder} kiểm tra trạng thái \texttt{health}, tạo tài khoản qua API công khai, đặt lại bộ đếm giới hạn tốc độ và ghi \texttt{accounts.csv} cùng \texttt{world-data.json}. Toàn bộ 10 lần chạy dùng chung hạt giống \texttt{20261125} để bảo đảm khả năng tái lập.
+  \item \textbf{Cài đặt mô hình tải và ngưỡng SLO:} tổ chức trong \srcfile{tests/Basil.Tests.Shared.Workload} và ứng dụng độc lập \srcfile{tests/Basil.Tests.LoadTests} (tách khỏi project xUnit). Hàm \texttt{SloThresholds.\allowbreak ForScenario} ánh xạ ngưỡng độ trễ riêng cho từng kênh của mỗi persona.
+  \item \textbf{Tích hợp giám sát tài nguyên và hậu kiểm:} \texttt{DiagnosticsMonitor} ghi nhận chỉ số phần cứng và chỉ số nghiệp vụ mỗi giây vào \texttt{server-summary.json}. Riêng kịch bản Smoke chạy thêm \texttt{SmokeChecks} sau khi kết thúc để xác nhận mọi trận đấu đều có round kết thúc, mỗi score được lưu đúng một lần và không còn phiên hay phòng sót lại.
+  \item \textbf{Thực thi tuần tự 10 lần chạy và lưu minh chứng:} nhóm chạy lần lượt từ Smoke, Load (500, 1000, 2000), Stress, Spike, Capacity, Scalability (1 và 2 CPU) đến Soak 6 giờ; xuất báo cáo Markdown, \texttt{run-meta.json} và \texttt{server-summary.json} vào \resultfile{performance/}.
 \end{enumerate}
 
 \subsection{Cách chạy}\label{sec:performance-4}
 
-Toàn bộ 10 lần chạy được thực hiện trên cùng một máy chủ vật lý thông qua Docker Compose với cấu hình cố định: CPU Intel Core i7-11370H (4 nhân / 8 luồng, 15~GiB RAM, tắt chế độ Turbo Boost để giữ xung nhịp ổn định). Container server của osuBasil được giới hạn 4 CPU (riêng hai bài đo Scalability giới hạn ở mức 1 CPU và 2 CPU).
+Toàn bộ 10 lần chạy được thực hiện trên cùng một máy chủ vật lý trong Docker Compose với cấu hình cố định: CPU Intel Core i7-11370H (4 core / 8 thread, 15~GiB RAM, tắt turbo). Container server của osuBasil được giới hạn 4 CPU (riêng hai lần Scalability giới hạn 1 CPU và 2 CPU).
 
-Trên máy bench, từng kịch bản được khởi chạy bằng script điều phối của dự án:
+Trên máy bench, từng kịch bản được khởi chạy bằng lệnh điều phối của dự án:
 
 \begin{lstlisting}
 ./docker/loadtests/run-docker.sh run smoke
@@ -154,14 +168,14 @@ Trên máy bench, từng kịch bản được khởi chạy bằng script đi�
 ./docker/loadtests/run-docker.sh run soak
 \end{lstlisting}
 
-Trên GitHub Actions (\srcfile{.github/workflows/development.yml}), job \texttt{nbomber} được cấu hình kích hoạt theo yêu cầu (\texttt{workflow\_dispatch}) hoặc khi pull request chuyển sang trạng thái sẵn sàng duyệt trên runner có môi trường bench, tự động gọi script trên và đóng gói artifact \texttt{nbomber-<test>}.
+Trên GitHub Actions (\srcfile{.github/workflows/development.yml}), job \texttt{nbomber} kích hoạt theo yêu cầu (\texttt{workflow\_dispatch}) hoặc khi pull request chuyển sang trạng thái \emph{ready for review} trên runner có môi trường bench, tự động gọi script trên và xuất artifact \texttt{nbomber-<test>}.
 
 \subsection{Kết quả}\label{sec:performance-5}
 
-Kết quả chi tiết của 10 lần chạy được tổng hợp từ các file \texttt{run-meta.json} và \texttt{server-summary.json} trong thư mục \resultfile{performance/}.
+Kết quả chi tiết của 10 lần chạy được tổng hợp từ các file \texttt{run-meta.json} và \texttt{server-summary.json} trong \resultfile{performance/}.
 
-\paragraph{Kịch bản Smoke (33 session, $\approx 2$ phút).}
-Kết quả đo hiệu năng và kiểm tra toàn vẹn dữ liệu phía server được trình bày trong Bảng~\ref{tab:perf-smoke-metrics} và Bảng~\ref{tab:perf-smoke-checks}.
+\paragraph{Kịch bản Smoke.}
+Kết quả đo tải và kiểm tra hậu kiểm phía server được trình bày trong Bảng~\ref{tab:perf-smoke-metrics} và Bảng~\ref{tab:perf-smoke-checks}.
 
 \begin{table}[htbp]
   \centering
@@ -170,7 +184,7 @@ Kết quả đo hiệu năng và kiểm tra toàn vẹn dữ liệu phía server
   \caption{Kết quả đo tải kịch bản Smoke (\resultfile{performance/})}\label{tab:perf-smoke-metrics}
   \begin{tabular}{@{}rrrrrrr@{}}
     \toprule
-    Session & Request OK & Bị từ chối & Lỗi & Shed & SLO hỏng & CPU p95 \\
+    Session & Request OK & Bị từ chối & Lỗi & Shed & Threshold hỏng & CPU p95 \\
     \midrule
     33 & 5.348 & 25 & 0 & 0 & 0 & 7,4\% \\
     \bottomrule
@@ -180,24 +194,24 @@ Kết quả đo hiệu năng và kiểm tra toàn vẹn dữ liệu phía server
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Kết quả kiểm tra tính toàn vẹn phía server sau kịch bản Smoke (\texttt{SmokeChecks})}\label{tab:perf-smoke-checks}
+  \caption{Kết quả kiểm tra phía server sau kịch bản Smoke (\texttt{SmokeChecks})}\label{tab:perf-smoke-checks}
   \begin{tabular}{@{}ll@{}}
     \toprule
-    Hạng mục kiểm tra & Kết quả thực đo \\
+    Kiểm tra phía server & Kết quả \\
     \midrule
-    Trận đấu hoàn tất round & 2/2 trận \\
-    Tính duy nhất của điểm số đã lưu & 261 điểm gửi, 261 điểm lưu, 0 bản ghi trùng \\
-    Dọn dẹp session và phòng sau khi chạy & 0 phòng tồn đọng; người online về đúng 3 như trước khi chạy \\
+    Trận có round kết thúc & 2/2 trận \\
+    Mỗi score lưu đúng một lần & 261 score gửi, 261 score lưu, 0 trùng \\
+    Không còn session hay phòng sót lại & 0 phòng, người online về đúng 3 như trước run \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Kịch bản Smoke ghi nhận 0 lỗi kỹ thuật ($0\% \le 1\%$) và 0 threshold hỏng, đồng thời 25 request bị từ chối khớp chính xác với các ca cố ý sai trong kịch bản. Kết quả hậu kiểm khẳng định server xử lý chính xác luồng nghiệp vụ dưới tải: không mất hay trùng điểm số và giải phóng sạch tài nguyên phòng/phiên sau khi người dùng thoát.
+Bảng~\ref{tab:perf-smoke-metrics} ghi nhận 0 lỗi kỹ thuật, nên tiêu chí ``Smoke lỗi $\le 1\%$'' \textbf{đạt} với tỷ lệ $0\%$, và không có threshold nào hỏng. Bốn con số 25 request bị từ chối khớp với các ca cố ý sai trong kịch bản (đăng nhập sai, gọi REST không đủ quyền, edge từ chối). Ba kiểm tra hậu kiểm trong Bảng~\ref{tab:perf-smoke-checks} xác nhận chức năng vận hành đúng dưới tải nhẹ: score không mất, không trùng và server dọn sạch session, phòng khi người dùng rời đi.
 \end{nhanxet}
 
-\paragraph{Kịch bản Load (500, 1000 và 2000 session).}
-Ba mức tải cố định được đo trên cấu hình 4 CPU (Bảng~\ref{tab:perf-load}).
+\paragraph{Kịch bản Load.}
+Ba mức tải cố định 500, 1000 và 2000 session được đo trên cấu hình 4 CPU (Bảng~\ref{tab:perf-load}).
 
 \begin{table}[htbp]
   \centering
@@ -206,7 +220,7 @@ Ba mức tải cố định được đo trên cấu hình 4 CPU (Bảng~\ref{ta
   \caption{Kết quả chạy kịch bản Load ở ba mức tải cố định (\resultfile{performance/})}\label{tab:perf-load}
   \begin{tabular}{@{}lrrrrrrrr@{}}
     \toprule
-    Lần chạy & Online đỉnh & Request OK & Lỗi & Tỷ lệ lỗi & Shed & SLO hỏng & CPU p95 & RAM max \\
+    Lần chạy & Online đỉnh & Request OK & Lỗi & Tỷ lệ lỗi & Shed & Threshold hỏng & CPU p95 ổn định & Working set tối đa \\
     \midrule
     \texttt{load-500} & 432 & 314.509 & 8 & 0,003\% & 1.427 & 0 & 14,5\% & 507~MB \\
     \texttt{load-1000} & 819 & 646.080 & 15 & 0,002\% & 1.502 & 0 & 32,2\% & 502~MB \\
@@ -216,7 +230,7 @@ Ba mức tải cố định được đo trên cấu hình 4 CPU (Bảng~\ref{ta
 \end{table}
 
 \begin{nhanxet}
-Ở hai mức 500 và 1000 session, server đạt 100\% ngưỡng SLO với tỷ lệ lỗi dưới $0,003\%$; khi tăng gấp đôi từ 500 lên 1000 session, CPU tăng tuyến tính khoảng $2,2$ lần ($14,5\% \rightarrow 32,2\%$) và bộ nhớ giữ nguyên quanh 500~MB. Tại mức 2000 session, CPU p95 chạm $80,1\%$ (\texttt{cpuBroken: true}) và phát sinh 4 threshold hỏng (p95 poll $> 200$~ms ở \texttt{free\_player}, \texttt{match\_room}, \texttt{spectator} cùng tỷ lệ lỗi ở \texttt{churn}); lượng \texttt{shed} tăng gần 15 lần ($1.502 \rightarrow 22.060$) cho thấy server chủ động cắt tải để giữ tỷ lệ lỗi thực tế ở mức $0,003\%$.
+Theo Bảng~\ref{tab:perf-load}, ở 500 và 1000 session server \textbf{đạt toàn bộ SLO} với tỷ lệ lỗi dưới $0,003\%$; CPU ở 1000 session chỉ đạt $32,2\%$, đáp ứng mức tải thiết kế 1000 session. Khi tăng gấp đôi từ 500 lên 1000 session, CPU tăng khoảng $2,2$ lần ($14,5\% \rightarrow 32,2\%$) trong khi bộ nhớ gần như không đổi ($\approx 500$~MB). Ở 2000 session, CPU p95 vượt ngưỡng $80\%$ ($80,1\%$, \texttt{cpuBroken: true}) và phát sinh 4 threshold hỏng (p95 poll $> 200$~ms ở \texttt{free\_player}, \texttt{match\_room}, \texttt{spectator} cùng tỷ lệ lỗi ở \texttt{churn}); lượng \texttt{shed} tăng gần 15 lần ($1.502 \rightarrow 22.060$) trong khi lỗi chỉ tăng $2,3$ lần ($15 \rightarrow 35$), cho thấy server bảo vệ mình bằng load shedding để giữ tỷ lệ lỗi ở mức $0,003\%$. Giới hạn năng lực của server với 4 CPU nằm giữa 1000 và 2000 session.
 \end{nhanxet}
 
 \paragraph{Kịch bản Stress và Spike.}
@@ -229,25 +243,25 @@ Khả năng chịu sốc và tự hồi phục của hệ thống được đo q
   \caption{Kết quả chạy kịch bản Stress và Spike (\resultfile{performance/})}\label{tab:perf-stress-spike}
   \begin{tabular}{@{}l p{2.9cm} rrrrrrc@{}}
     \toprule
-    Lần chạy & Các bậc tải & Online đỉnh & Request OK & Lỗi & Shed & SLO hỏng & Online cuối & Restart \\
+    Lần chạy & Các bậc & Online đỉnh & Request OK & Lỗi & Shed & Threshold hỏng & Online cuối & Khởi động lại \\
     \midrule
     \texttt{stress} & $1000 \rightarrow 1250 \rightarrow 1500 \rightarrow 1750 \rightarrow 2000 \rightarrow 500$ & 1.626 & 2.372.504 & 1.273 & 49.259 & 0 & 32 & Không \\
-    \texttt{spike} & Tăng 1000 $\rightarrow$ spike 1000 $\rightarrow$ hạ 250 & 822 & 225.931 & 6 & 471 & 0 & 3 & Không \\
+    \texttt{spike} & ramp 1000 $\rightarrow$ spike 1000 $\rightarrow$ về 250 & 822 & 225.931 & 6 & 471 & 0 & 3 & Không \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Cả hai kịch bản đều đạt 0 threshold hỏng. Trong lần chạy \texttt{stress}, dù bậc đỉnh 2000 session đẩy CPU lên $100,75\%$ và p95 Stable lên $8,9$~s (kèm 57 request bị \texttt{throttled}), server không gặp sự cố khởi động lại và tự hồi phục hoàn toàn khi tải hạ về 500 (online giảm về 32, số phòng mở về 0). Ở kịch bản \texttt{spike}, sau đợt tăng đột biến đồng loạt, số người online trở về đúng 3 như trạng thái ban đầu, chứng tỏ không có phiên nào bị treo.
+Bảng~\ref{tab:perf-stress-spike} cho thấy cả hai kịch bản đều \textbf{đạt SLO} (0 threshold hỏng) dù tải thay đổi đột ngột. Ở \texttt{stress}, bậc đỉnh 2000 session đẩy CPU tới $100,75\%$ và p95 Stable lên $8,9$~s, nhưng server không sập và tự hồi phục khi tải giảm về 500: người online về 32, phòng mở về 0, \texttt{restartDetected: false}. Kịch bản \texttt{stress} ghi nhận 1.273 lỗi ở các bậc vượt tải thiết kế cùng 57 request bị \texttt{throttled}, xác nhận cơ chế giới hạn tốc độ có hoạt động khi bị ép. Ở \texttt{spike}, sau đợt tăng đột biến, người online trở về đúng 3 như trước run, chứng tỏ không có session nào bị kẹt.
 \end{nhanxet}
 
-\paragraph{Kịch bản Capacity (4 CPU, 8 bậc tải).}
-Diễn biến mức sử dụng CPU qua 8 bậc tăng tải liên tiếp trên cấu hình 4 CPU được ghi nhận trong Bảng~\ref{tab:perf-capacity}.
+\paragraph{Kịch bản Capacity.}
+Diễn biến mức sử dụng CPU qua 8 bậc tăng tải liên tiếp trên cấu hình 4 CPU được ghi nhận trong Bảng~\ref{tab:perf-capacity} và trực quan hóa tại Hình~\ref{fig:perf-capacity-cpu}.
 
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Mức sử dụng CPU p95 theo từng bậc tải của kịch bản Capacity trên 4 CPU}\label{tab:perf-capacity}
+  \caption{Mức sử dụng CPU p95 theo từng bậc tải của kịch bản Capacity trên 4 CPU (\resultfile{performance/})}\label{tab:perf-capacity}
   \begin{tabular}{@{}rrr @{\hspace{1.2cm}} rrr@{}}
     \toprule
     Bậc & Session & CPU p95 & Bậc & Session & CPU p95 \\
@@ -260,40 +274,52 @@ Diễn biến mức sử dụng CPU qua 8 bậc tăng tải liên tiếp trên c
   \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\linewidth]{perf-capacity-cpu}
+  \caption{Mức sử dụng CPU p95 theo 8 bậc tải trong kịch bản Capacity (4 CPU)}\label{fig:perf-capacity-cpu}
+\end{figure}
+
 \begin{nhanxet}
-Tổng cộng kịch bản Capacity xử lý thành công 2.671.522 request với chỉ 4 lỗi, 50.205 request \texttt{shed} và 8 threshold hỏng (đều thuộc nhóm độ trễ p95 poll/submit và tỷ lệ lỗi ở \texttt{churn}, \texttt{irc\_chatter}). CPU tăng đều từ bậc 1 đến bậc 6 (1500 session, $66,2\%$) rồi gần như đi ngang ở bậc 7--8 ($66,9\% \rightarrow 71,6\%$) do cơ chế load shedding kích hoạt mạnh, xác định điểm bão hòa của cấu hình 4 CPU nằm quanh mốc 1500 session.
+Tổng cộng kịch bản Capacity (Bảng~\ref{tab:perf-capacity} và Hình~\ref{fig:perf-capacity-cpu}) xử lý thành công 2.671.522 request với chỉ 4 lỗi, 50.205 \texttt{shed} và 8 threshold hỏng. CPU tăng đều theo bậc tới 1500 session ($66,2\%$) rồi gần như đi ngang từ 1500 đến 2000 ($66,2\% \rightarrow 71,6\%$) do server chuyển sang \texttt{shed}, xác định điểm bão hòa ở khoảng 1500 session. Cả 8 threshold hỏng đều thuộc nhóm độ trễ (p95 poll, p95 submit ở \texttt{casual\_room}, \texttt{free\_player}, \texttt{match\_room}) và tỷ lệ lỗi ở \texttt{churn}, \texttt{irc\_chatter}; không có threshold nào về CPU, chứng tỏ ở 4 CPU nút thắt là độ trễ chứ không phải CPU.
 \end{nhanxet}
 
-\paragraph{Kịch bản Scalability (1, 2 và 4 CPU).}
-Khả năng mở rộng theo phần cứng được đánh giá bằng cách chạy cùng dải tải $250 \rightarrow 2000$ session trên ba mức giới hạn CPU (Bảng~\ref{tab:perf-scalability}).
+\paragraph{Kịch bản Scalability.}
+Khả năng mở rộng theo phần cứng được đo bằng cách chạy cùng kịch bản $250 \rightarrow 2000$ session trên 1, 2 và 4 CPU (Bảng~\ref{tab:perf-scalability} và Hình~\ref{fig:perf-scalability-shed}).
 
 \begin{table}[htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3pt}
-  \caption{So sánh hiệu năng mở rộng của server khi cấp 1, 2 và 4 CPU}\label{tab:perf-scalability}
+  \caption{So sánh hiệu năng mở rộng của server khi cấp 1, 2 và 4 CPU (\resultfile{performance/})}\label{tab:perf-scalability}
   \begin{tabular}{@{}lrrrrrrr@{}}
     \toprule
-    Số CPU & Online đỉnh & Request OK & Shed & Lỗi & SLO hỏng & CPU p95 & Phòng sót \\
+    Số CPU & Online đỉnh & Request OK & Shed & Lỗi & Threshold hỏng & CPU p95 ổn định & Phòng sót \\
     \midrule
-    1 CPU & 1.733 & 1.482.765 & 1.301.138 & 1.339 & 20 & 97,3\% & 317 \\
-    2 CPU & 1.868 & 2.214.255 & 624.143 & 202 & 17 & 94,6\% & 7 \\
-    4 CPU (\texttt{capacity}) & 1.599 & 2.671.522 & 50.205 & 4 & 8 & 71,6\% & 0 \\
+    1 & 1.733 & 1.482.765 & 1.301.138 & 1.339 & 20 & 97,3\% & 317 \\
+    2 & 1.868 & 2.214.255 & 624.143 & 202 & 17 & 94,6\% & 7 \\
+    4 (\texttt{capacity}) & 1.599 & 2.671.522 & 50.205 & 4 & 8 & 71,6\% & 0 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{perf-scalability-shed}
+  \caption{Số lượng request bị cắt tải (\texttt{shed}) theo số CPU trong kịch bản Scalability}\label{fig:perf-scalability-shed}
+\end{figure}
+
 \begin{nhanxet}
-Khi tăng số CPU từ 1 lên 2 và 4, thông lượng request thành công tăng lần lượt $1,5$ lần và $1,2$ lần, trong khi lượng request bị cắt giảm (\texttt{shed}) giảm mạnh $2,1$ lần và $12,4$ lần. Bước chuyển từ 2 lên 4 CPU cải thiện hiệu năng rõ rệt hơn bước 1 lên 2 CPU vì cấu hình 2 CPU thực chất là hai luồng siêu phân luồng (\emph{hyper-thread}) dùng chung một nhân vật lý. Với 1 CPU, server bão hòa ngay từ bậc 1000 (CPU p95 đạt $95,5\%$) và không kịp dọn 317 phòng cuối phiên; từ 2 CPU trở lên, công tác giải phóng phòng trở lại bình thường.
+Từ Bảng~\ref{tab:perf-scalability} và Hình~\ref{fig:perf-scalability-shed}, khi tăng số CPU từ 1 lên 2 và 4, request OK tăng lần lượt $1,5$ lần và $1,2$ lần, còn lượng \texttt{shed} giảm mạnh $2,1$ lần và $12,4$ lần. Bước chuyển $2 \rightarrow 4$ CPU cải thiện \texttt{shed} mạnh hơn bước $1 \rightarrow 2$ CPU vì cấu hình 2 CPU thực chất là hai luồng siêu phân luồng của cùng một core vật lý. Với 1 CPU, server bão hòa ngay từ bậc 1000 (CPU p95 đạt $95,5\%$) và để lại 317 phòng chưa dọn cuối run; từ 2 CPU trở lên, số phòng sót lại về gần 0.
 \end{nhanxet}
 
-\paragraph{Kịch bản Soak 6 giờ (700 session).}
-Độ bền bỉ và mức tiêu thụ tài nguyên khi vận hành liên tục trong 6 giờ ở mức tải 700 session được tổng hợp trong Bảng~\ref{tab:perf-soak-hourly} và Bảng~\ref{tab:perf-soak-summary}.
+\paragraph{Kịch bản Soak.}
+Độ bền và mức tiêu thụ tài nguyên khi vận hành liên tục trong 6 giờ ở mức 700 session được tổng hợp trong Bảng~\ref{tab:perf-soak-hourly}, Bảng~\ref{tab:perf-soak-summary} và Hình~\ref{fig:perf-soak-cpu}.
 
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Diễn biến mức sử dụng CPU p95 theo từng giờ trong kịch bản Soak 6 giờ}\label{tab:perf-soak-hourly}
+  \caption{Diễn biến mức sử dụng CPU p95 theo từng giờ trong kịch bản Soak 6 giờ (\resultfile{performance/})}\label{tab:perf-soak-hourly}
   \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
     Thời điểm & Giờ 1 & Giờ 2 & Giờ 3 & Giờ 4 & Giờ 5 & Giờ 6 \\
@@ -306,34 +332,40 @@ Khi tăng số CPU từ 1 lên 2 và 4, thông lượng request thành công tă
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Tổng hợp chỉ số vận hành của kịch bản Soak 6 giờ (700 session)}\label{tab:perf-soak-summary}
+  \caption{Tổng hợp chỉ số vận hành của kịch bản Soak 6 giờ (700 session, \resultfile{performance/})}\label{tab:perf-soak-summary}
   \begin{tabular}{@{}lr @{\hspace{1.0cm}} lr@{}}
     \toprule
     Chỉ số & Giá trị & Chỉ số & Giá trị \\
     \midrule
     Request OK & 13.293.337 & \texttt{totalEventFailures} & 0 \\
-    Số lỗi / Số \texttt{shed} & 19 / 315.306 & Online / Phòng cuối run & 12 / 0 \\
-    Working set tối đa & 448~MB & Khởi động lại server & Không \\
-    GC heap tối đa & 281~MB & Số threshold SLO hỏng & 17 \\
+    Lỗi / \texttt{Shed} & 19 / 315.306 & Người online / phòng mở cuối run & 12 / 0 \\
+    Working set tối đa & 448~MB & Khởi động lại & Không \\
+    GC heap tối đa & 281~MB & Threshold hỏng & 17 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.80\linewidth]{perf-soak-cpu}
+  \caption{Diễn biến CPU p95 theo từng giờ trong kịch bản Soak 6 giờ (700 session)}\label{fig:perf-soak-cpu}
+\end{figure}
+
 \begin{nhanxet}
-Trong suốt 6 giờ vận hành liên tục với hơn $13,29$ triệu request thành công, CPU p95 duy trì ổn định quanh mức $40,3\%$--$45,5\%$ và có xu hướng giảm nhẹ về cuối; bộ nhớ working set tối đa chỉ đạt 448~MB (thấp hơn cả kịch bản \texttt{load-500}), khẳng định server không bị rò rỉ bộ nhớ hay tài nguyên. Tuy nhiên, kịch bản này vi phạm 17 threshold về độ trễ (p95/p99 poll, p95 submit, p95 REST) do chạy kéo dài làm tích lũy nhiều đỉnh trễ cục bộ vào phép tính phân vị toàn phiên.
+Theo Bảng~\ref{tab:perf-soak-hourly}, Bảng~\ref{tab:perf-soak-summary} và Hình~\ref{fig:perf-soak-cpu}, CPU p95 ổn định trong khoảng $40,3\%$--$45,5\%$ suốt 6 giờ và giảm nhẹ ở các giờ cuối; working set tối đa chỉ đạt 448~MB (thấp hơn cả \texttt{load-500}), khẳng định server \textbf{không rò rỉ tài nguyên} sau 6 giờ. Với 19 lỗi trên 13,3 triệu request, 0 event lỗi và không khởi động lại, hệ thống bền vững khi chạy liên tục. Tuy nhiên, Soak vi phạm 17 threshold về độ trễ (p95/p99 poll, p95 submit, p95 REST ở \texttt{free\_player}, \texttt{casual\_room}, \texttt{background}, \texttt{churn}) do chạy càng lâu càng tích lũy nhiều đỉnh độ trễ ngắn vào phép tính phân vị toàn phiên 6 giờ. Vì vậy, Soak \textbf{trượt SLO về độ trễ}, nhưng đạt về độ ổn định và tài nguyên.
 \end{nhanxet}
 
 \paragraph{Phân tích điểm nghẽn độ trễ.}
-Đối chiếu độ trễ nội bộ giữa tầng cơ sở dữ liệu, hàng đợi sự kiện và các host giao thức qua 7 kịch bản được trình bày trong Bảng~\ref{tab:perf-bottleneck}.
+Đối chiếu độ trễ nội bộ giữa truy vấn cơ sở dữ liệu, hàng đợi event và các host giao thức qua các kịch bản được trình bày trong Bảng~\ref{tab:perf-bottleneck} và Hình~\ref{fig:perf-db-vs-stable}.
 
 \begin{table}[htbp]
   \centering
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \caption{Tương quan giữa độ trễ cơ sở dữ liệu, hàng đợi event và độ trễ endpoint}\label{tab:perf-bottleneck}
+  \caption{Tương quan giữa độ trễ cơ sở dữ liệu, hàng đợi event và độ trễ endpoint (\resultfile{performance/})}\label{tab:perf-bottleneck}
   \begin{tabular}{@{}lrrrr@{}}
     \toprule
-    Lần chạy & p95 DB max & Event chờ max & p95 Stable max & p95 IRC max \\
+    Lần chạy & p95 DB tối đa & Event chờ tối đa & p95 Stable tối đa & p95 IRC tối đa \\
     \midrule
     \texttt{smoke} & 2,8~ms & 1 & 43~ms & 142~ms \\
     \texttt{load-500} & 698~ms & 348 & 1.531~ms & 4.045~ms \\
@@ -346,28 +378,34 @@ Trong suốt 6 giờ vận hành liên tục với hơn $13,29$ triệu request 
   \end{tabular}
 \end{table}
 
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\linewidth]{perf-db-vs-stable}
+  \caption{So sánh độ trễ p95 tối đa giữa cơ sở dữ liệu (DB) và kênh Stable qua các kịch bản}\label{fig:perf-db-vs-stable}
+\end{figure}
+
 \begin{nhanxet}
-Độ trễ đỉnh của các endpoint biến thiên cùng nhịp với độ trễ truy vấn PostgreSQL: những lần chạy có p95 DB cao nhất (\texttt{load-500} đạt 698~ms, \texttt{load-2000} đạt 658~ms, \texttt{soak} đạt 497~ms) cũng là những lần có p95 Stable cao nhất ($1.050$--$1.531$~ms). Bên cạnh đó, hàng đợi xử lý event bị dồn lên tới 1.740 ở 4 CPU và 10.605 ở 2 CPU khi thiếu tài nguyên tính toán, kéo theo độ trễ thông báo real-time.
+Từ Bảng~\ref{tab:perf-bottleneck} và Hình~\ref{fig:perf-db-vs-stable}, p95 truy vấn cơ sở dữ liệu tăng từ 2,8~ms (\texttt{smoke}) lên hàng trăm ms ở mọi lần chạy có tải, biến thiên cùng nhịp với p95 của Stable và IRC: các lần có đỉnh DB cao nhất (\texttt{load-500} đạt 698~ms, \texttt{load-2000} đạt 658~ms, \texttt{soak} đạt 497~ms) cũng là các lần có đỉnh Stable cao nhất ($1.050$--$1.531$~ms). Đồng thời, hàng đợi event tăng theo tải và đạt đỉnh 10.605 ở cấu hình 2 CPU khi thiếu tài nguyên tính toán, kéo theo độ trễ thông báo real-time. Đây là hai điểm nghẽn cần ưu tiên tối ưu đầu tiên để kéo độ trễ về trong SLO ở tải cao và tải kéo dài.
 \end{nhanxet}
 
 \subsection{Lỗi tìm được}\label{sec:performance-6}
 
-Ở phương diện chức năng dưới tải, kiểm thử không ghi nhận lỗi sai lệch dữ liệu hay sập tiến trình (0 bản ghi điểm trùng/mất trong Smoke, 0 \texttt{totalEventFailures} sau 6 giờ Soak, server không khởi động lại ngay cả khi CPU chạm $100,75\%$ trong Stress). Tuy nhiên, quá trình đo tải đã chỉ ra \textbf{hai điểm nghẽn hiệu năng} khiến hệ thống trượt ngưỡng SLO khi vượt tải thiết kế hoặc chạy kéo dài:
+Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch dữ liệu hay sập tiến trình (0 score mất/trùng trong Smoke, 0 \texttt{totalEventFailures} trong Soak, server không khởi động lại ngay cả khi CPU chạm $100,75\%$ trong Stress). Tuy nhiên, dữ liệu đo trong \resultfile{performance/} đã xác định \textbf{hai điểm nghẽn hiệu năng} khiến hệ thống trượt SLO khi vượt tải thiết kế và trong soak:
 
 \begin{enumerate}
-  \item \textbf{Độ trễ truy vấn PostgreSQL tăng cao dưới tải đồng thời:} thời gian truy vấn p95 tăng từ 2,8~ms (Smoke) lên 212--698~ms ở các kịch bản tải cao và tải bền, trực tiếp đẩy độ trễ p95 của kênh Bancho polling vượt ngưỡng 200~ms và làm trượt SLO ở \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} và \texttt{soak}.
-  \item \textbf{Dồn ứ hàng đợi sự kiện real-time khi tài nguyên CPU hạn chế:} số lượng event chờ xử lý tăng mạnh lên 1.372--1.740 ở cấu hình 4 CPU và đạt đỉnh 10.605 ở cấu hình 2 CPU, làm chậm quá trình phát tán sự kiện phòng đấu và tin nhắn IRC.
+  \item \textbf{Độ trễ truy vấn cơ sở dữ liệu tăng cao dưới tải:} p95 truy vấn PostgreSQL tăng từ 2,8~ms (Smoke) lên 212--698~ms ở các kịch bản có tải, trực tiếp đẩy p95 kênh Bancho polling vượt ngưỡng 200~ms và làm trượt SLO ở \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} và \texttt{soak}.
+  \item \textbf{Dồn ứ hàng đợi event real-time khi thiếu CPU:} số event chờ xử lý tăng lên 1.372--1.740 ở 4 CPU và lên tới 10.605 ở 2 CPU, làm chậm quá trình xử lý và phát tán thông báo real-time.
 \end{enumerate}
 
 \subsection{Đánh giá}\label{sec:performance-7}
 
-Đối chiếu kết quả thực đo với ba tiêu chí nghiệm thu đề ra ở Mục~\ref{sec:performance-1} được tổng hợp trong Bảng~\ref{tab:perf-eval}.
+Đối chiếu kết quả thực đo với ba tiêu chí đặt ra ở Mục~\ref{sec:performance-1} được tổng hợp trong Bảng~\ref{tab:perf-eval}.
 
 \begin{table}[htbp]
   \centering
   \footnotesize
   \setlength{\tabcolsep}{3pt}
-  \caption{Đánh giá mức độ đạt tiêu chí của kiểm thử hiệu năng}\label{tab:perf-eval}
+  \caption{Đánh giá mức độ đạt tiêu chí của kiểm thử hiệu năng (\issue{37}, \pr{8})}\label{tab:perf-eval}
   \begin{tabular}{@{}p{2.6cm} p{3.3cm} p{1.6cm} p{3.9cm}@{}}
     \toprule
     Tiêu chí & Kết quả thực đo & Trạng thái & Minh chứng \\
@@ -380,5 +418,5 @@ Trong suốt 6 giờ vận hành liên tục với hơn $13,29$ triệu request 
 \end{table}
 
 \begin{nhanxet}
-Kiểm thử hiệu năng đạt trọn vẹn cả ba tiêu chí ở mức tải thiết kế ($\le 1000$ session) và xác nhận độ bền không rò rỉ tài nguyên sau 6 giờ vận hành liên tục. Các kịch bản vượt tải thiết kế (2000 session) và kéo dài (Soak) chưa đạt SLO về độ trễ, cung cấp cơ sở định lượng rõ ràng để nhóm ưu tiên tối ưu truy vấn cơ sở dữ liệu và luồng xử lý hàng đợi sự kiện trong giai đoạn tiếp theo.
+Theo Bảng~\ref{tab:perf-eval} và bộ minh chứng tại \resultfile{performance/} (\issue{37}, \pr{8}), kiểm thử hiệu năng \textbf{đạt ở tải thiết kế} (Smoke 0
 \end{nhanxet}
