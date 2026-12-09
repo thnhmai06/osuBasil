@@ -17052,12 +17052,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 7,
-    "linesHit": 5,
+    "linesHit": 6,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
+    "branchesCovered": 3,
+    "branchPct": 75,
     "uncoveredBranchLines": [
-      31,
       34
     ],
     "branchKinds": {
@@ -17072,7 +17071,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -17602,11 +17601,9 @@
     "linesInstrumented": 7,
     "linesHit": 7,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      197
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -17621,11 +17618,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      209
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -17653,13 +17648,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 3,
-    "linesHit": 2,
+    "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      228
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -17672,14 +17665,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 5,
-    "linesHit": 0,
+    "linesHit": 5,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      240,
-      243
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "for": 1,
       "if": 1
@@ -17693,15 +17683,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 11,
-    "linesHit": 0,
+    "linesHit": 11,
     "branchesTotal": 6,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      260,
-      263,
-      264
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "for": 1,
       "if": 2
@@ -17715,14 +17701,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 5,
-    "linesHit": 0,
+    "linesHit": 5,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      283,
-      284
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1,
       "if": 1
@@ -17736,14 +17719,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 5,
-    "linesHit": 3,
+    "linesHit": 5,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      293,
-      296
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2
     }
@@ -17756,15 +17736,11 @@
     "cyclomatic": 6,
     "branchPoints": 5,
     "linesInstrumented": 7,
-    "linesHit": 5,
+    "linesHit": 7,
     "branchesTotal": 10,
-    "branchesCovered": 5,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      306,
-      307,
-      310
-    ],
+    "branchesCovered": 10,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3,
       "\u0026\u0026": 2
@@ -17778,18 +17754,11 @@
     "cyclomatic": 9,
     "branchPoints": 8,
     "linesInstrumented": 12,
-    "linesHit": 6,
+    "linesHit": 12,
     "branchesTotal": 16,
-    "branchesCovered": 4,
-    "branchPct": 25,
-    "uncoveredBranchLines": [
-      318,
-      322,
-      324,
-      325,
-      328,
-      332
-    ],
+    "branchesCovered": 16,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 6,
       "\u0026\u0026": 2
@@ -17803,18 +17772,11 @@
     "cyclomatic": 9,
     "branchPoints": 8,
     "linesInstrumented": 15,
-    "linesHit": 7,
+    "linesHit": 15,
     "branchesTotal": 18,
-    "branchesCovered": 5,
-    "branchPct": 27.8,
-    "uncoveredBranchLines": [
-      341,
-      345,
-      348,
-      351,
-      358,
-      360
-    ],
+    "branchesCovered": 18,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 4,
       "case": 2,
@@ -17829,13 +17791,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 10,
-    "linesHit": 3,
+    "linesHit": 10,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      373
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -17848,13 +17808,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 6,
-    "linesHit": 4,
+    "linesHit": 6,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      392
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "while": 1
     }
@@ -17884,11 +17842,9 @@
     "linesInstrumented": 1,
     "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      33
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {}
   },
   {
@@ -17899,13 +17855,12 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 7,
-    "linesHit": 0,
+    "linesHit": 4,
     "branchesTotal": 5,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 2,
+    "branchPct": 40,
     "uncoveredBranchLines": [
       34,
-      36,
       37,
       38,
       39
@@ -17922,13 +17877,12 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 7,
-    "linesHit": 0,
+    "linesHit": 4,
     "branchesTotal": 5,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 2,
+    "branchPct": 40,
     "uncoveredBranchLines": [
       49,
-      51,
       52,
       53,
       54
@@ -18002,7 +17956,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -18424,8 +18378,8 @@
     "linesInstrumented": 4,
     "linesHit": 3,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
+    "branchesCovered": 3,
+    "branchPct": 75,
     "uncoveredBranchLines": [
       35
     ],
@@ -18548,8 +18502,8 @@
     "linesInstrumented": 5,
     "linesHit": 5,
     "branchesTotal": 4,
-    "branchesCovered": 1,
-    "branchPct": 25,
+    "branchesCovered": 3,
+    "branchPct": 75,
     "uncoveredBranchLines": [
       29
     ],
@@ -18565,10 +18519,10 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 1,
+    "branchPct": 50,
     "uncoveredBranchLines": [
       38
     ],
@@ -18584,10 +18538,10 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 2,
+    "branchPct": 50,
     "uncoveredBranchLines": [
       43,
       44
@@ -18620,7 +18574,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -18654,10 +18608,10 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 11,
-    "linesHit": 0,
+    "linesHit": 9,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 2,
+    "branchPct": 50,
     "uncoveredBranchLines": [
       86,
       89
@@ -18674,15 +18628,14 @@
     "cyclomatic": 13,
     "branchPoints": 12,
     "linesInstrumented": 19,
-    "linesHit": 0,
+    "linesHit": 15,
     "branchesTotal": 20,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 10,
+    "branchPct": 50,
     "uncoveredBranchLines": [
       112,
       114,
       116,
-      117,
       118,
       121,
       123,
@@ -18765,10 +18718,10 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 11,
-    "linesHit": 0,
+    "linesHit": 6,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 1,
+    "branchPct": 25,
     "uncoveredBranchLines": [
       17,
       18,
@@ -18959,11 +18912,9 @@
     "linesInstrumented": 2,
     "linesHit": 2,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      12
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -18976,13 +18927,11 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 14,
-    "linesHit": 12,
+    "linesHit": 14,
     "branchesTotal": 8,
-    "branchesCovered": 6,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      19
-    ],
+    "branchesCovered": 8,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2,
       "||": 1,
@@ -19031,10 +18980,9 @@
     "linesInstrumented": 5,
     "linesHit": 5,
     "branchesTotal": 10,
-    "branchesCovered": 8,
-    "branchPct": 80,
+    "branchesCovered": 9,
+    "branchPct": 90,
     "uncoveredBranchLines": [
-      66,
       70
     ],
     "branchKinds": {
@@ -19071,11 +19019,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      86
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -19185,13 +19131,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 6,
-    "branchesCovered": 3,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      52,
-      53,
-      54
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2,
       "?:": 1
@@ -19205,16 +19147,11 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 6,
-    "linesHit": 0,
+    "linesHit": 6,
     "branchesTotal": 8,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      61,
-      62,
-      63,
-      64
-    ],
+    "branchesCovered": 8,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 4
     }
@@ -19229,14 +19166,11 @@
     "linesInstrumented": 8,
     "linesHit": 8,
     "branchesTotal": 16,
-    "branchesCovered": 9,
-    "branchPct": 56.2,
+    "branchesCovered": 14,
+    "branchPct": 87.5,
     "uncoveredBranchLines": [
       74,
-      75,
-      76,
-      77,
-      78
+      76
     ],
     "branchKinds": {
       "if": 6,
@@ -19274,11 +19208,9 @@
     "linesInstrumented": 6,
     "linesHit": 6,
     "branchesTotal": 12,
-    "branchesCovered": 9,
-    "branchPct": 75,
+    "branchesCovered": 11,
+    "branchPct": 91.7,
     "uncoveredBranchLines": [
-      101,
-      102,
       105
     ],
     "branchKinds": {
@@ -19318,14 +19250,10 @@
     "linesInstrumented": 10,
     "linesHit": 10,
     "branchesTotal": 16,
-    "branchesCovered": 11,
-    "branchPct": 68.8,
+    "branchesCovered": 15,
+    "branchPct": 93.8,
     "uncoveredBranchLines": [
-      132,
-      133,
-      134,
-      140,
-      144
+      140
     ],
     "branchKinds": {
       "if": 5,
@@ -19342,12 +19270,9 @@
     "linesInstrumented": 2,
     "linesHit": 2,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      152,
-      153
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "?:": 1
@@ -19608,12 +19533,10 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 6,
-    "branchesCovered": 3,
-    "branchPct": 50,
+    "branchesCovered": 5,
+    "branchPct": 83.3,
     "uncoveredBranchLines": [
-      61,
-      62,
-      63
+      62
     ],
     "branchKinds": {
       "if": 2,
@@ -19649,11 +19572,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 4,
-    "branchesCovered": 3,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      84
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2
     }
@@ -19668,13 +19589,9 @@
     "linesInstrumented": 10,
     "linesHit": 10,
     "branchesTotal": 14,
-    "branchesCovered": 11,
-    "branchPct": 78.6,
-    "uncoveredBranchLines": [
-      96,
-      97,
-      98
-    ],
+    "branchesCovered": 14,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 4,
       "\u0026\u0026": 1
@@ -19688,16 +19605,11 @@
     "cyclomatic": 6,
     "branchPoints": 5,
     "linesInstrumented": 9,
-    "linesHit": 0,
+    "linesHit": 9,
     "branchesTotal": 12,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      117,
-      118,
-      119,
-      122
-    ],
+    "branchesCovered": 12,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 4,
       "\u0026\u0026": 1
@@ -19711,14 +19623,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 3,
-    "linesHit": 0,
+    "linesHit": 3,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      137,
-      138
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2
     }
@@ -19733,11 +19642,9 @@
     "linesInstrumented": 8,
     "linesHit": 8,
     "branchesTotal": 8,
-    "branchesCovered": 5,
-    "branchPct": 62.5,
+    "branchesCovered": 7,
+    "branchPct": 87.5,
     "uncoveredBranchLines": [
-      149,
-      150,
       153
     ],
     "branchKinds": {
@@ -19753,13 +19660,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 8,
-    "linesHit": 5,
+    "linesHit": 8,
     "branchesTotal": 8,
-    "branchesCovered": 4,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      164
-    ],
+    "branchesCovered": 8,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1
@@ -19813,18 +19718,11 @@
     "cyclomatic": 9,
     "branchPoints": 8,
     "linesInstrumented": 10,
-    "linesHit": 5,
+    "linesHit": 10,
     "branchesTotal": 14,
-    "branchesCovered": 3,
-    "branchPct": 21.4,
-    "uncoveredBranchLines": [
-      230,
-      236,
-      237,
-      239,
-      240,
-      242
-    ],
+    "branchesCovered": 14,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 4,
       "\u0026\u0026": 2,
@@ -19840,14 +19738,12 @@
     "cyclomatic": 8,
     "branchPoints": 7,
     "linesInstrumented": 11,
-    "linesHit": 1,
+    "linesHit": 11,
     "branchesTotal": 14,
-    "branchesCovered": 5,
-    "branchPct": 35.7,
+    "branchesCovered": 11,
+    "branchPct": 78.6,
     "uncoveredBranchLines": [
       251,
-      254,
-      256,
       258,
       264
     ],
@@ -19868,12 +19764,11 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 7,
-    "linesHit": 0,
+    "linesHit": 7,
     "branchesTotal": 10,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 8,
+    "branchPct": 80,
     "uncoveredBranchLines": [
-      276,
       277
     ],
     "branchKinds": {
@@ -19889,13 +19784,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 6,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      291
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "\u0026\u0026": 3
     }
@@ -19910,11 +19803,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 6,
-    "branchesCovered": 5,
-    "branchPct": 83.3,
-    "uncoveredBranchLines": [
-      300
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3
     }
@@ -19946,11 +19837,9 @@
     "linesInstrumented": 8,
     "linesHit": 8,
     "branchesTotal": 4,
-    "branchesCovered": 3,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      23
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1
@@ -19994,20 +19883,13 @@
     "cyclomatic": 30,
     "branchPoints": 29,
     "linesInstrumented": 24,
-    "linesHit": 22,
+    "linesHit": 24,
     "branchesTotal": 60,
-    "branchesCovered": 49,
-    "branchPct": 81.7,
+    "branchesCovered": 58,
+    "branchPct": 96.7,
     "uncoveredBranchLines": [
-      58,
-      60,
-      62,
-      63,
       67,
-      68,
-      76,
-      80,
-      81
+      76
     ],
     "branchKinds": {
       "if": 16,
@@ -20067,8 +19949,8 @@
     "linesInstrumented": 6,
     "linesHit": 6,
     "branchesTotal": 28,
-    "branchesCovered": 18,
-    "branchPct": 64.3,
+    "branchesCovered": 25,
+    "branchPct": 89.3,
     "uncoveredBranchLines": [
       112
     ],
@@ -20085,16 +19967,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 6,
-    "linesHit": 0,
+    "linesHit": 6,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      122,
-      124,
-      125,
-      126
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "switch-arm": 3
     }
@@ -20107,13 +19984,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 5,
-    "linesHit": 4,
+    "linesHit": 5,
     "branchesTotal": 6,
-    "branchesCovered": 5,
-    "branchPct": 83.3,
-    "uncoveredBranchLines": [
-      135
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1,
@@ -20128,13 +20003,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 5,
-    "linesHit": 4,
+    "linesHit": 5,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      143
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1
     }
@@ -20168,14 +20041,12 @@
     "cyclomatic": 7,
     "branchPoints": 6,
     "linesInstrumented": 13,
-    "linesHit": 6,
+    "linesHit": 13,
     "branchesTotal": 10,
-    "branchesCovered": 3,
-    "branchPct": 30,
+    "branchesCovered": 8,
+    "branchPct": 80,
     "uncoveredBranchLines": [
-      158,
-      171,
-      174
+      171
     ],
     "branchKinds": {
       "if": 1,
@@ -20195,11 +20066,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 4,
-    "branchesCovered": 3,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      184
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1,
       "?:": 1
@@ -20541,17 +20410,13 @@
     "cyclomatic": 9,
     "branchPoints": 8,
     "linesInstrumented": 9,
-    "linesHit": 0,
+    "linesHit": 9,
     "branchesTotal": 16,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 13,
+    "branchPct": 81.2,
     "uncoveredBranchLines": [
       60,
       61,
-      62,
-      63,
-      64,
-      65,
       66
     ],
     "branchKinds": {
@@ -20569,13 +20434,11 @@
     "linesInstrumented": 8,
     "linesHit": 8,
     "branchesTotal": 14,
-    "branchesCovered": 7,
-    "branchPct": 50,
+    "branchesCovered": 10,
+    "branchPct": 71.4,
     "uncoveredBranchLines": [
       78,
-      79,
       80,
-      81,
       82,
       83
     ],
@@ -20592,15 +20455,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 8,
-    "linesHit": 0,
+    "linesHit": 8,
     "branchesTotal": 6,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      95,
-      96,
-      101
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3
     }
@@ -20613,13 +20472,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 4,
-    "linesHit": 0,
+    "linesHit": 4,
     "branchesTotal": 6,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      110
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "||": 3
     }
@@ -20632,16 +20489,11 @@
     "cyclomatic": 6,
     "branchPoints": 5,
     "linesInstrumented": 9,
-    "linesHit": 0,
+    "linesHit": 9,
     "branchesTotal": 10,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      119,
-      122,
-      126,
-      129
-    ],
+    "branchesCovered": 10,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 2,
       "if": 2,
@@ -20658,13 +20510,11 @@
     "linesInstrumented": 7,
     "linesHit": 7,
     "branchesTotal": 10,
-    "branchesCovered": 6,
-    "branchPct": 60,
+    "branchesCovered": 8,
+    "branchPct": 80,
     "uncoveredBranchLines": [
       139,
-      140,
-      141,
-      143
+      140
     ],
     "branchKinds": {
       "if": 4,
@@ -20681,13 +20531,12 @@
     "linesInstrumented": 8,
     "linesHit": 8,
     "branchesTotal": 18,
-    "branchesCovered": 12,
-    "branchPct": 66.7,
+    "branchesCovered": 13,
+    "branchPct": 72.2,
     "uncoveredBranchLines": [
       157,
       158,
-      159,
-      163
+      159
     ],
     "branchKinds": {
       "if": 4,
@@ -20704,16 +20553,13 @@
     "cyclomatic": 7,
     "branchPoints": 6,
     "linesInstrumented": 8,
-    "linesHit": 0,
+    "linesHit": 8,
     "branchesTotal": 14,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 11,
+    "branchPct": 78.6,
     "uncoveredBranchLines": [
       174,
       175,
-      176,
-      177,
-      178,
       180
     ],
     "branchKinds": {
@@ -20731,14 +20577,11 @@
     "linesInstrumented": 7,
     "linesHit": 7,
     "branchesTotal": 12,
-    "branchesCovered": 6,
-    "branchPct": 50,
+    "branchesCovered": 9,
+    "branchPct": 75,
     "uncoveredBranchLines": [
       191,
-      192,
-      193,
-      194,
-      195
+      194
     ],
     "branchKinds": {
       "if": 5
@@ -20754,15 +20597,14 @@
     "linesInstrumented": 10,
     "linesHit": 10,
     "branchesTotal": 16,
-    "branchesCovered": 10,
-    "branchPct": 62.5,
+    "branchesCovered": 11,
+    "branchPct": 68.8,
     "uncoveredBranchLines": [
       208,
       209,
       210,
       211,
-      214,
-      215
+      214
     ],
     "branchKinds": {
       "if": 7
@@ -20778,12 +20620,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      226,
-      227
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2
     }
@@ -20796,15 +20635,11 @@
     "cyclomatic": 8,
     "branchPoints": 7,
     "linesInstrumented": 13,
-    "linesHit": 10,
+    "linesHit": 13,
     "branchesTotal": 14,
-    "branchesCovered": 8,
-    "branchPct": 57.1,
+    "branchesCovered": 13,
+    "branchPct": 92.9,
     "uncoveredBranchLines": [
-      241,
-      242,
-      243,
-      244,
       250
     ],
     "branchKinds": {
@@ -20822,14 +20657,12 @@
     "linesInstrumented": 10,
     "linesHit": 10,
     "branchesTotal": 12,
-    "branchesCovered": 7,
-    "branchPct": 58.3,
+    "branchesCovered": 9,
+    "branchPct": 75,
     "uncoveredBranchLines": [
       267,
       268,
-      269,
-      272,
-      278
+      269
     ],
     "branchKinds": {
       "if": 6
@@ -20843,12 +20676,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 7,
-    "linesHit": 0,
+    "linesHit": 7,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
+    "branchesCovered": 3,
+    "branchPct": 75,
     "uncoveredBranchLines": [
-      289,
       290
     ],
     "branchKinds": {
@@ -20923,11 +20755,9 @@
     "linesInstrumented": 1,
     "linesHit": 1,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      338
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -21000,13 +20830,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 4,
-    "linesHit": 2,
+    "linesHit": 4,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      367
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -21118,7 +20946,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -21272,11 +21100,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      67
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -21289,18 +21115,11 @@
     "cyclomatic": 10,
     "branchPoints": 9,
     "linesInstrumented": 18,
-    "linesHit": 3,
+    "linesHit": 18,
     "branchesTotal": 15,
-    "branchesCovered": 2,
-    "branchPct": 13.3,
-    "uncoveredBranchLines": [
-      83,
-      84,
-      92,
-      100,
-      108,
-      110
-    ],
+    "branchesCovered": 15,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "case": 4,
       "if": 5
@@ -21514,11 +21333,9 @@
     "linesInstrumented": 7,
     "linesHit": 7,
     "branchesTotal": 6,
-    "branchesCovered": 5,
-    "branchPct": 83.3,
-    "uncoveredBranchLines": [
-      40
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3
     }
@@ -21533,11 +21350,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 6,
-    "branchesCovered": 5,
-    "branchPct": 83.3,
-    "uncoveredBranchLines": [
-      57
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2,
       "?:": 1
@@ -21568,13 +21383,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 7,
-    "linesHit": 4,
+    "linesHit": 7,
     "branchesTotal": 5,
-    "branchesCovered": 2,
-    "branchPct": 40,
-    "uncoveredBranchLines": [
-      77
-    ],
+    "branchesCovered": 5,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "case": 3
     }
@@ -22163,11 +21976,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      15
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -22182,12 +21993,9 @@
     "linesInstrumented": 2,
     "linesHit": 2,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      26,
-      27
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "?:": 1
@@ -22284,16 +22092,11 @@
     "cyclomatic": 7,
     "branchPoints": 6,
     "linesInstrumented": 13,
-    "linesHit": 9,
+    "linesHit": 13,
     "branchesTotal": 14,
-    "branchesCovered": 8,
-    "branchPct": 57.1,
-    "uncoveredBranchLines": [
-      75,
-      77,
-      79,
-      81
-    ],
+    "branchesCovered": 14,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 5,
       "||": 1
@@ -22322,13 +22125,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 4,
-    "linesHit": 3,
+    "linesHit": 4,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      105
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -22341,13 +22142,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 4,
-    "linesHit": 3,
+    "linesHit": 4,
     "branchesTotal": 4,
-    "branchesCovered": 3,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      124
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1
@@ -64040,13 +63839,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 4,
-    "linesHit": 2,
+    "linesHit": 4,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
-    "uncoveredBranchLines": [
-      23
-    ],
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "catch": 1
     }
@@ -64059,15 +63856,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 8,
-    "linesHit": 7,
+    "linesHit": 8,
     "branchesTotal": 6,
-    "branchesCovered": 3,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      32,
-      35,
-      37
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3
     }
@@ -64082,11 +63875,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      11
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -64099,15 +63890,11 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 10,
-    "linesHit": 8,
+    "linesHit": 10,
     "branchesTotal": 6,
-    "branchesCovered": 3,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      19,
-      22,
-      30
-    ],
+    "branchesCovered": 6,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2,
       "||": 1,
@@ -64122,7 +63909,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64137,13 +63924,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      9
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -64156,14 +63941,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 6,
-    "linesHit": 0,
+    "linesHit": 6,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      15,
-      18
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2
     }
@@ -64176,7 +63958,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64193,11 +63975,9 @@
     "linesInstrumented": 1,
     "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      12
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -64210,15 +63990,11 @@
     "cyclomatic": 8,
     "branchPoints": 7,
     "linesInstrumented": 20,
-    "linesHit": 14,
+    "linesHit": 18,
     "branchesTotal": 14,
-    "branchesCovered": 7,
-    "branchPct": 50,
+    "branchesCovered": 12,
+    "branchPct": 85.7,
     "uncoveredBranchLines": [
-      18,
-      21,
-      23,
-      29,
       31,
       40
     ],
@@ -64235,14 +64011,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 6,
-    "linesHit": 0,
+    "linesHit": 6,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      50,
-      51
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 2
     }
@@ -64285,13 +64058,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 23,
-    "linesHit": 22,
+    "linesHit": 23,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      31
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -64306,11 +64077,9 @@
     "linesInstrumented": 2,
     "linesHit": 2,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      16
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -64340,15 +64109,11 @@
     "cyclomatic": 6,
     "branchPoints": 5,
     "linesInstrumented": 13,
-    "linesHit": 11,
+    "linesHit": 13,
     "branchesTotal": 10,
-    "branchesCovered": 6,
-    "branchPct": 60,
-    "uncoveredBranchLines": [
-      44,
-      49,
-      52
-    ],
+    "branchesCovered": 10,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 4,
       "for": 1
@@ -64362,13 +64127,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 7,
-    "linesHit": 6,
+    "linesHit": 7,
     "branchesTotal": 4,
-    "branchesCovered": 3,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      16
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "do": 1,
       "if": 1
@@ -64399,13 +64162,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 4,
-    "linesHit": 3,
+    "linesHit": 4,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      41
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1
     }
@@ -64418,13 +64179,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 5,
-    "linesHit": 3,
+    "linesHit": 5,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      16
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -64437,7 +64196,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64482,13 +64241,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 6,
-    "linesHit": 0,
+    "linesHit": 6,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      22
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -64534,13 +64291,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 22,
-    "linesHit": 21,
+    "linesHit": 22,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      101
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -64587,14 +64342,9 @@
     "linesInstrumented": 12,
     "linesHit": 12,
     "branchesTotal": 10,
-    "branchesCovered": 6,
-    "branchPct": 60,
-    "uncoveredBranchLines": [
-      142,
-      148,
-      149,
-      151
-    ],
+    "branchesCovered": 10,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "while": 1,
       "if": 4
@@ -64623,7 +64373,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64653,7 +64403,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64698,7 +64448,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64728,14 +64478,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 7,
-    "linesHit": 0,
+    "linesHit": 7,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      202,
-      206
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "for": 2
     }
@@ -64748,13 +64495,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      216
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -64767,13 +64512,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 5,
-    "linesHit": 4,
+    "linesHit": 5,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      16
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -64831,7 +64574,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64921,7 +64664,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64936,7 +64679,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -64951,7 +64694,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65146,7 +64889,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65176,7 +64919,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65236,7 +64979,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65311,7 +65054,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65326,7 +65069,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65401,7 +65144,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65446,7 +65189,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65461,7 +65204,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65491,7 +65234,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65506,7 +65249,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65521,7 +65264,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65536,7 +65279,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65551,7 +65294,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65581,7 +65324,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65596,7 +65339,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65611,7 +65354,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65626,7 +65369,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65641,7 +65384,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 18,
-    "linesHit": 0,
+    "linesHit": 18,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65722,13 +65465,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 19,
-    "linesHit": 16,
+    "linesHit": 19,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      89
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 2,
       "if": 1
@@ -65742,14 +65483,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 19,
-    "linesHit": 13,
+    "linesHit": 19,
     "branchesTotal": 8,
-    "branchesCovered": 6,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      18,
-      24
-    ],
+    "branchesCovered": 8,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 2
     }
@@ -65945,13 +65683,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 5,
-    "linesHit": 3,
+    "linesHit": 5,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      16
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -65964,7 +65700,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65979,7 +65715,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -65994,15 +65730,11 @@
     "cyclomatic": 4,
     "branchPoints": 3,
     "linesInstrumented": 8,
-    "linesHit": 0,
+    "linesHit": 8,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      37,
-      39,
-      41
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1,
@@ -66032,14 +65764,11 @@
     "cyclomatic": 10,
     "branchPoints": 9,
     "linesInstrumented": 19,
-    "linesHit": 17,
+    "linesHit": 19,
     "branchesTotal": 16,
-    "branchesCovered": 14,
-    "branchPct": 87.5,
-    "uncoveredBranchLines": [
-      30,
-      36
-    ],
+    "branchesCovered": 16,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "while": 1,
       "if": 5,
@@ -66058,11 +65787,9 @@
     "linesInstrumented": 2,
     "linesHit": 2,
     "branchesTotal": 4,
-    "branchesCovered": 1,
-    "branchPct": 25,
-    "uncoveredBranchLines": [
-      53
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1,
       "\u0026\u0026": 1
@@ -66076,13 +65803,11 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 14,
-    "linesHit": 11,
+    "linesHit": 14,
     "branchesTotal": 8,
-    "branchesCovered": 7,
-    "branchPct": 87.5,
-    "uncoveredBranchLines": [
-      18
-    ],
+    "branchesCovered": 8,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 2,
       "if": 2
@@ -66098,11 +65823,9 @@
     "linesInstrumented": 1,
     "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      36
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66115,13 +65838,11 @@
     "cyclomatic": 6,
     "branchPoints": 5,
     "linesInstrumented": 10,
-    "linesHit": 8,
+    "linesHit": 10,
     "branchesTotal": 10,
-    "branchesCovered": 9,
-    "branchPct": 90,
-    "uncoveredBranchLines": [
-      45
-    ],
+    "branchesCovered": 10,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1,
       "if": 3,
@@ -66136,13 +65857,11 @@
     "cyclomatic": 5,
     "branchPoints": 4,
     "linesInstrumented": 5,
-    "linesHit": 0,
+    "linesHit": 5,
     "branchesTotal": 8,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      15
-    ],
+    "branchesCovered": 8,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "\u0026\u0026": 4
     }
@@ -66155,14 +65874,11 @@
     "cyclomatic": 15,
     "branchPoints": 14,
     "linesInstrumented": 21,
-    "linesHit": 18,
+    "linesHit": 21,
     "branchesTotal": 28,
-    "branchesCovered": 24,
-    "branchPct": 85.7,
-    "uncoveredBranchLines": [
-      37,
-      44
-    ],
+    "branchesCovered": 28,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3,
       "for": 2,
@@ -66179,13 +65895,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 3,
-    "linesHit": 0,
+    "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      63
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66198,20 +65912,11 @@
     "cyclomatic": 13,
     "branchPoints": 12,
     "linesInstrumented": 40,
-    "linesHit": 28,
+    "linesHit": 40,
     "branchesTotal": 24,
-    "branchesCovered": 15,
-    "branchPct": 62.5,
-    "uncoveredBranchLines": [
-      75,
-      78,
-      84,
-      87,
-      94,
-      102,
-      117,
-      124
-    ],
+    "branchesCovered": 24,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 11,
       "for": 1
@@ -66225,13 +65930,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      141
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1,
       "??": 1
@@ -66245,13 +65948,11 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      146
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {}
   },
   {
@@ -66262,14 +65963,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 8,
-    "linesHit": 0,
+    "linesHit": 8,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      155,
-      158
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 2
     }
@@ -66282,13 +65980,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 5,
-    "linesHit": 2,
+    "linesHit": 5,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      166
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -66316,7 +66012,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66331,7 +66027,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66363,11 +66059,9 @@
     "linesInstrumented": 1,
     "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      198
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66380,7 +66074,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66410,7 +66104,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66425,7 +66119,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66440,7 +66134,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66470,7 +66164,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66485,13 +66179,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      238
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66519,7 +66211,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66534,7 +66226,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66549,7 +66241,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66609,7 +66301,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66624,14 +66316,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 4,
-    "linesHit": 0,
+    "linesHit": 4,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      10,
-      13
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "?:": 1
@@ -66645,13 +66334,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      18
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66664,20 +66351,11 @@
     "cyclomatic": 8,
     "branchPoints": 7,
     "linesInstrumented": 12,
-    "linesHit": 0,
+    "linesHit": 12,
     "branchesTotal": 14,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      24,
-      25,
-      27,
-      28,
-      29,
-      30,
-      31,
-      32
-    ],
+    "branchesCovered": 14,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1,
       "switch-arm": 6
@@ -66691,16 +66369,11 @@
     "cyclomatic": 9,
     "branchPoints": 8,
     "linesInstrumented": 8,
-    "linesHit": 0,
+    "linesHit": 8,
     "branchesTotal": 16,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      41,
-      43,
-      50,
-      51
-    ],
+    "branchesCovered": 16,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "for": 1,
       "if": 2,
@@ -66715,13 +66388,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 8,
-    "linesHit": 5,
+    "linesHit": 8,
     "branchesTotal": 4,
-    "branchesCovered": 3,
-    "branchPct": 75,
-    "uncoveredBranchLines": [
-      9
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1
@@ -66750,13 +66421,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 3,
-    "linesHit": 0,
+    "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      32
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66769,17 +66438,11 @@
     "cyclomatic": 10,
     "branchPoints": 9,
     "linesInstrumented": 17,
-    "linesHit": 0,
+    "linesHit": 17,
     "branchesTotal": 18,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      41,
-      48,
-      55,
-      57,
-      65
-    ],
+    "branchesCovered": 18,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 5,
       "\u0026\u0026": 1,
@@ -66794,7 +66457,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -66809,14 +66472,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 3,
-    "linesHit": 2,
+    "linesHit": 3,
     "branchesTotal": 4,
-    "branchesCovered": 1,
-    "branchPct": 25,
-    "uncoveredBranchLines": [
-      79,
-      82
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "?:": 1
@@ -66847,18 +66507,11 @@
     "cyclomatic": 15,
     "branchPoints": 14,
     "linesInstrumented": 17,
-    "linesHit": 14,
+    "linesHit": 17,
     "branchesTotal": 24,
-    "branchesCovered": 12,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      23,
-      26,
-      28,
-      30,
-      32,
-      34
-    ],
+    "branchesCovered": 24,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 3,
       "||": 8,
@@ -66875,11 +66528,9 @@
     "linesInstrumented": 4,
     "linesHit": 4,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      10
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1
     }
@@ -66907,13 +66558,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      24
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -66926,13 +66575,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 5,
-    "linesHit": 3,
+    "linesHit": 5,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      29
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 1,
       "\u0026\u0026": 1
@@ -66978,11 +66625,9 @@
     "linesInstrumented": 2,
     "linesHit": 2,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      52
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "\u0026\u0026": 1
     }
@@ -67010,10 +66655,10 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 6,
-    "linesHit": 5,
+    "linesHit": 6,
     "branchesTotal": 6,
-    "branchesCovered": 3,
-    "branchPct": 50,
+    "branchesCovered": 5,
+    "branchPct": 83.3,
     "uncoveredBranchLines": [
       10
     ],
@@ -67045,7 +66690,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 3,
-    "linesHit": 0,
+    "linesHit": 3,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67060,7 +66705,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67150,13 +66795,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      41
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1
     }
@@ -67169,13 +66812,11 @@
     "cyclomatic": 2,
     "branchPoints": 1,
     "linesInstrumented": 2,
-    "linesHit": 0,
+    "linesHit": 2,
     "branchesTotal": 2,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      46
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1
     }
@@ -67188,14 +66829,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 5,
-    "linesHit": 0,
+    "linesHit": 5,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      53,
-      54
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1,
       "if": 1
@@ -67209,14 +66847,11 @@
     "cyclomatic": 3,
     "branchPoints": 2,
     "linesInstrumented": 4,
-    "linesHit": 0,
+    "linesHit": 4,
     "branchesTotal": 4,
-    "branchesCovered": 0,
-    "branchPct": 0,
-    "uncoveredBranchLines": [
-      60,
-      61
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "foreach": 1,
       "if": 1
@@ -67230,7 +66865,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67245,7 +66880,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67260,7 +66895,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67275,7 +66910,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67290,7 +66925,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67305,7 +66940,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67335,7 +66970,7 @@
     "cyclomatic": 1,
     "branchPoints": 0,
     "linesInstrumented": 1,
-    "linesHit": 0,
+    "linesHit": 1,
     "branchesTotal": 0,
     "branchesCovered": 0,
     "branchPct": null,
@@ -67399,11 +67034,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      9
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
@@ -67435,11 +67068,9 @@
     "linesInstrumented": 1,
     "linesHit": 1,
     "branchesTotal": 4,
-    "branchesCovered": 2,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      9
-    ],
+    "branchesCovered": 4,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "\u0026\u0026": 2
     }
@@ -67454,17 +67085,9 @@
     "linesInstrumented": 16,
     "linesHit": 16,
     "branchesTotal": 20,
-    "branchesCovered": 11,
-    "branchPct": 55,
-    "uncoveredBranchLines": [
-      16,
-      17,
-      19,
-      25,
-      26,
-      27,
-      31
-    ],
+    "branchesCovered": 20,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "if": 7,
       "||": 2,
@@ -67496,11 +67119,9 @@
     "linesInstrumented": 3,
     "linesHit": 3,
     "branchesTotal": 2,
-    "branchesCovered": 1,
-    "branchPct": 50,
-    "uncoveredBranchLines": [
-      16
-    ],
+    "branchesCovered": 2,
+    "branchPct": 100,
+    "uncoveredBranchLines": [],
     "branchKinds": {
       "?:": 1
     }
