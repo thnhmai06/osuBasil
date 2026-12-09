@@ -149,7 +149,7 @@ Thời gian: 30/11 – 13/12/2026 (bài này). Áp dụng toàn bộ quy trình 
   - Các project test và loại kiểm thử tương ứng.
   - Bốn thành phần hạ tầng: `PostgresFixture` (mỗi test một database), `BasilHost` (server thật trong process, cổng ngẫu nhiên, `FakeTimeProvider`), `SimulatedEdgeFront` (thay nginx: TLS, `X-Real-IP`, PROXY), client giả lập.
 - **Lấy số liệu ở đâu:** README mục 3.4, 4.1 – 4.5.
-- **Gợi ý viết:** vẽ một sơ đồ: client giả lập → edge giả lập → BasilHost → PostgreSQL riêng. Sơ đồ này dùng lại ở chương 6.
+- **Gợi ý viết:** vẽ một sơ đồ: client giả lập → edge giả lập → BasilHost → PostgreSQL riêng. Sơ đồ này dùng lại ở chương 6 và 8.
 
 ### 3.5. Tự động hóa và CI
 - **Nội dung:** job test (TRX, Cobertura, ReportGenerator), job `stryker`, job `nbomber`; kích hoạt khi nào; artifact gì.
@@ -164,7 +164,7 @@ Thời gian: 30/11 – 13/12/2026 (bài này). Áp dụng toàn bộ quy trình 
 
 ## Khung chương kiểm thử
 
-Áp dụng cho các chương 4 – 7.
+Áp dụng cho các chương 4 – 8, mỗi chương là trọn một loại kiểm thử.
 
 | Mục | Câu hỏi mục này trả lời |
 |---|---|
@@ -296,15 +296,10 @@ Thời gian: 02/12 – 05/12. Công việc: I1 → I5.
 
 ## 6. System testing
 
-Thời gian: 02/12 – 08/12. Công việc: S1 → S6 (chức năng), PF1 (phi chức năng).
-
-
-Chương này có hai phần: chức năng (S1–S6) và phi chức năng (PF1).
+Thời gian: 02/12 – 07/12. Công việc: S1 → S6.
 
 ### 6.1. Mục tiêu và tiêu chí
-- **Nội dung:**
-  - Chức năng: mỗi story trong 95 story có ít nhất một test; story đỏ gắn đúng F-id.
-  - Phi chức năng: đạt `SloThresholds`; smoke lỗi ≤ 1%.
+- **Nội dung:** mỗi story trong 95 story có ít nhất một test, hoặc có lý do không tự động hóa được; story đỏ gắn đúng F-id.
 
 ### 6.2. Hướng tiếp cận
 - **Nội dung:**
@@ -313,7 +308,7 @@ Chương này có hai phần: chức năng (S1–S6) và phi chức năng (PF1).
   - Test chỉ quan sát những gì người dùng thấy được.
 - **Gợi ý viết:** dùng lại sơ đồ hạ tầng ở chương 3, tô thêm các vai người dùng.
 
-### 6.3. Kiểm thử chức năng
+### 6.3. Quá trình thực hiện
 - **S1 Kịch bản** ([#14](https://github.com/thnhmai06/osuBasil/issues/14), [PR #19](https://github.com/thnhmai06/osuBasil/pull/19), [`design/user-stories-scenarios.md`](design/user-stories-scenarios.md)): Given/When/Then cho 95 story; chia 5 loại người dùng; đánh dấu trạng thái; script ma trận đọc TRX.
   - **Gợi ý:** trích nguyên một kịch bản Given/When/Then mẫu, kèm test tương ứng.
 - **S2 Hạ tầng** ([#28](https://github.com/thnhmai06/osuBasil/issues/28), [PR #29](https://github.com/thnhmai06/osuBasil/pull/29)): `BasilHost`, edge giả lập, client giả lập; test kết nối cho từng loại client.
@@ -323,50 +318,26 @@ Chương này có hai phần: chức năng (S1–S6) và phi chức năng (PF1).
 - **S6 Story còn lại** ([#41](https://github.com/thnhmai06/osuBasil/issues/41), [PR #42](https://github.com/thnhmai06/osuBasil/pull/42), [`design/S6-remaining-stories.md`](design/S6-remaining-stories.md)): giải đấu, `!mp`, tourney client, spectate, osu!direct, API stream.
 - **Gợi ý viết:** bảng "công việc – story – file test". Chọn một kịch bản nhiều người dùng (S5: hai người chơi, hoặc TR: referee + người chơi) và vẽ sequence diagram.
 
-### 6.4. Kiểm thử phi chức năng
-PF1: [#37](https://github.com/thnhmai06/osuBasil/issues/37), [PR #8](https://github.com/thnhmai06/osuBasil/pull/8).
+### 6.4. Cách chạy
+- **Nội dung:** `dotnet test tests/Basil`; cần Docker cho PostgreSQL; script ma trận story đọc TRX.
+
+### 6.5. Kết quả
+- **Lấy số liệu ở đâu:** README mục 7.5 – 7.6.
 - **Nội dung:**
-  - Kế thừa bộ NBomber từ bài 3 tuần trước.
-  - Mô hình tải: 10 persona, đóng và mở; seed qua API công khai.
-  - 7 loại chạy, mỗi loại có mục tiêu và hình dạng tải.
-  - Cách chấm: SLO theo kênh, ngưỡng CPU p95 ≤ 80%, `DiagnosticsMonitor`, kiểm tra sau smoke, phân loại phản hồi refused/throttled/shed/error.
-- **Lấy số liệu ở đâu:** README mục 8.1 – 8.4.
-- **Gợi ý viết:**
-  - Nói rõ phần nào mới so với bài trước: chạy trên phiên bản hiện tại, dùng chung client với system test.
-  - Biểu đồ hình dạng tải theo thời gian cho từng loại chạy rất đáng làm.
-
-### 6.5. Cách chạy
-- **Nội dung:** `dotnet test tests/Basil` cho phần chức năng; `run-docker.sh run <test>` trên máy bench cho phần phi chức năng; môi trường máy đo.
-
-### 6.6. Kết quả
-- **Phần chức năng** (README mục 7.5 – 7.6):
   - Độ phủ 95/95 story theo 5 loại người dùng.
   - 170 test, 167 pass, 3 đỏ (F-S4-01).
   - Coverage các host.
-- **Phần phi chức năng** (README mục 8.5 – 8.12): smoke → load → stress/spike → capacity → scalability → soak → điểm nghẽn. Mỗi nhóm một bảng và nhận xét riêng.
-- **Gợi ý viết:**
-  - Biểu đồ CPU theo bậc của capacity.
-  - Biểu đồ shed theo số CPU của scalability.
-  - Biểu đồ CPU theo giờ của soak.
-  - Biểu đồ so sánh p95 DB với p95 Stable để chứng minh điểm nghẽn.
 
-### 6.7. Lỗi tìm được
-- **Nội dung:**
-  - Chức năng: F-S4-01 (Owner không có Moderator bị chặn cấp quyền staff, trái với USR-10).
-  - Phi chức năng: độ trễ vượt SLO khi vượt tải thiết kế và trong soak; nguyên nhân là truy vấn cơ sở dữ liệu và hàng đợi event.
+### 6.6. Lỗi tìm được
+- **Nội dung:** F-S4-01 (Owner không có Moderator bị chặn cấp quyền staff, trái với USR-10).
 
-### 6.8. Đánh giá
-- **Nội dung:**
-  - Chức năng đạt.
-  - Phi chức năng đạt ở tải thiết kế: smoke 0% lỗi, mọi lần chạy ≤ 1000 session đạt SLO. Trượt khi vượt tải thiết kế và trong soak.
+### 6.7. Đánh giá
+- **Nội dung:** đạt: 95/95 story có test, 3 test đỏ đều gắn F-S4-01.
 
-**Slide (6):**
+**Slide (3):**
 1. Hướng tiếp cận: 5 loại người dùng, kèm sơ đồ đóng vai.
 2. Từ story tới test: một kịch bản Given/When/Then mẫu và test tương ứng.
-3. Kết quả chức năng: 95/95, 167/170, F-S4-01.
-4. Phi chức năng: 10 persona và 7 loại chạy.
-5. Kết quả tải: bảng các lần chạy, đánh dấu đạt hoặc trượt.
-6. Scalability, soak và điểm nghẽn: ba biểu đồ.
+3. Kết quả: 95/95, 167/170, F-S4-01.
 
 ---
 
@@ -414,34 +385,82 @@ M1: [#53](https://github.com/thnhmai06/osuBasil/issues/53), [PR #64](https://git
 2. Biểu đồ baseline → final, kèm liên hệ mutant còn sống ↔ finding.
 
 ---
+## 8. Performance testing
 
-## 8. Tổng kết
+Thời gian: 07/12 – 08/12. Công việc: PF1.
+
+### 8.1. Mục tiêu và tiêu chí
+- **Nội dung:** đạt `SloThresholds` (poll p95 ≤ 200 ms, submit p95 ≤ 1000 ms, getscores p95 ≤ 500 ms, REST p95 ≤ 300 ms, login p95 ≤ 2000 ms, CPU p95 ≤ 80%); smoke lỗi ≤ 1%.
+- **Lấy số liệu ở đâu:** README mục 8.4.
+
+### 8.2. Hướng tiếp cận
+- **Nội dung:**
+  - Kế thừa bộ NBomber từ bài phi chức năng 3 tuần trước.
+  - Mô hình tải: 10 persona, đóng và mở; seed qua API công khai.
+  - 7 loại chạy, mỗi loại có mục tiêu và hình dạng tải.
+  - Cách chấm: SLO theo kênh, ngưỡng CPU, `DiagnosticsMonitor`, kiểm tra sau smoke, phân loại phản hồi refused/throttled/shed/error.
+- **Lấy số liệu ở đâu:** README mục 8.1 – 8.4.
+- **Gợi ý viết:** nói rõ phần nào mới so với bài trước: chạy trên phiên bản hiện tại, dùng chung client với system test.
+
+### 8.3. Quá trình thực hiện
+PF1: [#37](https://github.com/thnhmai06/osuBasil/issues/37), [PR #8](https://github.com/thnhmai06/osuBasil/pull/8) (PR đầu [#38](https://github.com/thnhmai06/osuBasil/pull/38) đóng).
+- **Nội dung:** dựng persona và `WorkloadMix`; `Seeder`; chạy lần lượt smoke → load → stress/spike → capacity → scalability → soak; đọc `run-meta.json` để chấm.
+- **Gợi ý viết:** biểu đồ hình dạng tải theo thời gian cho từng loại chạy.
+
+### 8.4. Cách chạy
+- **Nội dung:** `docker/loadtests/run-docker.sh run <test>` trên máy bench; môi trường máy đo; job `nbomber` trên CI.
+
+### 8.5. Kết quả
+- **Lấy số liệu ở đâu:** README mục 8.5 – 8.12.
+- **Nội dung:** smoke → load → stress/spike → capacity → scalability → soak → điểm nghẽn. Mỗi nhóm một bảng và nhận xét riêng.
+- **Gợi ý viết:**
+  - Biểu đồ CPU theo bậc của capacity.
+  - Biểu đồ shed theo số CPU của scalability.
+  - Biểu đồ CPU theo giờ của soak.
+  - Biểu đồ so sánh p95 DB với p95 Stable để chứng minh điểm nghẽn.
+
+### 8.6. Lỗi tìm được
+- **Nội dung:** độ trễ vượt SLO khi vượt tải thiết kế và trong soak; nguyên nhân là truy vấn cơ sở dữ liệu và hàng đợi event.
+
+### 8.7. Đánh giá
+- **Nội dung:** đạt ở tải thiết kế: smoke 0% lỗi, mọi lần chạy ≤ 1000 session đạt SLO. Trượt khi vượt tải thiết kế (load-2000, capacity, scalability) và trong soak.
+
+**Slide (4):**
+1. Mô hình tải: 10 persona và 7 loại chạy.
+2. Kết quả: bảng các lần chạy, đánh dấu đạt hoặc trượt.
+3. Capacity và scalability: hai biểu đồ.
+4. Soak và điểm nghẽn: hai biểu đồ.
+
+---
+
+
+## 9. Tổng kết
 
 **Mục đích.** Chương duy nhất được tổng hợp chéo giữa các loại kiểm thử.
 
-### 8.1. Đối chiếu tiêu chí
+### 9.1. Đối chiếu tiêu chí
 - **Nội dung:** một bảng cho 5 loại: tiêu chí → kết quả → đạt hay chưa → mục minh chứng.
 
-### 8.2. Finding
+### 9.2. Finding
 - **Nội dung:** bảng gộp 10 finding: loại kiểm thử, kỹ thuật, mức ảnh hưởng (bảo mật, dữ liệu, chức năng), issue nếu có.
 - **Gợi ý viết:** nhóm theo mức ảnh hưởng. Nêu rằng cả 18 kết quả đỏ đều là lỗi thật của server.
 
-### 8.3. Chất lượng bộ test
+### 9.3. Chất lượng bộ test
 - **Nội dung:** ghép coverage với mutation. Coverage cho biết phần nào được chạy; mutation cho biết phần được chạy có được kiểm tra chặt hay không. Covered score ≥ 90% cho thấy assertion chặt.
 - **Gợi ý viết:** biểu đồ phân tán, trục x là branch coverage, trục y là mutation score, mỗi điểm là một project.
 
-### 8.4. Chuỗi ba bài
+### 9.4. Chuỗi ba bài
 - **Nội dung:**
   - Bài LLM: quy tắc lấy expected value từ spec và con người kiểm tra lại là lý do 10 finding được giữ lại thay vì bị "sửa cho xanh".
   - Bài phi chức năng: hạ tầng được tái sử dụng thành system test.
   - Bài này: quy trình đầy đủ trên dự án thật.
 - **Gợi ý viết:** quay lại câu hỏi ở mục 2.1 ("test không theo kịp code do AI viết") và trả lời bằng chính những gì nhóm đã làm.
 
-### 8.5. Phần còn để mở
+### 9.5. Phần còn để mở
 - **Nội dung:** 10 finding chờ sửa; coverage Domain; độ trễ ở tải cao và soak; mutant của Shared và Irc chưa phân loại.
 - **Lấy số liệu ở đâu:** README mục 12.
 
-### 8.6. Bài học
+### 9.6. Bài học
 - **Nội dung:** thiết kế case trước khi viết test; tài liệu thiết kế làm minh chứng; trait để truy vết; một hạ tầng dùng chung cho system và performance; CI giữ đỏ có chủ đích.
 
 **Slide (2):**
@@ -466,7 +485,8 @@ M1: [#53](https://github.com/thnhmai06/osuBasil/issues/53), [PR #64](https://git
 | 3. Tổ chức thực hiện | 2 |
 | 4. Unit | 5 |
 | 5. Integration | 3 |
-| 6. System (chức năng + phi chức năng) | 6 |
+| 6. System | 3 |
 | 7. Mutation | 2 |
-| 8. Tổng kết | 2 |
-| **Tổng** | **25** |
+| 8. Performance | 4 |
+| 9. Tổng kết | 2 |
+| **Tổng** | **26** |
