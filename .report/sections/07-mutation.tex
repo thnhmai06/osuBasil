@@ -1,24 +1,218 @@
-% Chương Mutation testing. Việc: Report: Mutation testing (Project 16).
-% Dàn ý và gợi ý: OUTLINE.md chương 7. Số liệu: README mục 9.1--9.5.
+% Chương Mutation testing. Việc: Report: Mutation testing, #71, Project 16.
+% Dàn ý: OUTLINE.md chương 7. Số liệu: README mục 9.1 đến 9.5.
 \section{Mutation testing}\label{sec:mutation}
 
+Nhóm thực hiện kiểm thử đột biến vào ngày 07/12/2026 trong công việc M1, thuộc \issue{53} và hợp nhất qua \pr{64}, để đo khả năng phát hiện lỗi của chính bộ unit test ở Chương~\ref{sec:unit}.
+
 \subsection{Mục tiêu và tiêu chí}\label{sec:mutation-1}
-\TODO{Viết mục mục tiêu và tiêu chí.}
+
+Coverage cao có nghĩa là test tốt không? Độ phủ dòng và nhánh chỉ chứng minh mã nguồn đã được chạy qua, chưa chứng minh các câu khẳng định đủ chặt để bắt lỗi khi code bị sửa sai. Mutation testing kiểm tra trực tiếp khả năng này trên bốn project đích gồm \texttt{Basil.Domain}, \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable}, \texttt{Basil.\allowbreak Protocol.\allowbreak Irc} và \texttt{Basil.Shared}.
+
+Tiêu chí đạt cho mutation testing là mutation score $\ge 60\%$ trên từng project đích, theo \resultfile{README.md} mục 3.5 và 9.1.
 
 \subsection{Hướng tiếp cận}\label{sec:mutation-2}
-\TODO{Viết mục hướng tiếp cận.}
+
+Nhóm dùng Stryker.NET 5.2~\cite{stryker}. Với mỗi tệp nguồn trong phạm vi đo, Stryker.NET tự tạo các bản đột biến gọi là mutant bằng cách sửa một chi tiết nhỏ trong mã nguồn như đổi \texttt{<} thành \texttt{<=}, bỏ một câu lệnh, đổi hằng chuỗi hoặc gỡ khối \texttt{checked}, rồi chạy lại bộ unit test cho từng mutant. Mutant chuyển sang trạng thái \emph{Killed} khi có ít nhất một bài test đỏ, ở trạng thái \emph{Survived} khi mọi test vẫn xanh, và ở trạng thái \emph{NoCoverage} khi không có test nào đi qua dòng bị sửa.
+
+Hai chỉ số đánh giá chính tính theo công thức trong \resultfile{design/M1-mutation-testing.md}:
+\[
+  \text{Mutation score} = \frac{\text{Killed} + \text{Timeout}}{\text{Killed} + \text{Timeout} + \text{Survived} + \text{NoCoverage}}
+\]
+\[
+  \text{Covered score} = \frac{\text{Killed} + \text{Timeout}}{\text{Killed} + \text{Timeout} + \text{Survived}}
+\]
+Mutation score đo độ bảo vệ chung của toàn bộ project kể cả phần chưa có test, còn Covered score đo riêng độ chặt của các khẳng định trên những dòng đã có test chạy qua.
+
+Hình~\ref{fig:mutation-example} trích một mutant thực tế từ báo cáo \resultfile{mutation/final/Domain/mutation-report.json}. Tại \texttt{CountdownMarks.cs} dòng 13, Stryker đổi phép so sánh \texttt{mark < length} thành \texttt{mark <= length}. Nếu test chỉ kiểm tra trường hợp các mốc nhỏ hơn hẳn độ dài đếm ngược, dòng này vẫn đạt 100\% line coverage nhưng mutant vẫn sống. Ca test \texttt{M1\_DOM\_05\_\allowbreak CountdownMarks\_\allowbreak OnlyThoseShorterThanTheCountdown} truyền độ dài đếm ngược trùng đúng một mốc chuẩn, ví dụ 10 giây không được chứa mốc 10 giây, khiến mutant trả dư một phần tử và bị diệt ngay.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    box/.style={draw=black!75, rounded corners=3pt, font=\footnotesize, align=left, inner sep=5pt, fill=white},
+    mut/.style={draw=orange!80!black, line width=0.9pt, rounded corners=3pt, font=\footnotesize, align=left, inner sep=5pt, fill=orange!8},
+    kill/.style={draw=green!55!black, line width=0.9pt, rounded corners=3pt, font=\footnotesize, align=left, inner sep=5pt, fill=green!8},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!70}
+  ]
+    \node[box, text width=4.8cm] (orig) at (0, 0) {
+      \textbf{Mã gốc - \texttt{CountdownMarks.cs:13}}\\[2pt]
+      \texttt{.Where(mark => mark \textcolor{blue!75!black}{<} length)}
+    };
+    \node[mut, text width=4.8cm] (mutant) at (6.0, 0) {
+      \textbf{Mutant - Equality mutation}\\[2pt]
+      \texttt{.Where(mark => mark \textcolor{red!75!black}{<=} length)}
+    };
+    \node[kill, text width=10.8cm] (test) at (3.0, -2.05) {
+      \textbf{Test diệt mutant - \texttt{M1\_DOM\_05\_\allowbreak CountdownMarks\_\allowbreak OnlyThoseShorterThanTheCountdown}:}\\
+      Truyền độ dài đếm ngược trùng đúng mốc chuẩn $\Rightarrow$ mã gốc loại mốc bằng \texttt{length}, mutant giữ lại mốc đó $\Rightarrow$ assertion thất bại $\Rightarrow$ \textbf{Killed}.
+    };
+
+    \draw[arr] (orig) -- node[above, font=\scriptsize] {đột biến \texttt{<} $\to$ \texttt{<=}} (mutant);
+    \draw[arr] (mutant.south) -- ++(0,-0.45) -| (test.north);
+  \end{tikzpicture}%
+  }
+  \caption{Ví dụ một mutant đổi \texttt{<} thành \texttt{<=} ở \texttt{CountdownMarks.cs:13} và ca kiểm thử M1 diệt mutant đó}\label{fig:mutation-example}
+\end{figure}
+
+\begin{nhanxet}
+Cùng một dòng lệnh đã được thực thi, nhưng đột biến \texttt{<} sang \texttt{<=} chỉ bị bắt khi bài test kiểm tra đúng hành vi biên là mốc bằng \texttt{length} phải bị loại.
+\end{nhanxet}
 
 \subsection{Quá trình thực hiện}\label{sec:mutation-3}
-\TODO{Viết mục quá trình thực hiện.}
+
+Công việc M1 quản lý tại \issue{53}, hợp nhất qua \pr{64} và ghi chi tiết phân loại mutant tại \resultfile{design/M1-mutation-testing.md}.
+
+\paragraph{Cấu hình Stryker.NET.}
+Mỗi project đích có một tệp \texttt{stryker-config.json} đặt cạnh project test trong \srcfile{tests/Domain}, \srcfile{tests/Shared}, \srcfile{tests/Protocol/Irc} và \srcfile{tests/Protocol/Game.Stable}, dùng chung các tham số từ \resultfile{README.md} mục 9.2: \texttt{test-runner} đặt là \texttt{mtp} để chạy trên Microsoft.Testing.Platform giống bộ test chính; ngưỡng \texttt{high} là 80, \texttt{low} là 60 và \texttt{break} là 50 để đánh trượt lần chạy nếu tụt dưới 50\%; bộ reporter gồm \texttt{html}, \texttt{json}, \texttt{progress} và \texttt{cleartext}.
+
+Ba project \texttt{Basil.Shared}, \texttt{Basil.\allowbreak Protocol.\allowbreak Irc} và \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable} được đột biến toàn bộ. Với \texttt{Basil.Domain}, danh sách \texttt{mutate} giới hạn vào các tệp luật nghiệp vụ đã thiết kế ở U6 gồm \texttt{UserAuthority}, \texttt{UserPrivileges}, \texttt{PasswordRules}, \texttt{UserRecord}, \texttt{SessionRules}, toàn bộ \texttt{Multiplayer/Room/}, \texttt{GameMods}, \texttt{Grade} và \texttt{HitCounts}. Khi đo, 15 test gắn finding từ Chương~\ref{sec:unit} vẫn giữ nguyên trạng thái đỏ theo quy tắc \#3; Stryker chạy tiếp và ghi cảnh báo theo \resultfile{design/M1-mutation-testing.md}.
+
+\paragraph{Quy trình thực hiện.}
+Nhóm thực hiện M1 qua năm bước theo \resultfile{README.md} mục 9.3:
+\begin{enumerate}
+  \item Chạy baseline trên bộ unit test sau U2 đến U6 và lưu báo cáo tại \resultfile{mutation/baseline/}.
+  \item Đọc từng mutant còn sống trong báo cáo HTML để tìm hành vi nghiệp vụ hoặc điều kiện biên mà bộ test chưa khẳng định.
+  \item Viết thêm 43 test diệt mutant mang tên dạng \texttt{M1\_DOM\_01\_...} và \texttt{M1\_GS\_54\_...}, gắn trait \texttt{Mutation} cho \texttt{Domain} và \texttt{Protocol.\allowbreak Game.\allowbreak Stable}; expected value vẫn lấy từ đặc tả.
+  \item Chạy lại lần cuối, lưu báo cáo tại \resultfile{mutation/final/} và lập bảng so sánh trước - sau.
+  \item Phân loại mutant còn sống trong \resultfile{design/M1-mutation-testing.md} thành hai nhóm:
+  \begin{itemize}
+    \item Mutant tương đương là thay đổi không làm đổi hành vi quan sát được nên không có test nào phân biệt được, ví dụ đổi \texttt{|=} thành \texttt{\^{}=} trên các nhóm 7 bit không chồng nhau ở \texttt{BinaryReader\allowbreak Extensions.cs:48}, điều kiện trùng lặp ở \texttt{RoomSlot.cs:50-69} do mọi nơi gọi đã kiểm tra trước, hoặc giới hạn ở \texttt{PacketWriter.cs:33} chỉ khác khi payload vượt 2 GiB. Nhóm giữ nguyên chúng ở trạng thái Survived, không tắt trong code hay cấu hình.
+    \item Mutant không đáng diệt gồm đổi chuỗi thông điệp của exception vì test không khóa cứng chuỗi nội bộ, một số mutant gỡ \texttt{checked} ở \texttt{Protocol.\allowbreak Game.\allowbreak Stable} và các giá trị mặc định chưa có đặc tả tại \texttt{RoomSettings\allowbreak Change.cs:36}.
+  \end{itemize}
+\end{enumerate}
 
 \subsection{Cách chạy}\label{sec:mutation-4}
-\TODO{Viết mục cách chạy.}
+
+Trên máy cục bộ, nhóm khôi phục tool và chạy Stryker trong thư mục từng project test theo \resultfile{README.md} mục 9.3 và 11.2:
+
+\begin{lstlisting}
+dotnet tool restore
+cd tests/<Project> && dotnet stryker --test-runner mtp
+\end{lstlisting}
+
+Trên GitHub Actions tại \srcfile{.github/workflows/development.yml}, job \texttt{stryker} kích hoạt qua \texttt{workflow\_dispatch} với tùy chọn \texttt{stryker}, tự tìm mọi \texttt{stryker-config.json} dưới \srcfile{tests/}, chạy từng project và xuất báo cáo vào artifact \texttt{stryker-reports}, theo \resultfile{README.md} mục 10.
 
 \subsection{Kết quả}\label{sec:mutation-5}
-\TODO{Viết mục kết quả.}
+
+Bảng~\ref{tab:mutation-before-after} và Hình~\ref{fig:mutation-chart} so sánh mutation score trước và sau đợt M1 trên bốn project đích, trích từ \resultfile{README.md} mục 9.4 cùng báo cáo tại \resultfile{mutation/baseline/} và \resultfile{mutation/final/}.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{So sánh mutation score giữa baseline và final sau M1, nguồn \resultfile{README.md} mục 9.4}\label{tab:mutation-before-after}
+  \begin{tabular}{@{}lrrrcc@{}}
+    \toprule
+    Project & Baseline & Final & Thay đổi & NoCoverage & Survived \\
+    \midrule
+    \texttt{Basil.Domain} & 61.4\% & 92.7\% & +31.3 & 198 $\to$ 21 & 151 $\to$ 45 \\
+    \texttt{Basil.Protocol.Game.Stable} & 53.5\% & 89.1\% & +35.6 & 175 $\to$ 5 & 51 $\to$ 48 \\
+    \texttt{Basil.Protocol.Irc} & 93.3\% & 93.3\% & 0 & 0 $\to$ 0 & 22 $\to$ 22 \\
+    \texttt{Basil.Shared} & 78.4\% & 78.4\% & 0 & 31 $\to$ 31 & 9 $\to$ 9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+\pr{64} nâng \texttt{Basil.Domain} thêm 31.3 điểm từ 61.4\% lên 92.7\% và đưa \texttt{Basil.Protocol.Game.Stable} từ 53.5\% dưới ngưỡng lên 89.1\%, tăng 35.6 điểm. Mức tăng của \texttt{Game.Stable} đến gần như hoàn toàn từ việc kéo giảm NoCoverage từ 175 xuống 5, trong khi Survived chỉ giảm 3; baseline thấp là do thiếu test cho một phần mã nguồn chứ không phải do assertion yếu. Với \texttt{Domain}, cả NoCoverage lẫn Survived đều giảm mạnh lần lượt 177 và 106, vừa phủ thêm code vừa bổ sung assertion diệt mutant cũ. \texttt{Protocol.Irc} và \texttt{Shared} giữ nguyên vì đã vượt ngưỡng 60\% ngay ở baseline nên M1 không thêm test mới.
+\end{nhanxet}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar=4pt,
+      bar width=14pt,
+      width=11.4cm,
+      height=6.2cm,
+      ymin=0, ymax=108,
+      ylabel={Mutation score, đơn vị \%},
+      symbolic x coords={Domain, Game.Stable, Protocol.Irc, Shared},
+      xtick=data,
+      xticklabel style={font=\footnotesize},
+      yticklabel style={font=\footnotesize},
+      ylabel style={font=\footnotesize},
+      nodes near coords={\pgfmathprintnumber[fixed,precision=1]{\pgfplotspointmeta}\%},
+      every node near coord/.append style={font=\tiny, anchor=south},
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=3, font=\scriptsize, draw=none},
+      ymajorgrids=true,
+      grid style=dashed,
+      enlarge x limits=0.18
+    ]
+      \addplot[fill=gray!45!white, draw=gray!75!black] coordinates {
+        (Domain, 61.4) (Game.Stable, 53.5) (Protocol.Irc, 93.3) (Shared, 78.4)
+      };
+      \addplot[fill=blue!65!white, draw=blue!80!black] coordinates {
+        (Domain, 92.7) (Game.Stable, 89.1) (Protocol.Irc, 93.3) (Shared, 78.4)
+      };
+      \draw[red!80!black, dashed, thick] (axis cs:Domain,60) -- (axis cs:Shared,60);
+      \addlegendimage{red!80!black, dashed, thick}
+      \legend{Baseline, Final sau M1, Ngưỡng đạt 60\%}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{So sánh mutation score trước và sau M1 của bốn project đích kèm đường ngưỡng 60\%}\label{fig:mutation-chart}
+\end{figure}
+
+\begin{nhanxet}
+Cả bốn project sau M1 đều vượt xa đường ngưỡng 60\%: ba project đạt trên 89\%, còn \texttt{Shared} thấp nhất vẫn đạt 78.4\%, cao hơn ngưỡng 18.4 điểm.
+\end{nhanxet}
+
+Bảng~\ref{tab:mutation-final} phân rã kết quả lần chạy cuối theo từng trạng thái mutant và Covered score, trích từ \resultfile{README.md} mục 9.5.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Chi tiết kết quả mutation testing cuối cùng của bốn project đích, nguồn \resultfile{README.md} mục 9.5}\label{tab:mutation-final}
+  \begin{tabular}{@{}lrrrrrrc@{}}
+    \toprule
+    Project & Score & \makecell[r]{Covered\\score} & Killed & Timeout & Survived & \makecell[r]{No\\Coverage} & \makecell{Đạt\\$\ge 60\%$} \\
+    \midrule
+    \texttt{Basil.Domain} & 92.7\% & 94.9\% & 839 & 0 & 45 & 21 & Đạt \\
+    \texttt{Basil.Protocol.\allowbreak Game.Stable} & 89.1\% & 90.0\% & 433 & 0 & 48 & 5 & Đạt \\
+    \texttt{Basil.Protocol.Irc} & 93.3\% & 93.3\% & 306 & 2 & 22 & 0 & Đạt \\
+    \texttt{Basil.Shared} & 78.4\% & 94.2\% & 145 & 0 & 9 & 31 & Đạt \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+Covered score của cả bốn project đều từ 90.0\% trở lên, gồm \texttt{Domain} 94.9\%, \texttt{Shared} 94.2\%, \texttt{Protocol.Irc} 93.3\% và \texttt{Game.Stable} 90.0\%, nên dòng nào có test chạy qua thì assertion gần như luôn phát hiện được thay đổi tại dòng đó. \texttt{Protocol.Irc} đạt cao nhất với 93.3\% và 0 NoCoverage, khớp với 100\% branch coverage ở Chương~\ref{sec:unit}; 22 mutant sống chủ yếu là Equality mutation ở \texttt{IrcMessage} với 11 mutant. \texttt{Shared} có tổng điểm thấp nhất là 78.4\% vì 31 mutant NoCoverage tập trung ở \texttt{DurationText} với 11 mutant, \texttt{EnumExtensions} với 9 mutant và \texttt{Comparisons} với 7 mutant, đúng các tiện ích không có trong bảng U1, còn phần đã phủ đạt Covered score 94.2\%.
+\end{nhanxet}
 
 \subsection{Liên hệ với finding}\label{sec:mutation-6}
-\TODO{Viết mục liên hệ với finding.}
+
+Các cụm mutant chưa bị diệt gồm Survived và NoCoverage tập trung đúng vào những vùng mã nguồn đang có finding ở Chương~\ref{sec:unit}, theo \resultfile{README.md} mục 5.11 và 9.5:
+
+\begin{itemize}
+  \item \texttt{GameMods} liên hệ trực tiếp với \finding{F-U6-01} và \finding{F-U6-02}. Trong \texttt{Basil.Domain}, mutant chưa bị diệt tập trung nhiều nhất ở \texttt{GameMods} với 18 mutant, cao hơn \texttt{RoomSlot} có 13 mutant và \texttt{UserRecord} có 10 mutant. Chính lớp này phát sinh \finding{F-U6-01} khi \texttt{RemoveInvalidMods} giữ đồng thời HalfTime và Nightcore, cùng \finding{F-U6-02} khi \texttt{IsValid} chấp nhận bit mod ngoài enum. Logic xử lý mod là vùng yếu nhất của \texttt{Domain} cả về độ đúng theo đặc tả lẫn độ chặt của test.
+  \item \texttt{PacketWriter.Payload} liên hệ trực tiếp với \finding{F-U3-01} tại \issue{55}. Trong \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable}, có 25/53 mutant chưa bị diệt thuộc nhóm Remove checked expression, và 20 mutant trong số đó nằm tại \texttt{PacketWriter.\allowbreak Payload}. Gỡ \texttt{checked} chỉ đổi hành vi khi xảy ra tràn số, và \finding{F-U3-01} cho thấy chính \texttt{PacketWriter} đang có lỗi tràn kiểu \texttt{ushort} khi pp vượt 65\,535.
+\end{itemize}
+
+\begin{nhanxet}
+Kiểm thử hộp đen theo đặc tả ở Chương~\ref{sec:unit} và đột biến mã nguồn tự động ở chương này là hai phương pháp độc lập nhưng cùng chỉ về hai vùng yếu giống nhau là \texttt{GameMods} và \texttt{PacketWriter.Payload}.
+\end{nhanxet}
 
 \subsection{Đánh giá}\label{sec:mutation-7}
-\TODO{Viết mục đánh giá.}
+
+Bảng~\ref{tab:mutation-eval} đối chiếu kết quả đo được với tiêu chí của mutation testing.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Đối chiếu kết quả mutation testing với tiêu chí đạt}\label{tab:mutation-eval}
+  \begin{tabularx}{\textwidth}{@{}p{3.0cm}p{3.6cm}cX@{}}
+    \toprule
+    Tiêu chí & Kết quả & Trạng thái & Minh chứng \\
+    \midrule
+    Mutation score $\ge 60\%$ trên từng project đích & \texttt{Protocol.Irc} 93.3\%, \texttt{Domain} 92.7\%, \texttt{Game.Stable} 89.1\%, \texttt{Shared} 78.4\% & Đạt 4/4 & \resultfile{mutation/final/}, \pr{64} \\
+    Chất lượng assertion trên phần đã phủ & Covered score $\ge 90.0\%$ trên cả 4 project, từ 90.0\% đến 94.9\% & Đạt & \resultfile{README.md} mục 9.5 \\
+    Tự động hóa trên CI & Job \texttt{stryker} quét mọi \texttt{stryker-config.json} và xuất artifact & Đạt & \srcfile{.github/workflows/development.yml} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Cả bốn project đích đều đạt tiêu chí mutation score $\ge 60\%$: thấp nhất là \texttt{Basil.Shared} đạt 78.4\%, vượt ngưỡng 18.4 điểm. Covered score đạt trên 90\% ở cả bốn project, cho thấy bộ unit test đạt độ phủ cao và có hệ thống khẳng định đủ chặt để phát hiện sai lệch mã nguồn.
+\end{nhanxet}
