@@ -1,24 +1,543 @@
-% Chương Unit testing. Việc: Report: Unit testing (Project 16).
-% Dàn ý và gợi ý: OUTLINE.md chương 4. Số liệu: README mục 5.1--5.11.
+% Chương Unit testing. Việc: Report: Unit testing, Project 16, #72.
+% Dàn ý: OUTLINE.md chương 4. Số liệu: README mục 5.1 đến 5.11.
 \section{Unit testing}\label{sec:unit}
 
+Nhóm thực hiện kiểm thử đơn vị từ ngày 02/12 đến 06/12/2026 qua sáu công việc U1 đến U6, gồm \issue{13}, \issue{17}, \issue{26}, \issue{24}, \issue{30} và \issue{52}. Các bài test chạy độc lập từng lớp và hàm lõi của osuBasil, tách hẳn khỏi cơ sở dữ liệu và mạng.
+
 \subsection{Mục tiêu và tiêu chí}\label{sec:unit-1}
-\TODO{Viết mục mục tiêu và tiêu chí.}
+
+Kiểm thử đơn vị nhắm vào bốn project ở ba tầng dưới cùng của osuBasil, không phụ thuộc hạ tầng lưu trữ hay mạng: \texttt{Basil.\allowbreak Shared}, \texttt{Basil.\allowbreak Protocol.\allowbreak Irc}, \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable} và \texttt{Basil.\allowbreak Domain}, theo \resultfile{README.md} mục 2.1 và 5.1. Hình~\ref{fig:unit-arch} đánh dấu bốn project này trên sơ đồ tám tầng của hệ thống từ Chương~\ref{sec:tong-quan}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.35cm and 0.4cm,
+    layer/.style={draw, rounded corners=2pt, minimum width=10.8cm, minimum height=0.62cm,
+      align=center, font=\footnotesize, fill=gray!10, draw=gray!60},
+    target/.style={draw, rounded corners=2pt, minimum height=0.62cm,
+      align=center, font=\footnotesize\bfseries, fill=blue!12, draw=blue!70!black, line width=0.8pt},
+    arr/.style={-{Stealth[length=2mm]}, semithick, draw=gray!70}
+  ]
+    \node[layer] (app) {\textbf{Ứng dụng} - \texttt{Basil}: ghép hệ thống và khởi động server};
+    \node[layer, below=of app] (host) {\textbf{Host} - \texttt{Host.Stable}, \texttt{Host.Irc}, \texttt{Host.Rest}, \texttt{Host.Cli}, \texttt{Host.Shared}};
+    \node[layer, below=of host] (gw) {\textbf{Gateway} - \texttt{Basil.Gateway}: kiểm soát đăng nhập và truy cập};
+    \node[layer, below=of gw] (infra) {\textbf{Infrastructure} - \texttt{Infrastructure.<Module>}, \texttt{Infrastructure.Persistence}};
+    \node[layer, below=of infra] (appl) {\textbf{Application} - \texttt{Application.<Module>}: Users, Sessions, Chat, Multiplayer, Scores, \dots};
+
+    \node[target, below=0.45cm of appl, minimum width=10.8cm] (dom)
+      {Domain - \texttt{Basil.Domain}: quyền, phiên, phòng, slot, mod, điểm};
+    \node[target, below left=0.45cm and -5.4cm of dom, minimum width=5.2cm] (irc)
+      {Protocol - \texttt{Basil.Protocol.Irc}};
+    \node[target, below right=0.45cm and -5.4cm of dom, minimum width=5.2cm] (stable)
+      {Protocol - \texttt{Basil.Protocol.Game.Stable}};
+    \node[target, below=1.45cm of dom, minimum width=10.8cm] (shared)
+      {Shared - \texttt{Basil.Shared}: hash, kiểm tra đường dẫn, tập hợp đồng thời, thời lượng};
+
+    \draw[arr] (app) -- (host);
+    \draw[arr] (host) -- (gw);
+    \draw[arr] (gw) -- (infra);
+    \draw[arr] (infra) -- (appl);
+    \draw[arr] (appl) -- (dom);
+    \draw[arr] (dom.south -| irc) -- (irc.north);
+    \draw[arr] (dom.south -| stable) -- (stable.north);
+    \draw[arr] (irc.south) -- (shared.north -| irc);
+    \draw[arr] (stable.south) -- (shared.north -| stable);
+  \end{tikzpicture}%
+  }
+  \caption{Bốn project đích của unit testing được tô xanh trên sơ đồ kiến trúc phân tầng osuBasil; mũi tên chỉ chiều phụ thuộc}\label{fig:unit-arch}
+\end{figure}
+
+\begin{nhanxet}
+Cả bốn project đích đều nằm ở đáy đồ thị phụ thuộc và không tham chiếu tới PostgreSQL hay socket mạng, nên toàn bộ unit test chạy trong bộ nhớ và kết thúc trong dưới 1 giây mỗi project.
+\end{nhanxet}
+
+Tiêu chí đạt của unit testing trích từ \resultfile{README.md} mục 3.5 gồm bốn yêu cầu:
+\begin{enumerate}
+  \item 100\% test không gắn trait \texttt{Finding} phải pass; các test đỏ do code sai đặc tả được giữ nguyên theo quy tắc \#3.
+  \item Độ phủ mã nguồn đạt line coverage $\ge 80\%$ và branch coverage $\ge 70\%$ trên từng project đích.
+  \item Mỗi hàm chọn phân tích hộp trắng phủ đủ số đường đi độc lập khả thi theo độ phức tạp chu trình $V(G)$ và đạt tiêu chí all-uses trên bảng def-use.
+  \item Có đủ năm kỹ thuật thiết kế test gồm BVA, EP, DT, CFT và DFT kèm tài liệu thiết kế.
+\end{enumerate}
 
 \subsection{Hướng tiếp cận}\label{sec:unit-2}
-\TODO{Viết mục hướng tiếp cận.}
+
+Nhóm áp dụng song song hai họ phương pháp kiểm thử hộp đen và hộp trắng, theo \resultfile{README.md} mục 5.1. Ở kiểm thử hộp đen, các ca test được thiết kế từ đặc tả mà không dựa vào mã nguồn cài đặt, sử dụng phân tích giá trị biên viết tắt là BVA, phân hoạch tương đương viết tắt là EP, bảng quyết định viết tắt là DT và chuyển trạng thái cho các đối tượng có vòng đời. Ở kiểm thử hộp trắng, các ca test được dựng từ cấu trúc lệnh của hàm, sử dụng kiểm thử luồng điều khiển viết tắt là CFT dựa trên đồ thị luồng điều khiển CFG cùng chỉ số $V(G)$, và kiểm thử luồng dữ liệu viết tắt là DFT dựa trên đồ thị luồng dữ liệu DFG cùng bảng định nghĩa - sử dụng biến def-use.
+
+Các hàm được chọn cho hộp trắng đều là bộ phân tích dữ liệu mạng, gồm \texttt{ProxyProtocol}, khung IRC, gói tin đăng nhập và nộp điểm. Mọi nhánh rẽ trong các hàm này nhận chuỗi byte không tin cậy từ bên ngoài; một nhánh xử lý sai hoặc bỏ sót điều kiện bảo vệ có thể gây lỗi bảo mật hoặc làm hỏng phiên kết nối.
+
+Quy trình thực hiện đi qua bốn bước: lập bảng case hộp đen làm nền chung ở U1, viết test theo từng vùng ở U2, U3 và U6, phân tích hộp trắng cho các hàm parse phức tạp ở U4 và U5, cuối cùng đọc báo cáo độ phủ để bổ sung các nhánh còn thiếu.
 
 \subsection{Quá trình thực hiện}\label{sec:unit-3}
-\TODO{Viết mục quá trình thực hiện.}
+
+Sáu công việc unit testing triển khai theo đúng thứ tự phụ thuộc trên GitHub Project 16~\cite{project16}, mỗi công việc gắn với một issue, một pull request và tài liệu thiết kế trong \resultfile{design/}.
+
+\paragraph{U1 - Bảng case black-box.}
+Công việc thuộc \issue{13}, hợp nhất qua \pr{15} và lưu bảng thiết kế tại \resultfile{design/black-box.md}. Nhóm xây dựng 281 case đánh mã từ \texttt{BB-01} đến \texttt{BB-281} trên 13 vùng đối tượng như ở Bảng~\ref{tab:unit-u1-13}. Mọi expected value được rút độc lập từ đặc tả theo thứ tự ưu tiên: \texttt{docs/user-stories.md} và \texttt{AGENTS.md} trước, sau đó mới tới osu! stable, \texttt{bancho.py}, osu! wiki, RFC 1459, RFC 2812, IRCv3 và Microsoft Learn. Cột đối chiếu trong bảng chỉ ghi chú chỗ mã nguồn trên nhánh \texttt{develop} có dấu hiệu lệch đặc tả để cảnh báo sớm khả năng phát sinh finding, giữ nguyên expected value gốc. Ngay tại bước thiết kế này, nhóm đã nhận diện 10 điểm code lệch đặc tả, chẳng hạn \texttt{IrcText.Pack} thiếu một dấu cách khi cộng độ dài, \texttt{IrcText.Limit} cắt ngang ký tự 4 byte, \texttt{PathValidation} bỏ sót \texttt{COM\textsuperscript{1}} đến \texttt{LPT\textsuperscript{3}} và \texttt{Sha256Hash} thiếu \texttt{Parse}; nhiều điểm sau đó thành finding ở mục~\ref{sec:unit-6}.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Phân bố 281 case hộp đen của U1 trên 13 vùng đối tượng, nguồn \resultfile{design/black-box.md}}\label{tab:unit-u1-13}
+  \begin{tabularx}{\textwidth}{@{}clXcr@{}}
+    \toprule
+    Mục & Kỹ thuật & Đối tượng & Phạm vi ID & Số case \\
+    \midrule
+    1.1 & BVA & \texttt{IrcLines} 512 B và 8191 B tags, \texttt{IrcText} 400 B và 450 ký tự & BB-01 - BB-20 & 20 \\
+    1.2 & BVA & \texttt{PasswordRules} $\ge 8$, tối đa 128 ký tự & BB-21 - BB-28 & 8 \\
+    1.3 & BVA & \texttt{RoomSlots}: chỉ số slot 1 đến 16, kích thước phòng 2 đến 16 & BB-29 - BB-43 & 15 \\
+    1.4 & BVA & \texttt{RoomMembers.AddReferee}, tối đa 8 referee & BB-44 - BB-50 & 7 \\
+    1.5 & BVA & \texttt{SessionRules} tại ngưỡng 10 s, 300 s và 8 h & BB-51 - BB-66 & 16 \\
+    1.6 & BVA & \texttt{PathValidation}: độ dài, ký tự điều khiển, tên thiết bị, traversal & BB-67 - BB-86 & 20 \\
+    2.1 & EP  & \texttt{Md5Hash} và \texttt{Sha256Hash} parse & BB-87 - BB-102 & 16 \\
+    2.2 & EP  & Tên user và tên channel & BB-103 - BB-133 & 31 \\
+    2.3 & EP  & \texttt{GameMods} theo 4 mode và parse chuỗi mod & BB-134 - BB-171 & 38 \\
+    2.4 & EP  & \texttt{OsuVersionExtensions}: \texttt{Parse}, \texttt{TryParse}, \texttt{ToText} & BB-172 - BB-191 & 20 \\
+    3.1 & DT  & \texttt{UserAuthority.Covers} và ma trận quyền USR-1 đến USR-12 & BB-192 - BB-217 & 26 \\
+    3.2 & DT  & \texttt{Room.Managers} theo kiểu phòng, vai trò, quyền tài khoản & BB-218 - BB-239 & 22 \\
+    3.3 & DT  & \texttt{Grade} theo 4 mode & BB-240 - BB-281 & 42 \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Tổng}} & \textbf{281} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Bảng thiết kế U1 phủ đủ ba kỹ thuật hộp đen gồm 86 case BVA, 105 case EP và 90 case DT trên 13 vùng đối tượng, mỗi case ghi rõ nguồn đặc tả cho expected value.
+\end{nhanxet}
+
+Ba ví dụ cụ thể từ \resultfile{design/black-box.md} cho từng kỹ thuật:
+\begin{itemize}
+  \item Ví dụ BVA với dòng IRC dài 511, 512 và 513 byte ở các mã \texttt{BB-01} đến \texttt{BB-03}. Theo RFC 1459 mục 2.3 và RFC 2812 mục 2.3, dòng IRC không tag dài tối đa 512 byte tính cả \texttt{\textbackslash r\textbackslash n}, tức phần body tối đa 510 byte. Nhóm kiểm tra ba điểm biên liên tiếp: \texttt{BB-01} có body 509 B cộng \texttt{\textbackslash r\textbackslash n} bằng 511 B wire, biên $\max - 1$, hợp lệ; \texttt{BB-02} có body 510 B cộng \texttt{\textbackslash r\textbackslash n} bằng 512 B wire, đúng trần, hợp lệ; \texttt{BB-03} có body 511 B cộng \texttt{\textbackslash r\textbackslash n} bằng 513 B wire, biên $\max + 1$, phải bị từ chối với mã \texttt{417 ERR\_INPUTTOOLONG}.
+  \item Ví dụ EP với \texttt{Md5Hash} ở các mã \texttt{BB-87} đến \texttt{BB-93}. Theo RFC 1321, chuỗi băm MD5 128 bit có đúng 32 ký tự hệ 16. Miền đầu vào chia thành hai lớp hợp lệ gồm 32 hex chữ thường tại \texttt{BB-87} và 32 hex chữ hoa hoặc pha trộn được chuẩn hóa về chữ thường tại \texttt{BB-88}, cùng bốn lớp không hợp lệ gồm \texttt{null} tại \texttt{BB-89}, chuỗi rỗng hoặc ngắn hơn 32 ký tự như 31 hex tại \texttt{BB-90}, chuỗi dài hơn 32 ký tự như 33 hoặc 64 hex tại \texttt{BB-91}, và chuỗi chứa ký tự ngoài \texttt{[0-9a-fA-F]} như \texttt{'g'}, \texttt{'-'}, tiền tố \texttt{"0x"} hoặc khoảng trắng tại \texttt{BB-92}.
+  \item Ví dụ DT với ma trận quyền \texttt{UserAuthority.Covers} ở các mã \texttt{BB-192} đến \texttt{BB-206}. Hệ thống dùng 6 bit quyền độc lập gồm \texttt{Player}, \texttt{Supporter}, \texttt{Moderator}, \texttt{Developer}, \texttt{Tournament} và \texttt{Owner}, trong đó bốn bit cuối thuộc nhóm staff. Hàm \texttt{Covers} trả về \texttt{true} khi và chỉ khi đối tượng bị tác động không giữ bit staff nào, hoặc người thao tác giữ bit \texttt{Owner} kể cả khi đối tượng cũng là \texttt{Owner}. Bảng~\ref{tab:unit-dt-covers} trình bày đủ ma trận $6 \times 6$ giữa người thao tác và đối tượng.
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Ma trận quyết định $6 \times 6$ của hàm \texttt{UserAuthority.Covers}, mã \texttt{BB-192} đến \texttt{BB-206}, nguồn \resultfile{design/black-box.md}}\label{tab:unit-dt-covers}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Actor $\backslash$ Target} & \texttt{Player} & \texttt{Supporter} & \texttt{Moderator} & \texttt{Developer} & \texttt{Tournament} & \texttt{Owner} \\
+    \midrule
+    \texttt{Player}     & \texttt{true} & \texttt{true} & \texttt{false} & \texttt{false} & \texttt{false} & \texttt{false} \\
+    \texttt{Supporter}  & \texttt{true} & \texttt{true} & \texttt{false} & \texttt{false} & \texttt{false} & \texttt{false} \\
+    \texttt{Moderator}  & \texttt{true} & \texttt{true} & \texttt{false} & \texttt{false} & \texttt{false} & \texttt{false} \\
+    \texttt{Developer}  & \texttt{true} & \texttt{true} & \texttt{false} & \texttt{false} & \texttt{false} & \texttt{false} \\
+    \texttt{Tournament} & \texttt{true} & \texttt{true} & \texttt{false} & \texttt{false} & \texttt{false} & \texttt{false} \\
+    \texttt{Owner}      & \texttt{true} & \texttt{true} & \texttt{true}  & \texttt{true}  & \texttt{true}  & \texttt{true}  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+Ma trận $6 \times 6$ ở Bảng~\ref{tab:unit-dt-covers} tách riêng quy tắc bảo vệ tài khoản staff khỏi quyền thực thi hành động: chỉ hàng \texttt{Owner} phủ được bốn cột staff, còn với \texttt{Player} và \texttt{Supporter} hàm luôn trả về \texttt{true} và quyền thao tác \texttt{USR-*} được kiểm tra ở bước kiểm cờ độc lập.
+\end{nhanxet}
+
+\paragraph{U2 - Unit Shared và Protocol IRC.}
+Công việc thuộc \issue{17}, hợp nhất qua \pr{21}. Các case BB cho \texttt{Md5Hash}, \texttt{Sha256Hash}, \texttt{PathValidation}, \texttt{StringExtensions} và \texttt{ConcurrentSet} tại \srcfile{tests/Shared}, cùng \texttt{IrcLines}, \texttt{IrcText}, \texttt{IrcCapabilities}, \texttt{IrcIsupport}, \texttt{CtcpAction} và SASL \texttt{PLAIN} tại \srcfile{tests/Protocol/Irc} được cài đặt bằng \texttt{[Theory]} kèm \texttt{[InlineData]}, mỗi dòng dữ liệu tương ứng một mã case BB.
+
+\paragraph{U3 - Protocol osu! từ bancho.py.}
+Công việc thuộc \issue{26}, hợp nhất qua \pr{27}, tài liệu thiết kế tại \resultfile{design/protocol-bancho.md}. Nhóm chuyển 56 test cặp byte từ \texttt{bancho.py/\allowbreak tests/\allowbreak unit/\allowbreak packets\_test.py} sang \texttt{PacketWriter} và \texttt{PacketReader} tại \srcfile{tests/Protocol/Game.Stable}, cùng bộ \texttt{cho\_test.py} cho \texttt{LoginRequest}, \texttt{OsuVersion\allowbreak Extensions} và \texttt{ClientFingerprint\allowbreak Extensions}, đồng thời bổ sung kiểm tra khứ hồi cho \texttt{RoomPacket} và \texttt{RoomLink}. Mỗi decorator \texttt{@pytest.\allowbreak mark.\allowbreak parametrize} ánh xạ sang \texttt{[Theory]} kèm \texttt{[InlineData]} hoặc \texttt{[MemberData]}, giữ nguyên mảng byte kỳ vọng từ bản tham chiếu và gắn trait \texttt{Source} trỏ về tệp gốc. Chỗ nào Basil quy định khác \texttt{bancho.py} thì đặc tả của Basil thắng.
+
+\paragraph{U4 và U5 - Kiểm thử hộp trắng cho IRC, PROXY, Login và Score.}
+U4 thuộc \issue{24}, \pr{25}, tài liệu tại \resultfile{design/U4-whitebox-irc-proxy.md}, phân tích \texttt{ProxyProtocol.\allowbreak IsComplete}, \texttt{ProxyProtocol.\allowbreak TryParse}, \texttt{IrcMessage.\allowbreak TryParse} và \texttt{Parse}, \texttt{IrcTag.\allowbreak Parse} và \texttt{Unescape}, \texttt{IrcUserPrefix.\allowbreak TryParse} và \texttt{Parse}. U5 thuộc \issue{30}, \pr{31}, tài liệu tại \resultfile{design/U5-whitebox-login-score.md}, phân tích hai bản nạp chồng byte và chuỗi của \texttt{LoginRequest.\allowbreak Parse}, \texttt{ScoreSubmission.\allowbreak Parse}, hàm cục bộ \texttt{Number(int)} và \texttt{ScoreSubmission\allowbreak Cipher.\allowbreak Decrypt}.
+
+Mỗi hàm đi qua sáu bước: vẽ CFG và tách điều kiện ghép \texttt{\&\&} hoặc \texttt{||} thành các nút điều kiện đơn như \texttt{2c1}, \texttt{2c2}; tính $V(G)$ bằng hai công thức $E - N + 2$ và $P + 1$ để đối chiếu; liệt kê tập đường đi độc lập và ghi rõ cạnh không khả thi; viết test CFT phủ từng đường đi khả thi; vẽ DFG và lập bảng def-use ghi loại sử dụng \texttt{p-use}, \texttt{c-use}, \texttt{out-use} kèm test phủ; chạy coverage rồi bổ sung nhánh phụ còn thiếu như \texttt{ToString}, \texttt{Escape}, \texttt{Equals} và guard tham số.
+
+Hình~\ref{fig:unit-cfg-proxy} vẽ lại CFG của \texttt{ProxyProtocol.TryParse} từ \resultfile{design/U4-whitebox-irc-proxy.md}. Đồ thị có $N = 24$ nút gồm \texttt{Start}, \texttt{End}, 13 nút điều kiện \texttt{2c1}, \texttt{2c2}, \texttt{5c1}, \texttt{5c2}, \texttt{7c1}, \texttt{7c2}, \texttt{8c1} đến \texttt{8c7} cùng 9 nút xử lý \texttt{1}, \texttt{3}, \texttt{4}, \texttt{6}, \texttt{7a}, \texttt{7b}, \texttt{7c}, \texttt{9}, \texttt{10}; số cạnh $E = 36$ và số nút quyết định $P = 13$. Cả hai công thức cho cùng kết quả:
+\[
+  V(G) = E - N + 2 = 36 - 24 + 2 = 14, \qquad V(G) = P + 1 = 13 + 1 = 14.
+\]
+Nút \texttt{8c1} kiểm tra lại biến \texttt{family} vừa được gán ở \texttt{7a}, \texttt{7b} và \texttt{7c}, nên hai tổ hợp cạnh \texttt{7a/7b $\to$ 8c1} nhánh T và \texttt{7c $\to$ 8c1} nhánh F không thể xảy ra. Toàn bộ cạnh khả thi được phủ bằng 13 đường đi độc lập \texttt{PP-TP-01} đến \texttt{PP-TP-13} ở Bảng~\ref{tab:unit-proxy-paths}, còn các cặp định nghĩa - sử dụng của biến \texttt{header}, \texttt{source}, \texttt{parts}, \texttt{family}, \texttt{parsed} và \texttt{destination} được phủ qua bảng def-use từ \texttt{PP-DU-07} đến \texttt{PP-DU-45}, trích mẫu tại Bảng~\ref{tab:unit-proxy-du}.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    scale=0.84, transform shape,
+    node distance=0.34cm and 0.65cm,
+    st/.style={draw, rounded corners=2pt, font=\scriptsize, inner sep=2.5pt, fill=white, align=center},
+    cond/.style={draw, rounded corners=5pt, font=\scriptsize, inner sep=2.5pt, fill=blue!6, align=center},
+    ret/.style={draw, rounded corners=2pt, font=\scriptsize, inner sep=2.5pt, fill=red!8, align=center},
+    ok/.style={draw, rounded corners=2pt, font=\scriptsize, inner sep=2.5pt, fill=green!10, align=center},
+    term/.style={circle, draw=red!80!black, line width=1pt, fill=black, minimum size=3.5mm, inner sep=0pt},
+    arr/.style={-{Stealth[length=1.6mm]}, semithick},
+    lbl/.style={font=\tiny, inner sep=1pt}
+  ]
+    \node[term] (start) {};
+    \node[st, below=0.28cm of start] (n1) {1: \texttt{source = None}};
+    \node[cond, below=of n1] (c21) {2c1: \texttt{Length > Max}};
+    \node[cond, below=of c21] (c22) {2c2: \texttt{!IsComplete}};
+    \node[st, below=of c22] (n4) {4: \texttt{parts = Split}};
+    \node[cond, below=of n4] (c51) {5c1: \texttt{Length != 6}};
+    \node[cond, below=of c51] (c52) {5c2: \texttt{parts[0] != PROXY}};
+    \node[cond, below=of c52] (c71) {7c1: \texttt{parts[1] == TCP4}};
+    \node[cond, below=of c71] (c72) {7c2: \texttt{parts[1] == TCP6}};
+    \node[st, below=of c72] (s7c) {7c: \texttt{family = Unknown}};
+
+    \node[ret, right=0.85cm of c21] (n3) {3: \texttt{return false}};
+    \node[ret, right=0.85cm of c51] (n6) {6: \texttt{return false}};
+    \node[st, right=0.75cm of c71] (s7a) {7a: \texttt{IPv4}};
+    \node[st, right=0.75cm of c72] (s7b) {7b: \texttt{IPv6}};
+
+    \node[cond, right=3.8cm of n1] (c81) {8c1: \texttt{family == Unknown}};
+    \node[cond, below=of c81] (c82) {8c2: \texttt{!TryParse src}};
+    \node[cond, below=of c82] (c83) {8c3: \texttt{src.Family != family}};
+    \node[cond, below=of c83] (c84) {8c4: \texttt{!TryParse dst}};
+    \node[cond, below=of c84] (c85) {8c5: \texttt{dst.Family != family}};
+    \node[cond, below=of c85] (c86) {8c6: \texttt{!ushort srcPort}};
+    \node[cond, below=of c86] (c87) {8c7: \texttt{!ushort dstPort}};
+    \node[ok, below=of c87] (n10) {10: \texttt{source = parsed; return true}};
+
+    \node[ret, right=0.85cm of c84] (n9) {9: \texttt{return false}};
+    \node[term, double, double distance=1pt, below=1.4cm of n9] (end) {};
+
+    \draw[arr, draw=red!80!black] (start) -- (n1);
+    \draw[arr] (n1) -- (c21);
+    \draw[arr] (c21) -- node[lbl, above]{T} (n3);
+    \draw[arr] (c21) -- node[lbl, left]{F} (c22);
+    \draw[arr] (c22.east) -| node[lbl, near start, above]{T} (n3.south);
+    \draw[arr] (c22) -- node[lbl, left]{F} (n4);
+    \draw[arr] (n4) -- (c51);
+    \draw[arr] (c51) -- node[lbl, above]{T} (n6);
+    \draw[arr] (c51) -- node[lbl, left]{F} (c52);
+    \draw[arr] (c52.east) -| node[lbl, near start, above]{T} (n6.south);
+    \draw[arr] (c52) -- node[lbl, left]{F} (c71);
+    \draw[arr] (c71) -- node[lbl, above]{T} (s7a);
+    \draw[arr] (c71) -- node[lbl, left]{F} (c72);
+    \draw[arr] (c72) -- node[lbl, above]{T} (s7b);
+    \draw[arr] (c72) -- node[lbl, left]{F} (s7c);
+
+    \coordinate (join7) at ([xshift=0.35cm]s7a.east);
+    \draw[arr] (s7a.east) -- (join7) |- (c81.west);
+    \draw[arr] (s7b.east) -| (join7);
+    \draw[arr] (s7c.east) -| (join7);
+
+    \draw[arr] (c81) -- node[lbl, left]{F} (c82);
+    \draw[arr] (c82) -- node[lbl, left]{F} (c83);
+    \draw[arr] (c83) -- node[lbl, left]{F} (c84);
+    \draw[arr] (c84) -- node[lbl, left]{F} (c85);
+    \draw[arr] (c85) -- node[lbl, left]{F} (c86);
+    \draw[arr] (c86) -- node[lbl, left]{F} (c87);
+    \draw[arr] (c87) -- node[lbl, left]{F} (n10);
+
+    \coordinate (bus9) at ([xshift=-0.35cm]n9.west);
+    \draw[arr] (c81.east) -| node[lbl, near start, above]{T} (bus9) -- (n9.west);
+    \draw[arr] (c82.east) -| node[lbl, near start, above]{T} (bus9);
+    \draw[arr] (c83.east) -| node[lbl, near start, above]{T} (bus9);
+    \draw[arr] (c84.east) -- node[lbl, above]{T} (n9.west);
+    \draw[arr] (c85.east) -| node[lbl, near start, above]{T} (bus9);
+    \draw[arr] (c86.east) -| node[lbl, near start, above]{T} (bus9);
+    \draw[arr] (c87.east) -| node[lbl, near start, above]{T} (bus9);
+
+    \draw[arr] (n9) -- (end);
+    \draw[arr] (n10.east) -| (end.south);
+    \draw[arr, densely dashed, gray] (n3.north) -- ++(0,0.22) -| ([xshift=0.45cm]n9.east) |- (end.east);
+    \draw[arr, densely dashed, gray] (n6.east) -- ++(0.25,0) |- ([yshift=-0.2cm]end.south);
+  \end{tikzpicture}%
+  }
+  \caption{Đồ thị luồng điều khiển CFG của \texttt{ProxyProtocol.TryParse} vẽ lại từ \resultfile{design/U4-whitebox-irc-proxy.md}, với $N = 24$, $E = 36$, $P = 13$, $V(G) = 14$; nét đứt nối các nhánh trả về sớm \texttt{3}, \texttt{6} tới nút kết thúc}\label{fig:unit-cfg-proxy}
+\end{figure}
+
+\begin{nhanxet}
+Tách điều kiện ghép thành 13 nút quyết định đơn cho thấy rõ từng điều kiện bảo vệ ở \texttt{ProxyProtocol.TryParse} và hai tổ hợp cạnh bất khả thi giữa \texttt{7a}, \texttt{7b}, \texttt{7c} với \texttt{8c1}, rút gọn tập phủ cạnh khả thi xuống 13 đường đi độc lập.
+\end{nhanxet}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{13 đường đi độc lập khả thi của \texttt{ProxyProtocol.TryParse}, nguồn \resultfile{design/U4-whitebox-irc-proxy.md}}\label{tab:unit-proxy-paths}
+  \begin{tabularx}{\textwidth}{@{}lp{2.8cm}Xp{2.3cm}@{}}
+    \toprule
+    ID & Nhánh quyết định chính & Đầu vào mẫu & Kỳ vọng \\
+    \midrule
+    PP-TP-01 & Qua hết guard qua \texttt{7c1} nhánh T & \texttt{PROXY TCP4 203.0.113.10 10.0.0.5 54321 6697\textbackslash r\textbackslash n} & \texttt{true}, \texttt{203.0.113.10} \\
+    PP-TP-02 & \texttt{7c1} nhánh F $\to$ \texttt{7c2} nhánh T, biên 107 B & \texttt{PROXY TCP6 2001:db8::1 2001:db8::2 4444 6697\textbackslash r\textbackslash n} & \texttt{true}, \texttt{2001:db8::1} \\
+    PP-TP-03 & \texttt{2c1} nhánh T & Chuỗi 108 B kết thúc \texttt{\textbackslash r\textbackslash n} & \texttt{false}, \texttt{None} \\
+    PP-TP-04 & \texttt{2c1} nhánh F $\to$ \texttt{2c2} nhánh T & Thiếu \texttt{\textbackslash r}, chỉ có \texttt{\textbackslash n} & \texttt{false}, \texttt{None} \\
+    PP-TP-05 & \texttt{5c1} nhánh T & Thiếu 1 trường, chỉ có 5 phần & \texttt{false}, \texttt{None} \\
+    PP-TP-06 & \texttt{5c2} nhánh T & Tiền tố \texttt{HELLO} thay vì \texttt{PROXY} & \texttt{false}, \texttt{None} \\
+    PP-TP-07 & \texttt{7c1} F $\to$ \texttt{7c2} F $\to$ \texttt{7c} $\to$ \texttt{8c1} T & Giao thức \texttt{UNKNOWN} & \texttt{false}, \texttt{None} \\
+    PP-TP-08 & \texttt{8c2} nhánh T & IP nguồn \texttt{not-an-ip} & \texttt{false}, \texttt{None} \\
+    PP-TP-09 & \texttt{8c3} nhánh T & \texttt{TCP4} kèm IP nguồn IPv6 & \texttt{false}, \texttt{None} \\
+    PP-TP-10 & \texttt{8c4} nhánh T & IP đích \texttt{not-an-ip} & \texttt{false}, \texttt{None} \\
+    PP-TP-11 & \texttt{8c5} nhánh T & \texttt{TCP4} kèm IP đích IPv6 & \texttt{false}, \texttt{None} \\
+    PP-TP-12 & \texttt{8c6} nhánh T & Cổng nguồn \texttt{65536} tràn \texttt{ushort} & \texttt{false}, \texttt{None} \\
+    PP-TP-13 & \texttt{8c7} nhánh T & Cổng đích \texttt{-1} & \texttt{false}, \texttt{None} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Mỗi đường đi từ \texttt{PP-TP-01} đến \texttt{PP-TP-13} ánh xạ 1-1 tới một hàm test trong \texttt{ProxyProtocolTests}, phủ riêng biệt mọi nhánh từ chối header sai định dạng.
+\end{nhanxet}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Trích mẫu bảng def-use của \texttt{ProxyProtocol.TryParse}, nguồn \resultfile{design/U4-whitebox-irc-proxy.md}}\label{tab:unit-proxy-du}
+  \begin{tabularx}{\textwidth}{@{}lllllX@{}}
+    \toprule
+    ID & Biến & Định nghĩa & Sử dụng & Loại & Test phủ \\
+    \midrule
+    PP-DU-12 & \texttt{source} & \texttt{1}/L22  & \texttt{3}/L23   & out-use & \texttt{PP\_TP\_03\_\allowbreak TryParse\_\allowbreak HeaderOverMaxLength107\_\dots} \\
+    PP-DU-15 & \texttt{source} & \texttt{10}/L40 & thoát/L41        & out-use & \texttt{PP\_TP\_01\_\allowbreak TryParse\_\allowbreak ValidTcp4Header\_\dots} \\
+    PP-DU-36 & \texttt{family} & \texttt{7b}/L31 & \texttt{8c3} nhánh T  & p-use   & \texttt{PP\_DU\_36\_\allowbreak TryParse\_\allowbreak Tcp6WithIpv4SourceAddress\_\dots} \\
+    PP-DU-38 & \texttt{family} & \texttt{7b}/L31 & \texttt{8c5} nhánh T  & p-use   & \texttt{PP\_DU\_38\_\allowbreak TryParse\_\allowbreak Tcp6WithIpv4DestinationAddress\_\dots} \\
+    PP-DU-42 & \texttt{parsed} & \texttt{8c2}    & \texttt{10}/L40  & c-use   & \texttt{PP\_TP\_01\_\allowbreak TryParse\_\allowbreak ValidTcp4Header\_\dots} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Phân tích luồng dữ liệu bổ sung hai ca \texttt{PP-DU-36} và \texttt{PP-DU-38} ngoài tập CFT để phủ đường đi từ định nghĩa \texttt{family = IPv6} tại \texttt{7b} tới hai nhánh kiểm tra sai họ địa chỉ \texttt{8c3} nhánh T và \texttt{8c5} nhánh T, hoàn tất tiêu chí all-uses cho cả 45 cặp def-use của \texttt{ProxyProtocol}.
+\end{nhanxet}
+
+\paragraph{U6 - Unit Domain.}
+Công việc thuộc \issue{52}, hợp nhất qua \pr{50}, tài liệu thiết kế tại \resultfile{design/U6-domain-tests.md}. Bộ test tại \srcfile{tests/Domain} bám sát bảng U1: ma trận quyền $6 \times 6$ của \texttt{UserAuthority.Covers}, tính độc lập của các bit quyền và quy tắc không bao giờ gỡ \texttt{Player}, BVA mật khẩu và các ngưỡng phiên 10 s, 300 s, 8 h điều khiển bằng \texttt{FakeTimeProvider}, \texttt{RoomKind}, \texttt{Room.Managers}, slot 1 đến 16, khóa slot, round lock, giới hạn 8 referee, mật khẩu phòng giải đấu, \texttt{GameMods} theo 4 mode chuyển từ \texttt{mods\_test.py}, độ chính xác và \texttt{Grade} 4 mode bằng cặp input - output viết tay. Nhóm cũng đối chiếu toàn bộ luật phòng thường \texttt{NR-*} và phòng giải đấu \texttt{TR-*}: luật thuộc Domain có unit test trực tiếp, còn luật cần nhiều client đồng thời được ghi lý do chuyển sang system test.
 
 \subsection{Cách chạy}\label{sec:unit-4}
-\TODO{Viết mục cách chạy.}
+
+Mỗi project unit test chạy riêng ở cấu hình Release để xuất đồng thời báo cáo TRX và dữ liệu phủ mã Cobertura, theo \resultfile{README.md} mục 5.5:
+
+\begin{lstlisting}
+dotnet build Basil.slnx -c Release
+dotnet test tests/<Project> -c Release --no-build \
+  --report-xunit-trx --coverlet --coverlet-output-format cobertura
+dotnet reportgenerator "-reports:TestResults/*cobertura*.xml" \
+  -targetdir:coverage/html
+\end{lstlisting}
+
+ReportGenerator gộp các tệp Cobertura thành báo cáo HTML tổng hợp trên CI. Trên máy cá nhân, nhóm chạy thêm dotCover trong JetBrains Rider để kiểm tra chéo riêng bốn project unit.
 
 \subsection{Kết quả}\label{sec:unit-5}
-\TODO{Viết mục kết quả.}
+
+Toàn bộ kết quả chạy unit test đo trên nhánh \texttt{main} tại commit \texttt{d7e529fa4} ngày 09/12/2026, lưu tại \resultfile{raw-ci-local/trx/} và đối chiếu với phiên chạy Rider tại \resultfile{test-cases/testresults.testsession}. Kết quả theo từng project nằm ở Bảng~\ref{tab:unit-ketqua}.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Kết quả chạy unit test theo từng project, nguồn \resultfile{raw-ci-local/trx/}}\label{tab:unit-ketqua}
+  \begin{tabularx}{\textwidth}{@{}p{3.4cm}p{2.7cm}rrrX@{}}
+    \toprule
+    Project test & Đối tượng & Tổng & Pass & Đỏ & Finding \\
+    \midrule
+    \texttt{Basil.Shared.Tests}               & \texttt{Basil.Shared}               & 152 & 145 & 7 & \finding{F-U2-01}: 6 ca, \finding{F-U2-02} \\
+    \texttt{Basil.Protocol.\allowbreak Irc.Tests}         & \texttt{Basil.Protocol.\allowbreak Irc}         & 174 & 170 & 4 & \finding{F-U2-03} đến \finding{F-U2-06} \\
+    \texttt{Basil.Protocol.\allowbreak Game.Stable.Tests} & \texttt{Basil.Protocol.\allowbreak Game.Stable} & 224 & 222 & 2 & \finding{F-U3-01}: 2 ca \\
+    \texttt{Basil.Domain.Tests}               & \texttt{Basil.Domain}               & 409 & 407 & 2 & \finding{F-U6-01}, \finding{F-U6-02} \\
+    \midrule
+    \textbf{Tổng}                             &                                     & \textbf{959} & \textbf{944} & \textbf{15} & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Cả 15 kết quả đỏ đều gắn trait \texttt{Finding}, và 944/944 test không gắn finding đều xanh. Phiên chạy độc lập bằng Rider tại \resultfile{test-cases/testresults.testsession} cho đúng 959 test và 15 test đỏ với phân bố giống hệt theo từng project, nên kết quả ổn định và không phụ thuộc runner. Mỗi project chạy xong trong dưới 1 giây.
+\end{nhanxet}
+
+Số lần gắn trait \texttt{Technique} trong mã nguồn bộ test được thống kê ở Bảng~\ref{tab:unit-techniques}, theo \resultfile{README.md} mục 5.7.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Phân bố số lần gắn trait \texttt{Technique} trong mã nguồn test, nguồn \resultfile{README.md} mục 5.7}\label{tab:unit-techniques}
+  \begin{tabularx}{\textwidth}{@{}llX@{}}
+    \toprule
+    Kỹ thuật & Số lần gắn & Minh chứng thiết kế \\
+    \midrule
+    EP - phân hoạch tương đương & 204 & \resultfile{design/black-box.md} \\
+    BVA - giá trị biên          & 93 và 1 \texttt{Boundary} & \resultfile{design/black-box.md} \\
+    DT - bảng quyết định        & 37  & \resultfile{design/black-box.md}, \resultfile{design/U6-domain-tests.md} \\
+    CFT - luồng điều khiển      & 68 và 21 \texttt{Branch} & \resultfile{design/U4-whitebox-irc-proxy.md}, \resultfile{design/U5-whitebox-login-score.md} \\
+    DFT - luồng dữ liệu         & 5   & bảng def-use trong U4 và U5 \\
+    State transition            & 8 gồm \texttt{ST}, \texttt{StateTransition} & \resultfile{design/U6-domain-tests.md} \\
+    Diệt mutant                 & 43 với \texttt{Mutation} & \resultfile{design/M1-mutation-testing.md} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Cả năm kỹ thuật bắt buộc EP, BVA, DT, CFT và DFT đều có test kèm tài liệu thiết kế. EP và BVA chiếm đa số với 297 lần gắn vì phần lớn đối tượng unit là hàm parse và kiểm tra giới hạn như tên, độ dài dòng IRC, slot và mod. DFT có 5 lần gắn vì chỉ áp dụng cho các hàm white-box có biến gán và dùng qua nhiều nhánh như \texttt{ProxyProtocol} và \texttt{ScoreSubmission}, nhưng mọi cặp def-use trong bảng U4 và U5 đều có test phủ. Ngoài ra, 468 test gắn trait \texttt{Source} truy vết về bộ test gốc của \texttt{bancho.py}.
+\end{nhanxet}
+
+Độ phức tạp chu trình $V(G)$ của toàn bộ hàm kiểm thử hộp trắng ở U4 và U5 nằm ở Bảng~\ref{tab:unit-vg}, theo \resultfile{README.md} mục 5.8.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Chỉ số $V(G)$ của các hàm kiểm thử hộp trắng trong U4 và U5, nguồn \resultfile{README.md} mục 5.8}\label{tab:unit-vg}
+  \begin{tabularx}{\textwidth}{@{}lcX@{}}
+    \toprule
+    Hàm & $V(G)$ & Tài liệu thiết kế \\
+    \midrule
+    \texttt{ProxyProtocol} header v1 - \texttt{IsComplete} & 4  & \resultfile{design/U4-whitebox-irc-proxy.md} \\
+    \texttt{ProxyProtocol} header v2 - \texttt{TryParse}   & 14 & \resultfile{design/U4-whitebox-irc-proxy.md} \\
+    \texttt{IrcUserPrefix.TryParse}                          & 10 & \resultfile{design/U4-whitebox-irc-proxy.md} \\
+    \texttt{IrcMessage.TryParse}                             & 13 & \resultfile{design/U4-whitebox-irc-proxy.md} \\
+    \texttt{IrcTag.Unescape}                                 & 8  & \resultfile{design/U4-whitebox-irc-proxy.md} \\
+    Các hàm \texttt{Parse} IRC                               & 2 - 3 & \resultfile{design/U4-whitebox-irc-proxy.md} \\
+    \texttt{LoginRequest} parse                              & 2 và 4 & \resultfile{design/U5-whitebox-login-score.md} \\
+    \texttt{ScoreSubmission.Parse}, \texttt{Number(int)}     & 2 và 2 & \resultfile{design/U5-whitebox-login-score.md} \\
+    \texttt{ScoreSubmissionCipher}                           & 5  & \resultfile{design/U5-whitebox-login-score.md} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Hai công thức $E - N + 2$ và $P + 1$ khớp nhau ở mọi hàm, xác nhận CFG được dựng đúng số nút quyết định. \texttt{Basil.Protocol.Irc} đạt 100\% branch với 216/216 nhánh và \texttt{Basil.Protocol.Game.Stable} đạt 97.3\% với 148/152 nhánh, cho thấy mọi đường đi độc lập khả thi liệt kê cho IRC đều được thực thi. Các cạnh bất khả thi như nút \texttt{6c1} lặp lại điều kiện của \texttt{4c1} ở \texttt{IrcUserPrefix.TryParse} được loại rõ trong tài liệu thiết kế.
+\end{nhanxet}
+
+Bảng~\ref{tab:unit-coverage} và Hình~\ref{fig:unit-coverage-chart} cho thấy độ phủ mã nguồn của bốn project đích theo ba thước đo: coverlet line và coverlet branch từ \resultfile{coverage-html/Summary.json} gộp 8 project test, cùng dotCover statement từ \resultfile{coverage-rider/coverresults.xml} chỉ chạy 4 project unit.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Độ phủ mã nguồn trên bốn project đích theo coverlet và dotCover, nguồn \resultfile{coverage-html/Summary.json} và \resultfile{coverage-rider/coverresults.xml}}\label{tab:unit-coverage}
+  \begin{tabular}{@{}lrrrcc@{}}
+    \toprule
+    Project đích & \makecell[r]{Line\\coverlet} & \makecell[r]{Branch\\coverlet} & \makecell[r]{Statement\\dotCover} & \makecell{Line\\$\ge 80\%$} & \makecell{Branch\\$\ge 70\%$} \\
+    \midrule
+    \texttt{Basil.Protocol.Irc}         & 100\%, 250/250   & 100\%, 216/216  & 100\%, 413/413   & Đạt & Đạt \\
+    \texttt{Basil.Protocol.\allowbreak Game.Stable} & 99.5\%, 682/685  & 97.3\%, 148/152 & 99\%, 806/813    & Đạt & Đạt \\
+    \texttt{Basil.Shared}               & 92.4\%, 98/106   & 77.9\%, 67/86   & 90\%, 189/211    & Đạt & Đạt \\
+    \texttt{Basil.Domain}               & 79.7\%, 1214/1522& 69.8\%, 875/1252& 57\%, 1408/2450  & Chưa đạt & Chưa đạt \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar,
+      bar width=14pt,
+      width=0.92\linewidth,
+      height=5.8cm,
+      ymin=0, ymax=112,
+      ylabel={Độ phủ, đơn vị \%},
+      symbolic x coords={Protocol.Irc, Game.Stable, Shared, Domain},
+      xtick=data,
+      enlarge x limits=0.18,
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=4, font=\footnotesize, draw=none},
+      nodes near coords,
+      nodes near coords align={vertical},
+      every node near coord/.append style={font=\scriptsize},
+      ymajorgrids=true,
+      grid style=dashed,
+      tick label style={font=\footnotesize},
+      label style={font=\footnotesize}
+    ]
+      \addplot[fill=blue!55!white, draw=blue!75!black] coordinates {
+        (Protocol.Irc,100) (Game.Stable,99.5) (Shared,92.4) (Domain,79.7)
+      };
+      \addplot[fill=teal!55!white, draw=teal!75!black] coordinates {
+        (Protocol.Irc,100) (Game.Stable,97.3) (Shared,77.9) (Domain,69.8)
+      };
+      \draw[red!80!black, dashed, thick] (axis cs:Protocol.Irc,80) -- (axis cs:Domain,80);
+      \draw[orange!85!black, dotted, thick] (axis cs:Protocol.Irc,70) -- (axis cs:Domain,70);
+      \addlegendimage{line legend, red!80!black, dashed, thick}
+      \addlegendimage{line legend, orange!85!black, dotted, thick}
+      \legend{Line coverlet, Branch coverlet, Ngưỡng Line 80\%, Ngưỡng Branch 70\%}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{So sánh độ phủ line và branch của bốn project đích theo coverlet với hai đường ngưỡng 80\% và 70\%}\label{fig:unit-coverage-chart}
+\end{figure}
+
+\begin{nhanxet}
+Tiêu chí coverage đạt ở 3/4 project đích. \texttt{Protocol.Irc} đạt 100\% ở cả ba thước đo nhờ kết hợp U2 và U4. \texttt{Protocol.Game.Stable} chỉ thiếu 3 dòng và 4 nhánh tại \texttt{OsuVersionExtensions.TryParse} với 2 nhánh, \texttt{PacketWriter.WriteMatchPayload} với 1 nhánh và \texttt{OsuWebWriter.Submission} với 1 nhánh bỏ qua theo kế hoạch U3 do đang sửa ở W20. \texttt{Shared} vượt ngưỡng line 12.4 điểm và branch 7.9 điểm; 16/19 nhánh thiếu nằm ở hai tiện ích ngoài bảng U1 là \texttt{DurationText.TryParse} và \texttt{Comparisons.NearlyEqual}. Riêng \texttt{Basil.Domain} đạt 79.7\% line và 69.8\% branch, thiếu 0.3 điểm line tức 5 dòng và 0.2 điểm branch tức 3 nhánh so với ngưỡng 80\% và 70\%, nên được ghi nhận là \textbf{chưa đạt} và không làm tròn thành đạt; phần thiếu tập trung ở \texttt{TeamVersusResult.Decide}, \texttt{HeadToHeadResult.Decide}, \texttt{CountryExtensions.Describe}, \texttt{BeatmapsetStatusExtensions.FromOsuDirect} và \texttt{GeneralChannelChange.IsValid}. Chênh lệch giữa dotCover 57\% và coverlet 79.7\% ở \texttt{Domain} xuất phát từ phạm vi chạy: dotCover chỉ chạy 4 project unit, còn coverlet gộp thêm system test \texttt{Basil.Tests}.
+\end{nhanxet}
+
+Để kiểm chứng chéo dữ liệu đo ở mức IL của coverlet, nhóm chạy thêm công cụ phân tích cú pháp Roslyn tại \resultfile{coverage-roslyn/} trên 3\,853 member trong \srcfile{src/}. Công cụ đếm trực tiếp số branch point gồm \texttt{if}, \texttt{?:}, \texttt{\&\&}, \texttt{||}, \texttt{??}, \texttt{?.}, vòng lặp, \texttt{case}, nhánh \texttt{switch} và \texttt{catch}, tính $V(G) = \text{branch point} + 1$, rồi ghép với Cobertura theo dòng như ở Bảng~\ref{tab:unit-roslyn}.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Đối chiếu độ phủ và độ phức tạp $V(G)$ bằng phân tích cú pháp Roslyn, nguồn \resultfile{coverage-roslyn/}}\label{tab:unit-roslyn}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Project đích & Member & $\Sigma\,V(G)$ & Branch point & Line & Branch \\
+    \midrule
+    \texttt{Basil.Domain}               & 372 & 984 & 612 & 79.1\% & 69.8\% \\
+    \texttt{Basil.Protocol.Game.Stable} & 117 & 198 &  81 & 99.5\% & 97.4\% \\
+    \texttt{Basil.Protocol.Irc}         &  51 & 162 & 111 & 100\%  & 100\%  \\
+    \texttt{Basil.Shared}               &  38 &  79 &  41 & 92.4\% & 77.9\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+Số liệu Roslyn trùng khớp với ReportGenerator trên cả bốn project, độ lệch tối đa 0.6 điểm line ở \texttt{Domain} do Roslyn chỉ tính dòng trong thân member, nên số coverage ở Bảng~\ref{tab:unit-coverage} đáng tin cậy. \texttt{Domain} chiếm 69\% tổng $V(G)$ của bốn project đích với 984/1\,423, giải thích vì sao đây là project có độ phủ thấp nhất và cần bổ sung test theo danh sách hàm mà Roslyn chỉ ra.
+\end{nhanxet}
 
 \subsection{Lỗi tìm được}\label{sec:unit-6}
-\TODO{Viết mục lỗi tìm được.}
+
+Bộ unit test phát hiện 9 finding thật trên mã nguồn server từ \finding{F-U2-01} đến \finding{F-U6-02}, ứng với 15 kết quả test đỏ giữ nguyên theo quy tắc \#3. Bảng~\ref{tab:unit-findings} liệt kê toàn bộ 9 finding cùng kỹ thuật đã phát hiện từng lỗi, theo \resultfile{README.md} mục 5.11.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{9 finding phát hiện bằng unit test trên bốn project đích, nguồn \resultfile{README.md} mục 5.11}\label{tab:unit-findings}
+  \begin{tabularx}{\textwidth}{@{}lp{2.4cm}lXp{2.0cm}@{}}
+    \toprule
+    Finding & Đối tượng & Kỹ thuật & Hành vi sai so với đặc tả & Mức ảnh hưởng \\
+    \midrule
+    \finding{F-U2-01} & \texttt{PathValidation.\allowbreak IsValidPath} & EP & Chấp nhận tên thiết bị Windows dạng số mũ như \texttt{COM\textsuperscript{1}}, \texttt{COM\textsuperscript{3}}, \texttt{LPT\textsuperscript{1}}, \texttt{LPT\textsuperscript{3}} & Bảo mật Windows \\
+    \finding{F-U2-02} & \texttt{ConcurrentSet.\allowbreak SymmetricExceptWith} & EP & Phần tử lặp trong tập kia bị xử lý hai lần, trái hợp đồng \texttt{ISet<T>} & Dữ liệu \\
+    \finding{F-U2-03} & \texttt{IrcLines.\allowbreak ReadAsync} & BVA & Dòng 8\,704 byte wire vượt trần 8\,703 không bị coi là tràn & Giao thức IRC \\
+    \finding{F-U2-04} & \texttt{IrcText.Limit} & BVA & Cắt ngang cặp surrogate tại biên 450 ký tự, để lại high surrogate lẻ, \issue{60} & Hỏng UTF-16 và emoji \\
+    \finding{F-U2-05} & \texttt{IrcText.Pack} & BVA & Quên cộng khoảng trắng phân cách nên tổng 401 ký tự không tách dòng & Giao thức IRC \\
+    \finding{F-U2-06} & SASL \texttt{PLAIN} & EP & Chấp nhận authorization identity khác authentication identity & Bảo mật mạo danh \\
+    \finding{F-U3-01} & \texttt{PacketWriter} user stats & EP và BVA & Ném \texttt{OverflowException} khi pp $> 65\,535$ thay vì gửi pp $= 0$, \issue{55} & Hỏng packet client \\
+    \finding{F-U6-01} & \texttt{GameMods.\allowbreak RemoveInvalidMods} & DT & Giữ đồng thời \texttt{HalfTime} và \texttt{Nightcore} thay vì chỉ \texttt{Nightcore} & Nghiệp vụ mod \\
+    \finding{F-U6-02} & \texttt{GameMods.IsValid} & EP & Coi bit mod nằm ngoài enum là hợp lệ & Nghiệp vụ mod \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Cả 9 finding đều có expected value bắt nguồn từ đặc tả và gắn trực tiếp với kỹ thuật thiết kế đã tìm ra chúng, gồm hai lỗi bảo mật \finding{F-U2-01}, \finding{F-U2-06} và hai lỗi đã mở issue riêng tại \issue{55} và \issue{60}.
+\end{nhanxet}
+
+Ba lỗi tiêu biểu gắn rõ từng kỹ thuật với lỗi tìm được:
+\begin{enumerate}
+  \item \finding{F-U2-06} - lỗi bảo mật xác thực SASL \texttt{PLAIN}, tìm ra bằng kỹ thuật EP. Test \texttt{TryDecodePlain\_\allowbreak MismatchedAuthorizationIdentity\_\allowbreak RejectsDelegation} trong \texttt{Basil.Protocol.Irc.Tests} kiểm tra lớp đầu vào có \texttt{authzid} khác \texttt{authcid}. Theo quy tắc không ủy quyền của osuBasil, server phải từ chối mọi yêu cầu SASL \texttt{PLAIN} mượn danh tính khác; mã nguồn hiện tại lại chấp nhận, cho phép đăng nhập IRC dưới danh nghĩa người chơi khác.
+  \item \finding{F-U3-01} - tràn số nguyên khi ghi thống kê người chơi, tìm ra bằng chuyển đổi đặc tả tham chiếu kết hợp biên kiểu \texttt{ushort}, xem \issue{55}. Test \texttt{BP\_67\_UserStats\_\allowbreak PpAboveTheU16Cap\_\allowbreak IsSentAsRankedScoreWithZeroPp} với hai giá trị pp bằng 65\,536 và 70\,000 chuyển từ \texttt{bancho.py} yêu cầu khi pp vượt trần 16 bit là 65\,535, server gửi pp $= 0$ kèm ranked score thay vì ném ngoại lệ. Mã nguồn \texttt{PacketWriter} hiện tại ném \texttt{OverflowException}, làm hỏng gói tin user stats gửi tới mọi client đang kết nối khi có người chơi vượt mốc pp này.
+  \item \finding{F-U2-03} - lỗi off-by-one tại trần khung dây IRC, tìm ra bằng kỹ thuật BVA. Test \texttt{BB\_07\_ReadAsync\_\allowbreak LineTotal8704WireBytesIncludingCrLf\_\allowbreak ReturnsNullOverflow} đặt đầu vào đúng tại điểm biên $8\,703 + 1 = 8\,704$ byte gồm \texttt{\textbackslash r\textbackslash n} theo IRCv3 \texttt{message-tags}. Mã nguồn \texttt{IrcLines.ReadAsync} không coi dòng 8\,704 byte là tràn khung, để lọt lỗi off-by-one đúng tại giá trị $\max + 1$.
+\end{enumerate}
 
 \subsection{Đánh giá}\label{sec:unit-7}
-\TODO{Viết mục đánh giá.}
+
+Bảng~\ref{tab:unit-eval} đối chiếu kết quả thực tế với bốn tiêu chí đặt ra ở mục~\ref{sec:unit-1}.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Đối chiếu kết quả unit testing với tiêu chí đạt}\label{tab:unit-eval}
+  \begin{tabularx}{\textwidth}{@{}p{3.6cm}cX@{}}
+    \toprule
+    Tiêu chí & Trạng thái & Minh chứng \\
+    \midrule
+    100\% test không gắn \texttt{Finding} pass & Đạt & 944/944 pass, 15/15 đỏ đều gắn finding tại \resultfile{raw-ci-local/trx/} \\
+    Đủ 5 kỹ thuật BVA, EP, DT, CFT, DFT      & Đạt & Đủ trait và tài liệu thiết kế U1, U4, U5, U6 ở Bảng~\ref{tab:unit-techniques} \\
+    Phủ đủ $V(G)$ path và all-uses             & Đạt & Khớp 2 công thức $V(G)$, 100\% branch IRC, bảng def-use U4 và U5 \\
+    Coverage line $\ge 80\%$, branch $\ge 70\%$ & Đạt 3/4 & Đạt ở Irc, Game.Stable, Shared; Domain đạt 79.7\% line và 69.8\% branch, thiếu 0.3 và 0.2 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Unit testing đạt ba tiêu chí gồm tỷ lệ pass, đủ năm kỹ thuật và độ phủ hộp trắng $V(G)$ kèm all-uses; tiêu chí coverage đạt ở 3/4 project đích và thiếu 5 dòng tức 0.3 điểm cùng 3 nhánh tức 0.2 điểm ở \texttt{Basil.Domain}. Độ phủ cao vẫn chưa cho biết các câu khẳng định trong bộ test có đủ chặt để phát hiện lỗi khi mã nguồn bị thay đổi hay không; câu hỏi này được kiểm chứng bằng mutation testing ở Chương~\ref{sec:mutation}.
+\end{nhanxet}
