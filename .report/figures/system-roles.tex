@@ -1,0 +1,63 @@
+% Hình: 5 loại người dùng đóng vai qua client giả lập, edge giả lập, tới server thật.
+% Dùng chung cho báo cáo (sections/06-system.tex) và slide (slides/06-system.tex).
+\begin{tikzpicture}[
+    font=\small,
+    node distance=3mm and 6mm,
+    role/.style={draw, rounded corners=2pt, fill=blue!8, align=left,
+      minimum width=36mm, minimum height=8mm, inner sep=3pt},
+    client/.style={draw, fill=orange!12, minimum width=24mm, minimum height=6mm,
+      inner sep=2pt, font=\scriptsize\ttfamily},
+    box/.style={draw, thick, align=center, inner sep=4pt},
+    link/.style={-{Stealth[length=2mm]}, draw=black!55}]
+
+  % Cột 1: năm loại người dùng (số story theo README 7.2)
+  \node[role] (p)  {\textbf{Người chơi} (36)};
+  \node[role, below=of p]  (m)  {\textbf{Moderator / Admin} (22)};
+  \node[role, below=of m]  (r)  {\textbf{Referee giải đấu} (9)};
+  \node[role, below=of r]  (s)  {\textbf{Spectator / Tourney} (13)};
+  \node[role, below=of s]  (t)  {\textbf{Tool API, quy tắc HT} (15)};
+
+  % Cột 2: client giả lập (Basil.Tests.Shared.Clients)
+  \node[client, right=12mm of p, yshift=-3mm] (stable) {StableClient};
+  \node[client, below=3mm of stable] (web)  {OsuWebClient};
+  \node[client, below=3mm of web]    (irc)  {IrcClient};
+  \node[client, below=3mm of irc]    (rest) {RestClient};
+  \node[client, below=3mm of rest]   (sse)  {SseStream};
+  \node[draw, dashed, rounded corners, fit=(stable)(sse), inner sep=5pt,
+    label={[font=\scriptsize]above:Client giả lập}] (clients) {};
+
+  % Cột 3: edge giả lập
+  \node[box, right=of clients, minimum height=40mm, text width=22mm, fill=gray!10] (edge)
+    {\textbf{Edge giả lập}\\[2pt]\scriptsize TLS\\\texttt{X-Real-IP}\\PROXY v1};
+
+  % Cột 4: server thật trong process
+  \node[box, right=of edge, minimum height=40mm, text width=29mm, fill=green!10] (basil)
+    {\textbf{Server thật}\\[2pt]\scriptsize composition thật\\Bancho, osu!web,\\IRC, REST, SSE\\[2pt]đồng hồ giả\\(\texttt{FakeTimeProvider})};
+
+  % Cơ sở dữ liệu
+  \node[box, below=6mm of basil, text width=26mm, fill=green!4] (db)
+    {\scriptsize PostgreSQL\\Testcontainers,\\1 database/test};
+
+  % Vai -> client
+  \draw[link] (p.east) -- (stable.west);
+  \draw[link] (p.east) -- (web.west);
+  \draw[link] (p.east) -- (irc.west);
+  \draw[link] (m.east) -- (irc.west);
+  \draw[link] (m.east) -- (rest.west);
+  \draw[link] (r.east) -- (irc.west);
+  \draw[link] (r.east) -- (rest.west);
+  \draw[link] (s.east) -- (stable.west);
+  \draw[link] (s.east) -- (sse.west);
+  \draw[link] (t.east) -- (rest.west);
+  \draw[link] (t.east) -- (sse.west);
+
+  \draw[link, thick] (clients.east) -- (edge.west);
+  \draw[link, thick] (edge.east) -- (basil.west);
+  \draw[link, thick] (basil.south) -- (db.north);
+
+  % Ranh giới quan sát: test chỉ thấy phía trái
+  \path (clients.east) -- (edge.west) coordinate[pos=0.35] (mid);
+  \draw[densely dotted, thick, red!60]
+    ([yshift=6mm]mid |- clients.north) -- ([yshift=-6mm]mid |- clients.south)
+    node[below, font=\scriptsize, text=red!70, align=center] {test chỉ quan sát\\phía client};
+\end{tikzpicture}

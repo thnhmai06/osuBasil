@@ -1,0 +1,55 @@
+% Hình: sequence diagram hai người chơi trong một phòng thường (S5),
+% theo test NR_6_Full_Match_Lifecycle_Ready_Start_Score_And_Complete.
+% Mỗi mũi tên trả về là packet client nhận trong phản hồi của request hoặc ở lần poll sau.
+\begin{tikzpicture}[
+    font=\small,
+    actor/.style={draw, thick, fill=blue!8, minimum width=30mm, minimum height=7mm, align=center},
+    srv/.style={draw, thick, fill=green!10, minimum width=30mm, minimum height=7mm, align=center},
+    req/.style={-{Stealth[length=1.8mm]}, thick},
+    rep/.style={-{Stealth[length=1.8mm]}, dashed},
+    phase/.style={font=\footnotesize\bfseries, text=black!60, anchor=east}]
+  \def\step{-5.2mm}
+
+  \node[actor] (A) at (0,0)    {Người chơi A (host)\\\texttt{StableClient}};
+  \node[srv]   (S) at (4.6,0)  {Basil\\(qua edge giả lập)};
+  \node[actor] (B) at (9.2,0) {Người chơi B\\\texttt{StableClient}};
+
+  \foreach \n in {A,S,B} \draw[black!40] (\n.south) -- ++(0,-73mm);
+
+  % \msg{y}{x nguồn}{x đích}{nhãn}{kiểu}; x: A = 0, Basil = 4.6, B = 9.2
+  \def\msg#1#2#3#4#5{\draw[#5] (#2,#1) -- node[above, inner sep=1pt, font=\footnotesize] {#4} (#3,#1);}
+
+  \node[phase] at (-1.7,-0.95) {Tạo phòng};
+  \msg{-0.95}{0}{4.6}{\texttt{CreateMatch}}{req}
+  \msg{-1.45}{4.6}{0}{\texttt{MatchJoined} (A là host)}{rep}
+  \msg{-1.95}{9.2}{4.6}{\texttt{JoinMatch(id)}}{req}
+  \msg{-2.45}{4.6}{9.2}{\texttt{MatchJoined}}{rep}
+  \msg{-2.45}{4.6}{0}{\texttt{RoomUpdated}}{rep}
+
+  \node[phase] at (-1.7,-3.05) {Sẵn sàng, bắt đầu};
+  \msg{-3.05}{0}{4.6}{\texttt{MatchReady}}{req}
+  \msg{-3.05}{9.2}{4.6}{\texttt{MatchReady}}{req}
+  \msg{-3.6}{0}{4.6}{\texttt{MatchStart}}{req}
+  \msg{-4.1}{4.6}{0}{\texttt{MatchStarted}}{rep}
+  \msg{-4.1}{4.6}{9.2}{\texttt{MatchStarted}}{rep}
+
+  \node[phase] at (-1.7,-4.7) {Tải map};
+  \msg{-4.7}{0}{4.6}{\texttt{MatchLoadComplete}}{req}
+  \msg{-4.7}{9.2}{4.6}{\texttt{MatchLoadComplete}}{req}
+  \msg{-5.2}{4.6}{0}{\texttt{AllPlayersLoaded}}{rep}
+  \msg{-5.2}{4.6}{9.2}{\texttt{AllPlayersLoaded}}{rep}
+
+  \node[phase] at (-1.7,-5.8) {Chơi};
+  \msg{-5.8}{0}{4.6}{\texttt{MatchScoreUpdate} (125\,000)}{req}
+  \msg{-6.3}{4.6}{9.2}{\texttt{MatchScoreReceived}}{rep}
+
+  \node[phase] at (-1.7,-6.9) {Kết thúc};
+  \msg{-6.9}{0}{4.6}{\texttt{MatchComplete}}{req}
+  \msg{-6.9}{9.2}{4.6}{\texttt{MatchComplete}}{req}
+  \msg{-7.4}{4.6}{0}{\texttt{MatchCompleted}}{rep}
+  \msg{-7.4}{4.6}{9.2}{\texttt{MatchCompleted}}{rep}
+
+  % Chú giải
+  \draw[req] (0,-8.05) -- ++(8mm,0) node[right] {packet client gửi};
+  \draw[rep] (3.4,-8.05) -- ++(8mm,0) node[right] {packet server trả (trong phản hồi hoặc lần poll sau)};
+\end{tikzpicture}
