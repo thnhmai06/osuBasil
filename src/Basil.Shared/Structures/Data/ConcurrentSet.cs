@@ -57,7 +57,7 @@ public class ConcurrentSet<T> : IReadOnlySet<T> where T : notnull
 
 	public void SymmetricExceptWith(IEnumerable<T> other)
 	{
-		foreach (var item in other)
+		foreach (var item in other.ToHashSet())
 			if (!Remove(item))
 				Add(item);
 	}
