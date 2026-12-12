@@ -1,24 +1,316 @@
 % Chương System testing. Việc: Report: System testing (Project 16).
 % Dàn ý và gợi ý: OUTLINE.md chương 6. Số liệu: README mục 7.1--7.6.
 \section{System testing}\label{sec:system}
+\begingroup\sloppy % tên test và tên lớp dài: cho giãn khoảng trắng thay vì tràn lề
+\setlength{\tabcolsep}{5pt}
+% Trình bày riêng chương này: không thụt đầu dòng, cách đoạn bằng khoảng trắng;
+% ý liệt kê dùng chấm tròn và lùi vào so với câu dẫn.
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\raggedbottom % không giãn khoảng trắng để lấp đầy trang
+% Giảm khoảng trắng quanh hình, bảng và cho phép hình đứng chung trang với chữ.
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+% Thu nhỏ khoảng trắng trước tiêu đề mục con và tiêu đề đoạn (giữ nguyên kiểu chữ của llncs).
+\makeatletter
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-12\p@ \@plus -2\p@ \@minus -2\p@}{5\p@ \@plus 1\p@}%
+  {\normalfont\normalsize\bfseries\boldmath\rightskip=\z@ \@plus 8em\pretolerance=10000 }}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {-6\p@ \@plus -2\p@ \@minus -1\p@}{-0.5em \@plus -0.22em \@minus -0.1em}%
+  {\normalfont\normalsize\itshape}}
+\makeatother
+\setlist[itemize]{label=\textbullet, leftmargin=2em, labelsep=0.6em, itemsep=1pt, topsep=2pt}
 
 \subsection{Mục tiêu và tiêu chí}\label{sec:system-1}
-\TODO{Viết mục mục tiêu và tiêu chí.}
+Unit test và integration test kiểm từng phần và từng chỗ ghép của Basil. System test kiểm cả server
+khi được dùng như ngoài đời: server chạy với composition thật, người dùng đi vào qua đúng các giao thức
+mà client thật dùng. Thước đo là 95 user story (câu chuyện người dùng) trong đặc tả.
+
+Theo mục 3.5 của README, system testing đạt khi:
+\begin{itemize}
+  \item mỗi story trong 95 story có ít nhất một test tự động, hoặc có ghi lý do không tự động hóa được;
+  \item mỗi story có test đỏ được gắn đúng mã lỗi (F-id) qua trait \texttt{Finding}.
+\end{itemize}
 
 \subsection{Hướng tiếp cận}\label{sec:system-2}
-\TODO{Viết mục hướng tiếp cận.}
+Nhóm kiểm thử black-box đầu-cuối theo user story. Mỗi test đóng vai một hoặc nhiều người
+dùng, điều khiển các client giả lập (\texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}); các client này đi qua edge
+giả lập (\texttt{Simulated\allowbreak EdgeFront}: TLS, header \texttt{X-Real-IP}, PROXY protocol v1 cho IRC) rồi
+vào server thật chạy trong process (\texttt{BasilHost}). Đây cũng là đường mà phần mềm của người
+dùng đi khi có nginx đứng trước Basil. Test chỉ xét những gì người dùng nhìn thấy, tức packet Bancho
+nhận về, dòng IRC, phản hồi REST và sự kiện SSE, chứ không đọc database hay trạng thái bên trong server.
+
+Theo gợi ý của đề bài, kịch bản được chia theo \textbf{5 loại người dùng}, mỗi loại dùng một nhóm
+client riêng (Hình~\ref{fig:system-roles}). Người chơi dùng osu! client (Bancho, osu!web) và IRC.
+Moderator/Admin quản trị qua IRC và REST; các lệnh console được gọi thẳng vào server qua
+\texttt{BasilHost.\allowbreak{}RunConsoleAsync}. Referee điều khiển phòng giải đấu bằng lệnh \texttt{!mp} trên
+IRC và bằng REST. Spectator và tourney client xem trận qua osu! client, có story dùng thêm luồng SSE.
+Tool bên ngoài đọc REST và SSE.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/system-roles}}
+  \caption{Năm loại người dùng và đường đi của test: vai người dùng (số story trong ngoặc)
+    $\rightarrow$ client giả lập $\rightarrow$ edge giả lập $\rightarrow$ server thật.
+    Hạ tầng dùng chung được mô tả ở chương~\ref{sec:to-chuc}.}\label{fig:system-roles}
+\end{figure}
+
+Đồng hồ của server là \texttt{FakeTimeProvider}, nên test tua được tới các mốc thời gian trong story
+(phiên bị thay sau 10~s, hết hạn sau 300~s và sau 8~giờ) thay vì chờ thật. Mỗi test dùng một database
+PostgreSQL rỗng của riêng nó, nên kết quả không phụ thuộc thứ tự chạy.
 
 \subsection{Quá trình thực hiện}\label{sec:system-3}
-\TODO{Viết mục quá trình thực hiện.}
+System testing làm từ 02/12 đến 07/12, gồm sáu việc S1--S6. Mỗi việc có một issue trên Project~16 và
+một pull request; các việc viết test có thêm tài liệu thiết kế (Bảng~\ref{tab:system-tasks}).
+
+\begin{table}[!htb]
+  \centering
+  \caption{Các việc của system testing}\label{tab:system-tasks}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} l l X@{}}
+    \toprule
+    Việc & Issue & PR & Kết quả và tài liệu \\
+    \midrule
+    S1 Kịch bản từ user story & \issue{14} & \pr{19} & Given/When/Then cho 95 story, chia 5 loại người dùng; script ma trận;\newline
+                                                \resultfile{design/user-stories-scenarios.md} \\
+    S2 Host + client giả lập & \issue{28} & \pr{29} & \texttt{BasilHost}, edge giả lập, client giả lập; \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} \\
+    S3 Đăng nhập và session & \issue{35} & \pr{39} & \texttt{AccountTests}, \texttt{SessionTests};\newline
+                                                \resultfile{design/account-stories.md} \\
+    S4 Quyền và chat   & \issue{43} & \pr{46} & \texttt{UserAuthorityTests}, \texttt{ChatTests};\newline
+                                                \resultfile{design/privileges-chat-stories.md} \\
+    S5 Phòng thường + score & \issue{45} & \pr{47} & \texttt{NormalRoomTests}, \texttt{Score\allowbreak Submission\allowbreak Story\allowbreak{}Tests};\newline
+                                                \resultfile{design/S5-normal-rooms-and-scores.md} \\
+    S6 Story còn lại   & \issue{41} & \pr{42} & Giải đấu, \texttt{!mp}, tourney client, spectate, osu!direct,
+                                                luồng API, nội dung và hệ thống;\newline \resultfile{design/S6-remaining-stories.md} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Xây dựng kịch bản (S1).}
+Cả 95 story được viết lại thành kịch bản Given/When/Then rồi chia theo 5 loại người dùng
+(Bảng~\ref{tab:system-coverage}). Mỗi story mang một trong ba trạng thái \emph{chạy được ngay},
+\emph{chờ W20/W21/W22} (phụ thuộc phần đang phát triển) hoặc \emph{không tự động hóa được} kèm lý do.
+Trong S1 nhóm cũng viết script \resultfile{design/trx-story-matrix.ps1}. Script đọc file TRX, lấy hai trait
+\texttt{Story} và \texttt{Finding}, rồi sinh ma trận story $\rightarrow$ test $\rightarrow$ kết quả $\rightarrow$ F-id.
+
+Hình~\ref{fig:system-gwt} đặt kịch bản NR-1 cạnh test của nó. Tên test bắt đầu bằng mã story, và trait
+\texttt{Story} nối test về kịch bản. Given ứng với bước dựng server và đăng nhập, When là packet mà
+client gửi đi, Then là các khẳng định trên packet nhận về.
+
+\begin{figure}[!htb]
+  \centering
+  \begin{minipage}[t]{0.3\linewidth}
+    \vspace{0pt}
+    \fbox{\parbox{0.92\linewidth}{\footnotesize\raggedright
+      \textbf{NR-1} \emph{(Actor: Player)}\\[3pt]
+      \textbf{Given:} người chơi ở lobby trong osu! client, khóa \texttt{Rooms} đang tắt.\\[3pt]
+      \textbf{When:} người chơi tạo một phòng thường mới.\\[3pt]
+      \textbf{Then:} người chơi là Host của phòng; phòng xuất hiện trong danh sách lobby;
+      mỗi người chơi ở tối đa 1 phòng.}}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.68\linewidth}
+    \vspace{0pt}
+\begin{lstlisting}[basicstyle=\ttfamily\scriptsize, linewidth=0.97\linewidth]
+[Trait("Story", "NR-1")]
+public async Task NR_1_Player_Creates_
+    Normal_Room_And_Is_Seated_As_Host()
+{
+  // Given
+  await using var host =
+      await BasilHost.StartAsync(...);
+  var opener  = await SignInPlayerAsync("nr1_host");
+  var watcher = await SignInPlayerAsync("nr1_watcher");
+  await watcher.SendAsync(JoinLobby());
+  await opener.SendAsync(JoinLobby());
+  // When
+  var create = await opener.SendAsync(
+      CreateMatch(BlankRoom("NR1 Public Room")));
+  // Then
+  var joined = create.Packets.OfType<MatchJoined>()
+      .SingleOrDefault();
+  joined!.Room.HostId
+      .Should().Be(opener.UserId);
+  joined.Room.Slots[0].PlayerId
+      .Should().Be(opener.UserId);
+  var seen = await watcher
+      .PollUntilAsync<RoomUpdated>(
+          p => p.Room.Id == joined.Room.Id, ...);
+  seen.Match!.Room.HostId
+      .Should().Be(opener.UserId);
+}
+\end{lstlisting}
+  \end{minipage}
+  \caption{Kịch bản NR-1 trong \resultfile{design/user-stories-scenarios.md} (trái) và test tương ứng
+    trong \srcfile{tests/Basil/Stories/NormalRoomTests.cs} (phải, rút gọn: bỏ tham số \texttt{host}, \texttt{http}, \texttt{ct} và tiền tố \texttt{ClientPackets}; ba dòng chú thích Given/When/Then được thêm
+    để đối chiếu). Ý ``tối đa 1 phòng'' được kiểm ở test riêng \texttt{NR\_\allowbreak{}1\_\allowbreak{}Player\_\allowbreak{}Cannot\_\allowbreak{}Hold\_\allowbreak{}Two\_\allowbreak{}Rooms\_\allowbreak{}At\_\allowbreak{}Once}.}
+  \label{fig:system-gwt}
+\end{figure}
+
+\paragraph{Hạ tầng (S2).}
+S2 dựng \texttt{BasilHost}, \texttt{SimulatedEdgeFront} và bộ client giả lập. Trước khi có test story,
+\texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} kiểm rằng từng loại client tới được server qua edge.
+osu!web chỉ dùng được khi đã có phiên Stable, IRC kết nối qua TLS kèm PROXY header rồi vào kênh, REST
+đăng nhập và nhận bearer token, SSE nhận sự kiện snapshot đầu tiên. Performance test
+(chương~\ref{sec:performance}) dùng lại chính bộ client này.
+
+\paragraph{Các nhóm story (S3--S6).}
+Bốn việc còn lại viết test cho từng nhóm story; các file test nằm trong \srcfile{tests/Basil/Stories}
+(Bảng~\ref{tab:system-tasks}). Ở mỗi việc, người làm đọc lại story gốc và lập bảng case trong tài liệu
+thiết kế (EP, DT, chuyển trạng thái hoặc kịch bản) trước khi viết test.
+Một số kịch bản lấy từ bộ test tích hợp của bancho.py (\texttt{cho\_\allowbreak{}test.py} cho đăng nhập,
+\texttt{osu\_\allowbreak{}test.py} cho nộp điểm).
+
+Story có nhiều người dùng khó viết hơn cả, vì một test phải điều khiển cùng lúc nhiều client và chờ
+packet server gửi cho từng người. Hình~\ref{fig:system-sequence} là một ví dụ trong S5: hai người chơi
+chơi trọn một round trong phòng thường. Client Stable dùng HTTP polling, nên server không đẩy packet
+ngay mà trả các packet đang chờ trong phản hồi của request kế tiếp. Vì thế test đọc packet của người
+gửi ngay trong phản hồi, còn với người kia thì poll lại cho tới khi nhận được, tối đa 3~s.
+
+\begin{figure}[!htb]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/system-sequence}}
+  \caption{Hai người chơi chơi trọn một round trong phòng thường (S5). Hình vẽ theo
+    \srcfile{tests/Basil/Stories/NormalRoomTests.cs}, test
+    \texttt{NR\_\allowbreak{}6\_\allowbreak{}Full\_\allowbreak{}Match\_\allowbreak{}Lifecycle\_\allowbreak{}Ready\_\allowbreak{}Start\_\allowbreak{}Score\_\allowbreak{}And\_\allowbreak{}Complete}.}\label{fig:system-sequence}
+\end{figure}
 
 \subsection{Cách chạy}\label{sec:system-4}
-\TODO{Viết mục cách chạy.}
+System test nằm trong project \texttt{Basil.\allowbreak{}Tests} (\srcfile{tests/Basil}). Máy chạy cần Docker để
+Testcontainers khởi động PostgreSQL. Nếu đặt biến môi trường \texttt{BASIL\_\allowbreak{}TEST\_\allowbreak{}POSTGRES}, fixture dùng
+server PostgreSQL đó thay cho container.
+
+\noindent\begin{minipage}{\linewidth} % giữ hai lệnh trên cùng một trang
+\begin{lstlisting}
+dotnet test tests/Basil -c Release --no-build --report-xunit-trx --coverlet --coverlet-output-format cobertura
+pwsh design/trx-story-matrix.ps1 -TrxPath <file .trx> -OutputPath matrix.md
+\end{lstlisting}
+\end{minipage}
+
+Lệnh đầu chạy toàn bộ test, xuất kết quả TRX và coverage Cobertura. Lệnh sau sinh ma trận truy vết
+story từ file TRX (mẫu ở \resultfile{design/sample-matrix.md}). Trên GitHub, workflow
+\srcfile{.github/workflows/development.yml} chạy test ở mỗi pull request.
 
 \subsection{Kết quả}\label{sec:system-5}
-\TODO{Viết mục kết quả.}
+\paragraph{Độ phủ user story.}
+Bảng~\ref{tab:system-coverage} đếm số story có ít nhất một test, dựa trên trait \texttt{Story}.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Độ phủ user story theo loại người dùng}\label{tab:system-coverage}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Loại người dùng & Số story & Có test & Tỷ lệ \\
+    \midrule
+    Người chơi                     & 36 & 36 & 100\% \\
+    Moderator / Admin              & 22 & 22 & 100\% \\
+    Referee giải đấu               &  9 &  9 & 100\% \\
+    Spectator / Tourney client     & 13 & 13 & 100\% \\
+    Tool API và quy tắc hệ thống   & 15 & 15 & 100\% \\
+    \midrule
+    Tổng                           & 95 & 95 & 100\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+95/95 story có test tự động, đủ ở cả 5 loại người dùng. Tiêu chí thứ nhất đạt, và không story nào
+phải dùng tới ngoại lệ ``không tự động hóa được''.
+\end{nhanxet}
+
+\paragraph{Kết quả chạy.}
+Bảng~\ref{tab:system-run} là lần chạy \texttt{Basil.\allowbreak{}Tests} ngày 09/12 trên \texttt{main}
+(\resultfile{raw-ci-local/trx/Basil.Tests.trx}).
+
+\begin{table}[!htb]
+  \centering
+  \caption{Kết quả chạy system test}\label{tab:system-run}
+  \begin{tabular}{@{}rrrr@{}}
+    \toprule
+    Tổng & Pass & Đỏ & Thời gian \\
+    \midrule
+    170 & 167 & 3 & 3 phút 45 giây \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+Cả 3 test đỏ là các dòng dữ liệu của \texttt{USR\_\allowbreak{}10\_\allowbreak{}Owner\_\allowbreak{}Without\_\allowbreak{}Moderator\_\allowbreak{}Grants\_\allowbreak{}And\_\allowbreak{}Removes\_\allowbreak{}Staff\_\allowbreak{}Privileges}
+và đều gắn \finding{F-S4-01} (mục~\ref{sec:system-6}), nên tiêu chí thứ hai đạt. 167 test còn lại xanh,
+trải đủ các client Stable, osu!web, IRC, REST và SSE. Toàn bộ 170 kịch bản đầu-cuối chạy trong chưa đến
+4 phút, kể cả khởi động PostgreSQL, nên bộ system test đủ nhanh để chạy ở mỗi pull request.
+\end{nhanxet}
+
+\paragraph{Coverage.}
+Bảng~\ref{tab:system-cov} là coverage của riêng system test trên các project mà nó đi qua
+(\resultfile{raw-ci-local/coverage}).
+
+\begin{table}[!htb]
+  \centering
+  \caption{Coverage do system test đạt được}\label{tab:system-cov}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Project & Line & Branch \\
+    \midrule
+    \texttt{Basil.\allowbreak{}Gateway}                  & 90.8\% & 87.6\% \\
+    \texttt{Basil.\allowbreak{}Host.\allowbreak{}Rest}                & 92.3\% & 71.5\% \\
+    \texttt{Basil.\allowbreak{}Host.\allowbreak{}Stable}              & 79.4\% & 64.4\% \\
+    \texttt{Basil.\allowbreak{}Host.\allowbreak{}Shared}              & 76.5\% & 70.0\% \\
+    \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc}                 & 51.8\% & 44.8\% \\
+    \texttt{Basil.\allowbreak{}Application.\allowbreak{}Chat}         & 91.8\% & 67.8\% \\
+    \texttt{Basil.\allowbreak{}Application.\allowbreak{}Sessions}     & 83.5\% & 67.2\% \\
+    \texttt{Basil.\allowbreak{}Application.\allowbreak{}Multiplayer}  & 82.4\% & 56.6\% \\
+    \texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli}                 & 15.8\% &  7.4\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{nhanxet}
+\texttt{Basil.\allowbreak{}Gateway} là nơi chặn đăng nhập và kiểm quyền. Project này có branch coverage cao nhất
+bảng (87.6\%). \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc} chỉ đạt 51.8\% line: nhiều
+lệnh IRC ít dùng không thuộc story nào, ví dụ \texttt{IrcCommands.\allowbreak{}RegisteredAsync} chỉ có 15.6\% branch.
+\texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} thấp nhất (15.8\% line) vì phần lớn là dashboard trên terminal, thuộc phần
+``logic hiển thị'' mà đề bài cho phép bỏ qua.
+\end{nhanxet}
 
 \subsection{Lỗi tìm được}\label{sec:system-6}
-\TODO{Viết mục lỗi tìm được.}
+\paragraph{\finding{F-S4-01}.}
+Owner không có Moderator bị chặn khi cấp hoặc gỡ quyền staff qua REST, trái với story USR-10.
+\begin{itemize}\raggedright % tên test và đường dẫn dài: canh trái để không giãn chữ
+  \item \emph{Đặc tả} (story USR-10): Owner thao tác được trên mọi tài khoản và cấp, gỡ được mọi quyền,
+    chỉ trừ \texttt{Player} là không bao giờ bị gỡ. Theo định nghĩa quyền, Owner là quyền duy nhất cấp
+    và gỡ quyền staff, không cần kèm quyền nào khác.
+  \item \emph{Thực tế}: khi một tài khoản chỉ có Owner (không có Moderator) gọi \texttt{PATCH /v1/users/\{id\}},
+    server trả \texttt{403 privilegeDenied}. Request bị chặn ở \texttt{ScopedUser.\allowbreak{}MayUpdate}, bước chỉ cho
+    phép sửa chính mình hoặc người gọi có Moderator. Nó không tới được \texttt{GuardPrivilegesAsync}, nơi quy tắc
+    cho Owner một mình được viết đúng. Cùng thao tác đó qua lệnh console thì thành công.
+  \item \emph{Test đỏ}: ba dòng của \texttt{USR\_\allowbreak{}10\_\allowbreak{}Owner\_\allowbreak{}Without\_\allowbreak{}Moderator\_\allowbreak{}Grants\_\allowbreak{}And\_\allowbreak{}Removes\_\allowbreak{}Staff\_\allowbreak{}Privileges}
+    (\srcfile{tests/Basil/Stories/UserAuthorityTests.cs}): thêm \texttt{moderator} và \texttt{tournament}
+    cho một người chơi; gỡ \texttt{owner} của một Owner khác; thêm \texttt{moderator} nhưng bỏ \texttt{player}
+    (đáng lẽ bị từ chối với \texttt{422 playerRequired}).
+  \item \emph{Ảnh hưởng}: qua REST, Owner chỉ quản lý được quyền của người khác nếu có thêm Moderator; nếu không
+    thì phải dùng console. Quy tắc đúng có trong code nhưng bị một bước kiểm đứng trước chặn mất.
+  \item \emph{Minh chứng}: \pr{46}, bảng quyết định và mô tả lỗi trong \resultfile{design/privileges-chat-stories.md}.
+\end{itemize}
 
 \subsection{Đánh giá}\label{sec:system-7}
-\TODO{Viết mục đánh giá.}
+System testing \textbf{đạt} cả hai tiêu chí ở mục~\ref{sec:system-1}:
+\begin{itemize}
+  \item 95/95 story có ít nhất một test tự động (Bảng~\ref{tab:system-coverage}, ma trận sinh bằng
+    \resultfile{design/trx-story-matrix.ps1});
+  \item 3/3 test đỏ gắn đúng \finding{F-S4-01}, và 167/167 test không gắn finding đều xanh
+    (\resultfile{raw-ci-local/trx/Basil.Tests.trx}).
+\end{itemize}
+Vì test đi qua TLS, header địa chỉ và polling như client thật, các tầng đó được kiểm cùng lúc với
+logic của story. Đồng hồ giả cho phép kiểm cả các luật về phiên và hết hạn. Ma trận
+truy vết được sinh từ file TRX, nên số liệu độ phủ story luôn lấy từ một lần chạy cụ thể.
+
+Phần CLI hiển thị và các lệnh IRC không thuộc story nào chưa được system test chạm tới, như coverage
+của \texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} và \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc} cho thấy. Hành vi khi nhiều người dùng
+cùng lúc trong thời gian dài được đo riêng ở chương~\ref{sec:performance}.
+\endgroup
