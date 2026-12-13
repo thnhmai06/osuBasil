@@ -2,11 +2,11 @@
 % Dàn ý và gợi ý: OUTLINE.md chương 5. Số liệu: README mục 6.1--6.5.
 \section{Integration testing}\label{sec:integration}
 
-Kiểm thử tích hợp được thực hiện từ ngày 02/12 đến 05/12/2026 qua năm công việc từ I1 đến I5. Khác với unit test vốn cô lập từng lớp khỏi hạ tầng, giai đoạn này kiểm chứng các thành phần của osuBasil khi ghép nối với nhau, với PostgreSQL thật và với lớp giao tiếp HTTP bên ngoài.
+{\emergencystretch=3em Kiểm thử tích hợp được thực hiện từ ngày 02/12 đến 05/12/2026 qua năm công việc từ I1 đến I5. Khác với unit test vốn cô lập từng lớp khỏi hạ tầng, giai đoạn này kiểm chứng các thành phần của osuBasil khi ghép nối với nhau, với PostgreSQL thật và với lớp giao tiếp HTTP bên ngoài.\par}
 
 \subsection{Mục tiêu và tiêu chí}\label{sec:integration-1}
 
-Mục tiêu của kiểm thử tích hợp là xác nhận các tầng từ lưu trữ dữ liệu đến REST host vận hành khớp nhau trong môi trường thực tế, tập trung vào lược đồ cơ sở dữ liệu (\emph{schema}), thứ tự cập nhật lược đồ (\emph{migration}), hành vi truy vấn của Entity Framework Core (EF Core) và hợp đồng API.
+{\emergencystretch=3em Mục tiêu của kiểm thử tích hợp là xác nhận các tầng từ lưu trữ dữ liệu đến REST host vận hành khớp nhau trong môi trường thực tế, tập trung vào lược đồ cơ sở dữ liệu (\emph{schema}), thứ tự cập nhật lược đồ (\emph{migration}), hành vi truy vấn của Entity Framework Core (EF Core) và hợp đồng API.\par}
 
 Ba tiêu chí đạt được đặt ra cho loại kiểm thử này:
 \begin{enumerate}
@@ -17,7 +17,7 @@ Ba tiêu chí đạt được đặt ra cho loại kiểm thử này:
 
 \subsection{Hướng tiếp cận}\label{sec:integration-2}
 
-Nhóm tích hợp theo chiến lược \textbf{bottom-up} (tích hợp từ dưới lên): xác nhận tầng thấp nhất là cơ sở dữ liệu và migration trước, sau đó ghép dần lên tầng repository, tầng REST host và cuối cùng mở rộng sang toàn hệ thống ở bước system test (S2). Trình tự năm bước dựa trên kiến trúc phân tầng của osuBasil được tóm tắt trong Bảng~\ref{tab:int-bottom-up} và minh họa ở Hình~\ref{fig:integration-bottom-up}.
+{\emergencystretch=3em Nhóm tích hợp theo chiến lược \textbf{bottom-up} (tích hợp từ dưới lên): xác nhận tầng thấp nhất là cơ sở dữ liệu và migration trước, sau đó ghép dần lên tầng repository, tầng REST host và cuối cùng mở rộng sang toàn hệ thống ở bước system test (S2). Trình tự năm bước được tóm tắt trong Bảng~\ref{tab:int-bottom-up} và minh họa ở Hình~\ref{fig:integration-bottom-up}.\par}
 
 \begin{table}[htbp]
   \centering
@@ -28,100 +28,90 @@ Nhóm tích hợp theo chiến lược \textbf{bottom-up} (tích hợp từ dư�
     \toprule
     Bước & Việc & Thành phần được ghép & Phụ thuộc \\
     \midrule
-    1 & I1 & Khung project test, cấu hình package và solution & --- \\
+    1 & I1 & Khung project test, cấu hình package và solution & -- \\
     2 & I2 & \texttt{PostgresFixture} và migration của toàn bộ 8 module trên PostgreSQL thật & I1 \\
     3 & I5 & Repository EF Core (\texttt{User}, \texttt{Session}, \texttt{Score}) trên DB đã migrate; client GitHub Releases gọi HTTP thật tới WireMock.Net & I2 \\
-    4 & I4 & Toàn bộ REST host (routing, xác thực, Application, Infrastructure, PostgreSQL) qua \texttt{WebApplicationFactory} & I2 \\
+    4 & I4 & Toàn bộ REST host (routing, xác thực, Application, Infrastructure, PostgreSQL) qua \texttt{WebApplication\hspace{0pt}Factory} & I2 \\
     5 & S2 & Toàn bộ server gồm mọi host, edge giả lập và bộ client giả lập (giai đoạn system test) & I1, I2 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Lịch phụ thuộc của kế hoạch kiểm thử (\resultfile{plan/basil-testing-plan.md}) buộc I2 hoàn thành trước I4, I5 và S2, trùng khớp với thứ tự tích hợp bottom-up từ tầng dữ liệu lên tầng giao tiếp.
+{\emergencystretch=3em Lịch phụ thuộc của kế hoạch kiểm thử (\href{\repo/blob/test-result/plan/basil-testing-plan.md}{\texttt{plan/\hspace{0pt}basil-\hspace{0pt}testing-\hspace{0pt}plan\hspace{0pt}.md}}) buộc I2 hoàn thành trước I4, I5 và S2, trùng khớp với thứ tự tích hợp bottom-up từ tầng dữ liệu lên tầng giao tiếp.\par}
 \end{nhanxet}
 
 \begin{figure}[htbp]
   \centering
   \footnotesize
-  \setlength{\fboxsep}{5pt}
-  \begin{tabular}{c}
-    \fbox{\parbox{10.6cm}{\centering
-      \textbf{[Bước 5 --- S2] Toàn hệ thống (\texttt{Basil}: Gateway + các Host Stable, Irc, Rest, Cli)}\\
-      {\scriptsize Ghép toàn server thật với \texttt{SimulatedEdgeFront} và bộ client giả lập ở system test}
-    }} \\[10pt]
-    $\uparrow$ \hspace{4.8cm} $\uparrow$ \\[4pt]
-    \fbox{\parbox{5.0cm}{\centering
-      \textbf{[Bước 3 --- I5] Tầng \texttt{Infrastructure}}\\
-      {\scriptsize Repository EF Core trên PostgreSQL; client ngoài qua \texttt{WireMock.Net}}
-    }}
-    \hspace{0.3cm}
-    \fbox{\parbox{5.0cm}{\centering
-      \textbf{[Bước 4 --- I4] Tầng \texttt{Host.Rest} \& \texttt{Application}}\\
-      {\scriptsize \texttt{WebApplicationFactory}, Envelope 7 trường, Schema \& OpenAPI}
-    }} \\[10pt]
-    $\uparrow$ \\[4pt]
-    \fbox{\parbox{10.6cm}{\centering
-      \textbf{[Bước 2 --- I2] Nền cơ sở dữ liệu (\texttt{Infrastructure.Persistence} + PostgreSQL)}\\
-      {\scriptsize \texttt{PostgresFixture} cô lập từng database sạch; chạy migration 8 module}
-    }} \\[10pt]
-    $\uparrow$ \\[4pt]
-    \fbox{\parbox{10.6cm}{\centering
-      \textbf{[Bước 1 --- I1] Hạ tầng khung test (Nền tảng trên \texttt{Shared}, \texttt{Protocol}, \texttt{Domain})}\\
-      {\scriptsize Cấu hình \texttt{Directory.Build.props}, xUnit v3, NSubstitute, FluentAssertions}
-    }}
-  \end{tabular}
-  \caption{Sơ đồ thứ tự tích hợp bottom-up đánh số từ 1 đến 5 dựa trên kiến trúc phân tầng của osuBasil}\label{fig:integration-bottom-up}
+  \begin{tikzpicture}[box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=1cm, fill=white},
+      edge/.style={-{Stealth[length=4pt]}, thick}]
+    \node[box, minimum width=10cm, fill=black!5] (i1) at (0,0)
+      {\textbf{Bước 1, I1:} khung project test, package, solution};
+    \node[box, minimum width=10cm] (i2) at (0,1.9)
+      {\textbf{Bước 2, I2:} \texttt{PostgresFixture} và migration\\ của mọi module trên PostgreSQL thật};
+    \node[box, text width=4.5cm] (i5) at (-2.75,4)
+      {\textbf{Bước 3, I5:} repository EF Core\\ và client GitHub Releases (WireMock.Net)};
+    \node[box, text width=4.5cm] (i4) at (2.75,4)
+      {\textbf{Bước 4, I4:} toàn bộ REST host\\ qua \texttt{WebApplication\hspace{0pt}Factory}};
+    \node[box, minimum width=10cm] (s2) at (0,6.1)
+      {\textbf{Bước 5, S2:} toàn server với mọi host,\\ edge giả lập và client giả lập (system test)};
+    \draw[edge] (i1) -- (i2);
+    \draw[edge] (i2.north -| i5) -- (i5);
+    \draw[edge] (i2.north -| i4) -- (i4);
+    \draw[edge] (i2.west) -- ++(-0.4,0) |- (s2.west);
+  \end{tikzpicture}
+  \caption{Thứ tự tích hợp bottom-up. Mũi tên đi từ bước được ghép trước sang bước phụ thuộc vào nó; S2 phụ thuộc I1 và I2}\label{fig:integration-bottom-up}
 \end{figure}
 
 \begin{nhanxet}
-Sơ đồ Hình~\ref{fig:integration-bottom-up} ghép lần lượt từ tầng lưu trữ dữ liệu (\texttt{Infrastructure.Persistence}, Bước 2) lên các lớp truy cập dữ liệu và dịch vụ ngoài (Bước 3), tầng \texttt{Host.Rest} (Bước 4) trước khi mở rộng ra toàn bộ các host ở Bước 5.
+Hình~\ref{fig:integration-bottom-up} ghép từ tầng lưu trữ dữ liệu (Bước 2) lên repository và dịch vụ ngoài (Bước 3), rồi tới \texttt{Host.Rest} (Bước 4), trước khi mở rộng ra toàn bộ các host ở Bước 5.
 \end{nhanxet}
 
-Nhóm chọn bottom-up thay vì top-down (tích hợp từ trên xuống) vì ba lý do kỹ thuật. Thứ nhất, schema PostgreSQL và migration là nền cho mọi nghiệp vụ phía trên; xác nhận tầng đáy trước giúp khoanh vùng lỗi ngay khi ghép lên REST host. Thứ hai, toàn bộ thành phần của osuBasil đã có sẵn và chạy được, nên ghép thật trực tiếp làm lộ các lỗi tích hợp thực sự như kiểu cột \texttt{citext}, ràng buộc khóa và thứ tự migration. Ngược lại, cách làm top-down buộc nhóm phải viết hàng loạt \emph{stub} (thành phần giả lập thay thế tầng dưới), vừa tốn công duy trì vừa che khuất đúng những lỗi thuộc lớp cơ sở dữ liệu.
+{\emergencystretch=3em Nhóm chọn bottom-up thay vì top-down (tích hợp từ trên xuống) vì ba lý do kỹ thuật. Thứ nhất, schema PostgreSQL và migration là nền cho mọi nghiệp vụ phía trên; xác nhận tầng đáy trước giúp khoanh vùng lỗi ngay khi ghép lên REST host. Thứ hai, toàn bộ thành phần của osuBasil đã có sẵn và chạy được, nên ghép thành phần thật thay vì stub làm lộ ngay các lỗi tích hợp thật như kiểu cột, \texttt{citext} và thứ tự migration. Thứ ba, lịch phụ thuộc của kế hoạch (I2 trước I4, I5 và S2) chính là thứ tự bottom-up. Cách làm top-down buộc phải viết \emph{stub} (thành phần giả lập thay thế tầng dưới).\par}
 
-Trong toàn bộ bộ test tích hợp, chỉ có đúng hai yếu tố được thay thế: dịch vụ bên ngoài hệ thống (GitHub API, thay bằng \texttt{WireMock.Net}) và đồng hồ hệ thống (thay bằng \texttt{FakeTimeProvider}). Mọi thành phần nội bộ của osuBasil đều dùng bản cài đặt thật.
+{\emergencystretch=3em Trong toàn bộ bộ test tích hợp, chỉ có đúng hai yếu tố được thay thế: dịch vụ bên ngoài hệ thống (GitHub API, thay bằng \texttt{WireMock.Net}) và đồng hồ hệ thống (thay bằng \texttt{FakeTimeProvider}). Mọi thành phần nội bộ của osuBasil đều dùng bản cài đặt thật.\par}
 
 \subsection{Quá trình thực hiện}\label{sec:integration-3}
 
 Năm công việc tích hợp được triển khai theo đúng thứ tự phụ thuộc trên GitHub Project 16, mỗi công việc tương ứng với một issue và một pull request vào nhánh \texttt{develop}:
 
-\paragraph{I1 --- Khung project test.}
-Công việc này được quản lý tại \issue{12} và hoàn thành qua \pr{10}. Nhóm khởi tạo các project test cho từng tầng và cấu hình phụ thuộc chung tại \srcfile{tests/Directory.Build.props}. Nhờ cấu hình này, mọi project có hậu tố \texttt{*.Tests} tự động trở thành project xUnit v3 tích hợp sẵn coverlet, NSubstitute, FluentAssertions và \texttt{FakeTimeProvider}, giúp các công việc sau chỉ cần khai báo tham chiếu tới project đích.
+\paragraph{I1: Khung project test.}
+{\emergencystretch=3em Công việc này được quản lý tại \issue{12} và hoàn thành qua \pr{10}. Nhóm khởi tạo các project test cho từng tầng và cấu hình phụ thuộc chung tại \href{\repo/blob/main/tests/Directory.Build.props}{\texttt{tests/\hspace{0pt}Directory.Build.props}}. Nhờ cấu hình này, mọi project có hậu tố \texttt{*.Tests} tự động trở thành project xUnit v3 tích hợp sẵn coverlet, NSubstitute, FluentAssertions và \texttt{FakeTimeProvider}, giúp các công việc sau chỉ cần khai báo tham chiếu tới project đích.\par}
 
-\paragraph{I2 --- PostgreSQL và migration.}
-Công việc này thuộc \issue{18}, \pr{20} với tài liệu thiết kế tại \resultfile{design/I2-postgres-migration.md}. Nhóm xây dựng \texttt{PostgresFixture} trong \srcfile{tests/Support}: fixture này khởi động một container PostgreSQL duy nhất bằng Testcontainers cho cả collection test; mỗi bài test gọi \texttt{CreateDatabaseAsync} để nhận một database rỗng riêng (\texttt{CREATE DATABASE}) kèm thư mục \texttt{Data/} tạm, và \texttt{TestDatabase} tự xóa sạch cả hai khi test kết thúc. Hai kịch bản migration cốt lõi gồm:
+\paragraph{I2: PostgreSQL và migration.}
+{\emergencystretch=3em Công việc này thuộc \issue{18}, \pr{20} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}}. Nhóm xây dựng \texttt{PostgresFixture} trong \srcfile{tests/Support}: fixture này khởi động một container PostgreSQL duy nhất bằng Testcontainers cho cả collection test; mỗi bài test gọi \texttt{CreateDatabaseAsync} để nhận một database rỗng riêng (\texttt{CREATE DATABASE}) kèm thư mục \texttt{Data/} tạm, và \texttt{TestDatabase} tự xóa sạch cả hai khi test kết thúc. Hai kịch bản migration cốt lõi gồm:\par}
 \begin{itemize}
-  \item \texttt{MG\_01\_\allowbreak MigrateAsync\_\allowbreak CreatesEveryModule\allowbreak Tables\allowbreak OnEmptyDatabase}: chạy migration của toàn bộ 8 module (Users, Sessions, Beatmaps, Content, Shared, Scores, Multiplayer, Chat) trên database rỗng và xác nhận mọi bảng đã được tạo đúng.
-  \item \texttt{MG\_02\_\allowbreak MigrateAsync\_\allowbreak RefusesUnknown\allowbreak AppliedMigration}: chèn vào bảng lịch sử một migration mà chương trình hiện tại không nhận diện, kiểm tra server từ chối khởi động theo yêu cầu F-119 nhằm ngăn ứng dụng chạy trên schema mới hơn chính nó.
+  \item {\emergencystretch=3em {\footnotesize\texttt{MG\_01\_MigrateAsync\_CreatesEveryModuleTablesOnEmptyDatabase}}: chạy migration của toàn bộ 8 module (Users, Sessions, Beatmaps, Content, Shared, Scores, Multiplayer, Chat) trên database rỗng và xác nhận mọi bảng đã được tạo đúng.\par}
+  \item {\emergencystretch=3em \texttt{MG\_02\_\hspace{0pt}MigrateAsync\_\hspace{0pt}Refuses\hspace{0pt}Unknown\hspace{0pt}Applied\hspace{0pt}Migration}: chèn vào bảng lịch sử một migration mà chương trình hiện tại không nhận diện, kiểm tra server từ chối khởi động theo yêu cầu F-119 nhằm ngăn ứng dụng chạy trên schema mới hơn chính nó.\par}
 \end{itemize}
 
-\paragraph{I3 --- Tự động hóa CI.}
-Công việc này thuộc \issue{22} và \pr{23}. Nhóm thiết lập workflow GitHub Actions tại \srcfile{.github/workflows/development.yml}: ở mỗi push và pull request, CI build bản Release, chạy lần lượt từng project test kèm cờ xuất TRX và Cobertura, gộp báo cáo coverage bằng ReportGenerator rồi lưu artifact \texttt{TestResults/*.trx} và \texttt{coverage/}.
+\paragraph{I3: Tự động hóa CI.}
+{\emergencystretch=3em Công việc này thuộc \issue{22} và \pr{23}. Nhóm thiết lập workflow GitHub Actions tại \href{\repo/blob/main/.github/workflows/development.yml}{\texttt{.github/\hspace{0pt}workflows/\hspace{0pt}development.yml}}: ở mỗi push và pull request, CI build bản Release, chạy lần lượt từng project test kèm cờ xuất TRX và Cobertura, gộp báo cáo coverage bằng ReportGenerator rồi lưu artifact \texttt{TestResults/\hspace{0pt}*.trx} và \texttt{coverage/}.\par}
 
-\paragraph{I4 --- REST host.}
-Công việc này thuộc \issue{36}, được hợp nhất qua \pr{40} (thay thế \pr{34} đã đóng trước đó) với thiết kế chi tiết tại \resultfile{design/rest-host-envelope-openapi.md}. Nhóm xây dựng \texttt{BasilRestFactory} kế thừa \texttt{WebApplicationFactory} của thư viện \texttt{Microsoft.\allowbreak AspNetCore.\allowbreak Mvc.\allowbreak Testing} để dựng toàn bộ pipeline REST cùng các dịch vụ Application trên một database riêng, chỉ thay \texttt{TimeProvider} bằng \texttt{FakeTimeProvider} và đổi thư mục dữ liệu sang thư mục tạm. Ba nhóm kiểm tra được cài đặt trong \srcfile{tests/Hosts/Rest}:
+\paragraph{I4: REST host.}
+{\emergencystretch=3em Công việc này thuộc \issue{36}, được hợp nhất qua \pr{40} (thay thế \pr{34} đã đóng trước đó) với thiết kế chi tiết tại \href{\repo/blob/test-result/design/rest-host-envelope-openapi.md}{\texttt{design/\hspace{0pt}rest-\hspace{0pt}host-\hspace{0pt}envelope-\hspace{0pt}openapi\hspace{0pt}.md}}. Nhóm xây dựng \texttt{BasilRestFactory} kế thừa \texttt{WebApplication\hspace{0pt}Factory} của thư viện \texttt{Microsoft.\hspace{0pt}AspNetCore.\hspace{0pt}Mvc.\hspace{0pt}Testing} để dựng toàn bộ pipeline REST cùng các dịch vụ Application trên một database riêng, chỉ thay \texttt{TimeProvider} bằng \texttt{FakeTimeProvider} và đổi thư mục dữ liệu sang thư mục tạm. Ba nhóm kiểm tra được cài đặt trong \srcfile{tests/Hosts/Rest}:\par}
 \begin{itemize}
-  \item \textbf{Envelope (\texttt{RestEnvelopeTests}):} xác nhận mọi phản hồi --- thành công lẫn thất bại --- đều chứa đủ 7 trường \texttt{success}, \texttt{code}, \texttt{message}, \texttt{data}, \texttt{meta}, \texttt{errors}, \texttt{timestamp}. Mỗi mã lỗi \texttt{400}, \texttt{401}, \texttt{403}, \texttt{404}, \texttt{409}, \texttt{422} có ít nhất một test; refusal \texttt{Denied} ánh xạ về \texttt{403 privilegeDenied}, còn thiếu hoặc sai bearer token trả về \texttt{401 unauthorized}.
+  \item {\emergencystretch=3em \textbf{Envelope (\texttt{RestEnvelopeTests}):} xác nhận mọi phản hồi, thành công hay lỗi, đều chứa đủ 7 trường \texttt{success}, \texttt{code}, \texttt{message}, \texttt{data}, \texttt{meta}, \texttt{errors}, \texttt{timestamp}. Mỗi mã lỗi \texttt{400}, \texttt{401}, \texttt{403}, \texttt{404}, \texttt{409}, \texttt{422} có ít nhất một test; refusal \texttt{Denied} ánh xạ về \texttt{403 privilegeDenied}, còn thiếu hoặc sai bearer token trả về \texttt{401 unauthorized}.\par}
   \item \textbf{Schema (\texttt{ResponseSchemaTests}):} kiểm tra kiểu dữ liệu, trường bắt buộc, không phát sinh trường ngoài khai báo và đúng định dạng \texttt{date-time}.
-  \item \textbf{Hợp đồng OpenAPI (\texttt{OpenApiContractTests}):} gọi \texttt{GET /openapi/v1.json} trực tiếp từ server đang chạy, rồi đối chiếu phản hồi thực tế của các route chính với lược đồ OpenAPI về mã trạng thái, trường bắt buộc, kiểu dữ liệu và tập giá trị enum \texttt{errors.code}.
+  \item {\emergencystretch=3em \textbf{Hợp đồng OpenAPI} ({\footnotesize\texttt{OpenApiContractTests}}): gọi \texttt{GET /openapi/v1.json} trực tiếp từ server đang chạy, rồi đối chiếu phản hồi thực tế của các route chính với lược đồ OpenAPI về mã trạng thái, trường bắt buộc, kiểu dữ liệu và tập giá trị enum \texttt{errors.code}.\par}
 \end{itemize}
 
-\paragraph{I5 --- Repository và dịch vụ ngoài.}
-Công việc này thuộc \issue{32}, \pr{33} với tài liệu thiết kế tại \resultfile{design/I5-repositories-and-external-clients.md}. Phần repository nằm tại \srcfile{tests/Infrastructure/Persistence}, tham khảo cấu trúc từ \texttt{bancho.py/\allowbreak tests/\allowbreak integration/\allowbreak repositories/*} (bỏ phần xếp hạng theo pp vì nằm ngoài phạm vi):
+\paragraph{I5: Repository và dịch vụ ngoài.}
+{\emergencystretch=3em Công việc này thuộc \issue{32}, \pr{33} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I5-repositories-and-external-clients.md}{\texttt{design/\hspace{0pt}I5-\hspace{0pt}repositories-\hspace{0pt}and-\hspace{0pt}external-\hspace{0pt}clients\hspace{0pt}.md}}. Phần repository nằm tại \href{\repo/blob/main/tests/Infrastructure/Persistence}{\texttt{tests/\hspace{0pt}Infrastructure/\hspace{0pt}Persistence}}, tham khảo cấu trúc từ \texttt{bancho.py/\hspace{0pt}tests/\hspace{0pt}integration/\hspace{0pt}repositories/*} (bỏ phần xếp hạng theo pp vì nằm ngoài phạm vi):\par}
 \begin{itemize}
-  \item \texttt{UserRepository}: \texttt{UR\_01} ghi rồi đọc lại đúng dữ liệu; \texttt{UR\_02} đọc theo tên ngay sau khi ghi; \texttt{UR\_03} đối chiếu tên không phân biệt hoa thường (\texttt{citext}); \texttt{UR\_04} coi khoảng trắng tương đương dấu gạch dưới; \texttt{UR\_05} từ chối tạo tên chỉ khác chữ hoa/thường.
+  \item {\emergencystretch=3em \texttt{UserRepository}: \texttt{UR\_01} ghi rồi đọc lại đúng dữ liệu; \texttt{UR\_02} đọc theo tên ngay sau khi ghi; \texttt{UR\_03} đối chiếu tên không phân biệt hoa thường (\texttt{citext}); \texttt{UR\_04} coi khoảng trắng tương đương dấu gạch dưới; \texttt{UR\_05} từ chối tạo tên chỉ khác chữ hoa/thường.\par}
   \item \texttt{SessionRepository}: \texttt{SR\_01} ghi rồi đọc lại; \texttt{SR\_02} tìm phiên mở theo token ngay sau khi ghi; \texttt{SR\_03} tìm phiên mở theo người dùng.
   \item \texttt{ScoreRepository}: \texttt{SC\_01} ghi rồi đọc lại; \texttt{SC\_02} liệt kê điểm theo người chơi ngay sau khi ghi.
 \end{itemize}
 
-Phần dịch vụ ngoài tại \srcfile{tests/Infrastructure/Servers} kiểm thử client GitHub Releases thông qua \texttt{WireMock.Net}. Vì WireMock.Net dựng một máy chủ HTTP thật trên cổng nội bộ, client vẫn đi qua toàn bộ ngăn xếp HTTP, header và bộ giải mã JSON. Tám ca kiểm thử (Bảng~\ref{tab:int-gh}) cho thấy các kỹ thuật phân hoạch tương đương (EP), phân tích giá trị biên (BVA) và chuyển trạng thái (ST) vẫn được áp dụng trực tiếp cho các tình huống lỗi mạng ở tầng tích hợp.
+{\emergencystretch=3em Phần dịch vụ ngoài tại \href{\repo/blob/main/tests/Infrastructure/Servers}{\texttt{tests/\hspace{0pt}Infrastructure/\hspace{0pt}Servers}} kiểm thử client GitHub Releases thông qua \texttt{WireMock.Net}. Vì WireMock.Net dựng một máy chủ HTTP thật trên cổng nội bộ, client vẫn đi qua toàn bộ ngăn xếp HTTP, header và bộ giải mã JSON. Tám ca kiểm thử (Bảng~\ref{tab:int-gh}) cho thấy các kỹ thuật phân hoạch tương đương (EP), phân tích giá trị biên (BVA) và chuyển trạng thái (ST) vẫn được áp dụng trực tiếp cho các tình huống lỗi mạng ở tầng tích hợp.\par}
 
 \begin{table}[htbp]
   \centering
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \caption{Danh sách ca kiểm thử client GitHub Releases qua WireMock.Net (\resultfile{design/I5-repositories-and-external-clients.md})}\label{tab:int-gh}
+{\emergencystretch=3em   \caption{Danh sách ca kiểm thử client GitHub Releases qua WireMock.Net (\href{\repo/blob/test-result/design/I5-repositories-and-external-clients.md}{\texttt{design/\hspace{0pt}I5-\hspace{0pt}repositories-\hspace{0pt}and-\hspace{0pt}external-\hspace{0pt}clients\hspace{0pt}.md}})}\label{tab:int-gh}\par}
   \begin{tabular}{@{}lc p{4.3cm} p{4.3cm}@{}}
     \toprule
     ID & Kỹ thuật & Tình huống đầu vào & Kết quả mong đợi \\
@@ -132,7 +122,7 @@ Phần dịch vụ ngoài tại \srcfile{tests/Infrastructure/Servers} kiểm th
     GH-04 & EP  & Mã lỗi HTTP \texttt{403}, \texttt{404}, \texttt{500} & Ném \texttt{HttpRequestException} đúng mã trạng thái \\
     GH-05 & EP  & Thân phản hồi không phải JSON hợp lệ & Ném \texttt{JsonException} \\
     GH-06 & EP  & JSON thiếu khóa \texttt{tag\_name} & Ném \texttt{KeyNotFoundException} \\
-    GH-07 & ST  & Máy chủ trễ 5~s, caller hủy sau 50~ms & Ném \texttt{OperationCanceledException} \\
+    GH-07 & ST  & Máy chủ trễ 5~s, caller hủy sau 50~ms & Ném \texttt{Operation\hspace{0pt}Canceled\hspace{0pt}Exception} \\
     GH-08 & EP  & Endpoint không lắng nghe kết nối & Ném \texttt{HttpRequestException} \\
     \bottomrule
   \end{tabular}
@@ -144,7 +134,7 @@ Bảng~\ref{tab:int-gh} bao phủ đủ cả đường thành công (GH-01), gi�
 
 \subsection{Cách chạy}\label{sec:integration-4}
 
-Các bài test tích hợp yêu cầu Docker đang hoạt động để Testcontainers tự khởi tạo container PostgreSQL sạch. Nếu muốn tái sử dụng một máy chủ PostgreSQL có sẵn trên máy (hoặc trên CI), chỉ cần khai báo chuỗi kết nối vào biến môi trường \texttt{BASIL\_\allowbreak TEST\_\allowbreak POSTGRES}; \texttt{PostgresFixture} sẽ tự động dùng máy chủ đó thay vì tạo container mới.
+{\emergencystretch=3em Các bài test tích hợp yêu cầu Docker đang hoạt động để Testcontainers tự khởi tạo container PostgreSQL sạch. Nếu muốn tái sử dụng một máy chủ PostgreSQL có sẵn trên máy (hoặc trên CI), chỉ cần khai báo chuỗi kết nối vào biến môi trường \texttt{BASIL\_\hspace{0pt}TEST\_\hspace{0pt}POSTGRES}; \texttt{PostgresFixture} sẽ tự động dùng máy chủ đó thay vì tạo container mới.\par}
 
 Sau khi build bản Release (\texttt{dotnet build Basil.slnx -c Release}), từng project tích hợp được chạy độc lập bằng lệnh:
 
@@ -164,7 +154,7 @@ dotnet test tests/Hosts/Rest \
 \end{minipage}
 \vspace{4pt}
 
-Mỗi lệnh xuất ra một file kết quả TRX (lưu tại \resultfile{raw-ci-local/trx/}) và một file độ phủ Cobertura (lưu tại \resultfile{raw-ci-local/coverage/}) để ReportGenerator gộp thành báo cáo HTML chung.
+{\emergencystretch=3em Mỗi lệnh xuất ra một file kết quả TRX (lưu tại \resultfile{raw-ci-local/trx/}) và một file độ phủ Cobertura (lưu tại \href{\repo/blob/test-result/raw-ci-local/coverage/}{\texttt{raw-\hspace{0pt}ci-\hspace{0pt}local/\hspace{0pt}coverage/\hspace{0pt}}}) để ReportGenerator gộp thành báo cáo HTML chung.\par}
 
 \subsection{Kết quả}\label{sec:integration-5}
 
@@ -175,47 +165,47 @@ Kết quả đo trên nhánh \texttt{main} tại commit \texttt{d7e529fa4} ngày
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \caption{Kết quả chạy kiểm thử tích hợp theo project (\resultfile{raw-ci-local/trx/})}\label{tab:int-results}
-  \begin{tabular}{@{}l p{3.0cm} rrr@{}}
+  \begin{tabular}{@{}p{4.3cm} p{4.2cm} rrr@{}}
     \toprule
     Project test & Phạm vi kiểm tra & Tổng & Pass & Thời gian \\
     \midrule
-    \texttt{Basil.Host.Rest.Tests} & REST host qua \texttt{WebApplicationFactory}: envelope 7 trường, mã lỗi, khớp OpenAPI & 41 & 41 & 29~s \\
-    \texttt{Basil.Infrastructure.Persistence.Tests} & Migration 8 module trên DB rỗng, repository EF Core trên PostgreSQL & 12 & 12 & 9~s \\
-    \texttt{Basil.Infrastructure.Servers.Tests} & Client GitHub Releases qua WireMock.Net & 10 & 10 & 1~s \\
+    \texttt{Basil.Host.Rest.Tests} & REST host qua \texttt{WebApplication\hspace{0pt}Factory}: envelope 7 trường, mã lỗi, khớp OpenAPI & 41 & 41 & 29~s \\
+    \texttt{Basil.\hspace{0pt}Infrastructure.\hspace{0pt}Persistence.\hspace{0pt}Tests} & Migration 8 module trên DB rỗng, repository EF Core trên PostgreSQL & 12 & 12 & 9~s \\
+    \texttt{Basil.\hspace{0pt}Infrastructure.\hspace{0pt}Servers.\hspace{0pt}Tests} & Client GitHub Releases qua WireMock.Net & 10 & 10 & 1~s \\
     \midrule
-    \textbf{Tổng} & & \textbf{63} & \textbf{63} & --- \\
+    \textbf{Tổng} & & \textbf{63} & \textbf{63} & -- \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-63/63 bài test tích hợp đều pass trên container PostgreSQL sạch. Nhóm \texttt{Persistence} hoàn thành toàn bộ migration 8 module từ database rỗng cùng 10 ca repository chỉ trong 9 giây, xác nhận lược đồ khởi tạo đúng thứ tự từ đầu. Nhóm \texttt{Servers} chạy xong trong 1 giây nhờ WireMock.Net thay cho GitHub thật, loại bỏ hoàn toàn độ trễ và tính bất định của mạng ngoài.
+{\emergencystretch=3em 63/63 bài test tích hợp đều pass trên container PostgreSQL sạch. Nhóm \texttt{Persistence} hoàn thành toàn bộ migration 8 module từ database rỗng cùng 10 ca repository chỉ trong 9 giây, xác nhận lược đồ khởi tạo đúng thứ tự từ đầu. Nhóm \texttt{Servers} chạy xong trong 1 giây nhờ WireMock.Net thay cho GitHub thật, không phụ thuộc mạng ngoài nên kết quả lặp lại được.\par}
 \end{nhanxet}
 
-Độ phủ mã nguồn của ba project hạ tầng và REST host được trích từ báo cáo gộp coverlet tại \resultfile{coverage-html/Summary.json} (Bảng~\ref{tab:int-coverage}).
+Độ phủ mã nguồn của ba project hạ tầng và REST host được trích từ báo cáo gộp coverlet tại \href{\repo/blob/test-result/coverage-html/Summary.json}{\texttt{coverage-\hspace{0pt}html/\hspace{0pt}Summary.json}} (Bảng~\ref{tab:int-coverage}).
 
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Độ phủ mã nguồn trên các project mục tiêu của kiểm thử tích hợp (\resultfile{coverage-html/Summary.json})}\label{tab:int-coverage}
+  \caption{Độ phủ mã nguồn trên các project mục tiêu của kiểm thử tích hợp (\href{\repo/blob/test-result/coverage-html/Summary.json}{\texttt{coverage-\hspace{0pt}html/\hspace{0pt}Summary.json}})}\label{tab:int-coverage}
   \begin{tabular}{@{}lrr@{}}
     \toprule
     Project được phủ & Line coverage & Branch coverage \\
     \midrule
-    \texttt{Basil.Host.Rest} & 92,3\% & 71,5\% \\
-    \texttt{Basil.Infrastructure.Persistence} & 97,7\% & --- \\
-    \texttt{Basil.Infrastructure.Servers} & 94,6\% & 43,7\% \\
+    \texttt{Basil.Host.Rest} & 92.3\% & 71.5\% \\
+    \texttt{Basil.\hspace{0pt}Infrastructure.\hspace{0pt}Persistence} & 97.7\% & -- \\
+    \texttt{Basil.\hspace{0pt}Infrastructure.\hspace{0pt}Servers} & 94.6\% & 43.7\% \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Cả ba project đều đạt line coverage trên 92\%. Riêng \texttt{Basil.Infrastructure.Persistence} không có cấu trúc rẽ nhánh (chỉ gồm cấu hình ánh xạ EF Core và các lớp migration), nên mức 97,7\% line phản ánh đầy đủ mức độ phủ. Với \texttt{Basil.Infrastructure.Servers}, branch coverage dừng ở 43,7\% (7/16 nhánh) vì một số nhánh xử lý lỗi mạng đặc thù của client chưa được giả lập trong bộ test hiện tại.
+{\emergencystretch=3em Cả ba project đều đạt line coverage trên 92\%. Riêng \texttt{Persistence} không có cấu trúc rẽ nhánh (chỉ gồm cấu hình ánh xạ EF Core và các lớp migration), nên mức 97.7\% line phản ánh đầy đủ mức độ phủ. Với \texttt{Servers}, branch coverage dừng ở 43.7\% (7/16 nhánh) vì một số nhánh xử lý lỗi mạng đặc thù của client chưa được giả lập trong bộ test hiện tại.\par}
 \end{nhanxet}
 
 \subsection{Lỗi tìm được}\label{sec:integration-6}
 
-Không ghi nhận test đỏ hay lỗi sai đặc tả (\texttt{Finding}) nào ở tầng kiểm thử tích hợp (0/63 ca thất bại, \resultfile{raw-ci-local/trx/}). Đáng chú ý, ca kiểm thử \texttt{MG\_02\_\allowbreak MigrateAsync\_\allowbreak RefusesUnknown\allowbreak AppliedMigration} chạy xanh (\issue{18}, \pr{20}, \resultfile{design/I2-postgres-migration.md}), xác nhận cơ chế bảo vệ F-119 đang hoạt động đúng thiết kế: server chủ động từ chối khởi động khi gặp bản ghi migration lạ trong cơ sở dữ liệu thay vì chạy tiếp trên lược đồ không tương thích.
+{\emergencystretch=3em Không ghi nhận test đỏ hay lỗi sai đặc tả (\texttt{Finding}) nào ở tầng kiểm thử tích hợp (0/63 ca thất bại, \resultfile{raw-ci-local/trx/}). Ca kiểm thử \texttt{MG\_02\_\hspace{0pt}MigrateAsync\_\hspace{0pt}Refuses\hspace{0pt}Unknown\hspace{0pt}Applied\hspace{0pt}Migration} chạy xanh (\issue{18}, \pr{20}, \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}}), xác nhận cơ chế bảo vệ F-119: server từ chối khởi động khi gặp bản ghi migration lạ trong cơ sở dữ liệu thay vì chạy tiếp trên lược đồ không tương thích.\par}
 
 \subsection{Đánh giá}\label{sec:integration-7}
 
@@ -231,12 +221,12 @@ Không ghi nhận test đỏ hay lỗi sai đặc tả (\texttt{Finding}) nào �
     Tiêu chí & Kết quả thực đo & Trạng thái & Minh chứng \\
     \midrule
     100\% pass trên container sạch & 63/63 pass, 0 đỏ & Đạt & \resultfile{raw-ci-local/trx/} (3 file TRX của Rest, Persistence, Servers) \\
-    Mỗi test có database riêng & Tách DB + thư mục \texttt{Data/} cho từng test & Đạt & \texttt{PostgresFixture} trong \srcfile{tests/Support}, \resultfile{design/I2-postgres-migration.md} \\
-    OpenAPI khớp response thật & 41/41 test REST pass, khớp \texttt{/openapi/v1.json} & Đạt & \texttt{OpenApiContractTests}, \resultfile{design/rest-host-envelope-openapi.md} \\
+    Mỗi test có database riêng & Tách DB + thư mục \texttt{Data/} cho từng test & Đạt & \texttt{PostgresFixture} trong \srcfile{tests/Support}, \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}} \\
+    OpenAPI khớp response thật & 41/41 test REST pass, khớp \texttt{/openapi/\hspace{0pt}v1.json} & Đạt & \texttt{OpenApi\hspace{0pt}Contract\hspace{0pt}Tests}, \href{\repo/blob/test-result/design/rest-host-envelope-openapi.md}{\texttt{design/\hspace{0pt}rest-\hspace{0pt}host-\hspace{0pt}envelope-\hspace{0pt}openapi\hspace{0pt}.md}} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Kiểm thử tích hợp đạt 3/3 tiêu chí đề ra (\issue{12}, \issue{18}, \issue{22}, \issue{32}, \issue{36}). Nền tảng PostgreSQL, các lớp repository, giao tiếp HTTP ngoài và lớp REST host đã được xác nhận khớp nhau, tạo điều kiện tin cậy để chuyển lên kiểm thử toàn hệ thống ở giai đoạn system test.
+{\emergencystretch=3em Kiểm thử tích hợp đạt 3/3 tiêu chí đề ra (\issue{12}, \issue{18}, \issue{22}, \issue{32}, \issue{36}). Nền tảng PostgreSQL, các lớp repository, giao tiếp HTTP ngoài và lớp REST host đã được xác nhận khớp nhau, tạo điều kiện tin cậy để chuyển lên kiểm thử toàn hệ thống ở giai đoạn system test.\par}
 \end{nhanxet}
