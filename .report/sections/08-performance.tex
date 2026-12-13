@@ -281,7 +281,7 @@ Diễn biến mức sử dụng CPU qua 8 bậc tăng tải liên tiếp trên c
 \end{figure}
 
 \begin{nhanxet}
-Tổng cộng kịch bản Capacity (Bảng~\ref{tab:perf-capacity} và Hình~\ref{fig:perf-capacity-cpu}) xử lý thành công 2\,671\,522 request với chỉ 4 lỗi, 50\,205 \texttt{shed} và 8 threshold hỏng. CPU tăng đều theo bậc tới 1500 session ($66.2\%$) rồi gần như đi ngang từ 1500 đến 2000 ($66.2\% \rightarrow 71.6\%$) do server chuyển sang \texttt{shed}, xác định điểm bão hòa ở khoảng 1500 session. Cả 8 threshold hỏng đều thuộc nhóm độ trễ (p95 poll, p95 submit ở \texttt{casual\_room}, \texttt{free\_player}, \texttt{match\_room}) và tỷ lệ lỗi ở \texttt{churn}, \texttt{irc\_chatter}; không có threshold nào về CPU, chứng tỏ ở 4 CPU nút thắt là độ trễ chứ không phải CPU.
+Kịch bản Capacity (Bảng~\ref{tab:perf-capacity} và Hình~\ref{fig:perf-capacity-cpu}) xử lý thành công 2\,671\,522 request với chỉ 4 lỗi, 50\,205 \texttt{shed} và 8 threshold hỏng. CPU tăng đều theo bậc tới 1500 session ($66.2\%$) rồi gần như đi ngang từ 1500 đến 2000 ($66.2\% \rightarrow 71.6\%$) do server chuyển sang \texttt{shed}, xác định điểm bão hòa ở khoảng 1500 session. Cả 8 threshold hỏng đều thuộc nhóm độ trễ (p95 poll, p95 submit ở \texttt{casual\_room}, \texttt{free\_player}, \texttt{match\_room}) và tỷ lệ lỗi ở \texttt{churn}, \texttt{irc\_chatter}; không có threshold nào về CPU, chứng tỏ ở 4 CPU nút thắt là độ trễ chứ không phải CPU.
 \end{nhanxet}
 
 \paragraph{Kịch bản Scalability.}
