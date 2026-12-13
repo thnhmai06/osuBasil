@@ -329,8 +329,8 @@ Các hàm white-box được vẽ CFG bằng mermaid, tính V(G) theo hai cách 
 
 | Hàm | V(G) | Tài liệu |
 |---|--:|---|
-| `ProxyProtocol` (header v1) | 4 | [`design/U4-whitebox-irc-proxy.md`](design/U4-whitebox-irc-proxy.md) |
-| `ProxyProtocol` (header v2) | 14 | như trên |
+| `ProxyProtocol.IsComplete` | 4 | [`design/U4-whitebox-irc-proxy.md`](design/U4-whitebox-irc-proxy.md) |
+| `ProxyProtocol.TryParse` | 14 | như trên |
 | `IrcUserPrefix.TryParse` | 10 | như trên |
 | `IrcMessage.TryParse` | 13 | như trên |
 | `IrcTag.Unescape` | 8 | như trên |
@@ -393,15 +393,15 @@ Nhận xét:
 
 | Finding | Test | Đối tượng | Hành vi sai so với spec | Nhận xét |
 |---|---|---|---|---|
-| F-U2-01 | `BB_86_WindowsSuperscriptDeviceNames_ReturnFalse` (6 input) | `PathValidation.IsValidPath` | Chấp nhận tên thiết bị Windows dạng số mũ (`COM¹`, `COM³`, `LPT¹`, `LPT³`, kể cả có phần mở rộng) | Tìm được nhờ EP: lớp "tên thiết bị dạng số mũ" là lớp riêng mà code bỏ sót. Lỗi bảo mật đường dẫn trên Windows |
+| F-U2-01 | `BB_86_WindowsSuperscriptDeviceNames_ReturnFalse` (6 input) | `PathValidation.IsValidPath` | Chấp nhận tên thiết bị Windows dạng số mũ (`COM¹`, `COM³`, `LPT¹`, `LPT³`, kể cả có phần mở rộng) | Tìm được nhờ BVA: lớp biên "tên thiết bị dạng số mũ" là lớp mà code bỏ sót. Lỗi bảo mật đường dẫn trên Windows |
 | F-U2-02 | `SymmetricExceptWith_DuplicateElementsInOther_AreIgnored` | `ConcurrentSet.SymmetricExceptWith` | Phần tử lặp trong tập kia bị xử lý hai lần, kết quả thừa phần tử | Code lệch với hợp đồng `ISet<T>` của .NET |
 | F-U2-03 | `BB_07_ReadAsync_LineTotal8704WireBytesIncludingCrLf_ReturnsNullOverflow` | `IrcLines.ReadAsync` | Dòng 8704 byte (vượt giới hạn 8703) không bị coi là tràn | Lỗi off-by-one, tìm được nhờ BVA đúng tại giá trị biên + 1 |
 | F-U2-04 | `BB_19_Limit_SurrogatePairAtBoundary450_DoesNotLeaveUnpairedHighSurrogate` | `IrcText.Limit` | Cắt ngang cặp surrogate, để lại high surrogate lẻ (issue [#60](https://github.com/thnhmai06/osuBasil/issues/60)) | BVA đặt cặp surrogate đúng tại biên cắt; tin nhắn có emoji sẽ bị hỏng |
 | F-U2-05 | `BB_20_Pack_EntriesTotal401WithSeparatingSpace_SplitsIntoTwoLines` | `IrcText.Pack` | Không tách dòng khi tổng độ dài vượt giới hạn do khoảng trắng phân cách | BVA tại biên tổng độ dài; code quên tính khoảng trắng phân cách |
 | F-U2-06 | `TryDecodePlain_MismatchedAuthorizationIdentity_RejectsDelegation` | SASL `PLAIN` | Chấp nhận authorization identity khác authentication identity | Lỗi bảo mật: cho phép đăng nhập IRC dưới danh nghĩa người khác, trái quy tắc "không ủy quyền" của Basil |
 | F-U3-01 | `BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp` (pp 65536, 70000) | `PacketWriter` user stats | Ném `OverflowException` khi pp vượt 65535 thay vì gửi pp = 0 kèm ranked score (issue [#55](https://github.com/thnhmai06/osuBasil/issues/55)) | Expected value lấy từ bancho.py; người chơi pp cao làm hỏng packet gửi cho mọi client |
-| F-U6-01 | `BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly` | `GameMods.RemoveInvalidMods` | Giữ cả HalfTime và Nightcore thay vì chỉ Nightcore | Tìm được nhờ bảng quyết định tổ hợp mod tốc độ |
-| F-U6-02 | `BB_165_UndefinedBitOutsideEnum_IsInvalid` | `GameMods.IsValid` | Coi bit mod không định nghĩa là hợp lệ | EP lớp "bit ngoài enum"; client có thể gửi mod không tồn tại |
+| F-U6-01 | `BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly` | `GameMods.RemoveInvalidMods` | Giữ cả HalfTime và Nightcore thay vì chỉ Nightcore | Tìm được nhờ EP: lớp tổ hợp mod tốc độ DT, NC, HT |
+| F-U6-02 | `BB_165_UndefinedBitOutsideEnum_IsInvalid` | `GameMods.IsValid` | Coi bit mod không định nghĩa là hợp lệ | BVA: bit ngay ngoài miền enum đã định nghĩa; client có thể gửi mod không tồn tại |
 
 Nhận xét chung cho bảng: cả 9 lỗi đều có expected value lấy từ spec, và mỗi lỗi gắn với đúng kỹ thuật đã tìm ra nó. Bộ unit test kiểm tra theo đặc tả chứ không chép lại hành vi hiện tại của code. Hai lỗi (F-U2-01, F-U2-06) là lỗi bảo mật.
 
@@ -573,7 +573,7 @@ Nhận xét:
 - 167 test còn lại xanh trên đủ các client (Stable, IRC, REST, SSE, osu!web). Mọi đường vào của server đều hoạt động đúng story khi dùng như người dùng thật.
 - Toàn bộ 170 kịch bản end-to-end chạy trong chưa đến 4 phút, kể cả khởi động PostgreSQL. Bộ system test đủ nhanh để chạy trong CI ở mọi pull request.
 
-| Project được system test phủ | Line | Branch |
+| Project mà system test đi qua | Line | Branch |
 |---|--:|--:|
 | Basil.Gateway | 90.8% | 87.6% |
 | Basil.Host.Rest | 92.3% | 71.5% |
@@ -584,6 +584,8 @@ Nhận xét:
 | Basil.Application.Sessions | 83.5% | 67.2% |
 | Basil.Application.Multiplayer | 82.4% | 56.6% |
 | Basil.Host.Cli | 15.8% | 7.4% |
+
+Các số trên là coverage gộp của 8 test project từ [`coverage-html/Summary.json`](coverage-html/Summary.json), không chỉ của system test (ví dụ Basil.Host.Rest còn gồm 41 test tích hợp REST).
 
 Nhận xét:
 
@@ -802,7 +804,7 @@ Nhận xét:
 - Hàng đợi event tăng theo tải và cao nhất khi CPU thiếu (10,605 ở 2 CPU). Xử lý event bị dồn khi CPU bận, kéo theo độ trễ của các thông báo real-time.
 - Đây là điểm nghẽn cần tối ưu đầu tiên để kéo độ trễ về trong SLO ở tải cao và tải kéo dài.
 
-Tiêu chí performance: Smoke lỗi 0% (**đạt**), và mọi lần chạy ở mức ≤ 1000 session đều đạt `SloThresholds` (**đạt** ở tải thiết kế). Load-2000, capacity, scalability và soak trượt SLO về độ trễ.
+Tiêu chí performance: Smoke lỗi 0% (**đạt**). Các lần chạy ngắn ở mức ≤ 1000 session (load-500, load-1000, spike) đều đạt `SloThresholds` (**đạt** ở tải thiết kế); stress cũng có 0 threshold hỏng. Load-2000, capacity và scalability trượt SLO về độ trễ. Soak (700 session, 6 giờ) trượt SLO về độ trễ (17 threshold hỏng) nhưng vẫn đạt về ổn định và tài nguyên.
 
 
 ## 9. Mutation testing (Stryker.NET)
