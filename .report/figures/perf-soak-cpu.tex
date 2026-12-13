@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.80\linewidth, height=5.2cm, xlabel={Giờ}, ylabel={CPU p95 (\%)},
+    xmin=0.5, xmax=6.5, ymin=0, ymax=100, xtick={1,...,6}, ytick={0,20,...,100},
+    grid=major, grid style={gray!25}, legend pos=south east, legend style={font=\scriptsize}]
+    \addplot[thick, mark=*, nodes near coords, point meta=rawy, every node near coord/.append style={font=\scriptsize, yshift=2pt, /pgf/number format/.cd, fixed, fixed zerofill, precision=1, use period}] coordinates {(1,40.3) (2,45.5) (3,45.1) (4,43.8) (5,43.5) (6,43.0)};
+    \addlegendentry{CPU p95}
+    \addplot[dashed, red, no marks, domain=0.5:6.5] {80};
+    \addlegendentry{Ngưỡng $80\%$}
+  \end{axis}
+\end{tikzpicture}

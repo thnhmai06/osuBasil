@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    ybar, bar width=0.22cm, width=0.96\linewidth, height=6cm, ymin=0, ymax=1800,
+    symbolic x coords={smoke,load-500,load-1000,load-2000,capacity,scalability-2cpu,soak}, xtick=data,
+    x tick label style={rotate=40, anchor=east, font=\scriptsize}, ylabel={p95 tối đa (ms)},
+    y tick label style={/pgf/number format/.cd, use period, 1000 sep={\,}},
+    enlarge x limits=0.08, grid=major, grid style={gray!25},
+    legend style={font=\scriptsize, at={(0.5,1.04)}, anchor=south, legend columns=-1}]
+    \addplot[fill=blue!55] coordinates {(smoke,2.8) (load-500,698) (load-1000,273) (load-2000,658) (capacity,212) (scalability-2cpu,126) (soak,497)};
+    \addlegendentry{p95 DB}
+    \addplot[fill=orange!70] coordinates {(smoke,43) (load-500,1531) (load-1000,419) (load-2000,1292) (capacity,303) (scalability-2cpu,395) (soak,1050)};
+    \addlegendentry{p95 Stable}
+    \draw[dashed, red] (rel axis cs:0,0.1111) -- (rel axis cs:1,0.1111);
+    \addlegendimage{legend image code/.code={\draw[dashed, red] (0cm,0cm) -- (0.5cm,0cm);}}
+    \addlegendentry{Ngưỡng poll 200~ms}
+  \end{axis}
+\end{tikzpicture}
