@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\pgfplotsset{shp/.style={width=4.3cm, height=2.2cm, scale only axis, xtick=\empty, ymin=0, enlarge x limits=false, title style={font=\scriptsize, yshift=-2pt}, tick label style={font=\tiny}, y tick label style={/pgf/number format/.cd, use period, 1000 sep={\,}}, xlabel style={font=\tiny, yshift=2pt}, xlabel={thời gian}, ymajorgrids, grid style={gray!25}}}
+  \begin{axis}[shp, at={(0.0cm,0.0cm)}, anchor=north west, title={Smoke (33 session, khoảng 2 phút)}, ymax=40, ytick={0,20,40}]
+    \addplot[thick] coordinates {(0,0) (0.5,33) (9.5,33) (10,0)};
+  \end{axis}
+  \begin{axis}[shp, at={(6.4cm,0.0cm)}, anchor=north west, title={Load (500 / 1000 / 2000)}, ymax=2400, ytick={0,1200,2400}]
+    \addplot[thick] coordinates {(0,0) (1,500) (10,500)}; \addplot[thick] coordinates {(0,0) (1,1000) (10,1000)}; \addplot[thick] coordinates {(0,0) (1,2000) (10,2000)};
+  \end{axis}
+  \begin{axis}[shp, at={(0.0cm,-3.9cm)}, anchor=north west, title={Stress}, ymax=2400, ytick={0,1200,2400}]
+    \addplot[thick, const plot] coordinates {(0,1000) (2,1250) (4,1500) (6,1750) (8,2000) (10,500) (12,500)};
+  \end{axis}
+  \begin{axis}[shp, at={(6.4cm,-3.9cm)}, anchor=north west, title={Spike}, ymax=1200, ytick={0,600,1200}]
+    \addplot[thick] coordinates {(0,0) (3,1000) (6,1000) (6.3,250) (10,250)};
+  \end{axis}
+  \begin{axis}[shp, at={(0.0cm,-7.8cm)}, anchor=north west, title={Capacity (8 bậc, 250 mỗi bậc)}, ymax=2400, ytick={0,1200,2400}]
+    \addplot[thick, const plot] coordinates {(0,250) (1,500) (2,750) (3,1000) (4,1250) (5,1500) (6,1750) (7,2000) (8,2000)};
+  \end{axis}
+  \begin{axis}[shp, at={(6.4cm,-7.8cm)}, anchor=north west, title={Soak (700 session, 6 giờ)}, ymax=900, ytick={0,450,900}]
+    \addplot[thick] coordinates {(0,0) (0.3,700) (9.7,700) (10,0)};
+  \end{axis}
+\end{tikzpicture}

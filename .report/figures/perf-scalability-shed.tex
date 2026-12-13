@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+  \begin{axis}[
+    ybar, bar width=1.1cm, width=0.80\linewidth, height=5.2cm, ymin=0, ymax=1500000,
+    symbolic x coords={1 CPU,2 CPU,4 CPU}, xtick=data, ylabel={Số request \texttt{shed}},
+    y tick label style={/pgf/number format/.cd, fixed, precision=0, use period, 1000 sep={\,}},
+    scaled y ticks=false, enlarge x limits=0.3, grid=major, grid style={gray!25},
+    nodes near coords, point meta=rawy,
+    every node near coord/.append style={font=\scriptsize, /pgf/number format/.cd, fixed, precision=0, use period, 1000 sep={\,}}]
+    \addplot[fill=blue!50] coordinates {(1 CPU,1301138) (2 CPU,624143) (4 CPU,50205)};
+  \end{axis}
+\end{tikzpicture}
