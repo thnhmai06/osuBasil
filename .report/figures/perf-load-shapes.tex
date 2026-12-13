@@ -1,5 +1,5 @@
 \begin{tikzpicture}
-\pgfplotsset{shp/.style={width=4.3cm, height=2.2cm, scale only axis, xtick=\empty, ymin=0, enlarge x limits=false, title style={font=\scriptsize, yshift=-2pt}, tick label style={font=\tiny}, y tick label style={/pgf/number format/.cd, use period, 1000 sep={\,}}, xlabel style={font=\tiny, yshift=4pt}, xlabel={thời gian}, ymajorgrids, grid style={gray!25}}}
+\pgfplotsset{shp/.style={width=4.3cm, height=2.2cm, scale only axis, xtick=\empty, ymin=0, enlarge x limits=false, title style={font=\scriptsize, yshift=-2pt}, tick label style={font=\tiny}, y tick label style={/pgf/number format/.cd, use period, 1000 sep={\,}}, xlabel style={font=\tiny, yshift=2pt}, xlabel={thời gian}, ymajorgrids, grid style={gray!25}}}
   \begin{axis}[shp, at={(0.0cm,0.0cm)}, anchor=north west, title={Smoke (33 session, khoảng 2 phút)}, ymax=40, ytick={0,20,40}]
     \addplot[thick] coordinates {(0,0) (0.5,33) (9.5,33) (10,0)};
   \end{axis}

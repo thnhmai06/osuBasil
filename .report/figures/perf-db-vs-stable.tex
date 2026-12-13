@@ -10,7 +10,7 @@
     \addlegendentry{p95 DB}
     \addplot[fill=orange!70] coordinates {(smoke,43) (load-500,1531) (load-1000,419) (load-2000,1292) (capacity,303) (scalability-2cpu,395) (soak,1050)};
     \addlegendentry{p95 Stable}
-    \draw[dashed, red] (rel axis cs:0,0.1111) -- (rel axis cs:1,0.1111);
+    \draw[dashed, red, thick] ({rel axis cs:0,0}|-{axis cs:smoke,200}) -- ({rel axis cs:1,0}|-{axis cs:smoke,200});
     \addlegendimage{legend image code/.code={\draw[dashed, red] (0cm,0cm) -- (0.5cm,0cm);}}
     \addlegendentry{Ngưỡng poll 200~ms}
   \end{axis}
