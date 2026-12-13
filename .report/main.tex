@@ -10,18 +10,39 @@
 \subtitle{Từ unit đến system trên một server osu! viết bằng .NET 11}
 \titlerunning{Kiểm thử toàn diện osuBasil}
 
-% TODO: điền tên thành viên, cách nhau bằng \and
-\author{Thành viên A \and Thành viên B \and Thành viên C \and Thành viên D}
+\author{Nhóm Project 16}
 \authorrunning{Nhóm Project 16}
-\institute{% TODO: tên trường, khoa, môn học
-  Tên trường \\
-  \email{nhom@example.com}}
+\institute{Quá trình thực hiện: \href{https://github.com/users/thnhmai06/projects/16}{GitHub Project 16 ``osuBasil testing plan''}\\
+  \url{https://github.com/users/thnhmai06/projects/16}}
 
 \maketitle
 
+\begin{table}[h]
+  \centering
+  \setlength{\tabcolsep}{12pt}
+  \begin{tabular}{@{}lllr@{}}
+    \toprule
+    Họ và tên & MSSV & GitHub & Đánh giá \\
+    \midrule
+    Phạm Tuấn Phong & 24021596 & \texttt{tunpogaz} & 110\% \\
+    Trần Thị Hạnh Nhi & 24021589 & \texttt{NhiTran69} & 95\% \\
+    Hoàng Văn Thái & 24021621 & \texttt{ICus1308} & 70\% \\
+    Mai Hải Thành (trưởng nhóm) & 24021627 & \texttt{thnhmai06} & 130\% \\
+    Hoàng Trung Quân & 23020139 & \texttt{Trungquan2} & 95\% \\
+    \midrule
+    & & & Tổng: 500\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\noindent\textit{Ghi chú.} Ở nửa sau của đợt kiểm thử, bạn Hoàng Văn Thái tham gia kỳ thi ICPC nên không thể tiếp tục làm cùng nhóm. Trước đó, Thái đã hoàn thành ba công việc S1, U6 và I4, và vẫn tham gia thuyết trình cùng nhóm. Các thành viên còn lại đã giúp Thái hoàn thành phần việc của mình. Nhóm mong thầy châm trước cho bạn.
+
 \begin{abstract}
-% TODO: viết sau cùng, 150--250 từ, gồm bối cảnh, cách làm, kết quả chính (số liệu), kết luận.
-Tóm tắt báo cáo.
+Báo cáo trình bày đợt kiểm thử toàn diện osuBasil, một server cho client osu! stable viết bằng .NET 11, phục vụ chơi nhiều người và giải đấu. Đề bài yêu cầu kiểm thử đơn vị (hộp đen và hộp trắng), tích hợp và hệ thống theo user story, với mọi bước tự động hóa và có minh chứng. Nhóm làm 19 công việc trong hai tuần, quản lý trên GitHub Project 16, và thêm hai loại kiểm thử để đo chất lượng của chính bộ test: mutation testing và performance testing.
+
+Bộ test gồm 1\,192 test tự động: 959 unit, 63 integration và 170 system. Unit test dùng EP, BVA, bảng quyết định, luồng điều khiển và luồng dữ liệu. Integration test ghép từ dưới lên trên PostgreSQL thật. System test đóng vai năm loại người dùng qua client giả lập và phủ 95/95 story. Stryker.NET cho mutation score từ 78.4\% đến 93.3\% trên bốn project, và 10 lần chạy NBomber đạt ngưỡng SLO ở tải thiết kế (tới 1\,000 phiên).
+
+Kết quả đạt 10/12 tiêu chí. Hai tiêu chí chưa đạt là coverage của \texttt{Basil.Domain} (79.7\% line, 69.8\% branch, thiếu dưới 0.3 điểm) và độ trễ khi vượt tải thiết kế hoặc chạy soak. Nhóm tìm được 10 finding qua 18 test đỏ, trong đó có hai lỗi bảo mật. Cả 10 finding đều nhờ expected value lấy từ đặc tả, không chép từ hành vi của code.
 \keywords{Kiểm thử phần mềm \and Unit testing \and Integration testing \and System testing \and Mutation testing \and Performance testing}
 \end{abstract}
 
