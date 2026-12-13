@@ -1,0 +1,41 @@
+% Đồ thị phụ thuộc project của osuBasil theo tầng. Mũi tên đi từ project tham chiếu sang project được tham chiếu.
+% Chỉ vẽ cạnh có thật; các cạnh tới Domain từ Gateway/Infrastructure/app và cạnh app -> Application, app -> Infrastructure
+% đã được suy ra qua cạnh khác nên bỏ để hình gọn. Dùng: \begin{tikzpicture}[...]\input{figures/architecture}...\end{tikzpicture}
+% Chương muốn đổi kiểu thì đặt \tikzset{arch node/.style={...}, arch target/.style={arch node, fill=...}} TRƯỚC khi \input.
+\pgfkeysifdefined{/tikz/arch node/.@cmd}{}{%
+  \tikzset{arch node/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=2pt,
+    minimum height=1.05cm, fill=white}}}
+\pgfkeysifdefined{/tikz/arch target/.@cmd}{}{\tikzset{arch target/.style={arch node}}}
+\pgfkeysifdefined{/tikz/arch edge/.@cmd}{}{%
+  \tikzset{arch edge/.style={-{Stealth[length=4pt]}, thick}}}
+\node[arch node, minimum width=12cm] (app) at (6,0) {\textbf{Basil} (app) -- gộp mọi project, chạy server};
+\node[arch node, minimum width=7cm] (hosts) at (3.6,-1.6)
+  {\textbf{Host.Stable, Host.Irc, Host.Rest, Host.Cli, Host.Shared}\\ cổng vào: dịch giao thức và định tuyến};
+\node[arch node, minimum width=4.1cm] (persist) at (10,-1.6)
+  {\textbf{Infrastructure.Persistence}\\ EF Core, migration};
+\node[arch node, arch target, minimum width=2.2cm] (stable) at (1.2,-3.4)
+  {\textbf{Protocol.}\\\textbf{Game.Stable}\\ wire osu!};
+\node[arch node, arch target, minimum width=2.2cm] (irc) at (3.65,-3.4)
+  {\textbf{Protocol.Irc}\\ wire IRC};
+\node[arch node, minimum width=2.5cm] (gateway) at (6.45,-3.4)
+  {\textbf{Gateway}\\ cổng kiểm soát\\ truy cập};
+\node[arch node, minimum width=4.1cm] (infra) at (10,-3.4)
+  {\textbf{Infrastructure.}\textit{Module}\\ handler, adapter, lưu trữ};
+\node[arch node, minimum width=8.6cm] (appl) at (7.7,-5.2)
+  {\textbf{Application.}\textit{Module}\\ hợp đồng và điều phối của từng module};
+\node[arch node, arch target, minimum width=12cm] (domain) at (6,-7)
+  {\textbf{Domain} -- quy tắc nghiệp vụ};
+\node[arch node, arch target, minimum width=12cm] (shared) at (6,-8.6)
+  {\textbf{Shared} -- kiểu và tiện ích dùng chung};
+\draw[arch edge] (app.south -| hosts) -- (hosts);
+\draw[arch edge] (app.south -| persist) -- (persist);
+\draw[arch edge] (hosts.south -| stable) -- (stable);
+\draw[arch edge] (hosts.south -| irc) -- (irc);
+\draw[arch edge] (hosts.south -| gateway) -- (gateway);
+\draw[arch edge] (4.95,-2.125) -- (4.95,-4.7);
+\draw[arch edge] (persist) -- (infra);
+\draw[arch edge] (gateway) -- (gateway |- appl.north);
+\draw[arch edge] (infra) -- (infra |- appl.north);
+\draw[arch edge] (stable) -- (stable |- domain.north);
+\draw[arch edge] (appl.south) -- (domain.north -| appl);
+\draw[arch edge] (domain) -- (shared);
