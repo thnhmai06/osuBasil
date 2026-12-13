@@ -132,7 +132,7 @@ S2 dựng \texttt{BasilHost}, \texttt{SimulatedEdgeFront} và bộ client giả 
 \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} kiểm rằng từng loại client tới được server qua edge.
 osu!web chỉ dùng được khi đã có phiên Stable, IRC kết nối qua TLS kèm PROXY header rồi vào kênh, REST
 đăng nhập và nhận bearer token, SSE nhận sự kiện snapshot đầu tiên. Performance test
-(chương~\ref{sec:performance}) dùng lại chính bộ client này.
+(mục~\ref{sec:performance}) dùng lại chính bộ client này.
 
 \paragraph{Các nhóm story (S3--S6).}
 Bốn việc còn lại viết test cho từng nhóm story; các file test nằm trong \srcfile{tests/Basil/Stories}
@@ -288,4 +288,4 @@ logic của story. Đồng hồ giả cho phép kiểm cả các luật về phi
 truy vết được sinh từ file TRX, nên số liệu độ phủ story luôn lấy từ một lần chạy cụ thể.
 
 Coverage gộp của \texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} (15.8\%) và \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc} (51.8\%) thấp: phần CLI hiển thị và các lệnh IRC không thuộc story nào ít được test chạm tới. Hành vi khi nhiều người dùng
-cùng lúc trong thời gian dài được đo riêng ở chương~\ref{sec:performance}.
+cùng lúc trong thời gian dài được đo riêng ở mục~\ref{sec:performance}.

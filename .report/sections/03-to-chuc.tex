@@ -154,7 +154,7 @@ Bốn thành phần hạ tầng dùng chung cho các project này (\rlink{README
   \item \texttt{PostgresFixture} khởi động một container PostgreSQL bằng Testcontainers cho cả collection test. Mỗi test gọi \texttt{Create\allowbreak Database\allowbreak Async} để nhận một database rỗng và một thư mục \texttt{Data/} tạm, cả hai bị xóa khi test kết thúc. Nhờ đó mỗi test có trạng thái sạch mà cả bộ chỉ tốn một container. Nếu biến môi trường \texttt{BASIL\_\allowbreak TEST\_\allowbreak POSTGRES} có giá trị, fixture dùng server đó thay vì tạo container.
   \item \texttt{BasilHost} dựng nguyên server Basil trong tiến trình test, dùng composition thật và không thay service nào bằng mock. Cổng HTTP và IRC được chọn ngẫu nhiên nên nhiều test chạy song song không đụng nhau. Đồng hồ là \texttt{FakeTimeProvider}, nên test điều khiển được thời gian (session hết hạn sau 300 giây và 8 giờ, timeout 60 giây) mà không phải chờ.
   \item \texttt{SimulatedEdgeFront} thay nginx của môi trường thật: kết thúc TLS, chuyển tiếp HTTP kèm \texttt{X-Real-IP} và IRC kèm PROXY protocol v1, trên cổng loopback ngẫu nhiên. Gateway và các luật dựa trên địa chỉ IP được kiểm thử như trong production.
-  \item Client giả lập trong \texttt{Basil.Tests.Shared.Clients}: \texttt{StableClient}, \texttt{OsuWebClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}. Cùng một bộ client phục vụ system test (chương~\ref{sec:system}) và performance test (chương~\ref{sec:performance}).
+  \item Client giả lập trong \texttt{Basil.Tests.Shared.Clients}: \texttt{StableClient}, \texttt{OsuWebClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}. Cùng một bộ client phục vụ system test (chương~\ref{sec:system}) và performance test (mục~\ref{sec:performance}).
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -163,7 +163,7 @@ Bốn thành phần hạ tầng dùng chung cho các project này (\rlink{README
   \caption{Hạ tầng test dùng chung: client giả lập đi qua edge giả lập vào server thật, mỗi test có một database riêng}\label{fig:to-chuc-infra}
 \end{figure}
 
-Hình~\ref{fig:to-chuc-infra} tóm tắt đường đi này. Chương~\ref{sec:system} và chương~\ref{sec:performance} dùng lại đúng hạ tầng ấy, nên kết quả performance phản ánh các luồng mà system test đã xác nhận là đúng.
+Hình~\ref{fig:to-chuc-infra} tóm tắt đường đi này. Chương~\ref{sec:system}, kể cả mục~\ref{sec:performance}, dùng lại đúng hạ tầng ấy, nên kết quả performance phản ánh các luồng mà system test đã xác nhận là đúng.
 
 \subsection{Tự động hóa và CI}\label{sec:to-chuc-5}
 
@@ -187,6 +187,6 @@ Mọi loại kiểm thử chạy bằng lệnh, không bước nào cần thao t
 Công việc I3 (\issue{22}, \pr{23}) đưa job test vào CI. Hai job còn lại chạy theo yêu cầu vì tốn thời gian (soak 6 giờ) và performance cần máy bench riêng. dotCover trong Rider chỉ là công cụ phụ để xem coverage trên máy, số liệu coverage chính của báo cáo đến từ job \texttt{build-and-test}.
 
 \begin{nhanxet}
-Mỗi artifact trong Bảng~\ref{tab:to-chuc-ci} là đầu vào của một chương kiểm thử: TRX và Cobertura cho chương~\ref{sec:unit} đến~\ref{sec:system}, báo cáo Stryker cho chương~\ref{sec:mutation}, báo cáo NBomber cho chương~\ref{sec:performance}. Việc job \texttt{build-and-test} đỏ trên \texttt{main} là hệ quả của quy tắc 3, không phải CI hỏng.
+Mỗi artifact trong Bảng~\ref{tab:to-chuc-ci} là đầu vào của một chương kiểm thử: TRX và Cobertura cho chương~\ref{sec:unit} đến~\ref{sec:system}, báo cáo Stryker cho chương~\ref{sec:mutation}, báo cáo NBomber cho mục~\ref{sec:performance}. Việc job \texttt{build-and-test} đỏ trên \texttt{main} là hệ quả của quy tắc 3, không phải CI hỏng.
 \end{nhanxet}
 \endgroup

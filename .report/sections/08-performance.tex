@@ -1,10 +1,12 @@
 % Chương Performance testing. Việc: Report: Performance testing (Project 16).
 % Dàn ý và gợi ý: OUTLINE.md chương 8. Số liệu: README mục 8.1--8.12.
-\section{Performance testing}\label{sec:performance}
+\subsection{Performance testing}\label{sec:performance}
 
-Kiểm thử hiệu năng (\emph{performance testing}) được thực hiện từ ngày 07/12 đến 08/12/2026 trên phiên bản mã nguồn tại commit \texttt{d83212dc4} (công việc PF1, \issue{37}, \pr{8}). Giai đoạn này đo năng lực chịu tải, độ ổn định khi vận hành liên tục, khả năng hồi phục sau quá tải và giới hạn tài nguyên của osuBasil dưới kịch bản mô phỏng một giải đấu thật đang diễn ra.
+Performance testing là phần phi chức năng của system testing: hệ thống được đo như một khối hoàn chỉnh dưới tải.
 
-\subsection{Mục tiêu và tiêu chí}\label{sec:performance-1}
+{\emergencystretch=2em Kiểm thử hiệu năng (\emph{performance testing}) được thực hiện từ ngày 07/12 đến 08/12/2026 trên phiên bản mã nguồn tại commit \texttt{d83212dc4} (công việc PF1, \issue{37}, \pr{8}). Giai đoạn này đo năng lực chịu tải, độ ổn định khi vận hành liên tục, khả năng hồi phục sau quá tải và giới hạn tài nguyên của osuBasil dưới kịch bản mô phỏng một giải đấu thật đang diễn ra.\par}
+
+\subsubsection{Mục tiêu và tiêu chí}\label{sec:performance-1}
 
 Mục tiêu của kiểm thử hiệu năng là xác định ngưỡng tải đồng thời mà osuBasil đáp ứng được cam kết chất lượng dịch vụ (\emph{Service Level Objective}, SLO) theo đặc tả tại \srcfile{plans/spec/load-testing.md} trên toàn bộ các kênh giao tiếp (Bancho HTTP polling, osu!web, REST, SSE và IRC), đồng thời phát hiện sớm các điểm nghẽn tài nguyên hoặc rò rỉ bộ nhớ.
 
@@ -38,7 +40,7 @@ Ngoài hai tiêu chí này, nhóm theo dõi thêm tài nguyên của server: CPU
 Bảng~\ref{tab:perf-slo} tách riêng ngưỡng độ trễ theo đặc thù từng kênh giao tiếp: luồng polling real-time yêu cầu phản hồi nhanh ($\mathrm{p95} \le 200$~ms), trong khi các thao tác nặng về ghi cơ sở dữ liệu và xác thực như nộp replay ($\le 1000$~ms) hoặc đăng nhập ($\le 2000$~ms) có biên độ rộng hơn.
 \end{nhanxet}
 
-\subsection{Hướng tiếp cận}\label{sec:performance-2}
+\subsubsection{Hướng tiếp cận}\label{sec:performance-2}
 
 Thay vì bắn request đơn lẻ vào từng endpoint riêng biệt, nhóm kế thừa khung kiểm thử hiệu năng bằng NBomber và đặc tả tải (\srcfile{plans/spec/load-testing.md}) từ bài kiểm thử phi chức năng thực hiện 3 tuần trước để mô phỏng tải hỗn hợp đa giao thức sát với hành vi thực tế của một giải đấu osu!. So với lần thực hiện 3 tuần trước, đợt kiểm thử này có hai điểm mới:
 \begin{enumerate}
@@ -144,7 +146,7 @@ Bảy kịch bản (Bảng~\ref{tab:perf-scenarios} và Hình~\ref{fig:perf-load
 Quy trình trong Hình~\ref{fig:perf-pipeline} chạy tự động từ khâu khởi tạo dữ liệu qua API công khai đến chấm điểm SLO và xuất các tệp JSON minh chứng (\resultfile{performance/}).
 \end{nhanxet}
 
-\subsection{Quá trình thực hiện}\label{sec:performance-3}
+\subsubsection{Quá trình thực hiện}\label{sec:performance-3}
 
 Công việc PF1 được quản lý qua \issue{37} và đưa kết quả vào nhánh chính thông qua \pr{8} (thay thế \pr{38} đã đóng trước đó). Quy trình triển khai gồm bốn phần chính:
 
@@ -155,7 +157,7 @@ Công việc PF1 được quản lý qua \issue{37} và đưa kết quả vào n
   \item Thực thi tuần tự 10 lần chạy và lưu minh chứng: nhóm chạy lần lượt từ Smoke, Load (500, 1000, 2000), Stress, Spike, Capacity, Scalability (1 và 2 CPU) đến Soak 6 giờ; xuất báo cáo Markdown, \texttt{run-\allowbreak meta.\allowbreak json} và \texttt{server-\allowbreak summary.\allowbreak json} vào \resultfile{performance/}.
 \end{enumerate}
 
-\subsection{Cách chạy}\label{sec:performance-4}
+\subsubsection{Cách chạy}\label{sec:performance-4}
 
 Toàn bộ 10 lần chạy được thực hiện trên cùng một máy chủ vật lý trong Docker Compose với cấu hình cố định: CPU Intel Core i7-11370H (4 core / 8 thread, 15~GiB RAM, tắt turbo). Container server của osuBasil được giới hạn 4 CPU (riêng hai lần Scalability giới hạn 1 CPU và 2 CPU).
 
@@ -170,7 +172,7 @@ Trên máy bench, từng kịch bản được khởi chạy bằng lệnh đi�
 
 {\emergencystretch=3em Trên GitHub Actions (\href{\repo/blob/main/.github/workflows/development.yml}{\texttt{.\allowbreak github/\allowbreak workflows/\allowbreak development.\allowbreak yml}}), job \texttt{nbomber} kích hoạt theo yêu cầu (\texttt{workflow\_dispatch}) hoặc khi pull request chuyển sang trạng thái \emph{ready for review} trên runner có môi trường bench, tự động gọi script trên và xuất artifact \texttt{nbomber-<test>}.\par}
 
-\subsection{Kết quả}\label{sec:performance-5}
+\subsubsection{Kết quả}\label{sec:performance-5}
 
 {\emergencystretch=3em Kết quả chi tiết của 10 lần chạy được tổng hợp từ các file \texttt{run-meta.\allowbreak json} và \texttt{server-\allowbreak summary.\allowbreak json} trong \resultfile{performance/}.\par}
 
@@ -388,7 +390,7 @@ Theo Bảng~\ref{tab:perf-soak-hourly}, Bảng~\ref{tab:perf-soak-summary} và H
 Từ Bảng~\ref{tab:perf-bottleneck} và Hình~\ref{fig:perf-db-vs-stable}, p95 truy vấn cơ sở dữ liệu tăng từ 2.8~ms (\texttt{smoke}) lên hàng trăm ms ở mọi lần chạy có tải, biến thiên cùng nhịp với p95 của Stable và IRC: các lần có đỉnh DB cao nhất (\texttt{load-500} đạt 698~ms, \texttt{load-2000} đạt 658~ms, \texttt{soak} đạt 497~ms) cũng là các lần có đỉnh Stable cao nhất ($1\,050$--$1\,531$~ms). Đồng thời, hàng đợi event tăng theo tải và đạt đỉnh 10\,605 ở cấu hình 2 CPU khi thiếu tài nguyên tính toán, kéo theo độ trễ thông báo real-time. Đây là hai điểm nghẽn cần ưu tiên tối ưu đầu tiên để kéo độ trễ về trong SLO ở tải cao và tải kéo dài.
 \end{nhanxet}
 
-\subsection{Lỗi tìm được}\label{sec:performance-6}
+\subsubsection{Lỗi tìm được}\label{sec:performance-6}
 
 Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch dữ liệu hay sập tiến trình (0 score mất/trùng trong Smoke, 0 \texttt{totalEventFailures} trong Soak, server không khởi động lại ngay cả khi CPU chạm $100.75\%$ trong Stress). Tuy nhiên, dữ liệu đo trong \resultfile{performance/} đã xác định hai điểm nghẽn hiệu năng khiến hệ thống trượt SLO khi vượt tải thiết kế và trong soak:
 
@@ -397,7 +399,7 @@ Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch
   \item {\emergencystretch=3em Dồn ứ hàng đợi event real-time khi thiếu CPU: số event chờ xử lý đạt 348--1\,740 ở 4 CPU (\texttt{load-500} 348, \texttt{load-1000} 944, \texttt{soak} 529, \texttt{load-2000} 1\,372, \texttt{capacity} 1\,740) và 10\,605 ở 2 CPU, làm chậm các thông báo real-time.\par}
 \end{enumerate}
 
-\subsection{Đánh giá}\label{sec:performance-7}
+\subsubsection{Đánh giá}\label{sec:performance-7}
 
 Đối chiếu kết quả thực đo với hai tiêu chí đặt ra ở Mục~\ref{sec:performance-1} được tổng hợp trong Bảng~\ref{tab:perf-eval}.
 
