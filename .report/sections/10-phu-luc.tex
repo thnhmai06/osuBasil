@@ -92,7 +92,7 @@ Hai pull request bị đóng là \pr{38} của PF1 và \pr{34} của I4; kết q
 
 \subsection{Ma trận story và test}\label{sec:phu-luc-4}
 
-Ma trận truy vết từng user story trong \slink{docs/user-stories.md}{docs/\allowbreak user-\allowbreak stories.\allowbreak md} tới test và kết quả. Nguồn là file TRX của system test \rlink{raw-ci-local/trx/Basil.Tests.trx}{raw-ci-local/\allowbreak trx/\allowbreak Basil.\allowbreak Tests.\allowbreak trx} (170 kết quả: 167 pass, 3 đỏ), xử lý bằng \rlink{design/trx-story-matrix.ps1}{design/\allowbreak trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1}.
+Ma trận truy vết từng user story trong \href{https://github.com/thnhmai06/osuBasil/blob/acbf9343de92ff7fc442db8508cf7b57b5cd0a77/docs/user-stories.md}{\texttt{docs/\allowbreak user-\allowbreak stories.\allowbreak md}}~\cite{userstories} tới test và kết quả. Nguồn là file TRX của system test \rlink{raw-ci-local/trx/Basil.Tests.trx}{raw-ci-local/\allowbreak trx/\allowbreak Basil.\allowbreak Tests.\allowbreak trx} (170 kết quả: 167 pass, 3 đỏ), xử lý bằng \rlink{design/trx-story-matrix.ps1}{design/\allowbreak trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1}.
 
 TRX do xUnit v3 sinh ra không mang trait, nên script gán cả 170 dòng vào \texttt{(No Story trait)} và cột F-id trống. Để có ma trận dùng được, nhóm lấy mã story từ tên test theo quy tắc 4 (\texttt{ACC\_1\_\ldots} thành \texttt{ACC-1}) và gộp theo story. Test \texttt{USR\_11\_12\_\ldots} thuộc hai story, USR-11 và USR-12, nên được tính cho cả hai. F-id lấy từ danh sách test đỏ: 3 kết quả đỏ đều thuộc \texttt{USR\_\allowbreak 10\_\allowbreak Owner\_\allowbreak Without\_\allowbreak Moderator\_\allowbreak \ldots} và gắn F-S4-01 (chương~\ref{sec:system}). Hai test \texttt{BN\_01} và \texttt{BN\_02} (banner menu) và 10 test hạ tầng (\texttt{Host\allowbreak Clients\allowbreak Connectivity\allowbreak Tests}, \texttt{Stable\allowbreak Login\allowbreak Tests}) không thuộc story nào trong 95 story. Tất cả đều xanh.
 
@@ -207,6 +207,61 @@ Bảng~\ref{tab:pl-matrix} có 95 story, 158 test và 3 kết quả đỏ. Cột
   \texttt{SYS-3} & 1 & 1 & 0 & -- \\
   \texttt{SYS-4} & 1 & 1 & 0 & -- \\
   \texttt{SYS-5} & 1 & 1 & 0 & -- \\
+\end{longtable}
+}
+
+\subsection{Tham chiếu}\label{sec:phu-luc-5}
+
+Bảng~\ref{tab:pl-thamchieu} tổng hợp mọi tham chiếu của báo cáo: mã nguồn, quản lý công việc, kết quả kiểm thử, nguồn của expected value và công cụ. Đường dẫn tới file trong \texttt{main} trỏ tới bản mới nhất; đặc tả user story trỏ tới đúng commit mà nhóm dùng khi kiểm thử.
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+  \caption{Tham chiếu của báo cáo}\label{tab:pl-thamchieu}\\
+  \toprule
+  Nhóm & Tham chiếu & Đường dẫn \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Nhóm & Tham chiếu & Đường dẫn \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Dự án & Repository osuBasil~\cite{osubasil} & \url{https://github.com/thnhmai06/osuBasil} \\
+   & Đặc tả user story (bản dùng khi kiểm thử)~\cite{userstories} & \url{https://github.com/thnhmai06/osuBasil/blob/acbf9343de92ff7fc442db8508cf7b57b5cd0a77/docs/user-stories.md} \\
+   & Phạm vi của Basil (\texttt{what-basil-is.md}) & \url{https://github.com/thnhmai06/osuBasil/blob/main/docs/explanation/servers/what-basil-is.md} \\
+   & Quy ước cho agent và người phát triển (\texttt{AGENTS.md}) & \url{https://github.com/thnhmai06/osuBasil/blob/main/AGENTS.md} \\
+  \midrule
+  Quản lý & GitHub Project 16 ``osuBasil testing plan''~\cite{project16} & \url{https://github.com/users/thnhmai06/projects/16} \\
+   & Kế hoạch kiểm thử & \url{https://github.com/thnhmai06/osuBasil/blob/test-result/plan/basil-testing-plan.md} \\
+   & Danh sách issue & \url{https://github.com/thnhmai06/osuBasil/issues?q=is\%3Aissue} \\
+   & Danh sách pull request & \url{https://github.com/thnhmai06/osuBasil/pulls?q=is\%3Apr} \\
+  \midrule
+  Kết quả & Branch \texttt{test-result}~\cite{testresult} & \url{https://github.com/thnhmai06/osuBasil/tree/test-result} \\
+   & Báo cáo tổng hợp (\texttt{README.md}) & \url{https://github.com/thnhmai06/osuBasil/blob/test-result/README.md} \\
+   & Tài liệu thiết kế test (\texttt{design/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/design} \\
+   & Kết quả chạy test, TRX (\texttt{raw-ci-local/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/raw-ci-local} \\
+   & Coverage (\texttt{coverage-html/}, \texttt{coverage-rider/}, \texttt{coverage-roslyn/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/coverage-html} \\
+   & Báo cáo Stryker (\texttt{mutation/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/mutation} \\
+   & Kết quả NBomber (\texttt{performance/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/performance} \\
+  \midrule
+  Mã nguồn test & Thư mục test (\texttt{tests/}) & \url{https://github.com/thnhmai06/osuBasil/tree/main/tests} \\
+   & Đặc tả kiểm thử tải & \url{https://github.com/thnhmai06/osuBasil/blob/main/plans/spec/load-testing.md} \\
+   & Workflow CI & \url{https://github.com/thnhmai06/osuBasil/blob/main/.github/workflows/development.yml} \\
+  \midrule
+  Nguồn expected value & bancho.py~\cite{banchopy} & \url{https://github.com/osuAkatsuki/bancho.py} \\
+   & osu!~\cite{osu} & \url{https://osu.ppy.sh} \\
+   & osu! wiki~\cite{osuwiki} & \url{https://osu.ppy.sh/wiki} \\
+  \midrule
+  Công cụ & xUnit.net v3~\cite{xunit} & \url{https://xunit.net} \\
+   & NSubstitute~\cite{nsubstitute} & \url{https://nsubstitute.github.io} \\
+   & FluentAssertions~\cite{fluentassertions} & \url{https://fluentassertions.com} \\
+   & Testcontainers for .NET~\cite{testcontainers} & \url{https://dotnet.testcontainers.org} \\
+   & WireMock.Net~\cite{wiremock} & \url{https://github.com/WireMock-Net/WireMock.Net} \\
+   & coverlet~\cite{coverlet} & \url{https://github.com/coverlet-coverage/coverlet} \\
+   & ReportGenerator~\cite{reportgenerator} & \url{https://github.com/danielpalme/ReportGenerator} \\
+   & Stryker.NET~\cite{stryker} & \url{https://stryker-mutator.io/docs/stryker-net/introduction/} \\
+   & NBomber~\cite{nbomber} & \url{https://nbomber.com} \\
 \end{longtable}
 }
 \endgroup

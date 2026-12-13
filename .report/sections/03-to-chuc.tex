@@ -108,13 +108,13 @@ Bảng~\ref{tab:to-chuc-congcu} liệt kê công cụ theo mục đích (\rlink{
     \toprule
     Mục đích & Công cụ \\
     \midrule
-    Khung test & xUnit v3 trên Microsoft.Testing.Platform \\
-    Giả lập và khẳng định & NSubstitute, FluentAssertions \\
+    Khung test & xUnit v3~\cite{xunit} trên Microsoft.Testing.Platform \\
+    Giả lập và khẳng định & NSubstitute~\cite{nsubstitute}, FluentAssertions~\cite{fluentassertions} \\
     Đồng hồ tất định & \texttt{FakeTimeProvider} (Microsoft.\allowbreak Extensions.\allowbreak TimeProvider.\allowbreak Testing) \\
-    Cơ sở dữ liệu thật & Testcontainers (PostgreSQL) \\
+    Cơ sở dữ liệu thật & Testcontainers~\cite{testcontainers} (PostgreSQL) \\
     Host REST trong process & Microsoft.AspNetCore.Mvc.Testing (\texttt{Web\allowbreak Application\allowbreak Factory}) \\
-    Giả lập dịch vụ HTTP ngoài & WireMock.Net \\
-    Coverage & coverlet và ReportGenerator trên CI; dotCover trong Rider chạy tay trên máy; công cụ Roslyn của nhóm \\
+    Giả lập dịch vụ HTTP ngoài & WireMock.Net~\cite{wiremock} \\
+    Coverage & coverlet~\cite{coverlet} và ReportGenerator~\cite{reportgenerator} trên CI; dotCover trong Rider chạy tay trên máy; công cụ Roslyn của nhóm \\
     Mutation & Stryker.NET 5.2 \cite{stryker} \\
     Performance & NBomber \cite{nbomber}, chạy trên Docker Compose \\
     CI & GitHub Actions, file \slink{.github/workflows/development.yml}{.github/\allowbreak workflows/\allowbreak development.\allowbreak yml} \\
