@@ -1,31 +1,6 @@
 % Chương System testing. Việc: Report: System testing (Project 16).
 % Dàn ý và gợi ý: OUTLINE.md chương 6. Số liệu: README mục 7.1--7.6.
 \section{System testing}\label{sec:system}
-\begingroup\sloppy % tên test và tên lớp dài: cho giãn khoảng trắng thay vì tràn lề
-\setlength{\tabcolsep}{5pt}
-% Trình bày riêng chương này: không thụt đầu dòng, cách đoạn bằng khoảng trắng;
-% ý liệt kê dùng chấm tròn và lùi vào so với câu dẫn.
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
-\raggedbottom % không giãn khoảng trắng để lấp đầy trang
-% Giảm khoảng trắng quanh hình, bảng và cho phép hình đứng chung trang với chữ.
-\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
-\setlength{\floatsep}{8pt plus 2pt minus 2pt}
-\setlength{\intextsep}{8pt plus 2pt minus 2pt}
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\bottomfraction}{0.8}
-\renewcommand{\textfraction}{0.1}
-\renewcommand{\floatpagefraction}{0.85}
-% Thu nhỏ khoảng trắng trước tiêu đề mục con và tiêu đề đoạn (giữ nguyên kiểu chữ của llncs).
-\makeatletter
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {-12\p@ \@plus -2\p@ \@minus -2\p@}{5\p@ \@plus 1\p@}%
-  {\normalfont\normalsize\bfseries\boldmath\rightskip=\z@ \@plus 8em\pretolerance=10000 }}
-\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
-  {-6\p@ \@plus -2\p@ \@minus -1\p@}{-0.5em \@plus -0.22em \@minus -0.1em}%
-  {\normalfont\normalsize\itshape}}
-\makeatother
-\setlist[itemize]{label=\textbullet, leftmargin=2em, labelsep=0.6em, itemsep=1pt, topsep=2pt}
 
 \subsection{Mục tiêu và tiêu chí}\label{sec:system-1}
 Unit test và integration test kiểm từng phần và từng chỗ ghép của Basil. System test kiểm cả server
@@ -46,7 +21,7 @@ vào server thật chạy trong process (\texttt{BasilHost}). Đây cũng là đ
 dùng đi khi có nginx đứng trước Basil. Test chỉ xét những gì người dùng nhìn thấy, tức packet Bancho
 nhận về, dòng IRC, phản hồi REST và sự kiện SSE, chứ không đọc database hay trạng thái bên trong server.
 
-Theo gợi ý của đề bài, kịch bản được chia theo \textbf{5 loại người dùng}, mỗi loại dùng một nhóm
+Theo gợi ý của đề bài, kịch bản được chia theo 5 loại người dùng, mỗi loại dùng một nhóm
 client riêng (Hình~\ref{fig:system-roles}). Người chơi dùng osu! client (Bancho, osu!web) và IRC.
 Moderator/Admin quản trị qua IRC và REST; các lệnh console được gọi thẳng vào server qua
 \texttt{BasilHost.\allowbreak{}RunConsoleAsync}. Referee điều khiển phòng giải đấu bằng lệnh \texttt{!mp} trên
@@ -225,12 +200,12 @@ phải dùng tới ngoại lệ ``không tự động hóa được''.
 
 \paragraph{Kết quả chạy.}
 Bảng~\ref{tab:system-run} là lần chạy \texttt{Basil.\allowbreak{}Tests} ngày 09/12 trên \texttt{main}
-(\resultfile{raw-ci-local/trx/Basil.Tests.trx}).
+(\linebreak[4]\resultfile{raw-ci-local/trx/Basil.Tests.trx}).
 
 \begin{table}[!htb]
   \centering
   \caption{Kết quả chạy system test}\label{tab:system-run}
-  \begin{tabular}{@{}rrrr@{}}
+  \begin{tabular}{@{}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{\hspace{1.5em}}r@{}}
     \toprule
     Tổng & Pass & Đỏ & Thời gian \\
     \midrule
@@ -240,19 +215,21 @@ Bảng~\ref{tab:system-run} là lần chạy \texttt{Basil.\allowbreak{}Tests} n
 \end{table}
 
 \begin{nhanxet}
-Cả 3 test đỏ là các dòng dữ liệu của \texttt{USR\_\allowbreak{}10\_\allowbreak{}Owner\_\allowbreak{}Without\_\allowbreak{}Moderator\_\allowbreak{}Grants\_\allowbreak{}And\_\allowbreak{}Removes\_\allowbreak{}Staff\_\allowbreak{}Privileges}
+Cả 3 test đỏ là các dòng dữ liệu của test
+\texttt{USR\_\allowbreak{}10\_\allowbreak{}Owner\_\allowbreak{}Without\_\allowbreak{}Moderator\_\allowbreak{}Grants\_\allowbreak{}And\_\allowbreak{}Removes\_\allowbreak{}Staff\_\allowbreak{}Privileges}
 và đều gắn \finding{F-S4-01} (mục~\ref{sec:system-6}), nên tiêu chí thứ hai đạt. 167 test còn lại xanh,
 trải đủ các client Stable, osu!web, IRC, REST và SSE. Toàn bộ 170 kịch bản đầu-cuối chạy trong chưa đến
 4 phút, kể cả khởi động PostgreSQL, nên bộ system test đủ nhanh để chạy ở mỗi pull request.
 \end{nhanxet}
 
 \paragraph{Coverage.}
-Bảng~\ref{tab:system-cov} là coverage của riêng system test trên các project mà nó đi qua
-(\resultfile{raw-ci-local/coverage}).
+Bảng~\ref{tab:system-cov} là coverage gộp của 8 test project trên các project mà system test đi qua
+(\resultfile{coverage-html/Summary.json}). Đây không phải coverage riêng của system test: ví dụ
+\texttt{Basil.\allowbreak{}Host.\allowbreak{}Rest} còn gồm 41 test tích hợp REST.
 
 \begin{table}[!htb]
   \centering
-  \caption{Coverage do system test đạt được}\label{tab:system-cov}
+  \caption{Coverage gộp của 8 test project}\label{tab:system-cov}
   \begin{tabular}{@{}lrr@{}}
     \toprule
     Project & Line & Branch \\
@@ -274,7 +251,7 @@ Bảng~\ref{tab:system-cov} là coverage của riêng system test trên các pro
 \texttt{Basil.\allowbreak{}Gateway} là nơi chặn đăng nhập và kiểm quyền. Project này có branch coverage cao nhất
 bảng (87.6\%). \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc} chỉ đạt 51.8\% line: nhiều
 lệnh IRC ít dùng không thuộc story nào, ví dụ \texttt{IrcCommands.\allowbreak{}RegisteredAsync} chỉ có 15.6\% branch.
-\texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} thấp nhất (15.8\% line) vì phần lớn là dashboard trên terminal, thuộc phần
+\texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} thấp nhất (15.8\% line) vì chủ yếu là dashboard terminal, thuộc phần
 ``logic hiển thị'' mà đề bài cho phép bỏ qua.
 \end{nhanxet}
 
@@ -302,15 +279,13 @@ Owner không có Moderator bị chặn khi cấp hoặc gỡ quyền staff qua R
 System testing \textbf{đạt} cả hai tiêu chí ở mục~\ref{sec:system-1}:
 \begin{itemize}
   \item 95/95 story có ít nhất một test tự động (Bảng~\ref{tab:system-coverage}, ma trận sinh bằng
-    \resultfile{design/trx-story-matrix.ps1});
+    \linebreak[4]\resultfile{design/trx-story-matrix.ps1});
   \item 3/3 test đỏ gắn đúng \finding{F-S4-01}, và 167/167 test không gắn finding đều xanh
-    (\resultfile{raw-ci-local/trx/Basil.Tests.trx}).
+    (\linebreak[4]\resultfile{raw-ci-local/trx/Basil.Tests.trx}).
 \end{itemize}
 Vì test đi qua TLS, header địa chỉ và polling như client thật, các tầng đó được kiểm cùng lúc với
 logic của story. Đồng hồ giả cho phép kiểm cả các luật về phiên và hết hạn. Ma trận
 truy vết được sinh từ file TRX, nên số liệu độ phủ story luôn lấy từ một lần chạy cụ thể.
 
-Phần CLI hiển thị và các lệnh IRC không thuộc story nào chưa được system test chạm tới, như coverage
-của \texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} và \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc} cho thấy. Hành vi khi nhiều người dùng
+Coverage gộp của \texttt{Basil.\allowbreak{}Host.\allowbreak{}Cli} (15.8\%) và \texttt{Basil.\allowbreak{}Host.\allowbreak{}Irc} (51.8\%) thấp: phần CLI hiển thị và các lệnh IRC không thuộc story nào ít được test chạm tới. Hành vi khi nhiều người dùng
 cùng lúc trong thời gian dài được đo riêng ở chương~\ref{sec:performance}.
-\endgroup
