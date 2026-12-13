@@ -1,0 +1,17 @@
+% Hình: vòng đời một công việc trên GitHub Project 16 (README mục 3.1).
+\begin{tikzpicture}[
+    font=\small,
+    st/.style={draw, rounded corners=2pt, minimum width=22mm, minimum height=7mm, align=center},
+    link/.style={-{Stealth[length=2mm]}, thick},
+    note/.style={font=\scriptsize, align=center, text=black!70}]
+  \node[st, fill=gray!15] (b) {Backlog};
+  \node[st, fill=blue!10, right=9mm of b] (r) {Ready};
+  \node[st, fill=orange!15, right=9mm of r] (p) {In progress};
+  \node[st, fill=violet!12, right=9mm of p] (v) {In review};
+  \node[st, fill=green!15, right=9mm of v] (d) {Done};
+  \foreach \a/\b in {b/r,r/p,p/v,v/d} \draw[link] (\a) -- (\b);
+  \node[note, below=2mm of r] {chọn việc,\\draft thành issue};
+  \node[note, below=2mm of p] {tự gán,\\mở PR vào \texttt{develop}};
+  \node[note, below=2mm of v] {trưởng nhóm\\review};
+  \draw[link, red!60!black, dashed, rounded corners=3pt] (v.north) -- ++(0,6mm) -| node[above, pos=0.25, font=\scriptsize, text=red!60!black] {yêu cầu sửa} (p.north);
+\end{tikzpicture}

@@ -1,18 +1,192 @@
 % Chương Tổ chức thực hiện. Việc: Report: Tổng quan, bối cảnh và tổ chức thực hiện (Project 16).
 % Dàn ý và gợi ý: OUTLINE.md chương 3. Số liệu: README mục 3.1--3.5, 4, 10.
+\newcommand{\rlink}[2]{\href{\repo/blob/test-result/#1}{\texttt{#2}}}% như \resultfile nhưng cho phép ngắt dòng
+\newcommand{\slink}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\begingroup\emergencystretch=3em % cho phép ngắt dòng ở tên mã dài, chỉ trong chương này
 \section{Tổ chức thực hiện}\label{sec:to-chuc}
 
+Nhóm làm việc từ ngày 30/11 đến 13/12/2026, phần viết test nằm gọn trong sáu ngày từ 02/12 đến 07/12. Mọi công việc đi qua một bảng quản lý chung, một bộ quy tắc chung và một đường CI chung. Nhờ đó từng sản phẩm đều truy ngược được về một issue, một pull request và một tài liệu thiết kế trong nhánh \texttt{test-result}.
+
 \subsection{Quản lý công việc}\label{sec:to-chuc-1}
-\TODO{Viết mục quản lý công việc.}
+
+Việc được chia và theo dõi trên GitHub Project 16 \cite{project16} với 19 công việc, mỗi công việc có một issue và một pull request (\rlink{README.md}{README.\allowbreak md}, mục 3.1). Quy trình có ba bước:
+\begin{enumerate}
+  \item Nhận việc. Thành viên chọn một item đang ở trạng thái Ready, tự gán mình và chuyển sang In progress. Item còn là draft thì được chuyển thành issue. Mỗi người chỉ cầm một việc tại một thời điểm, và mỗi việc có tối đa 24 giờ theo cặp Start date và Target date.
+  \item Nộp sản phẩm. Mỗi sản phẩm là một pull request vào \texttt{develop}, liên kết với issue tương ứng. Làm xong thì chuyển item sang In review để trưởng nhóm review.
+  \item Trao đổi. Tài liệu nội bộ giữa các thành viên nằm trong mục TESTING của nhóm.
+\end{enumerate}
+
+Hình~\ref{fig:to-chuc-workflow} vẽ vòng đời của một công việc. Nếu trưởng nhóm yêu cầu sửa, item quay về In progress.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/03-workflow}}
+  \caption{Vòng đời một công việc trên GitHub Project 16}\label{fig:to-chuc-workflow}
+\end{figure}
+
+Hình~\ref{fig:to-chuc-board} chụp bảng Project 16 trong lúc thực hiện, khi các nhóm Backlog, Ready, In progress, In review và Done cùng có item. Mỗi item hiển thị người nhận, pull request liên kết, mức ưu tiên (P0, P1), ngày bắt đầu, ngày hạn và loại kiểm thử.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{03-project16-board.png}
+  \caption{Bảng Project 16 trong lúc thực hiện, chụp từ trang \href{https://github.com/users/thnhmai06/projects/16}{GitHub Project 16}}\label{fig:to-chuc-board}
+\end{figure}
+
+Hình~\ref{fig:to-chuc-pr27} là \pr{27} của công việc U3 (\issue{26}), dùng làm ví dụ review. Trưởng nhóm yêu cầu thêm hai case \texttt{pp = 65535} và \texttt{pp = 65536}, vì writer của Basil ném \texttt{OverflowException} khi \texttt{pp} vượt 65535, còn bancho.py ghi giá trị đó vào trường điểm xếp hạng. Người nhận việc bổ sung test, test đỏ trên code hiện tại và được gắn finding F-U3-01.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{03-pr27.png}
+  \caption{Review của \pr{27}: yêu cầu thêm case biên cho \texttt{UserStats}, dẫn tới F-U3-01}\label{fig:to-chuc-pr27}
+\end{figure}
+
+\begin{nhanxet}
+Cả 19 công việc đều ở trạng thái Done, và 19 issue đều có pull request đi kèm (Phụ lục~\ref{sec:phu-luc-3}). Hai pull request bị đóng và thay bằng bản khác là \pr{38} (thay bằng \pr{8}, công việc PF1) và \pr{34} (thay bằng \pr{40}, công việc I4).
+\end{nhanxet}
 
 \subsection{Quy tắc chung}\label{sec:to-chuc-2}
-\TODO{Viết mục quy tắc chung.}
+
+Tám quy tắc dưới đây áp dụng cho mọi thành viên (\rlink{README.md}{README.\allowbreak md}, mục 3.2; \rlink{plan/basil-testing-plan.md}{plan/\allowbreak basil-\allowbreak testing-\allowbreak plan.\allowbreak md}). Cột thứ ba nêu việc mỗi quy tắc bảo đảm.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Tám quy tắc chung của nhóm}\label{tab:to-chuc-quytac}
+  \begin{tabularx}{\textwidth}{@{}cYY@{}}
+    \toprule
+    \# & Quy tắc & Mục đích \\
+    \midrule
+    1 & Chỉ thêm file dưới \srcfile{tests}, không sửa code server. Thấy lỗi thì báo, không tự sửa & Bộ test đo đúng code đang có \\
+    2 & Expected value lấy từ đặc tả: \texttt{docs/user-stories.md}, bancho.py, osu! wiki, RFC của giao thức. Không chạy code rồi chép kết quả vào test & Test phát hiện được chỗ code lệch đặc tả \\
+    3 & Test đỏ vì code sai đặc tả thì giữ nguyên và gắn \texttt{[Trait("Finding", "F-xxx")]}. Không sửa test cho xanh & Trưởng nhóm cố ý cấy lỗi vào project để kiểm tra cách làm của nhóm \\
+    4 & Tên test chứa mã case hoặc mã story (\texttt{BB\_12\_\ldots}, \texttt{TR\_5\_\ldots}); gắn trait \texttt{Technique}, \texttt{Story}, \texttt{Source} & Truy vết test về bảng thiết kế, story và nguồn expected \\
+    5 & Không \texttt{Thread.Sleep}; thời gian dùng \texttt{FakeTimeProvider}. Mỗi test có database riêng & Test tất định, không phụ thuộc thứ tự \\
+    6 & Trước khi dùng AI phải đưa \slink{AGENTS.md}{AGENTS.\allowbreak md} và tài liệu testing của dự án cho AI. Người nhận việc chịu trách nhiệm kiểm tra lại & Code test theo đúng quy ước của dự án \\
+    7 & Bảng thiết kế (case, CFG/DFG, kịch bản) lưu trong \srcfile{tests/Design} & Có minh chứng thiết kế cho từng test \\
+    8 & Chỉ trưởng nhóm sửa \texttt{Basil.\allowbreak slnx} và \texttt{Directory.\allowbreak Packages.\allowbreak props} & Tránh xung đột phụ thuộc giữa các pull request \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Quy tắc 3 quyết định cách đọc kết quả của cả báo cáo. Trưởng nhóm cố ý cấy lỗi vào project, nên một test đỏ vì code lệch đặc tả là kết quả đúng của bộ test, không phải lỗi của test. Nhóm giữ test đỏ và gắn mã finding để nó trỏ tới chỗ code sai. Hệ quả là job test trên \texttt{main} luôn đỏ: 18 kết quả đỏ thuộc 10 finding (15 kết quả ở unit test, 3 ở system test), và cả 18 kết quả đỏ đều gắn finding (\rlink{README.md}{README.\allowbreak md}, mục 10). Khi server được sửa theo đặc tả, các test này tự chuyển xanh mà không cần sửa test.
+
+Quy tắc 2 và 6 đến từ bài học của bài kiểm thử bằng LLM (mục~\ref{sec:boi-canh-2}). AI viết nhanh nhưng dễ chép lại hành vi của code, và khi đó test luôn xanh dù code sai. Quy tắc 2 chặn cách làm đó bằng cách buộc expected value đến từ đặc tả. Quy tắc 6 buộc AI đọc \slink{AGENTS.md}{AGENTS.\allowbreak md} trước khi viết, và người nhận việc phải tự kiểm tra lại đầu ra.
 
 \subsection{Lịch thực hiện}\label{sec:to-chuc-3}
-\TODO{Viết mục lịch thực hiện.}
+
+Kế hoạch (\rlink{plan/basil-testing-plan.md}{plan/\allowbreak basil-\allowbreak testing-\allowbreak plan.\allowbreak md}) chia công việc theo ngày từ 02/12 đến 07/12, thường ba việc chạy song song, riêng Chủ nhật 06/12 có bốn việc. Mức ưu tiên P0 là thiếu thì trượt yêu cầu, P1 là cần cho đủ điểm. Hình~\ref{fig:to-chuc-lich} đặt các công việc theo ngày và vẽ phụ thuộc giữa chúng.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/03-schedule}}
+  \caption{Lịch 02/12 đến 07/12 và phụ thuộc giữa các công việc. Mũi tên đỏ là nhánh bottom-up I1, I2, rồi I4, I5 và S2; khung nét đứt là U2 đến U6, tất cả phải xong trước M1}\label{fig:to-chuc-lich}
+\end{figure}
+
+Các phụ thuộc chính theo kế hoạch:
+\begin{itemize}
+  \item I1 (khung project test) là điều kiện của U2, U3, I2, I3 và S2.
+  \item I2 (PostgreSQL và migration) là điều kiện của I4, I5 và S2.
+  \item S3 (đăng nhập và session) là điều kiện của S4, S5 và S6.
+  \item U2, U3, U4, U5 và U6 phải xong trước M1, vì mutation testing chạy trên bộ unit test đã hoàn chỉnh.
+  \item PF1 chờ S2, vì performance test dùng lại host và client giả lập của system test.
+\end{itemize}
+
+\begin{nhanxet}
+Nhánh I1, I2, rồi I4, I5 và S2 là thứ tự ghép từ tầng thấp lên cao mà chương~\ref{sec:integration} dùng làm hướng tiếp cận: kế hoạch không cần stub cho tầng dưới vì tầng dưới luôn xong trước. Cả 19 công việc đều xong (Phụ lục~\ref{sec:phu-luc-3}).
+\end{nhanxet}
 
 \subsection{Công cụ và hạ tầng}\label{sec:to-chuc-4}
-\TODO{Viết mục công cụ và hạ tầng.}
+
+Bảng~\ref{tab:to-chuc-congcu} liệt kê công cụ theo mục đích (\rlink{README.md}{README.\allowbreak md}, mục 3.4).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Công cụ kiểm thử}\label{tab:to-chuc-congcu}
+  \begin{tabularx}{\textwidth}{@{}lY@{}}
+    \toprule
+    Mục đích & Công cụ \\
+    \midrule
+    Khung test & xUnit v3 trên Microsoft.Testing.Platform \\
+    Giả lập và khẳng định & NSubstitute, FluentAssertions \\
+    Đồng hồ tất định & \texttt{FakeTimeProvider} (Microsoft.\allowbreak Extensions.\allowbreak TimeProvider.\allowbreak Testing) \\
+    Cơ sở dữ liệu thật & Testcontainers (PostgreSQL) \\
+    Host REST trong process & Microsoft.AspNetCore.Mvc.Testing (\texttt{Web\allowbreak Application\allowbreak Factory}) \\
+    Giả lập dịch vụ HTTP ngoài & WireMock.Net \\
+    Coverage & coverlet và ReportGenerator trên CI; dotCover trong Rider chạy tay trên máy; công cụ Roslyn của nhóm \\
+    Mutation & Stryker.NET 5.2 \cite{stryker} \\
+    Performance & NBomber \cite{nbomber}, chạy trên Docker Compose \\
+    CI & GitHub Actions, file \slink{.github/workflows/development.yml}{.github/\allowbreak workflows/\allowbreak development.\allowbreak yml} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bộ test gồm các project dưới \srcfile{tests}, mỗi project phục vụ một loại kiểm thử (Bảng~\ref{tab:to-chuc-project}). Mọi project tên \texttt{*.Tests} được \slink{tests/Directory.Build.props}{tests/\allowbreak Directory.\allowbreak Build.\allowbreak props} biến thành project xUnit v3 có sẵn coverlet, NSubstitute, FluentAssertions và \texttt{FakeTimeProvider}, nên project mới chỉ cần khai báo tham chiếu tới project đích.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Các project test và loại kiểm thử tương ứng}\label{tab:to-chuc-project}
+  \begin{tabularx}{\textwidth}{@{}llY@{}}
+    \toprule
+    Project & Loại & Đối tượng \\
+    \midrule
+    \texttt{Basil.\allowbreak Shared.\allowbreak Tests} & Unit & \texttt{Basil.\allowbreak Shared} \\
+    \texttt{Basil.\allowbreak Protocol.\allowbreak Irc.\allowbreak Tests} & Unit & \texttt{Basil.\allowbreak Protocol.\allowbreak Irc} \\
+    \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable.\allowbreak Tests} & Unit & \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable} \\
+    \texttt{Basil.\allowbreak Domain.\allowbreak Tests} & Unit & \texttt{Basil.\allowbreak Domain} \\
+    \texttt{Basil.\allowbreak Infrastructure.\allowbreak Persistence.\allowbreak Tests} & Integration & Migration, repository trên PostgreSQL \\
+    \texttt{Basil.\allowbreak Infrastructure.\allowbreak Servers.\allowbreak Tests} & Integration & Client GitHub Releases qua WireMock.Net \\
+    \texttt{Basil.\allowbreak Host.\allowbreak Rest.\allowbreak Tests} & Integration & REST host qua \texttt{Web\allowbreak Application\allowbreak Factory} \\
+    \texttt{Basil.\allowbreak Tests} & System & Toàn bộ server, đóng vai người dùng \\
+    \texttt{Basil.\allowbreak Tests.\allowbreak LoadTests} & Performance & Chương trình NBomber, không phải project xUnit \\
+    \texttt{Basil.\allowbreak Tests.\allowbreak Support} & Thư viện & Fixture PostgreSQL, host trong process, edge giả lập \\
+    \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients} & Thư viện & Client giả lập Stable, IRC, REST, SSE, osu!web \\
+    \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Workload} & Thư viện & Persona tải và dữ liệu thế giới cho NBomber \\
+    \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Environment} & Thư viện & Seed dữ liệu, theo dõi server, kiểm tra sau run \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Bốn thành phần hạ tầng dùng chung cho các project này (\rlink{README.md}{README.\allowbreak md}, mục 4.2 đến 4.5):
+\begin{itemize}
+  \item \texttt{PostgresFixture} khởi động một container PostgreSQL bằng Testcontainers cho cả collection test. Mỗi test gọi \texttt{Create\allowbreak Database\allowbreak Async} để nhận một database rỗng và một thư mục \texttt{Data/} tạm, cả hai bị xóa khi test kết thúc. Nhờ đó mỗi test có trạng thái sạch mà cả bộ chỉ tốn một container. Nếu biến môi trường \texttt{BASIL\_\allowbreak TEST\_\allowbreak POSTGRES} có giá trị, fixture dùng server đó thay vì tạo container.
+  \item \texttt{BasilHost} dựng nguyên server Basil trong tiến trình test, dùng composition thật và không thay service nào bằng mock. Cổng HTTP và IRC được chọn ngẫu nhiên nên nhiều test chạy song song không đụng nhau. Đồng hồ là \texttt{FakeTimeProvider}, nên test điều khiển được thời gian (session hết hạn sau 300 giây và 8 giờ, timeout 60 giây) mà không phải chờ.
+  \item \texttt{SimulatedEdgeFront} thay nginx của môi trường thật: kết thúc TLS, chuyển tiếp HTTP kèm \texttt{X-Real-IP} và IRC kèm PROXY protocol v1, trên cổng loopback ngẫu nhiên. Gateway và các luật dựa trên địa chỉ IP được kiểm thử như trong production.
+  \item Client giả lập trong \texttt{Basil.Tests.Shared.Clients}: \texttt{StableClient}, \texttt{OsuWebClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}. Cùng một bộ client phục vụ system test (chương~\ref{sec:system}) và performance test (chương~\ref{sec:performance}).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{\input{figures/03-test-infra}}
+  \caption{Hạ tầng test dùng chung: client giả lập đi qua edge giả lập vào server thật, mỗi test có một database riêng}\label{fig:to-chuc-infra}
+\end{figure}
+
+Hình~\ref{fig:to-chuc-infra} tóm tắt đường đi này. Chương~\ref{sec:system} và chương~\ref{sec:performance} dùng lại đúng hạ tầng ấy, nên kết quả performance phản ánh các luồng mà system test đã xác nhận là đúng.
 
 \subsection{Tự động hóa và CI}\label{sec:to-chuc-5}
-\TODO{Viết mục tự động hóa và ci.}
+
+Mọi loại kiểm thử chạy bằng lệnh, không bước nào cần thao tác tay. Đây là yêu cầu "tự động hóa hoàn toàn" của đề bài. Workflow \slink{.github/workflows/development.yml}{.github/\allowbreak workflows/\allowbreak development.\allowbreak yml} có ba job liên quan tới kiểm thử (Bảng~\ref{tab:to-chuc-ci}).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \caption{Ba job kiểm thử của GitHub Actions}\label{tab:to-chuc-ci}
+  \begin{tabularx}{\textwidth}{@{}lYYl@{}}
+    \toprule
+    Job & Kích hoạt & Việc làm & Artifact \\
+    \midrule
+    \texttt{build-and-test} & Push lên \texttt{main}, \texttt{master}, \texttt{develop}; pull request mở, cập nhật, mở lại hoặc chuyển sang ready for review & Build Release; chạy từng project test với \texttt{--report-\allowbreak xunit-\allowbreak trx} và \texttt{--coverlet} xuất Cobertura; ReportGenerator gộp coverage thành HTML và tóm tắt vào trang kết quả của run & \texttt{test-results}, \texttt{coverage} \\
+    \texttt{stryker} & \texttt{workflow\_\allowbreak dispatch} với tùy chọn \texttt{stryker} & Tìm mọi \texttt{stryker-\allowbreak config.\allowbreak json} dưới \srcfile{tests}, chạy \texttt{dotnet stryker --test-\allowbreak runner mtp} cho từng project & \texttt{stryker-reports} \\
+    \texttt{nbomber} & \texttt{workflow\_\allowbreak dispatch} với tùy chọn \texttt{nbomber}; hoặc pull request chuyển sang ready for review khi có runner & Chạy \texttt{docker/\allowbreak loadtests/\allowbreak run-\allowbreak docker.\allowbreak sh run <test>} trên runner có máy bench & \texttt{nbomber-<test>} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Công việc I3 (\issue{22}, \pr{23}) đưa job test vào CI. Hai job còn lại chạy theo yêu cầu vì tốn thời gian (soak 6 giờ) và performance cần máy bench riêng. dotCover trong Rider chỉ là công cụ phụ để xem coverage trên máy, số liệu coverage chính của báo cáo đến từ job \texttt{build-and-test}.
+
+\begin{nhanxet}
+Mỗi artifact trong Bảng~\ref{tab:to-chuc-ci} là đầu vào của một chương kiểm thử: TRX và Cobertura cho chương~\ref{sec:unit} đến~\ref{sec:system}, báo cáo Stryker cho chương~\ref{sec:mutation}, báo cáo NBomber cho chương~\ref{sec:performance}. Việc job \texttt{build-and-test} đỏ trên \texttt{main} là hệ quả của quy tắc 3, không phải CI hỏng.
+\end{nhanxet}
+\endgroup

@@ -1,0 +1,13 @@
+% Hình: hạ tầng test dùng chung, từ client giả lập tới PostgreSQL riêng (README mục 4.2--4.5).
+\begin{tikzpicture}[
+    font=\small,
+    box/.style={draw, thick, align=center, inner sep=4pt, minimum height=17mm, text width=30mm},
+    link/.style={-{Stealth[length=2mm]}, thick},
+    note/.style={font=\scriptsize, align=center, text=black!70}]
+  \node[box, fill=orange!12] (c) {\textbf{Client giả lập}\\[2pt]\scriptsize\texttt{StableClient}\\\texttt{OsuWebClient}\\\texttt{IrcClient}\\\texttt{RestClient}\\\texttt{SseStream}};
+  \node[box, fill=gray!10, right=9mm of c] (e) {\textbf{Edge giả lập}\\[2pt]\scriptsize\texttt{Simulated}\\\texttt{EdgeFront}\\TLS, PROXY v1,\\\texttt{X-Real-IP}};
+  \node[box, fill=green!10, right=9mm of e] (h) {\textbf{Server thật}\\[2pt]\scriptsize\texttt{BasilHost}\\cổng ngẫu nhiên,\\\texttt{FakeTimeProvider}};
+  \node[box, fill=green!4, right=9mm of h] (d) {\textbf{PostgreSQL}\\[2pt]\scriptsize\texttt{Postgres}\\\texttt{Fixture}\\1 database mỗi test};
+  \foreach \a/\b in {c/e,e/h,h/d} \draw[link] (\a) -- (\b);
+  \node[note, below=2mm of d] {1 container\\cho cả bộ test};
+\end{tikzpicture}

@@ -1,0 +1,64 @@
+% Hình: lịch 02/12 -- 07/12 và phụ thuộc giữa các công việc (plan/basil-testing-plan.md, README mục 3.3).
+% Nhánh bottom-up I1 -> I2 -> {I4, I5, S2} tô đỏ.
+\begin{tikzpicture}[
+    font=\scriptsize,
+    t/.style={draw, rounded corners=1.5pt, minimum width=17mm, minimum height=5mm, inner sep=1pt},
+    u/.style={t, fill=blue!12}, i/.style={t, fill=green!14}, s/.style={t, fill=orange!16}, q/.style={t, fill=violet!14},
+    dep/.style={-{Stealth[length=1.5mm]}, draw=black!45, thin},
+    key/.style={-{Stealth[length=1.8mm]}, draw=red!70!black, very thick}]
+  \def\dx{22mm}
+  % tiêu đề cột ngày
+  \node[font=\scriptsize\bfseries] at (0*\dx, 14mm) {T4 02/12};
+  \node[font=\scriptsize\bfseries] at (1*\dx, 14mm) {T5 03/12};
+  \node[font=\scriptsize\bfseries] at (2*\dx, 14mm) {T6 04/12};
+  \node[font=\scriptsize\bfseries] at (3*\dx, 14mm) {T7 05/12};
+  \node[font=\scriptsize\bfseries] at (4*\dx, 6mm) {CN 06/12};
+  \node[font=\scriptsize\bfseries] at (5*\dx, 14mm) {T2 07/12};
+  % Unit
+  \node[u] (U1) at (0*\dx,0) {U1};
+  \node[u] (U2) at (1*\dx,0) {U2};
+  \node[u] (U3) at (2*\dx,0) {U3};
+  \node[u] (U4) at (3*\dx,0) {U4};
+  \node[u] (U5) at (4*\dx,0) {U5};
+  \node[u] (U6) at (4*\dx,-7mm) {U6};
+  \node[q] (M1) at (5*\dx,0) {M1};
+  % Integration
+  \node[i] (I1) at (0*\dx,-20mm) {I1};
+  \node[i] (I2) at (1*\dx,-20mm) {I2};
+  \node[i] (I3) at (1*\dx,-27mm) {I3};
+  \node[i] (I4) at (2*\dx,-20mm) {I4};
+  \node[i] (I5) at (3*\dx,-20mm) {I5};
+  % System
+  \node[s] (S1) at (0*\dx,-42mm) {S1};
+  \node[s] (S2) at (2*\dx,-42mm) {S2};
+  \node[s] (S3) at (3*\dx,-42mm) {S3};
+  \node[s] (S4) at (4*\dx,-42mm) {S4};
+  \node[s] (S5) at (4*\dx,-49mm) {S5};
+  \node[s] (S6) at (5*\dx,-42mm) {S6};
+  \node[q] (PF1) at (5*\dx,-28mm) {PF1};
+  % phụ thuộc thường
+  \draw[dep] (U1) -- (U2);
+  \draw[dep] (U2.north) to[out=50,in=130] (U4.north);
+  \draw[dep] (U3.north) to[out=50,in=130] (U5.north);
+  \draw[dep, rounded corners=2pt] (U1.south) |- (U6.west);
+  \draw[dep] (I1) -- (U2); \draw[dep] (I1) -- (U3);
+  \draw[dep] (I1) -- (I3);
+  \draw[dep] (S1.south) to[out=-40,in=-140] (S3.south); \draw[dep] (S2) -- (S3);
+  \draw[dep] (S3) -- (S4); \draw[dep] (S3) -- (S5);
+  \draw[dep] (S3.north) to[out=40,in=140] (S6.north);
+  \draw[dep] (S2) to[bend right=10] (PF1);
+  % M1 cần U2--U6
+  \node[draw, dashed, rounded corners, fit=(U2)(U3)(U4)(U5)(U6), inner sep=2.5mm, black!50] (grp) {};
+  \draw[dep] (grp.east |- M1) -- (M1);
+  % nhánh bottom-up
+  \draw[key] (I1) -- (I2);
+  \draw[key] (I2) -- (I4);
+  \draw[key] (I2.north) to[out=50,in=130] (I5.north);
+  \draw[key] (I2) -- (S2);
+  \draw[key] (I1) to[bend right=12] (S2);
+  % chú giải
+  \node[u, label={[font=\scriptsize]right:Unit}] at (0,-58mm) {};
+  \node[i, label={[font=\scriptsize]right:Integration}] at (2.0*\dx,-58mm) {};
+  \node[s, label={[font=\scriptsize]right:System}] at (3.6*\dx,-58mm) {};
+  \node[q, label={[font=\scriptsize]right:Mutation, Performance}] at (4.9*\dx,-58mm) {};
+\end{tikzpicture}
