@@ -3,16 +3,107 @@
 \section{Tổng quan}\label{sec:tong-quan}
 
 \subsection{osuBasil}\label{sec:tong-quan-1}
-\TODO{Viết mục osubasil.}
+osuBasil (gọi tắt là Basil) là một server cho client osu! stable, tập trung vào chơi nhiều người và giải đấu~\cite{osubasil}. osu! là game nhịp điệu; client osu! stable kết nối tới một server trung tâm (Bancho) để đăng nhập, vào phòng chơi nhiều người, chat và nộp điểm. Basil đóng vai server đó và chạy độc lập, không cần hạ tầng trực tuyến hay dịch vụ bên thứ ba, nên một giải đấu trên mạng LAN vẫn chạy khi mất Internet.
+
+Basil khởi đầu từ bancho.py, một server osu! mã nguồn mở, và bám cách bancho.py nói chuyện với client osu!, nhưng cố ý làm nhỏ hơn: không mang theo bảng xếp hạng, clan hay giao diện web của một server osu! đa dụng. Một tính năng của bancho.py chỉ được đưa vào Basil khi một trận hay một giải đấu cần đến nó (\href{\repo/blob/main/docs/explanation/servers/what-basil-is.md}{\texttt{what-basil-is.md}}). Hình~\ref{fig:tq-endpoints} cho thấy các loại client kết nối tới Basil.
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.9\textwidth}{!}{\input{figures/01-endpoints}}
+  \caption{Các loại client kết nối tới osuBasil và đường vào mỗi loại dùng}\label{fig:tq-endpoints}
+\end{figure}
 
 \subsection{Chức năng}\label{sec:tong-quan-2}
-\TODO{Viết mục chức năng.}
+Basil cung cấp các chức năng của một server nhiều người chơi: tài khoản và phiên đăng nhập, quyền hạn, phòng thường và phòng giải đấu, chat và kênh, điểm số và replay, beatmap kèm osu!direct (tìm và tải beatmap ngay trong game), cùng bot BasilBot nhận lệnh \texttt{!mp} để điều khiển phòng. Quyền hạn gồm sáu cờ \texttt{Player}, \texttt{Supporter}, \texttt{Moderator}, \texttt{Developer}, \texttt{Tournament} và \texttt{Owner} (\href{\repo/blob/main/docs/explanation/users/identity-and-privileges.md}{tài liệu danh tính và quyền hạn}). Bảng~\ref{tab:tq-chucnang} ghép mỗi nhóm chức năng với loại người dùng dùng nó. Năm loại người dùng này cũng là cách chia 95 user story ở chương~\ref{sec:system}: người chơi 36 story, moderator và admin 22, referee giải đấu 9, spectator và tourney client 13, tool API và quy tắc hệ thống 15.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Chức năng của Basil và loại người dùng dùng chúng}\label{tab:tq-chucnang}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}@{}}
+    \toprule
+    Nhóm chức năng & Nội dung & Người dùng chính \\
+    \midrule
+    Tài khoản, phiên, quyền & Đăng ký, đăng nhập, cấp và gỡ quyền, cấm chat (silence) & Người chơi, moderator, admin \\
+    Phòng & Phòng thường và phòng giải đấu, slot, mod, điều khiển bằng \texttt{!mp} & Người chơi, referee \\
+    Chat và kênh & Kênh công khai, tin nhắn riêng, chặn và bạn bè & Người chơi, moderator \\
+    Điểm và replay & Nộp điểm kèm replay, bảng xếp hạng theo beatmap & Người chơi \\
+    Beatmap và osu!direct & Tìm, tải beatmap, tra cứu độ khó & Người chơi \\
+    BasilBot & Lệnh \texttt{!mp} và thông báo của phòng, vòng chơi & Referee, người chơi \\
+    Theo dõi trận & Quan sát người chơi, báo cáo trận qua SSE & Spectator, tourney client, tool API \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \subsection{Kiến trúc}\label{sec:tong-quan-3}
-\TODO{Viết mục kiến trúc.}
+Mã nguồn chia thành bảy tầng: Shared, Protocol, Domain, Application, Infrastructure, Gateway và Host, cộng project \texttt{Basil} ghép chúng thành server (README mục 2.1). Bảng~\ref{tab:tq-tang} nêu vai trò từng tầng và Hình~\ref{fig:tq-arch} vẽ chiều phụ thuộc giữa các project: mũi tên đi từ project tham chiếu sang project được tham chiếu, nên các tầng nghiệp vụ nằm ở đáy.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các tầng của osuBasil}\label{tab:tq-tang}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Tầng & Project & Vai trò \\
+    \midrule
+    Shared & \texttt{Basil.\allowbreak Shared} & Tiện ích dùng chung: hash, kiểm tra đường dẫn, tập hợp đồng thời, chuỗi thời lượng \\
+    Protocol & \texttt{Protocol.\allowbreak Game.\allowbreak Stable}, \texttt{Protocol.\allowbreak Irc} & Đọc và ghi giao thức dây: packet Bancho, dòng IRC, PROXY header \\
+    Domain & \texttt{Basil.\allowbreak Domain} & Mọi luật nghiệp vụ: quyền, phiên, phòng, slot, mod, điểm \\
+    Application & \texttt{Application.\allowbreak <Module>} & Hợp đồng và điều phối của từng module \\
+    Infrastructure & \texttt{Infrastructure.\allowbreak <Module>}, \texttt{.Persistence} & Lưu trữ PostgreSQL qua EF Core, dịch vụ ngoài, xử lý lệnh bot \\
+    Gateway & \texttt{Basil.\allowbreak Gateway} & Chặn đăng nhập và kiểm soát truy cập trước khi vào host \\
+    Host & \texttt{Host.\allowbreak Stable}, \texttt{.Irc}, \texttt{.Rest}, \texttt{.Cli}, \texttt{.Shared} & Dịch giao thức của từng loại client sang lời gọi Application \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}
+    \input{figures/architecture}
+  \end{tikzpicture}%
+  }
+  \caption{Đồ thị phụ thuộc project của osuBasil}\label{fig:tq-arch}
+\end{figure}
+
+Hình này được dùng lại ở chương~\ref{sec:unit}, nơi unit test kiểm tra các project đáy cô lập, và ở chương~\ref{sec:integration}, nơi integration test ghép dần từ dưới lên.
 
 \subsection{Endpoint}\label{sec:tong-quan-4}
-\TODO{Viết mục endpoint.}
+Một server Basil phục vụ sáu đường vào cùng lúc (Bảng~\ref{tab:tq-endpoint}, theo \resultfile{README.md} mục 2.2). Mỗi đường vào có giao thức riêng, nên kiểm thử phải đi qua từng giao thức thay vì chỉ gọi vào tầng Application.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Các đường vào của osuBasil}\label{tab:tq-endpoint}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Endpoint & Client dùng & Đặc điểm \\
+    \midrule
+    HTTP polling (Bancho) & Client osu! stable & Gửi và nhận packet nhị phân qua các lần poll liên tục \\
+    osu!web & Client osu! stable & Leaderboard, nộp điểm, replay, avatar, osu!direct \\
+    REST & Tool, bot, overlay & API JSON với envelope phản hồi thống nhất, mô tả bằng OpenAPI \\
+    SSE & Overlay, tool & Luồng sự kiện real-time của phòng và trận \\
+    IRC & Client IRC, referee & IRC qua TLS; nginx gửi PROXY header kèm địa chỉ client \\
+    CLI & Quản trị viên & Dashboard terminal (XenoAtom) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \subsection{Thách thức kiểm thử}\label{sec:tong-quan-5}
-\TODO{Viết mục thách thức kiểm thử.}
+Đề bài gắn Basil với năm đặc điểm: game, backend, cơ sở dữ liệu, container và tải đồng thời cao kèm tính năng real-time (\resultfile{README.md}, mục 1). Mỗi đặc điểm đặt ra một thách thức riêng và nhóm trả lời bằng một kỹ thuật riêng, như Bảng~\ref{tab:tq-thachthuc}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Đặc điểm của Basil, thách thức kiểm thử và cách giải quyết}\label{tab:tq-thachthuc}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Đặc điểm & Thách thức kiểm thử & Cách giải quyết \\
+    \midrule
+    Game & Giao thức nhị phân riêng của osu! stable, không có đặc tả chính thức; expected value phải lấy từ bancho.py và osu! wiki & Unit test hộp đen và hộp trắng cho parser (chương~\ref{sec:unit}); client giả lập nói đúng giao thức (chương~\ref{sec:system}) \\
+    Backend & Sáu đường vào, nhiều tầng, luật quyền hạn chồng nhau & Integration test ghép dần từ dưới lên (chương~\ref{sec:integration}); system test theo user story \\
+    Cơ sở dữ liệu & Hành vi thật của PostgreSQL và migration không giả lập được bằng mock & Mỗi test một database PostgreSQL thật, chạy bằng Testcontainers (chương~\ref{sec:integration}) \\
+    Container & Server chạy sau nginx, TLS và PROXY header; môi trường phải dựng lại được & Edge giả lập trong process; chạy trên container sạch ở CI (chương~\ref{sec:to-chuc}) \\
+    Tải cao và real-time & Hàng trăm phiên polling và SSE đồng thời, lỗi chỉ lộ khi chạy lâu & Performance test bằng NBomber (chương~\ref{sec:performance}); mutation testing đo chất lượng bộ test (chương~\ref{sec:mutation}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Năm đặc điểm này giải thích vì sao một loại kiểm thử không đủ: unit test không thấy lỗi ở ranh giới giữa các tầng, integration test không thấy lỗi theo luồng người dùng, system test không đo được tải, và performance test không nói được bộ test có bắt lỗi hay không.

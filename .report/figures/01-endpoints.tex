@@ -1,0 +1,16 @@
+% Hình chương 1: các client kết nối tới Basil qua sáu đường vào. Dùng trong sections/01-tong-quan.tex.
+\begin{tikzpicture}[font=\small,
+    client/.style={draw, rounded corners=2pt, fill=orange!12, minimum width=44mm, minimum height=8mm, align=center},
+    srv/.style={draw, thick, fill=green!10, minimum width=40mm, align=center, inner sep=4pt},
+    link/.style={-{Stealth[length=2mm]}, draw=black!60}]
+  \node[client] (stable) at (0,0) {Client osu! stable};
+  \node[client] (irc)    at (0,-1.3) {Client IRC, referee};
+  \node[client] (tool)   at (0,-2.6) {Tool, bot, overlay};
+  \node[client] (cli)    at (0,-3.9) {Quản trị viên (terminal)};
+  \node[srv, minimum height=44mm] (basil) at (8,-1.95)
+    {\textbf{osuBasil}\\[3pt]\scriptsize HTTP polling (Bancho)\\ osu!web\\ IRC qua TLS\\ REST\\ SSE\\ CLI};
+  \draw[link] (stable.east) -- node[above, font=\scriptsize, sloped, pos=0.55] {Bancho, osu!web} (basil.west |- stable.east);
+  \draw[link] (irc.east) -- node[above, font=\scriptsize, sloped, pos=0.55] {IRC, TLS} (basil.west |- irc.east);
+  \draw[link] (tool.east) -- node[above, font=\scriptsize, sloped, pos=0.55] {REST, SSE} (basil.west |- tool.east);
+  \draw[link] (cli.east) -- node[above, font=\scriptsize, sloped, pos=0.55] {CLI} (basil.west |- cli.east);
+\end{tikzpicture}
