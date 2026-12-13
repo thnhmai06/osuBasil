@@ -80,7 +80,7 @@ Năm công việc tích hợp được triển khai theo đúng thứ tự phụ
 {\emergencystretch=3em Công việc này được quản lý tại \issue{12} và hoàn thành qua \pr{10}. Nhóm khởi tạo các project test cho từng tầng và cấu hình phụ thuộc chung tại \href{\repo/blob/main/tests/Directory.Build.props}{\texttt{tests/\hspace{0pt}Directory.Build.props}}. Nhờ cấu hình này, mọi project có hậu tố \texttt{*.Tests} tự động trở thành project xUnit v3 tích hợp sẵn coverlet, NSubstitute, FluentAssertions và \texttt{FakeTimeProvider}, giúp các công việc sau chỉ cần khai báo tham chiếu tới project đích.\par}
 
 \paragraph{I2: PostgreSQL và migration.}
-{\emergencystretch=3em Công việc này thuộc \issue{18}, \pr{20} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}}. Nhóm xây dựng \texttt{PostgresFixture} trong \srcfile{tests/Support}: fixture này khởi động một container PostgreSQL duy nhất bằng Testcontainers cho cả collection test; mỗi bài test gọi \texttt{CreateDatabaseAsync} để nhận một database rỗng riêng (\texttt{CREATE DATABASE}) kèm thư mục \texttt{Data/} tạm, và \texttt{TestDatabase} tự xóa sạch cả hai khi test kết thúc. Hai kịch bản migration cốt lõi gồm:\par}
+{\emergencystretch=3em Công việc này thuộc \issue{18}, \pr{20} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}}. Nhóm xây dựng \texttt{PostgresFixture} trong \srcfile{tests/Support}: fixture này khởi động một container PostgreSQL duy nhất bằng Testcontainers cho cả collection test; mỗi bài test gọi \texttt{CreateDatabaseAsync} để nhận một database rỗng riêng (\texttt{CREATE DATABASE}) kèm thư mục \texttt{Data/} tạm, và \texttt{TestDatabase} tự xóa sạch cả hai khi test kết thúc. Hai kịch bản migration gồm:\par}
 \begin{itemize}
   \item {\emergencystretch=3em {\footnotesize\texttt{MG\_01\_MigrateAsync\_CreatesEveryModuleTablesOnEmptyDatabase}}: chạy migration của toàn bộ 8 module (Users, Sessions, Beatmaps, Content, Shared, Scores, Multiplayer, Chat) trên database rỗng và xác nhận mọi bảng đã được tạo đúng.\par}
   \item {\emergencystretch=3em \texttt{MG\_02\_\hspace{0pt}MigrateAsync\_\hspace{0pt}Refuses\hspace{0pt}Unknown\hspace{0pt}Applied\hspace{0pt}Migration}: chèn vào bảng lịch sử một migration mà chương trình hiện tại không nhận diện, kiểm tra server từ chối khởi động theo yêu cầu F-119 nhằm ngăn ứng dụng chạy trên schema mới hơn chính nó.\par}
@@ -216,7 +216,7 @@ Kết quả đo trên nhánh \texttt{main} tại commit \texttt{d7e529fa4} ngày
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \caption{Đánh giá mức độ đạt tiêu chí của kiểm thử tích hợp}\label{tab:int-eval}
-  \begin{tabular}{@{}p{2.6cm} p{2.4cm} c p{5.5cm}@{}}
+  \begin{tabular}{@{}p{2.6cm} p{2.4cm} c p{5.1cm}@{}}
     \toprule
     Tiêu chí & Kết quả thực đo & Trạng thái & Minh chứng \\
     \midrule
