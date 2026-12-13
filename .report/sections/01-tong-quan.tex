@@ -5,6 +5,14 @@
 \subsection{osuBasil}\label{sec:tong-quan-1}
 osuBasil (gọi tắt là Basil) là một server cho client osu! stable, tập trung vào chơi nhiều người và giải đấu~\cite{osubasil}. osu! là game nhịp điệu; client osu! stable kết nối tới một server trung tâm (Bancho) để đăng nhập, vào phòng chơi nhiều người, chat và nộp điểm. Basil đóng vai server đó và chạy độc lập, không cần hạ tầng trực tuyến hay dịch vụ bên thứ ba, nên một giải đấu trên mạng LAN vẫn chạy khi mất Internet.
 
+Nhu cầu này đến từ các giải osu! LAN (Hình~\ref{fig:tq-lan}). Khi vẫn dùng Bancho, máy chủ chính thức của osu!, việc vận hành giải phụ thuộc vào đường truyền Internet: đường truyền gặp sự cố, hoặc phải gánh thêm nhiều tải khác, thì cả trận đấu bị ảnh hưởng. osu! cũng không có API cho input của người chơi, điểm hiện tại hay trạng thái phòng, nên đội kỹ thuật phải đọc bộ nhớ của client để đưa dữ liệu lên luồng phát.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\textwidth]{01-lan.jpg}
+  \caption{Thi đấu tại một giải osu! LAN. Ảnh: gallery Kuina}\label{fig:tq-lan}
+\end{figure}
+
 Basil khởi đầu từ bancho.py, một server osu! mã nguồn mở, và bám cách bancho.py nói chuyện với client osu!, nhưng cố ý làm nhỏ hơn: không mang theo bảng xếp hạng, clan hay giao diện web của một server osu! đa dụng. Một tính năng của bancho.py chỉ được đưa vào Basil khi một trận hay một giải đấu cần đến nó (\href{\repo/blob/main/docs/explanation/servers/what-basil-is.md}{\texttt{what-basil-is.md}}). Hình~\ref{fig:tq-endpoints} cho thấy các loại client kết nối tới Basil.
 
 \begin{figure}[htbp]
