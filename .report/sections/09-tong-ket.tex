@@ -1,21 +1,187 @@
 % Chương Tổng kết. Việc: Report: Tổng kết (Project 16).
 % Dàn ý và gợi ý: OUTLINE.md chương 9. Số liệu: các chương 4--8 (không lấy thẳng từ README).
 \section{Tổng kết}\label{sec:tong-ket}
+\begingroup\sloppy % tên lớp và tên hàm dài: cho giãn khoảng trắng thay vì tràn lề
+
 
 \subsection{Đối chiếu tiêu chí}\label{sec:tong-ket-1}
-\TODO{Viết mục đối chiếu tiêu chí.}
+
+Bảng~\ref{tab:tk-tieuchi} đối chiếu tiêu chí với kết quả ở các chương kiểm thử.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Đối chiếu tiêu chí và kết quả của năm loại kiểm thử}\label{tab:tk-tieuchi}
+  \begin{tabularx}{\textwidth}{@{}lp{2.7cm}Xp{1.5cm}l@{}}
+    \toprule
+    Loại & Tiêu chí & Kết quả & Trạng thái & Bằng chứng \\
+    \midrule
+    \multirow{4}{*}{Unit}
+      & 100\% test không gắn trait \texttt{Finding} đạt & 944/944 đạt; 15 test đỏ đều gắn finding & Đạt & Bảng~\ref{tab:unit-ketqua} \\
+      & Đủ 5 kỹ thuật & EP 204, BVA 93, DT 37, CFT 68, DFT 5 lần gắn trait & Đạt & Bảng~\ref{tab:unit-techniques} \\
+      & Phủ đủ đường đi theo $V(G)$ và all-uses & Hai cách tính $V(G)$ khớp; Irc đạt 216/216 nhánh; mọi cặp def-use ở U4, U5 có test & Đạt & Bảng~\ref{tab:unit-vg} \\
+      & Line $\ge 80\%$, branch $\ge 70\%$ & Domain đạt 79.7\% line và 69.8\% branch & Đạt ở 3/4 project & Bảng~\ref{tab:unit-coverage} \\
+    \midrule
+    \multirow{3}{*}{Integration}
+      & 100\% test đạt trên container sạch & 63/63 đạt & Đạt & Bảng~\ref{tab:int-results} \\
+      & Mỗi test một database & \texttt{PostgresFixture} tạo database riêng & Đạt & Bảng~\ref{tab:int-eval} \\
+      & OpenAPI khớp phản hồi REST thực tế & 41/41 test REST đạt & Đạt & Bảng~\ref{tab:int-eval} \\
+    \midrule
+    \multirow{2}{*}{System}
+      & Mỗi story có $\ge 1$ test & 95/95 story & Đạt & Bảng~\ref{tab:system-coverage} \\
+      & Story đỏ gắn đúng F-id & 3/3 test đỏ gắn \finding{F-S4-01} & Đạt & Bảng~\ref{tab:system-run} \\
+    \midrule
+    \multirow{2}{*}{Performance}
+      & Smoke lỗi $\le 1\%$ & 0/5\,348 lỗi (0\%); 261/261 score lưu đúng & Đạt & Bảng~\ref{tab:perf-smoke-metrics} \\
+      & Đạt \texttt{SloThresholds} ở tải thiết kế ($\le 1000$ session) & Không ngưỡng nào hỏng ở \texttt{load-500}, \texttt{load-1000}, \texttt{spike}, \texttt{stress}; hỏng 4 ở \texttt{load-2000}, 8 ở \texttt{capacity} (cũng là dòng 4 CPU của \texttt{scalability}), 20/17 ở \texttt{scalability} (1/2 CPU), 17 ở \texttt{soak} & Đạt ở tải thiết kế và \texttt{stress}; trượt ở tải cao và \texttt{soak} & Bảng~\ref{tab:perf-load}, \ref{tab:perf-scalability}, \ref{tab:perf-soak-summary} \\
+    \midrule
+    Mutation
+      & Score $\ge 60\%$ & Từ 78.4\% (\texttt{Shared}) đến 93.3\% (\texttt{Irc}) & Đạt 4/4 project & Bảng~\ref{tab:mutation-final} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+10/12 tiêu chí đạt đầy đủ. Coverage của \texttt{Basil.Domain} còn thiếu 5 dòng (0.3 điểm phần trăm) và 3 nhánh (0.2 điểm phần trăm). Kiểm thử hiệu năng đạt ở tải thiết kế và trong lần chạy \texttt{stress}; \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} và \texttt{soak} vượt ngưỡng độ trễ. Trong unit, integration và system, mọi test đỏ đều gắn finding.
+\end{nhanxet}
 
 \subsection{Finding}\label{sec:tong-ket-2}
-\TODO{Viết mục finding.}
+
+Bảng~\ref{tab:tk-finding} gồm 9 finding từ unit testing và 1 từ system testing. Cột ``Đỏ'' ghi số test đỏ tương ứng.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Mười finding, phân nhóm theo ảnh hưởng}\label{tab:tk-finding}
+  \begin{tabularx}{\textwidth}{@{}lllp{2.1cm}rXl@{}}
+    \toprule
+    Finding & Loại & Kỹ thuật & Đối tượng & Đỏ & Hành vi sai & Issue \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Bảo mật}} \\
+    \finding{F-U2-01} & Unit & BVA & \texttt{PathValidation} & 6 & Chấp nhận tên thiết bị Windows từ \texttt{COM1--COM3}, \texttt{LPT1--LPT3} & --- \\
+    \finding{F-U2-06} & Unit & EP & SASL \texttt{PLAIN} & 1 & Cho đăng nhập IRC dưới danh nghĩa người khác & --- \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Dữ liệu}} \\
+    \finding{F-U2-02} & Unit & EP & \texttt{ConcurrentSet} & 1 & Xử lý phần tử lặp hai lần, làm thừa phần tử trong kết quả & --- \\
+    \finding{F-U2-04} & Unit & BVA & \texttt{IrcText.Limit} & 1 & Cắt giữa cặp surrogate ở giới hạn 450 ký tự, làm hỏng tin nhắn có emoji & \issue{60} \\
+    \finding{F-U3-01} & Unit & BVA & \texttt{PacketWriter} & 2 & Với pp $> 65\,535$, ném lỗi khi ghi gói user stats & \issue{55} \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Chức năng}} \\
+    \finding{F-U2-03} & Unit & BVA & \texttt{IrcLines.\allowbreak ReadAsync} & 1 & Không coi dòng 8\,704 byte là vượt giới hạn & --- \\
+    \finding{F-U2-05} & Unit & BVA & \texttt{IrcText.Pack} & 1 & Không tính khoảng trắng phân cách nên không tách dòng đúng giới hạn & --- \\
+    \finding{F-U6-01} & Unit & EP & \texttt{GameMods} & 1 & Giữ cả HalfTime và Nightcore & --- \\
+    \finding{F-U6-02} & Unit & BVA & \texttt{GameMods} & 1 & Coi bit mod ngoài enum là hợp lệ & --- \\
+    \finding{F-S4-01} & System & USR-10 & \texttt{PATCH /v1/\allowbreak users/\{id\}} & 3 & Owner không có Moderator không thể cấp hoặc gỡ quyền staff qua REST & --- \\
+    \midrule
+    \multicolumn{4}{@{}l}{Cộng} & 18 & & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Cả 18 test đỏ (15 unit, 3 system) đều chỉ ra lỗi trong server; integration không có test đỏ. Cả 10 finding được phát hiện bằng kỹ thuật hộp đen (EP, BVA và kịch bản user story), trong đó kết quả mong đợi được lấy từ đặc tả. Kiểm thử hộp trắng xác nhận các đường đi đã thiết kế được thực thi, nhưng không tự xác nhận hành vi có đúng đặc tả hay không. Ba finding BVA của giao thức IRC đều phát sinh ở giới hạn độ dài.
+\end{nhanxet}
+
+Kiểm thử hiệu năng không gắn F-id: NBomber đánh giá theo ngưỡng của cả lần chạy, không theo từng test. Hai điểm nghẽn được trình bày ở mục~\ref{sec:performance-6}.
 
 \subsection{Chất lượng bộ test}\label{sec:tong-ket-3}
-\TODO{Viết mục chất lượng bộ test.}
+
+Coverage cho biết phần mã nào đã được thực thi; mutation score đo khả năng test phát hiện thay đổi sai trong phần mã đó. Bảng~\ref{tab:tk-chatluong} và Hình~\ref{fig:tk-scatter} so sánh hai thước đo trên bốn project unit test.
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{5pt}
+  \caption{Branch coverage và mutation score, lấy từ Bảng~\ref{tab:unit-coverage} và Bảng~\ref{tab:mutation-final}}\label{tab:tk-chatluong}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Project & \makecell[r]{Branch\\(coverlet)} & \makecell[r]{Mutation\\score} & \makecell[r]{Covered\\score} & \makecell[r]{No\\Coverage} \\
+    \midrule
+    \texttt{Basil.Protocol.Irc}         & 100\%  & 93.3\% & 93.3\% & 0 \\
+    \texttt{Basil.Protocol.Game.Stable} & 97.3\% & 89.1\% & 90.0\% & 5 \\
+    \texttt{Basil.Shared}               & 77.9\% & 78.4\% & 94.2\% & 31 \\
+    \texttt{Basil.Domain}               & 69.8\% & 92.7\% & 94.9\% & 21 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=9.5cm, height=6cm,
+      xmin=60, xmax=105, ymin=70, ymax=100,
+      xlabel={Branch coverage (coverlet), \%},
+      ylabel={Score, \%},
+      label style={font=\footnotesize},
+      tick label style={font=\footnotesize},
+      grid=both, grid style={dashed, gray!30},
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, font=\scriptsize, draw=none},
+      clip=false
+    ]
+      \addplot[only marks, mark=*, mark size=2.6pt, blue!70!black]
+        coordinates { (100,93.3) (97.3,89.1) (77.9,78.4) (69.8,92.7) };
+      \addplot[only marks, mark=o, mark size=2.6pt, orange!85!black, thick]
+        coordinates { (100,93.3) (97.3,90.0) (77.9,94.2) (69.8,94.9) };
+      \node[font=\scriptsize, anchor=south] at (axis cs:100,94) {Irc};
+      \node[font=\scriptsize, anchor=north] at (axis cs:97.3,88.4) {Game.Stable};
+      \node[font=\scriptsize, anchor=west] at (axis cs:78.6,78.4) {Shared};
+      \node[font=\scriptsize, anchor=east] at (axis cs:69.1,92.7) {Domain};
+      \draw[dashed, red!70!black] (axis cs:70,70) -- (axis cs:70,100);
+      \legend{Mutation score, Covered score}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{Branch coverage và mutation score theo project; đường đứt là ngưỡng branch 70\%}\label{fig:tk-scatter}
+\end{figure}
+
+\begin{nhanxet}
+\texttt{Basil.Protocol.Irc} cao nhất về branch coverage và mutation score; \texttt{Basil.Shared} thấp nhất ở cả hai. Ở Shared, hai thước đo chỉ ra cùng các vùng còn thiếu: \texttt{DurationText} thiếu 12 nhánh và còn 11 mutant chưa bị diệt; \texttt{Comparisons} thiếu 4 nhánh và còn 7 mutant. Covered score của cả bốn project đạt ít nhất 90.0\%; trong phạm vi Stryker đo và test đã chạy qua, phần lớn mutant đều bị phát hiện. Điểm mutation thấp của Shared chủ yếu do còn đoạn mã chưa được test chạm tới.
+\end{nhanxet}
+
+\texttt{Basil.Domain} có branch coverage thấp nhất (69.8\%) nhưng mutation score đạt 92.7\%. Hai số liệu dùng phạm vi khác nhau: coverage gộp cả system test, còn Stryker chỉ đột biến các file luật nghiệp vụ (\srcfile{tests/Domain/stryker-config.json}). Phạm vi Stryker không gồm một số hàm chưa đủ coverage, như \texttt{TeamVersusResult.\allowbreak Decide} và \texttt{CountryExtensions.\allowbreak Describe}. Vì vậy, điểm mutation cao phản ánh phần luật nghiệp vụ nằm trong phạm vi đo; nó chưa phản ánh các hàm tính kết quả trận và chuyển đổi dữ liệu còn thiếu coverage.
 
 \subsection{Chuỗi ba bài}\label{sec:tong-ket-4}
-\TODO{Viết mục chuỗi ba bài.}
+
+Mục~\ref{sec:boi-canh-1} đặt câu hỏi: làm sao để kiểm thử theo kịp khi AI hỗ trợ viết mã? Ba bài lần lượt đưa ra nguyên tắc, hạ tầng và kết quả áp dụng.
+
+\paragraph{Bài kiểm thử bằng LLM.} Nguyên tắc được giữ lại là dùng AI để soạn nháp, lấy giá trị mong đợi từ đặc tả và để người nhận việc kiểm tra lại (quy tắc \#2, \#6 tại mục~\ref{sec:to-chuc-2}). Ở dự án này, nhóm đối chiếu giao thức với test gốc của \texttt{bancho.py}; riêng U3 chuyển 56 cặp byte từ \texttt{packets\_test.py} (mục~\ref{sec:unit-3}). Nhờ lấy kết quả mong đợi độc lập với mã nguồn đang kiểm thử, nhóm giữ được 18 test đỏ và phân loại chúng thành 10 finding.
+
+\paragraph{Bài kiểm thử phi chức năng.} Nhóm dùng lại bộ client giả lập \texttt{Basil.Tests.Shared.Clients}, mô hình persona và \texttt{SloThresholds}. Client này phục vụ cả system test (S2) lẫn performance test (PF1), nên hai loại kiểm thử đi qua cùng các luồng giao tiếp.
+
+\paragraph{Đợt kiểm thử này.} Trong hai tuần, nhóm hoàn thành 19 công việc, chạy 1\,192 test tự động (959 unit, 63 integration, 170 system), 10 kịch bản NBomber và Stryker trên 4 project. Quy trình chạy tự động. Kết quả cho thấy vai trò của người kiểm thử vẫn nằm ở việc đọc đặc tả, thiết kế ca kiểm thử và xác định test đỏ bắt lỗi trong server hay trong chính test.
 
 \subsection{Phần còn để mở}\label{sec:tong-ket-5}
-\TODO{Viết mục phần còn để mở.}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Các hạng mục còn để mở}\label{tab:tk-mo}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Hạng mục & Hiện trạng & Hướng xử lý \\
+    \midrule
+    10 finding & Giữ nguyên 18 test đỏ theo quy tắc \#3; mới có issue cho 2 finding (\issue{55}, \issue{60}) & Mở issue cho các finding còn lại; ưu tiên hai lỗi bảo mật \finding{F-U2-01}, \finding{F-U2-06} và sửa server theo đặc tả \\
+    Coverage \texttt{Basil.Domain} & 79.7\% line, 69.8\% branch; thiếu 5 dòng và 3 nhánh & Thêm test unit cho \texttt{TeamVersusResult.Decide}, \texttt{HeadToHeadResult.Decide} và các hàm chuyển đổi (mục~\ref{sec:unit-5}) \\
+    Độ trễ khi vượt tải và trong soak & p95/p99 của poll, submit, REST vượt ngưỡng ở \texttt{load-2000}, \texttt{capacity}, \texttt{scalability}, \texttt{soak} & Tối ưu truy vấn cơ sở dữ liệu và hàng đợi event (mục~\ref{sec:performance-6}) \\
+    Mutant của Shared và Irc & Chưa phân loại từng mutant còn sống & Phân loại như đã làm với Domain và Game.Stable; thêm test cho \texttt{DurationText}, \texttt{EnumExtensions}, \texttt{Comparisons} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{nhanxet}
+Không cần viết lại bộ test hiện có. Các finding và vấn đề độ trễ cần xử lý ở server; phần thiếu coverage và mutant còn sống cần được bổ sung test tại các hàm đã xác định.
+\end{nhanxet}
 
 \subsection{Bài học}\label{sec:tong-ket-6}
-\TODO{Viết mục bài học.}
+
+\begin{enumerate}
+  \item \textbf{Thiết kế case trước khi viết test.} U1 lập 281 case black-box từ đặc tả trước khi viết test (\resultfile{design/black-box.md}). Ba lỗi BVA ở Bảng~\ref{tab:tk-finding} nằm đúng ở các biên mà bảng case đã chọn.
+  \item \textbf{Tài liệu thiết kế giúp review.} Bảng case, CFG, bảng def-use và kịch bản được lưu tại \resultfile{design/}; reviewer có thể đối chiếu test với thiết kế.
+  \item \textbf{Trait giữ đường truy vết.} Script đọc các trait \texttt{Story}, \texttt{Finding}, \texttt{Technique}, \texttt{Source} trong TRX để sinh ma trận 95/95 story (\resultfile{design/trx-story-matrix.ps1}).
+  \item \textbf{Dùng chung hạ tầng.} \texttt{BasilHost}, edge giả lập và client giả lập được dựng ở S2 rồi dùng lại cho PF1.
+  \item \textbf{CI cần phát hiện test đỏ không có finding.} Job test trên \texttt{main} hiện đỏ vì 18 test gắn finding; một test đỏ không gắn finding sẽ báo hiệu sai lệch cần xử lý.
+\end{enumerate}
+\endgroup
