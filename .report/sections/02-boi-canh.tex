@@ -3,13 +3,59 @@
 \section{Bối cảnh}\label{sec:boi-canh}
 
 \subsection{Vấn đề chung}\label{sec:boi-canh-1}
-\TODO{Viết mục vấn đề chung.}
+Muốn biết code có đáp ứng đặc tả hay không thì phải kiểm thử nó. AI viết code ngày càng nhanh, nhưng test thường bị dời lại phía sau, nên lượng code tăng còn lượng test giữ nguyên hoặc giảm, và rủi ro tăng theo khoảng cách đó. Câu hỏi xuyên suốt ba bài của nhóm là: khi code ra nhanh như vậy, làm sao kiểm chứng được nó đúng, và AI có giúp được phần kiểm chứng hay không?
 
 \subsection{Kiểm thử bằng LLM}\label{sec:boi-canh-2}
-\TODO{Viết mục kiểm thử bằng llm.}
+Bài đầu tiên, làm cách đây bốn tuần, hỏi: mô hình ngôn ngữ lớn (LLM) có xây dựng được test case tốt không. Bài này không chép lại kết quả của bài đó, chỉ giữ lại bài học nhóm mang sang.
+
+Bài học là LLM viết được bản nháp test với tốc độ cao, nhưng nó không biết hệ thống phải làm gì ngoài những gì nó đọc được. Nếu để LLM chạy code rồi ghi kết quả đó làm expected value (giá trị kỳ vọng), test sẽ xanh ngay cả khi code sai, vì test chỉ lặp lại hành vi hiện có. Expected value phải lấy từ đặc tả, và người nhận việc phải tự đối chiếu bản nháp với đặc tả đó.
+
+Bài học này đã thành hai quy tắc chung của bài hiện tại (\resultfile{README.md}, mục 3.2):
+\begin{itemize}
+  \item Quy tắc \#2: expected value lấy từ đặc tả (\texttt{docs/user-stories.md}, bancho.py, osu! wiki, RFC của giao thức); không chạy code rồi chép kết quả vào test.
+  \item Quy tắc \#6: trước khi dùng AI phải đưa \srcfile{AGENTS.md} và tài liệu testing của dự án cho AI; người nhận việc chịu trách nhiệm kiểm tra lại.
+\end{itemize}
 
 \subsection{Kiểm thử phi chức năng}\label{sec:boi-canh-3}
-\TODO{Viết mục kiểm thử phi chức năng.}
+Bài thứ hai, làm cách đây ba tuần, chọn một yêu cầu phi chức năng là khả năng chịu tải và kiểm thử nó bằng NBomber~\cite{nbomber}, trên chính osuBasil. Phát biểu của bài: Basil phục vụ N phiên online đồng thời trong một giải đấu trực tiếp mà vẫn đạt các ngưỡng mức dịch vụ (SLO, service level objective). Bài chạy sáu loại test (load, stress, spike, soak, capacity, scalability) trên một máy, với phần cứng cố định và phần mềm là biến duy nhất.
+
+Kết quả chính theo \texttt{02-results.md} và \texttt{03-findings-\allowbreak and-\allowbreak hypotheses.md} của bài đó:
+\begin{itemize}
+  \item Trần theo SLO là 1\,200 phiên với Basil 4 luồng; nhóm chọn N $=$ 1\,000 phiên, bằng 83\% trần, để chạy load. Khi tăng số luồng CPU của Basil từ 1 lên 2 rồi 4, trần lần lượt là 375, 600 và 1\,200 phiên.
+  \item Server không sập ở mọi lượt đo: không restart, không hết bộ nhớ. Quá tải thể hiện bằng phản hồi 503, không phải lỗi hay độ trễ lớn; ngay ở trần 1\,200 phiên, 16\% request getscores bị từ chối.
+  \item Soak 6 giờ ở 700 phiên trượt SLO: độ trễ nộp điểm tăng đều theo giờ và vượt 1 giây từ giờ thứ 4. Nguyên nhân chưa xác định, ứng viên mạnh nhất là server đọc lại toàn bộ báo cáo trận mỗi giây cho mỗi trận có người xem.
+\end{itemize}
+
+Bài để lại ba thứ mà bài hiện tại dùng lại:
+\begin{itemize}
+  \item bộ client giả lập \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, dùng lại cho system test (chương~\ref{sec:system});
+  \item mô hình persona (mỗi persona là một vai người dùng làm đúng chuỗi thao tác của vai đó) và hàm \texttt{SloThresholds}, dùng lại cho công việc PF1 ở chương~\ref{sec:performance};
+  \item hạ tầng Docker và phương pháp đo, với các số liệu của bài đó làm mốc so sánh.
+\end{itemize}
+Vì system test và performance test dùng chung một bộ client, performance test đo đúng những luồng mà system test đã xác nhận là đúng chức năng.
 
 \subsection{Kiểm thử toàn diện}\label{sec:boi-canh-4}
-\TODO{Viết mục kiểm thử toàn diện.}
+Bài thứ ba, từ 30/11 đến 13/12/2026, áp dụng toàn bộ quy trình kiểm thử cho một dự án lớn. Đề bài yêu cầu: kiểm thử đơn vị (đủ hộp đen và hộp trắng), kiểm thử tích hợp và kiểm thử hệ thống đóng vai người dùng theo user story; mọi bước tự động hóa hoàn toàn, có tiêu chí đạt cho từng loại và có minh chứng cho mọi kết luận.
+
+Phạm vi là toàn bộ osuBasil, trừ hai phần (\resultfile{README.md}, mục 2.3):
+\begin{itemize}
+  \item phần hiển thị của CLI dashboard, vì đây là giao diện vẽ trên terminal, đúng ngoại lệ ``logic không thể test được như hiển thị'' của đề bài;
+  \item pp, vì trong Basil pp chỉ để hiển thị, nên nhóm không chuyển các test xếp hạng theo pp từ bancho.py.
+\end{itemize}
+Ngoài ba loại bắt buộc, nhóm thêm hai loại để đo chất lượng của chính bộ test: mutation testing (cố ý chèn lỗi vào code để xem test có bắt được không) và performance testing, kế thừa từ bài trước. Bảng~\ref{tab:bc-tieuchi} là tiêu chí đạt của năm loại (\resultfile{README.md}, mục 3.5); mỗi chương sau quay lại đối chiếu với bảng này.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tiêu chí đạt của năm loại kiểm thử}\label{tab:bc-tieuchi}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Loại & Đạt khi \\
+    \midrule
+    Unit & 100\% test không gắn \texttt{Finding} pass; line $\ge 80\%$, branch $\ge 70\%$ trên project đích; mỗi hàm white-box phủ đủ đường độc lập theo $V(G)$ và all-uses; đủ 5 kỹ thuật BVA, EP, DT, CFT, DFT \\
+    Integration & 100\% pass trên container sạch, mỗi test một database; OpenAPI khớp response thật \\
+    System & Mỗi story trong 95 story có ít nhất 1 test hoặc lý do không tự động hóa được; story đỏ gắn đúng F-id \\
+    Performance & Đạt \texttt{SloThresholds}; Smoke lỗi $\le 1\%$ \\
+    Mutation & Mutation score $\ge 60\%$ trên project đích \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
