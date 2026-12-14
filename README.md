@@ -495,6 +495,25 @@ Nhận xét:
 
 Nhận xét: Persistence không có nhánh (toàn bộ là cấu hình EF Core và migration), nên line 97.7% là thước đo đầy đủ. Servers có branch 43.7% (7/16) vì các nhánh còn lại là xử lý lỗi mạng mà bộ test chưa giả lập.
 
+### 6.6. Điểm tích hợp chưa có test
+
+Nguồn: [`design/integration-dependencies.md`](design/integration-dependencies.md).
+
+Phân tích phụ thuộc giữa các module tại commit `d7e529fa4` cho ra 30 điểm tích hợp: 7 có test tích hợp, 15 chỉ có test hệ thống và 8 chưa có test ở mức nào.
+
+| Điểm | Chỗ ghép | Rủi ro chưa được kiểm |
+|---|---|---|
+| IP-04 | Sessions, lưu phiên | Lưu `SessionClosed` lỗi chỉ được ghi log, dòng phiên có thể vẫn mở |
+| IP-06 | Multiplayer → Bot (sự kiện) | Thông báo của BasilBot và hủy đếm ngược; announcer lỗi bị nuốt |
+| IP-09 | Multiplayer → Bot (request) | Request đếm ngược xử lý ở Bot; thiếu handler chỉ lỗi lúc chạy |
+| IP-11 | Anticheat → Bot | Cờ anticheat được thông báo vào kênh staff |
+| IP-12 | Host.Stable → Anticheat | `ReportClientFlags` từ client |
+| IP-13 | Scores → Multiplayer (sự kiện) | Điểm đã lưu được áp vào vòng đấu đang chạy |
+| IP-14 | Multiplayer → Scores (khóa ngoại) | `round_scores.ScoreId` tới `scores`, không có giao dịch chung; `MG_01` chỉ kiểm tra bảng tồn tại |
+| IP-15 | Scores → Multiplayer (port) | Phòng nhận điểm của beatmap server không có |
+
+IP-13, IP-15 được ghi là chưa tìm thấy test, chưa chứng minh là không có. Bốn test đề xuất bổ sung nằm ở mục 5 của ghi chú.
+
 
 ## 7. System testing
 
