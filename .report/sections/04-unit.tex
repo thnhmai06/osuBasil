@@ -63,10 +63,10 @@ Công việc thuộc \issue{13}, hợp nhất qua \pr{15} và lưu bảng thiế
     1.4 & BVA & \texttt{Room\allowbreak Members.\allowbreak Add\allowbreak Referee}, tối đa 8 referee & BB-44--BB-50 & 7 \\
     1.5 & BVA & \texttt{Session\allowbreak Rules} tại ngưỡng 10 s, 300 s và 8 h & BB-51--BB-66 & 16 \\
     1.6 & BVA & \texttt{Path\allowbreak Validation}: độ dài, ký tự điều khiển, tên thiết bị, traversal & BB-67--BB-86 & 20 \\
-    2.1 & EP  & \texttt{Md5\allowbreak Hash} và \texttt{Sha256\allowbreak Hash} parse & BB-87--BB-102 & 16 \\
-    2.2 & EP  & Tên user và tên channel & BB-103--BB-133 & 31 \\
-    2.3 & EP  & \texttt{Game\allowbreak Mods} theo 4 mode và parse chuỗi mod & BB-134--BB-171 & 38 \\
-    2.4 & EP  & \texttt{Osu\allowbreak Version\allowbreak Extensions}: \texttt{Parse}, \texttt{Try\allowbreak Parse}, \texttt{ToText} & BB-172--BB-191 & 20 \\
+    2.1 & DT  & \texttt{Md5\allowbreak Hash} và \texttt{Sha256\allowbreak Hash} parse & BB-87--BB-102 & 16 \\
+    2.2 & DT  & Tên user và tên channel & BB-103--BB-133 & 31 \\
+    2.3 & DT  & \texttt{Game\allowbreak Mods} theo 4 mode và parse chuỗi mod & BB-134--BB-171 & 38 \\
+    2.4 & DT  & \texttt{Osu\allowbreak Version\allowbreak Extensions}: \texttt{Parse}, \texttt{Try\allowbreak Parse}, \texttt{ToText} & BB-172--BB-191 & 20 \\
     3.1 & DT  & \texttt{User\allowbreak Authority.\allowbreak Covers} và ma trận quyền USR-1 đến USR-12 & BB-192--BB-217 & 26 \\
     3.2 & DT  & \texttt{Room.\allowbreak Managers} theo kiểu phòng, vai trò, quyền tài khoản & BB-218--BB-239 & 22 \\
     3.3 & DT  & \texttt{Grade} theo 4 mode & BB-240--BB-281 & 42 \\
@@ -77,13 +77,13 @@ Công việc thuộc \issue{13}, hợp nhất qua \pr{15} và lưu bảng thiế
 \end{table}
 
 \begin{nhanxet}
-Bảng thiết kế U1 phủ đủ ba kỹ thuật hộp đen gồm 86 case BVA, 105 case EP và 90 case DT trên 13 vùng đối tượng, mỗi case ghi rõ nguồn đặc tả cho expected value.
+Bảng thiết kế U1 dùng hai kỹ thuật hộp đen gồm 86 case BVA và 195 case DT trên 13 vùng đối tượng, mỗi case ghi rõ nguồn đặc tả cho expected value.
 \end{nhanxet}
 
-Ba ví dụ cụ thể từ \rfile{design/black-box.md}{design/\allowbreak black-\allowbreak box.\allowbreak md} cho từng kỹ thuật:
+Ba ví dụ cụ thể từ \rfile{design/black-box.md}{design/\allowbreak black-\allowbreak box.\allowbreak md}, một cho BVA và hai cho DT:
 \begin{itemize}
   \item Ví dụ BVA với dòng IRC dài 511, 512 và 513 byte ở các mã \texttt{BB-01} đến \texttt{BB-03}. Theo RFC 1459 mục 2.3 và RFC 2812 mục 2.3, dòng IRC không tag dài tối đa 512 byte tính cả \texttt{\textbackslash r\textbackslash n}, tức phần body tối đa 510 byte. Nhóm kiểm tra ba điểm biên liên tiếp: \texttt{BB-01} có body 509 B cộng \texttt{\textbackslash r\textbackslash n} bằng 511 B wire, biên $\max - 1$, hợp lệ; \texttt{BB-02} có body 510 B cộng \texttt{\textbackslash r\textbackslash n} bằng 512 B wire, đúng trần, hợp lệ; \texttt{BB-03} có body 511 B cộng \texttt{\textbackslash r\textbackslash n} bằng 513 B wire, biên $\max + 1$, phải bị từ chối với mã \texttt{417 ERR\_\allowbreak INPUTTOOLONG}.
-  \item Ví dụ EP với \texttt{Md5\allowbreak Hash} ở các mã \texttt{BB-87} đến \texttt{BB-93}. Theo RFC 1321, chuỗi băm MD5 128 bit có đúng 32 ký tự hệ 16. Miền đầu vào chia thành hai lớp hợp lệ gồm 32 hex chữ thường tại \texttt{BB-87} và 32 hex chữ hoa hoặc pha trộn được chuẩn hóa về chữ thường tại \texttt{BB-88}, cùng bốn lớp không hợp lệ gồm \texttt{null} tại \texttt{BB-89}, chuỗi rỗng hoặc ngắn hơn 32 ký tự như 31 hex tại \texttt{BB-90}, chuỗi dài hơn 32 ký tự như 33 hoặc 64 hex tại \texttt{BB-91}, và chuỗi chứa ký tự ngoài \texttt{[0-\allowbreak 9a-\allowbreak f\allowbreak A-\allowbreak F]} như \texttt{'g'}, \texttt{'-'}, tiền tố \texttt{"0x"} hoặc khoảng trắng tại \texttt{BB-92}.
+  \item Ví dụ DT với \texttt{Md5\allowbreak Hash} ở các mã \texttt{BB-87} đến \texttt{BB-92}. Theo RFC 1321, chuỗi băm MD5 128 bit có đúng 32 ký tự hệ 16. Bảng quyết định dùng bốn điều kiện: đầu vào là \texttt{null}, độ dài so với 32, mọi ký tự thuộc \texttt{[0-\allowbreak 9a-\allowbreak f\allowbreak A-\allowbreak F]} và có chữ hoa. Hai luật cho kết quả hợp lệ: chuỗi 32 hex chữ thường được giữ nguyên tại \texttt{BB-87}, chuỗi 32 hex có chữ hoa được chuẩn hóa về chữ thường tại \texttt{BB-88}. Bốn luật còn lại từ chối đầu vào, mỗi luật chỉ cần một điều kiện sai và các điều kiện khác không ảnh hưởng: \texttt{null} tại \texttt{BB-89}, ngắn hơn 32 ký tự như chuỗi rỗng hoặc 31 hex tại \texttt{BB-90}, dài hơn 32 ký tự như 33 hoặc 64 hex tại \texttt{BB-91}, và có ký tự ngoài hệ 16 như \texttt{'g'}, \texttt{'-'}, tiền tố \texttt{"0x"} hoặc khoảng trắng tại \texttt{BB-92}.
   \item Ví dụ DT với ma trận quyền \texttt{User\allowbreak Authority.\allowbreak Covers} ở các mã \texttt{BB-192} đến \texttt{BB-206}. Hệ thống dùng 6 bit quyền độc lập gồm \texttt{Player}, \texttt{Supporter}, \texttt{Moderator}, \texttt{Developer}, \texttt{Tournament} và \texttt{Owner}, trong đó bốn bit cuối thuộc nhóm staff. Hàm \texttt{Covers} trả về \texttt{true} khi và chỉ khi đối tượng bị tác động không giữ bit staff nào, hoặc người thao tác giữ bit \texttt{Owner} kể cả khi đối tượng cũng là \texttt{Owner}. Bảng~\ref{tab:unit-dt-covers} trình bày ma trận $6 \times 6$ giữa người thao tác và đối tượng; 15 case này chỉ phủ một phần các ô, các ô còn lại suy ra từ quy tắc trên.
 \end{itemize}
 
@@ -325,7 +325,7 @@ Số lần gắn trait \texttt{Technique} trong mã nguồn bộ test được t
     \toprule
     Kỹ thuật & Số lần gắn & Minh chứng thiết kế \\
     \midrule
-    EP (phân hoạch tương đương) & 204 & \rfile{design/black-box.md}{design/\allowbreak black-\allowbreak box.\allowbreak md} \\
+    EP (phân hoạch tương đương) & 204 & \rfile{design/protocol-bancho.md}{design/\allowbreak protocol-\allowbreak bancho.\allowbreak md} \\
     BVA (giá trị biên)         & 93 và 1 \texttt{Boundary} & \rfile{design/black-box.md}{design/\allowbreak black-\allowbreak box.\allowbreak md} \\
     DT (bảng quyết định)       & 37  & \rfile{design/black-box.md}{design/\allowbreak black-\allowbreak box.\allowbreak md}, \rfile{design/U6-domain-tests.md}{design/\allowbreak U6-\allowbreak domain-\allowbreak tests.\allowbreak md} \\
     CFT (luồng điều khiển)     & 68 và 21 \texttt{Branch} & \rfile{design/U4-whitebox-irc-proxy.md}{design/\allowbreak U4-\allowbreak whitebox-\allowbreak irc-\allowbreak proxy.\allowbreak md}, \rfile{design/U5-whitebox-login-score.md}{design/\allowbreak U5-\allowbreak whitebox-\allowbreak login-\allowbreak score.\allowbreak md} \\
@@ -471,7 +471,7 @@ Bộ unit test phát hiện 9 finding thật trên mã nguồn server từ \find
     \finding{F-U2-05} & \texttt{Irc\allowbreak Text.\allowbreak Pack} & BVA & Quên cộng khoảng trắng phân cách nên tổng 401 ký tự không tách dòng & Giao thức IRC \\
     \finding{F-U2-06} & SASL \texttt{PLAIN} & EP & Chấp nhận authorization identity khác authentication identity & Bảo mật mạo danh \\
     \finding{F-U3-01} & \texttt{Packet\allowbreak Writer} user stats & BVA & Ném \texttt{Overflow\allowbreak Exception} khi pp $> 65\,535$ thay vì gửi pp $= 0$, \issue{55} & Hỏng packet client \\
-    \finding{F-U6-01} & \texttt{Game\allowbreak Mods.\allowbreak Remove\allowbreak Invalid\allowbreak Mods} & EP & Giữ đồng thời \texttt{Half\allowbreak Time} và \texttt{Nightcore} thay vì chỉ \texttt{Nightcore} & Nghiệp vụ mod \\
+    \finding{F-U6-01} & \texttt{Game\allowbreak Mods.\allowbreak Remove\allowbreak Invalid\allowbreak Mods} & DT & Giữ đồng thời \texttt{Half\allowbreak Time} và \texttt{Nightcore} thay vì chỉ \texttt{Nightcore} & Nghiệp vụ mod \\
     \finding{F-U6-02} & \texttt{Game\allowbreak Mods.\allowbreak Is\allowbreak Valid} & BVA & Coi bit mod nằm ngoài enum là hợp lệ & Nghiệp vụ mod \\
     \bottomrule
   \end{tabularx}
@@ -502,7 +502,7 @@ Bảng~\ref{tab:unit-eval} đối chiếu kết quả thực tế với bốn ti
     Tiêu chí & Trạng thái & Minh chứng \\
     \midrule
     100\% test không gắn \texttt{Finding} pass & Đạt & 944/944 pass, 15/15 đỏ đều gắn finding tại \rfile{raw-ci-local/trx/}{raw-\allowbreak ci-\allowbreak local/\allowbreak trx/} \\
-    Đủ 5 kỹ thuật BVA, EP, DT, CFT, DFT      & Đạt & Đủ trait và tài liệu thiết kế U1, U4, U5, U6 ở Bảng~\ref{tab:unit-techniques} \\
+    Đủ 5 kỹ thuật BVA, EP, DT, CFT, DFT      & Đạt & Đủ trait và tài liệu thiết kế U1, U3, U4, U5, U6 ở Bảng~\ref{tab:unit-techniques} \\
     Phủ đủ $V(G)$ path và all-uses             & Đạt & Khớp 2 công thức $V(G)$, 100\% branch IRC, bảng def-use U4 và U5 \\
     Coverage line $\ge 80\%$, branch $\ge 70\%$ & Đạt 3/4 & Đạt ở Irc, Game.Stable, Shared; Domain đạt 79.7\% line và 69.8\% branch, thiếu 0.3 và 0.2 \\
     \bottomrule

@@ -26,10 +26,10 @@ Tài liệu thiết kế test case hộp đen cho issue **#13 - U1: Bảng case 
 | 1.4 | BVA | `RoomMembers.AddReferee` với giới hạn < 8 trọng tài | `BB-44` - `BB-50` | 7 |
 | 1.5 | BVA | `SessionRules` và `Session` tại ngưỡng 10 s / 300 s / 8 h | `BB-51` - `BB-66` | 16 |
 | 1.6 | BVA | `PathValidation` biên độ dài, control char, device name, traversal | `BB-67` - `BB-86` | 20 |
-| 2.1 | EP | `Md5Hash` / `Sha256Hash` parse | `BB-87` - `BB-102` | 16 |
-| 2.2 | EP | Tên user `UserData.Name` và tên channel `GeneralChannelRecord`, `RoomChannelRules` | `BB-103` - `BB-133` | 31 |
-| 2.3 | EP | `GameMods` theo mode `Standard`, `Taiko`, `Catch`, `Mania` và parse chuỗi mod | `BB-134` - `BB-171` | 38 |
-| 2.4 | EP | `OsuVersionExtensions` gồm `Parse`, `TryParse`, `ToText` | `BB-172` - `BB-191` | 20 |
+| 2.1 | DT | `Md5Hash` / `Sha256Hash` parse | `BB-87` - `BB-102` | 16 |
+| 2.2 | DT | Tên user `UserData.Name` và tên channel `GeneralChannelRecord`, `RoomChannelRules` | `BB-103` - `BB-133` | 31 |
+| 2.3 | DT | `GameMods` theo mode `Standard`, `Taiko`, `Catch`, `Mania` và parse chuỗi mod | `BB-134` - `BB-171` | 38 |
+| 2.4 | DT | `OsuVersionExtensions` gồm `Parse`, `TryParse`, `ToText` | `BB-172` - `BB-191` | 20 |
 | 3.1 | DT | `UserAuthority.Covers` và ma trận quyền `USR-1..12` (mô hình privilege độc lập, 2026-12-03) | `BB-192` - `BB-217` | 26 |
 | 3.2 | DT | `Room.Managers` theo kiểu phòng, vai trò phòng và quyền tài khoản | `BB-218` - `BB-239` | 22 |
 | 3.3 | DT | `Grade` theo mode `osu!standard`, `osu!taiko`, `osu!catch`, `osu!mania` | `BB-240` - `BB-281` | 42 |
@@ -193,33 +193,39 @@ Quy ước biên từ `src/Basil.Shared/Utilities/PathValidation.cs` và tài li
 
 ---
 
-## 2. Equivalence Partitioning - EP
+## 2. Decision Tables - Bảng quyết định cho parse và kiểm tra đầu vào
+
+Mỗi bảng ở mục này liệt kê điều kiện lấy từ đặc tả thành các cột, mỗi dòng là một luật (rule) kết hợp giá trị điều kiện với hành động mong đợi.
+
+Quy ước ô điều kiện: `Có` = điều kiện đúng; `Không` = điều kiện sai; `*` = không ảnh hưởng tới kết quả; `-` = không áp dụng, vì case kiểm tra một API khác (round-trip, vector chuẩn, so sánh bằng, chuỗi mod) và điều kiện của bảng không mô tả được đầu vào đó.
 
 ### 2.1 `Md5Hash` / `Sha256Hash` parse
 
-Phân vùng spec:
+Quy tắc spec:
 - **MD5 hex:** Đúng 32 ký tự hex `[0-9a-fA-F]`, chuẩn hoá chữ thường vào `HashValue`.
 - **SHA-256 hex:** Đúng 64 ký tự hex `[0-9a-fA-F]`, chuẩn hoá chữ thường vào `HashValue`.
 - **Khoảng trống API hiện tại:** `Md5Hash` đã cài `IParsable<Md5Hash>` với `Parse`/`TryParse`, còn `Sha256Hash` trên nhánh `develop` mới có constructor `Sha256Hash(string)`. Bảng dưới kiểm thử cả hợp đồng parse lẫn constructor.
 
-| ID | Đối tượng | Lớp tương đương | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
-| --- | --- | --- | --- | --- | --- | --- |
-| `BB-87` | `Md5Hash.TryParse`, `Parse` | Hợp lệ: 32 hex chữ thường | `"d41d8cd98f00b204e9800998ecf8427e"` | `TryParse = true`; `HashValue` khớp nguyên vẹn | RFC 1321; `IParsable<Md5Hash>` | Lớp chữ thường |
-| `BB-88` | `Md5Hash.TryParse`, `Parse` | Hợp lệ: 32 hex chữ hoa hoặc pha trộn | `"D41D8CD98F00B204E9800998ECF8427E"` | `TryParse = true`; `HashValue` chuẩn hoá thành chữ thường | RFC 1321; `Md5Hash` contract | Case-insensitive, lưu lowercase |
-| `BB-89` | `Md5Hash.TryParse`, `Parse` | Không hợp lệ: `null` | `null` | `TryParse = false`; `Parse(null!)` ném `FormatException` | `IParsable` / `Md5Hash` contract | Constructor `new Md5Hash((string)null!)` ném `ArgumentNullException` |
-| `BB-90` | `Md5Hash.TryParse`, `Parse` | Không hợp lệ: rỗng hoặc thiếu ký tự < 32 | `""`, chuỗi 31 ký tự hex | `TryParse = false`; `Parse` ném `FormatException` | RFC 1321: 128-bit = 32 hex | Biên dưới |
-| `BB-91` | `Md5Hash.TryParse`, `Parse` | Không hợp lệ: dư ký tự > 32 | Chuỗi 33 hex và chuỗi 64 hex | `TryParse = false`; `Parse` ném `FormatException` | RFC 1321: 128-bit = 32 hex | Biên trên |
-| `BB-92` | `Md5Hash.TryParse`, `Parse` | Không hợp lệ: ngoài bảng `[0-9a-fA-F]` | Chuỗi chứa `'g'`, `'-'`, `'_'`, tiền tố `"0x"`, hoặc dấu cách bao ngoài | `TryParse = false`; `Parse` ném `FormatException` | Hex grammar | Kiểm ký tự lỗi ở đầu, giữa, cuối |
-| `BB-93` | `Md5Hash` | Round-trip từ `byte[]` sang `Parse` | `[0x01, 0x02, 0x03]` và `[]` | Sinh 32 hex lowercase; `Md5Hash.Parse(h.ToString()) == h` | RFC 1321 | `Md5HashTests.cs` mới có 1 test `[]` |
-| `BB-94` | `Sha256Hash` `Parse` / ctor | Hợp lệ: 64 hex chữ thường | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"` | Hợp lệ; `HashValue` khớp nguyên vẹn | FIPS 180-4 SHA-256 | `Sha256Hash` chưa có `Parse`/`TryParse` như `Md5Hash` |
-| `BB-95` | `Sha256Hash` `Parse` / ctor | Hợp lệ: 64 hex chữ hoa hoặc pha trộn | Chuỗi 64 hex in hoa `"E3B0C442..."` | Hợp lệ; chuẩn hoá thành chữ thường `"e3b0c442..."` | FIPS 180-4; `Sha256Hash` contract | Case-insensitive |
-| `BB-96` | `Sha256Hash` `Parse` / ctor | Không hợp lệ: `null` | `null` | `TryParse = false` hoặc ctor ném `ArgumentNullException` | C# contract | Thiếu `TryParse` cần đánh dấu nếu test parse |
-| `BB-97` | `Sha256Hash` `Parse` / ctor | Không hợp lệ: rỗng hoặc thiếu < 64 | `""`, chuỗi 32 hex MD5, chuỗi 63 hex | Từ chối bằng `FormatException`, `ArgumentException` hoặc `TryParse = false` | FIPS 180-4: 256-bit = 64 hex | Không chấp nhận độ dài MD5 |
-| `BB-98` | `Sha256Hash` `Parse` / ctor | Không hợp lệ: dư > 64 | Chuỗi 65 hex | Từ chối | FIPS 180-4: 256-bit = 64 hex | Biên trên |
-| `BB-99` | `Sha256Hash` `Parse` / ctor | Không hợp lệ: ngoài hệ 16 | Chuỗi 64 ký tự chứa `'z'`, khoảng trắng, `'-'` | Từ chối | Hex grammar | |
-| `BB-100` | `Sha256Hash(byte[])` | Vector chuẩn FIPS 180-4 cho input rỗng | `[]` | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"` | NIST FIPS 180-4 / RFC 6234 | Vector chuẩn kiểm chứng hàm băm |
-| `BB-101` | `Md5Hash`, `Sha256Hash` | Equality hai instance khác hoa/thường | `new Md5Hash(lower) == new Md5Hash(upper)` và tương tự với `Sha256Hash` | `Equals = true` và `GetHashCode` bằng nhau | Value equality | Kiểm tra `readonly record struct` |
-| `BB-102` | `Md5Hash`, `Sha256Hash` | `ComputeAsync` trên `Stream` | `MemoryStream([])` | Khớp vector RFC 1321 / FIPS 180-4; round-trip lại hợp lệ | RFC 1321 / FIPS 180-4 | |
+Điều kiện: C1 đầu vào là `null`; C2 độ dài so với độ dài chuẩn (32 cho MD5, 64 cho SHA-256); C3 mọi ký tự thuộc `[0-9a-fA-F]`; C4 có chữ hoa.
+
+| ID | Đối tượng | C1 `null` | C2 Độ dài | C3 Toàn hex | C4 Có chữ hoa | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
+| --- | --- | :---: | :---: | :---: | :---: | --- | --- | --- | --- |
+| `BB-87` | `Md5Hash.TryParse`, `Parse` | `Không` | `= 32` | `Có` | `Không` | `"d41d8cd98f00b204e9800998ecf8427e"` | `TryParse = true`; `HashValue` khớp nguyên vẹn | RFC 1321; `IParsable<Md5Hash>` | Luật chữ thường |
+| `BB-88` | `Md5Hash.TryParse`, `Parse` | `Không` | `= 32` | `Có` | `Có` | `"D41D8CD98F00B204E9800998ECF8427E"` | `TryParse = true`; `HashValue` chuẩn hoá thành chữ thường | RFC 1321; `Md5Hash` contract | Case-insensitive, lưu lowercase |
+| `BB-89` | `Md5Hash.TryParse`, `Parse` | `Có` | `*` | `*` | `*` | `null` | `TryParse = false`; `Parse(null!)` ném `FormatException` | `IParsable` / `Md5Hash` contract | Constructor `new Md5Hash((string)null!)` ném `ArgumentNullException` |
+| `BB-90` | `Md5Hash.TryParse`, `Parse` | `Không` | `< 32` | `*` | `*` | `""`, chuỗi 31 ký tự hex | `TryParse = false`; `Parse` ném `FormatException` | RFC 1321: 128-bit = 32 hex | Biên dưới |
+| `BB-91` | `Md5Hash.TryParse`, `Parse` | `Không` | `> 32` | `*` | `*` | Chuỗi 33 hex và chuỗi 64 hex | `TryParse = false`; `Parse` ném `FormatException` | RFC 1321: 128-bit = 32 hex | Biên trên |
+| `BB-92` | `Md5Hash.TryParse`, `Parse` | `Không` | `*` | `Không` | `*` | Chuỗi chứa `'g'`, `'-'`, `'_'`, tiền tố `"0x"`, hoặc dấu cách bao ngoài | `TryParse = false`; `Parse` ném `FormatException` | Hex grammar | Kiểm ký tự lỗi ở đầu, giữa, cuối |
+| `BB-93` | `Md5Hash` | `-` | `-` | `-` | `-` | Round-trip từ `byte[]`: `[0x01, 0x02, 0x03]` và `[]` | Sinh 32 hex lowercase; `Md5Hash.Parse(h.ToString()) == h` | RFC 1321 | `Md5HashTests.cs` mới có 1 test `[]` |
+| `BB-94` | `Sha256Hash` `Parse` / ctor | `Không` | `= 64` | `Có` | `Không` | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"` | Hợp lệ; `HashValue` khớp nguyên vẹn | FIPS 180-4 SHA-256 | `Sha256Hash` chưa có `Parse`/`TryParse` như `Md5Hash` |
+| `BB-95` | `Sha256Hash` `Parse` / ctor | `Không` | `= 64` | `Có` | `Có` | Chuỗi 64 hex in hoa `"E3B0C442..."` | Hợp lệ; chuẩn hoá thành chữ thường `"e3b0c442..."` | FIPS 180-4; `Sha256Hash` contract | Case-insensitive |
+| `BB-96` | `Sha256Hash` `Parse` / ctor | `Có` | `*` | `*` | `*` | `null` | `TryParse = false` hoặc ctor ném `ArgumentNullException` | C# contract | Thiếu `TryParse` cần đánh dấu nếu test parse |
+| `BB-97` | `Sha256Hash` `Parse` / ctor | `Không` | `< 64` | `*` | `*` | `""`, chuỗi 32 hex MD5, chuỗi 63 hex | Từ chối bằng `FormatException`, `ArgumentException` hoặc `TryParse = false` | FIPS 180-4: 256-bit = 64 hex | Không chấp nhận độ dài MD5 |
+| `BB-98` | `Sha256Hash` `Parse` / ctor | `Không` | `> 64` | `*` | `*` | Chuỗi 65 hex | Từ chối | FIPS 180-4: 256-bit = 64 hex | Biên trên |
+| `BB-99` | `Sha256Hash` `Parse` / ctor | `Không` | `= 64` | `Không` | `*` | Chuỗi 64 ký tự chứa `'z'`, khoảng trắng, `'-'` | Từ chối | Hex grammar | |
+| `BB-100` | `Sha256Hash(byte[])` | `-` | `-` | `-` | `-` | Vector chuẩn FIPS 180-4 cho input rỗng `[]` | `"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"` | NIST FIPS 180-4 / RFC 6234 | Vector chuẩn kiểm chứng hàm băm |
+| `BB-101` | `Md5Hash`, `Sha256Hash` | `-` | `-` | `-` | `-` | Equality hai instance khác hoa/thường: `new Md5Hash(lower) == new Md5Hash(upper)` và tương tự với `Sha256Hash` | `Equals = true` và `GetHashCode` bằng nhau | Value equality | Kiểm tra `readonly record struct` |
+| `BB-102` | `Md5Hash`, `Sha256Hash` | `-` | `-` | `-` | `-` | `ComputeAsync` trên `MemoryStream([])` | Khớp vector RFC 1321 / FIPS 180-4; round-trip lại hợp lệ | RFC 1321 / FIPS 180-4 | |
 
 ---
 
@@ -227,7 +233,7 @@ Phân vùng spec:
 
 #### Phần A - Tên user: `UserData.Name`, `NormalizedName`, `TryNormalize`
 
-Phân vùng spec từ `docs/user-stories.md` `ACC-1`, `docs/explanation/users/identity-and-privileges.md`, `bancho.py` `USERNAME` & `validate_username`, và `osu! wiki`:
+Quy tắc spec từ `docs/user-stories.md` `ACC-1`, `docs/explanation/users/identity-and-privileges.md`, `bancho.py` `USERNAME` & `validate_username`, và `osu! wiki`:
 - Ký tự hợp lệ: `a-z`, `A-Z`, `0-9`, `_`, `-`, `[`, `]`, và dấu cách `' '` đơn ở bên trong.
 - So sánh danh tính qua `NormalizedName`: không phân biệt hoa/thường và dấu cách `' '` tương đương `_`.
 - Các điểm cần đối chiếu giữa `bancho.py` và `Basil`:
@@ -235,50 +241,59 @@ Phân vùng spec từ `docs/user-stories.md` `ACC-1`, `docs/explanation/users/id
   2. Trộn `' '` và `'_'` cùng tên, ví dụ `"a_b c"`: `bancho.py` `validate_username` từ chối; `UserData.Name` hiện chấp nhận.
   3. Toàn chữ số, ví dụ `"12345"`: `UserData.Name` từ chối; regex `bancho.py` không chặn.
 
-| ID | Lớp tương đương | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
-| --- | --- | --- | --- | --- | --- |
-| `BB-103` | Tên tối thiểu chuẩn | `"abc"` | Hợp lệ; `NormalizedName = "abc"` | `osu!`; `UserData.Name` | On-point min = 3 |
-| `BB-104` | Tên tối đa chuẩn | `"Abcdef123456789"` dài 15 ký tự | Hợp lệ; `NormalizedName = "abcdef123456789"` | `bancho.py`; `osu!` | On-point max = 15 |
-| `BB-105` | Chứa đầy đủ nhóm ký tự hợp lệ | `"[a-b c1]"` | Hợp lệ; `NormalizedName = "[a-b_c1]"` | `osu! wiki`: `a-zA-Z0-9_-[] ` | Trường hợp trộn `'_'` và `' '` tách riêng ở `BB-112` |
-| `BB-106` | Dùng chỉ `' '` hoặc chỉ `'_'` | `"Bancho Bot"` và `"bancho_bot"` | Cả hai hợp lệ và cho cùng `NormalizedName = "bancho_bot"` | `docs/explanation/users/identity-and-privileges.md`; `bancho.py` | Bất biến chuẩn hoá tên |
-| `BB-107` | Độ dài 2 ký tự | `"ab"` | Theo `bancho.py` thì hợp lệ; theo `UserData.Name` >= 3 thì từ chối | `bancho.py` `{2,15}` vs `UserData.Name` >= 3 | Chênh lệch 2 vs 3 với `bancho.py` |
-| `BB-108` | Độ dài 0-1 ký tự | `""`, `"a"` | Từ chối với `InvalidUserNameException` | `bancho.py`; `osu!` | Cả 2 spec đều cấm |
-| `BB-109` | Độ dài vượt ngưỡng > 15 | `"Abcdef1234567890"` dài 16 ký tự | Từ chối với `InvalidUserNameException` | `bancho.py`; `osu!` | Off-point `max + 1` |
-| `BB-110` | `null` | `null` | Ném `ArgumentNullException` | C# Null contract | |
-| `BB-111` | Khoảng trắng đầu, cuối hoặc liên tiếp | `" peppy"`, `"peppy "`, `"pep  py"` | Từ chối với `InvalidUserNameException` | `osu!` username rules; `UserData.Name` | Biên khoảng trắng |
-| `BB-112` | Trộn cả `' '` và `'_'` trong 1 tên | `"foo_ bar"` | Theo `bancho.py` `validate_username`: từ chối | `bancho.py` `app/services/accounts.py` | `UserData.Name` hiện không chặn trường hợp này |
-| `BB-113` | Tên toàn chữ số | `"12345"` | Theo `UserData.Name`: từ chối với `InvalidUserNameException` | `UserData.Name` XML contract vs `bancho.py` | Regex `bancho.py` không chặn toàn số |
-| `BB-114` | Ký tự cấm ASCII và tab/newline | `"pep\tpy"`, `"a@b"`, `"a.b"`, `"a/b"`, `"a\0b"` | Từ chối với `InvalidUserNameException` | `osu!`; `bancho.py` | Ngoài tập `[a-zA-Z0-9_\-\[\] ]` |
-| `BB-115` | Ký tự Unicode ngoài ASCII | `"Tuấn"`, `"あいう"` | Từ chối với `InvalidUserNameException` | `osu!` ASCII username rule | `OsuUsernameChars` chỉ nhận ASCII |
-| `BB-116` | Tên gồm `_` ở đầu/cuối hoặc nhiều `_` liền | `"_peppy_"`, `"a__b"` | Hợp lệ; `NormalizedName = "_peppy_"`, `"a__b"` | `bancho.py` `USERNAME`; `UserData.Name` | Chỉ dấu `' '` bị cấm ở đầu/cuối/liên tiếp |
-| `BB-117` | `TryNormalize` trên hợp lệ và lỗi | `"Peppy"`, `"  "`, `"a"` | `"Peppy"` -> `"peppy"`; `"  "` và `"a"` -> `null` | `UserData.TryNormalize` | Không ném exception |
+Điều kiện: C1 đầu vào là `null`; C2 độ dài (`0-1`, `2`, `3-15`, `> 15`); C3 mọi ký tự thuộc `[a-zA-Z0-9_\-\[\] ]` ASCII; C4 có dấu cách ở đầu, cuối hoặc hai dấu cách liền nhau; C5 trộn cả `' '` và `'_'`; C6 toàn chữ số.
+
+| ID | C1 `null` | C2 Độ dài | C3 Ký tự hợp lệ | C4 Dấu cách sai vị trí | C5 Trộn `' '` và `'_'` | C6 Toàn số | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- | --- | --- |
+| `BB-103` | `Không` | `3-15` | `Có` | `Không` | `Không` | `Không` | `"abc"` | Hợp lệ; `NormalizedName = "abc"` | `osu!`; `UserData.Name` | On-point min = 3 |
+| `BB-104` | `Không` | `3-15` | `Có` | `Không` | `Không` | `Không` | `"Abcdef123456789"` dài 15 ký tự | Hợp lệ; `NormalizedName = "abcdef123456789"` | `bancho.py`; `osu!` | On-point max = 15 |
+| `BB-105` | `Không` | `3-15` | `Có` | `Không` | `Không` | `Không` | `"[a-b c1]"` | Hợp lệ; `NormalizedName = "[a-b_c1]"` | `osu! wiki`: `a-zA-Z0-9_-[] ` | Đủ nhóm ký tự hợp lệ; trường hợp trộn `'_'` và `' '` tách riêng ở `BB-112` |
+| `BB-106` | `Không` | `3-15` | `Có` | `Không` | `Không` | `Không` | `"Bancho Bot"` và `"bancho_bot"` | Cả hai hợp lệ và cho cùng `NormalizedName = "bancho_bot"` | `docs/explanation/users/identity-and-privileges.md`; `bancho.py` | Bất biến chuẩn hoá tên |
+| `BB-107` | `Không` | `2` | `Có` | `Không` | `Không` | `Không` | `"ab"` | Theo `bancho.py` thì hợp lệ; theo `UserData.Name` >= 3 thì từ chối | `bancho.py` `{2,15}` vs `UserData.Name` >= 3 | Chênh lệch 2 vs 3 với `bancho.py` |
+| `BB-108` | `Không` | `0-1` | `*` | `*` | `*` | `*` | `""`, `"a"` | Từ chối với `InvalidUserNameException` | `bancho.py`; `osu!` | Cả 2 spec đều cấm |
+| `BB-109` | `Không` | `> 15` | `*` | `*` | `*` | `*` | `"Abcdef1234567890"` dài 16 ký tự | Từ chối với `InvalidUserNameException` | `bancho.py`; `osu!` | Off-point `max + 1` |
+| `BB-110` | `Có` | `*` | `*` | `*` | `*` | `*` | `null` | Ném `ArgumentNullException` | C# Null contract | |
+| `BB-111` | `Không` | `3-15` | `Có` | `Có` | `*` | `*` | `" peppy"`, `"peppy "`, `"pep  py"` | Từ chối với `InvalidUserNameException` | `osu!` username rules; `UserData.Name` | Biên khoảng trắng |
+| `BB-112` | `Không` | `3-15` | `Có` | `Không` | `Có` | `Không` | `"foo_ bar"` | Theo `bancho.py` `validate_username`: từ chối | `bancho.py` `app/services/accounts.py` | `UserData.Name` hiện không chặn trường hợp này |
+| `BB-113` | `Không` | `3-15` | `Có` | `Không` | `Không` | `Có` | `"12345"` | Theo `UserData.Name`: từ chối với `InvalidUserNameException` | `UserData.Name` XML contract vs `bancho.py` | Regex `bancho.py` không chặn toàn số |
+| `BB-114` | `Không` | `3-15` | `Không` | `*` | `*` | `*` | `"pep\tpy"`, `"a@b"`, `"a.b"`, `"a/b"`, `"a\0b"` | Từ chối với `InvalidUserNameException` | `osu!`; `bancho.py` | Ký tự cấm ASCII và tab/newline |
+| `BB-115` | `Không` | `3-15` | `Không` | `*` | `*` | `*` | `"Tuấn"`, `"あいう"` | Từ chối với `InvalidUserNameException` | `osu!` ASCII username rule | `OsuUsernameChars` chỉ nhận ASCII |
+| `BB-116` | `Không` | `3-15` | `Có` | `Không` | `Không` | `Không` | `"_peppy_"`, `"a__b"` | Hợp lệ; `NormalizedName = "_peppy_"`, `"a__b"` | `bancho.py` `USERNAME`; `UserData.Name` | Chỉ dấu `' '` bị cấm ở đầu/cuối/liên tiếp, `'_'` thì không |
+| `BB-117` | `-` | `-` | `-` | `-` | `-` | `-` | `TryNormalize` trên `"Peppy"`, `"  "`, `"a"` | `"Peppy"` -> `"peppy"`; `"  "` và `"a"` -> `null` | `UserData.TryNormalize` | Không ném exception |
 
 #### Phần B - Tên channel: `GeneralChannelRecord.IsValidName`, `RoomChannelRules`, `RFC 1459 / 2812`
 
-| ID | Loại / API | Lớp tương đương | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
-| --- | --- | --- | --- | --- | --- | --- |
-| `BB-118` | `GeneralChannelRecord.IsValidName` | Hợp lệ chuẩn và min length = 2 | `"#osu"`, `"#a"`, `"#my-chat_1"` | `true` | `docs/user-stories.md` `CHAT-2`; `GeneralChannelRecord` | Bắt đầu bằng `#`, dài >= 2 |
-| `BB-119` | `GeneralChannelRecord` equality | Khác biệt hoa/thường | `"#OSU"` và `"#osu"` | `Equals = true`; cùng `GetHashCode` | IRC RFC 1459 Mục 2.3 | Case-insensitive |
-| `BB-120` | `GeneralChannelRecord.IsValidName` | Hợp lệ biên max length = 50 | `"#"` + 49 ký tự `'a'` = 50 ký tự | `true` | RFC 2812 Mục 1.3: max channel name 50 chars | Kiểm biên dài chuẩn IRC |
-| `BB-121` | `GeneralChannelRecord.IsValidName` | Quá độ dài > 50 ký tự | `"#"` + 50 ký tự `'a'` = 51 ký tự | Theo RFC 2812: `false` | RFC 2812 Mục 1.3 | `IsValidName` hiện chưa giới hạn trần 50 ký tự |
-| `BB-122` | `GeneralChannelRecord.IsValidName` | `null`, rỗng, hoặc chỉ có `"#"` dài 1 | `null`, `""`, `"#"` | `false` | `GeneralChannelRecord`; RFC 1459 | Phải có ít nhất 1 ký tự sau `#` |
-| `BB-123` | `GeneralChannelRecord.IsValidName` | Thiếu `#` hoặc dùng `&` | `"osu"`, `"&osu"` | `false` | `GeneralChannelRecord`; `bancho.py` | Kênh Basil chỉ dùng tiền tố `#` |
-| `BB-124` | `GeneralChannelRecord.IsValidName` | Chứa khoảng trắng | `"#osu chat"`, `"#osu\t"`, `"#osu\n"` | `false` | RFC 1459; `GeneralChannelRecord` | |
-| `BB-125` | `GeneralChannelRecord.IsValidName` | Chứa dấu phẩy `,` hoặc NUL `\0` | `"#a,b"`, `"#a\0b"` | `false` | RFC 1459: `,` là dấu tách kênh trong `JOIN` | |
-| `BB-126` | `GeneralChannelRecord.IsValidName` | Chứa ký tự BELL `\x07` | `"#a\x07b"` | Theo RFC 1459: từ chối `false` | RFC 1459 Mục 1.3 và Mục 2.3.1 | `char.IsWhiteSpace('\x07') == false` nên `IsValidName` hiện bỏ lọt `\x07` |
-| `BB-127` | `RoomChannelRules.TryParse` | Kênh phòng giải đấu `#mp_<MatchId>` | `"#mp_1"`, `"#mp_420"` | `TryParse = true` với `1`, `420`; `TryParseNormal = false` | `docs/user-stories.md` `Glossary`; `RoomChannelRules` | |
-| `BB-128` | `RoomChannelRules.TryParseNormal` | Kênh nội bộ phòng thường `#mp_r<WireId>` | `"#mp_r1"`, `"#mp_r99"` | `TryParseNormal = true` với `1`, `99`; `TryParse = false` | `docs/explanation/multiplayer/multiplayer.md`; `RoomChannelRules` | |
-| `BB-129` | `RoomChannelRules` | Thiếu phần số sau prefix | `"#mp_"`, `"#mp_r"` | `TryParse = false`; `TryParseNormal = false` | `RoomChannelRules` | |
-| `BB-130` | `RoomChannelRules` | Chứa chữ, dấu âm, dấu `+` hoặc dấu cách | `"#mp_abc"`, `"#mp_-1"`, `"#mp_+1"`, `"#mp_r-5"`, `"#mp_1 "` | `TryParse = false`; `TryParseNormal = false` | `RoomChannelRules` chỉ nhận `'0'..'9'` | Chặn `+1` và `-1` của `int.TryParse` |
-| `BB-131` | `RoomChannelRules` | Số vượt `int.MaxValue` | `"#mp_2147483648"`, `"#mp_r2147483648"` | `false`, không ném `OverflowException` | `RoomChannelRules` | Biên tràn 32-bit |
-| `BB-132` | `RoomChannelRules` | Sai hoa/thường hoặc thiếu `#` | `"#MP_1"`, `"mp_1"`, `"#MP_r1"` | `TryParse = false`; `TryParseNormal = false` | `RoomChannelRules`: so sánh `Ordinal` | |
-| `BB-133` | `RoomChannelRules` | Kênh đặc biệt cố định của client | `"#multiplayer"`, `"#spectator"` | `IsValidName = true`, nhưng `RoomChannelRules.TryParse = false` | `docs/user-stories.md` `CHAT-6`, `NR-7`; `bancho.py` | |
+Bảng B1 cho `GeneralChannelRecord.IsValidName`. Điều kiện: C1 bắt đầu bằng `#`; C2 độ dài (`< 2`, gồm cả `null`; `2-50`; `> 50`); C3 chứa khoảng trắng, `,`, NUL `\0` hoặc BELL `\x07`.
+
+| ID | API | C1 Tiền tố `#` | C2 Độ dài | C3 Ký tự cấm | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
+| --- | --- | :---: | :---: | :---: | --- | --- | --- | --- |
+| `BB-118` | `GeneralChannelRecord.IsValidName` | `Có` | `2-50` | `Không` | `"#osu"`, `"#a"`, `"#my-chat_1"` | `true` | `docs/user-stories.md` `CHAT-2`; `GeneralChannelRecord` | Bắt đầu bằng `#`, dài >= 2 |
+| `BB-119` | `GeneralChannelRecord` equality | `-` | `-` | `-` | `"#OSU"` và `"#osu"` | `Equals = true`; cùng `GetHashCode` | IRC RFC 1459 Mục 2.3 | Case-insensitive |
+| `BB-120` | `GeneralChannelRecord.IsValidName` | `Có` | `2-50` | `Không` | `"#"` + 49 ký tự `'a'` = 50 ký tự | `true` | RFC 2812 Mục 1.3: max channel name 50 chars | Kiểm biên dài chuẩn IRC |
+| `BB-121` | `GeneralChannelRecord.IsValidName` | `Có` | `> 50` | `Không` | `"#"` + 50 ký tự `'a'` = 51 ký tự | Theo RFC 2812: `false` | RFC 2812 Mục 1.3 | `IsValidName` hiện chưa giới hạn trần 50 ký tự |
+| `BB-122` | `GeneralChannelRecord.IsValidName` | `*` | `< 2` | `*` | `null`, `""`, `"#"` | `false` | `GeneralChannelRecord`; RFC 1459 | Phải có ít nhất 1 ký tự sau `#` |
+| `BB-123` | `GeneralChannelRecord.IsValidName` | `Không` | `2-50` | `Không` | `"osu"`, `"&osu"` | `false` | `GeneralChannelRecord`; `bancho.py` | Kênh Basil chỉ dùng tiền tố `#` |
+| `BB-124` | `GeneralChannelRecord.IsValidName` | `Có` | `2-50` | `Có` | `"#osu chat"`, `"#osu\t"`, `"#osu\n"` | `false` | RFC 1459; `GeneralChannelRecord` | Khoảng trắng |
+| `BB-125` | `GeneralChannelRecord.IsValidName` | `Có` | `2-50` | `Có` | `"#a,b"`, `"#a\0b"` | `false` | RFC 1459: `,` là dấu tách kênh trong `JOIN` | |
+| `BB-126` | `GeneralChannelRecord.IsValidName` | `Có` | `2-50` | `Có` | `"#a\x07b"` | Theo RFC 1459: từ chối `false` | RFC 1459 Mục 1.3 và Mục 2.3.1 | `char.IsWhiteSpace('\x07') == false` nên `IsValidName` hiện bỏ lọt `\x07` |
+
+Bảng B2 cho `RoomChannelRules.TryParse` và `TryParseNormal`. Điều kiện: C1 tiền tố phân biệt hoa/thường (`#mp_`, `#mp_r`, khác); C2 phần sau tiền tố không rỗng và chỉ gồm `'0'..'9'`; C3 giá trị số không vượt `int.MaxValue`.
+
+| ID | API | C1 Tiền tố | C2 Chỉ chữ số | C3 `<= int.MaxValue` | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
+| --- | --- | :---: | :---: | :---: | --- | --- | --- | --- |
+| `BB-127` | `RoomChannelRules.TryParse` | `#mp_` | `Có` | `Có` | `"#mp_1"`, `"#mp_420"` | `TryParse = true` với `1`, `420`; `TryParseNormal = false` | `docs/user-stories.md` `Glossary`; `RoomChannelRules` | Kênh phòng giải đấu `#mp_<MatchId>` |
+| `BB-128` | `RoomChannelRules.TryParseNormal` | `#mp_r` | `Có` | `Có` | `"#mp_r1"`, `"#mp_r99"` | `TryParseNormal = true` với `1`, `99`; `TryParse = false` | `docs/explanation/multiplayer/multiplayer.md`; `RoomChannelRules` | Kênh nội bộ phòng thường `#mp_r<WireId>` |
+| `BB-129` | `RoomChannelRules` | `#mp_` hoặc `#mp_r` | `Không` | `*` | `"#mp_"`, `"#mp_r"` | `TryParse = false`; `TryParseNormal = false` | `RoomChannelRules` | Thiếu phần số sau prefix |
+| `BB-130` | `RoomChannelRules` | `#mp_` hoặc `#mp_r` | `Không` | `*` | `"#mp_abc"`, `"#mp_-1"`, `"#mp_+1"`, `"#mp_r-5"`, `"#mp_1 "` | `TryParse = false`; `TryParseNormal = false` | `RoomChannelRules` chỉ nhận `'0'..'9'` | Chặn `+1` và `-1` của `int.TryParse` |
+| `BB-131` | `RoomChannelRules` | `#mp_` hoặc `#mp_r` | `Có` | `Không` | `"#mp_2147483648"`, `"#mp_r2147483648"` | `false`, không ném `OverflowException` | `RoomChannelRules` | Biên tràn 32-bit |
+| `BB-132` | `RoomChannelRules` | khác | `*` | `*` | `"#MP_1"`, `"mp_1"`, `"#MP_r1"` | `TryParse = false`; `TryParseNormal = false` | `RoomChannelRules`: so sánh `Ordinal` | Sai hoa/thường hoặc thiếu `#` |
+| `BB-133` | `RoomChannelRules`, `IsValidName` | khác | `*` | `*` | `"#multiplayer"`, `"#spectator"` | `IsValidName = true`, nhưng `RoomChannelRules.TryParse = false` | `docs/user-stories.md` `CHAT-6`, `NR-7`; `bancho.py` | Kênh đặc biệt cố định của client |
 
 ---
 
 ### 2.3 `GameMods` theo mode và parse chuỗi mod
 
-Phân vùng spec từ `osu! wiki - Game modifier / Summary`, `bancho.py - app/constants/mods.py`, và `GameMods.cs`:
+Quy tắc spec từ `osu! wiki - Game modifier / Summary`, `bancho.py - app/constants/mods.py`, và `GameMods.cs`:
 - Mod theo mode:
   - `Standard` = 0: Mod chung + `Relax` + `OsuSpecific` gồm `Autopilot`, `SpunOut`, `Target`. Cấm `ManiaSpecific` gồm `FadeIn`, `Random`, `Mirror`, `KeyCoop`, `Key1..Key9`.
   - `Taiko` = 1 và `Catch` = 2: Chỉ mod chung + `Relax`. Cấm cả `OsuSpecific` và `ManiaSpecific`.
@@ -289,77 +304,81 @@ Phân vùng spec từ `osu! wiki - Game modifier / Summary`, `bancho.py - app/co
   - Riêng `Mania`: `HD + FI`; `HD|FI + FL` theo `osu! wiki`; nhiều hơn 1 keymod `Key1..Key9` đồng thời. Lưu ý `Key5 + KeyCoop` là 10K nên hợp lệ.
   - Ngoại lệ từ osu! client: `DoubleTime | Nightcore` và `SuddenDeath | Perfect` được xem là hợp lệ theo dạng canonical `Nightcore` và `Perfect`.
 
-| ID | Mode / Hàm | Tổ hợp / Chuỗi đầu vào | Expected value | Nguồn spec | Đối chiếu |
-| --- | --- | --- | --- | --- | --- |
-| `BB-134` | Cả 4 mode `0,1,2,3` | `NoMod`, `HD`, `HR`, `DT`, `HT`, `EZ`, `FL`, `NF`, `SD`, `PF`, `ScoreV2` đơn lẻ | `IsValid = true` trên mọi mode | `osu! wiki - Game modifier` | Mod dùng chung |
-| `BB-135` | Cả 4 mode `0,1,2,3` | `DoubleTime \| Nightcore` và `SuddenDeath \| Perfect` | `IsValid = true`; `RemoveInvalidMods` rút gọn còn `Nightcore`, `Perfect` | `bancho.py mods.py`; `osu! client` | Client tự bật bit phụ đi kèm |
-| `BB-136` | `Standard` | `Autopilot`, `SpunOut`, `Target`, `Relax`, `TouchScreen` đơn lẻ | `IsValid = true` | `osu! wiki - Game modifier` | Mod riêng Standard + `Relax` |
-| `BB-137` | `Standard` | Mỗi mod `ManiaSpecific`: `FadeIn`, `Random`, `Mirror`, `KeyCoop`, `Key4` | `IsValid = false`; `RemoveInvalidMods(Standard)` trả `NoMod` | `osu! wiki - Game modifier` | Mod Mania bị loại ở Standard |
-| `BB-138` | `Taiko` | `Relax`, `HD \| DT`, `EZ \| FL` | `IsValid = true` | `osu! wiki`; `bancho.py` | Taiko dùng được `Relax` |
-| `BB-139` | `Taiko` | `Autopilot`, `SpunOut`, `Target`, `FadeIn`, `Random`, `Mirror`, `Key4`, `KeyCoop` | `IsValid = false`; `RemoveInvalidMods(Taiko)` trả `NoMod` | `osu! wiki`; `bancho.py` | Taiko không có mod riêng |
-| `BB-140` | `Catch` | `Relax`, `HR \| PF`, `HD \| DT` | `IsValid = true` | `osu! wiki`; `bancho.py` | Catch dùng được `Relax` |
-| `BB-141` | `Catch` | `Autopilot`, `SpunOut`, `Target`, `FadeIn`, `Random`, `Mirror`, `Key7`, `KeyCoop` | `IsValid = false`; `RemoveInvalidMods(Catch)` trả `NoMod` | `osu! wiki`; `bancho.py` | Catch không có mod riêng |
-| `BB-142` | `Mania` | `FadeIn`, `Random`, `Mirror`, `Key1..Key9`, `KeyCoop`, `Key5 \| KeyCoop`, `MR \| RD \| 4K \| DT` | `IsValid = true` | `osu! wiki - Game modifier` | 1 keymod + Co-op hợp lệ |
-| `BB-143` | `Mania` | `Relax` | `IsValid = false`; `RemoveInvalidMods(Mania)` trả `NoMod` | `osu! wiki`; `bancho.py mods.py` | Mania cấm `Relax` |
-| `BB-144` | `Mania` | `Autopilot`, `SpunOut`, `Target` | `IsValid = false`; `RemoveInvalidMods(Mania)` trả `NoMod` | `osu! wiki`; `bancho.py mods.py` | Mod Standard bị loại ở Mania |
-| `BB-145` | `Standard` | `Easy \| HardRock` | `IsValid = false`; `RemoveInvalidMods` giữ `Easy` | `bancho.py mods.py`; `osu! wiki` | Xung đột EZ với HR |
-| `BB-146` | `Standard` | `DoubleTime \| HalfTime` và `Nightcore \| HalfTime` | `IsValid = false`; `RemoveInvalidMods` bỏ `HalfTime`, giữ `DT` hoặc `NC` | `bancho.py mods.py`; `osu! wiki` | Xung đột tốc độ |
-| `BB-147` | `Standard` | `DoubleTime \| Nightcore \| HalfTime` | `IsValid = false`; `RemoveInvalidMods` giữ `Nightcore`, bỏ `DT` và `HT` | `bancho.py mods.py`; `GameMods.cs` | Ưu tiên NC > DT > HT |
-| `BB-148` | `Standard` | `NoFail \| SuddenDeath` và `NoFail \| Perfect` | `IsValid = false`; `RemoveInvalidMods` giữ `NoFail`, bỏ `SD`/`PF` | `bancho.py mods.py`; `osu! wiki` | Xung đột điều kiện thua |
-| `BB-149` | `Standard` | `Relax \| NoFail`, `Relax \| SuddenDeath`, `Relax \| Perfect` | `IsValid = false`; `RemoveInvalidMods` giữ `Relax` | `bancho.py mods.py`; `osu! wiki` | RX loại NF/SD/PF |
-| `BB-150` | `Standard` | `Autopilot \| NoFail`, `Autopilot \| SuddenDeath`, `Autopilot \| Perfect` | `IsValid = false`; `RemoveInvalidMods` giữ `Autopilot` | `bancho.py mods.py`; `osu! wiki` | AP loại NF/SD/PF |
-| `BB-151` | `Standard` | `Autopilot \| Relax` và `Autopilot \| SpunOut` | `IsValid = false`; `RemoveInvalidMods` bỏ `Autopilot`, giữ `Relax`/`SpunOut` | `bancho.py mods.py`; `osu! wiki` | Xung đột riêng Standard |
-| `BB-152` | `Standard` | `Autoplay \| Cinema` kết hợp với `SD`, `PF`, `RX`, `AP`, hoặc `SO` | `IsValid = false`; `RemoveInvalidMods` giữ `Autoplay`/`Cinema`, bỏ mod xung đột | `osu! wiki - Summary`; `GameMods.cs` | `bancho.py` không có nhánh `AU \| CN` này |
-| `BB-153` | `Standard` | `Target \| HardRock` hoặc `Target` kèm bất kỳ mod nào khác | `IsValid = false` | `osu! wiki - Summary`: mọi mod khác huỷ `Target Practice` | `GameMods.cs` hiện giữ `Target` và xoá mod kia thay vì ngược lại |
-| `BB-154` | `Mania` | `Hidden \| FadeIn` | `IsValid = false`; `RemoveInvalidMods(Mania)` giữ `Hidden`, bỏ `FadeIn` | `bancho.py mods.py`; `osu! wiki` | HD và FI không đi cùng nhau |
-| `BB-155` | `Mania` | `Hidden \| Flashlight` và `FadeIn \| Flashlight` | `IsValid = false` theo `osu! wiki` | `osu! wiki - Summary`; `GameMods.cs` | `bancho.py` không chặn `HD \| FL` và `FI \| FL`, còn `osu! wiki` và `Basil` có chặn |
-| `BB-156` | `Mania` | Nhiều keymod cùng lúc: `Key4 \| Key7`, `Key1 \| Key2 \| Key3` | `IsValid = false`; giữ lại 1 keymod đầu theo thứ tự `4K..9K, 1K, 3K, 2K` | `osu! wiki - xK`; `bancho.py mods.py` | Tối đa 1 keymod |
-| `BB-157` | `Standard` | `ThrowIfInvalid(mode)` với hợp lệ vs `EZ \| HR` | Hợp lệ không ném exception; không hợp lệ ném `InvalidModsException` | `GameMods` contract | Bao phủ ngoại lệ |
-| `BB-158` | `Standard` | `ReduceToDifficulty(Standard)` với `HD \| NC \| NF \| SO` | Giữ `HD \| DT`, quy đổi `NC -> DT` và loại `NF`, `SO` | `GameModsGroups.Difficulty` | Dùng tính star rating |
-| `BB-159` | `Mania` | `ReduceToDifficulty(Mania)` với `Key5 \| KeyCoop \| Mirror \| Random \| SD` | Giữ `Key5 \| KeyCoop`, loại `Mirror`, `Random`, `SD` | `GameModsGroups.Difficulty` | Keymod và Co-op nằm trong Difficulty |
-| `BB-160` | `FromModString` | Chuỗi hợp lệ hoa/thường: `"HDDT"`, `"hdhr"`, `"EzFlV2"`, `""` | Trả bitmask tương ứng; `""` trả `NoMod` | `bancho.py mods.py` `from_modstr` | Case-insensitive |
-| `BB-161` | `FromModString` | Chuỗi chứa acronym lạ hoặc độ dài lẻ: `"HDXX"`, `"HDX"` | Bỏ qua phần không hợp lệ, vẫn giữ `Hidden` | `bancho.py mods.py` `from_modstr` | Hành vi lenient |
-| `BB-162` | `TryParseStrict` | Chuỗi hợp lệ: `"NM"`, `"HDDT"`, `"4kco"`, `""` | Trả `true`, `unknown = null`, `mods` tương ứng với `"NM"` -> `NoMod` | `ModsExtensions.TryParseStrict` | Strict parser nhận `NM` |
-| `BB-163` | `TryParseStrict` | Chuỗi chứa acronym sai hoặc độ dài lẻ: `"HDXX"`, `"X"`, `"12"` | `"HDXX"` -> `false`, `unknown = "XX"`, `mods = NoMod`; `"X"` -> `false`, `unknown = "X"` | `ModsExtensions.TryParseStrict` | Báo `unknown` đầu tiên bị sai |
-| `BB-164` | `FromNowPlayingString` | Chuỗi `/np`: `"+Hidden +DoubleTime"`, `"~Relax~ -NoFail"`, `"\|10K\|"` | Lọc hợp lệ theo mode: `"\|10K\|"` ở `Mania` -> `Key5 \| KeyCoop`, ở `Standard` -> `NoMod` | `bancho.py mods.py` `from_np` | Tự gọi `RemoveInvalidMods(mode)` |
-| `BB-165` | `IsValid` | Giá trị cờ bit ngoài enum, ví dụ `1 << 31` | Không hợp lệ nếu truyền thẳng | `GameMods` bitmask bounds | Kiểm tra an toàn bitmask |
-| `BB-166` | `Taiko`, `Catch` | `KeyCoop` đứng một mình hoặc kèm `NoFail` ở `Taiko` | `IsValid(Taiko) = false` | `osu! wiki - Co-op` | `bancho.py` bỏ sót `KEYCOOP` khỏi `MANIA_SPECIFIC_MODS`, nhưng `Basil` đã sửa đúng |
-| `BB-167` | `Standard` | `Autopilot \| Nightcore \| DoubleTime` | `IsValid = true` | `osu! wiki - Game modifier` | Tổ hợp hợp lệ không xung đột |
-| `BB-168` | `Standard` | `NoFail \| Easy \| Hidden \| Flashlight \| SpunOut` | `IsValid = true` | `osu! wiki - Summary` | `NF` không xung đột `EZ` và `SO` |
-| `BB-169` | `Mania` | `NoFail \| HardRock \| DoubleTime \| Key4 \| Mirror \| ScoreV2` | `IsValid = true` | `osu! wiki - Game modifier` | Tổ hợp hợp lệ đầy đủ của Mania |
-| `BB-170` | `Standard` | `TouchScreen \| HardRock \| DoubleTime` | `IsValid = true` | `osu! wiki`; `bancho.py` | `TD` không xung đột với `HR/DT/HD` |
-| `BB-171` | `TryParseStrict` | `"NM"` đứng ghép cùng mod khác, mẫu `"NMHD"` | Chấp nhận `Hidden` do bỏ qua chunk `"NM"` từng cặp 2 ký tự | `ModsExtensions.TryParseStrict` | Phân vùng kết hợp `NM` |
+Điều kiện: C1 mode; C2 có mod nằm ngoài tập được phép của mode (kể cả bit ngoài enum); C3 luật xung đột mà tổ hợp vi phạm (`Không` nếu không vi phạm luật nào). Hành động: kết quả `IsValid` và phần `RemoveInvalidMods` giữ lại.
+
+| ID | Mode / Hàm | C1 Mode | C2 Mod ngoài mode | C3 Xung đột | Tổ hợp / Chuỗi đầu vào | Expected value | Nguồn spec | Đối chiếu |
+| --- | --- | :---: | :---: | :---: | --- | --- | --- | --- |
+| `BB-134` | `IsValid` | Cả 4 mode | `Không` | `Không` | `NoMod`, `HD`, `HR`, `DT`, `HT`, `EZ`, `FL`, `NF`, `SD`, `PF`, `ScoreV2` đơn lẻ | `IsValid = true` trên mọi mode | `osu! wiki - Game modifier` | Mod dùng chung |
+| `BB-135` | `IsValid`, `RemoveInvalidMods` | Cả 4 mode | `Không` | `Không` | `DoubleTime \| Nightcore` và `SuddenDeath \| Perfect` | `IsValid = true`; `RemoveInvalidMods` rút gọn còn `Nightcore`, `Perfect` | `bancho.py mods.py`; `osu! client` | Client tự bật bit phụ đi kèm |
+| `BB-136` | `IsValid` | `Standard` | `Không` | `Không` | `Autopilot`, `SpunOut`, `Target`, `Relax`, `TouchScreen` đơn lẻ | `IsValid = true` | `osu! wiki - Game modifier` | Mod riêng Standard + `Relax` |
+| `BB-137` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Có` | `*` | Mỗi mod `ManiaSpecific`: `FadeIn`, `Random`, `Mirror`, `KeyCoop`, `Key4` | `IsValid = false`; `RemoveInvalidMods(Standard)` trả `NoMod` | `osu! wiki - Game modifier` | Mod Mania bị loại ở Standard |
+| `BB-138` | `IsValid` | `Taiko` | `Không` | `Không` | `Relax`, `HD \| DT`, `EZ \| FL` | `IsValid = true` | `osu! wiki`; `bancho.py` | Taiko dùng được `Relax` |
+| `BB-139` | `IsValid`, `RemoveInvalidMods` | `Taiko` | `Có` | `*` | `Autopilot`, `SpunOut`, `Target`, `FadeIn`, `Random`, `Mirror`, `Key4`, `KeyCoop` | `IsValid = false`; `RemoveInvalidMods(Taiko)` trả `NoMod` | `osu! wiki`; `bancho.py` | Taiko không có mod riêng |
+| `BB-140` | `IsValid` | `Catch` | `Không` | `Không` | `Relax`, `HR \| PF`, `HD \| DT` | `IsValid = true` | `osu! wiki`; `bancho.py` | Catch dùng được `Relax` |
+| `BB-141` | `IsValid`, `RemoveInvalidMods` | `Catch` | `Có` | `*` | `Autopilot`, `SpunOut`, `Target`, `FadeIn`, `Random`, `Mirror`, `Key7`, `KeyCoop` | `IsValid = false`; `RemoveInvalidMods(Catch)` trả `NoMod` | `osu! wiki`; `bancho.py` | Catch không có mod riêng |
+| `BB-142` | `IsValid` | `Mania` | `Không` | `Không` | `FadeIn`, `Random`, `Mirror`, `Key1..Key9`, `KeyCoop`, `Key5 \| KeyCoop`, `MR \| RD \| 4K \| DT` | `IsValid = true` | `osu! wiki - Game modifier` | 1 keymod + Co-op hợp lệ |
+| `BB-143` | `IsValid`, `RemoveInvalidMods` | `Mania` | `Có` | `*` | `Relax` | `IsValid = false`; `RemoveInvalidMods(Mania)` trả `NoMod` | `osu! wiki`; `bancho.py mods.py` | Mania cấm `Relax` |
+| `BB-144` | `IsValid`, `RemoveInvalidMods` | `Mania` | `Có` | `*` | `Autopilot`, `SpunOut`, `Target` | `IsValid = false`; `RemoveInvalidMods(Mania)` trả `NoMod` | `osu! wiki`; `bancho.py mods.py` | Mod Standard bị loại ở Mania |
+| `BB-145` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `EZ + HR` | `Easy \| HardRock` | `IsValid = false`; `RemoveInvalidMods` giữ `Easy` | `bancho.py mods.py`; `osu! wiki` | Xung đột EZ với HR |
+| `BB-146` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `DT\|NC + HT` | `DoubleTime \| HalfTime` và `Nightcore \| HalfTime` | `IsValid = false`; `RemoveInvalidMods` bỏ `HalfTime`, giữ `DT` hoặc `NC` | `bancho.py mods.py`; `osu! wiki` | Xung đột tốc độ |
+| `BB-147` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `DT\|NC + HT` | `DoubleTime \| Nightcore \| HalfTime` | `IsValid = false`; `RemoveInvalidMods` giữ `Nightcore`, bỏ `DT` và `HT` | `bancho.py mods.py`; `GameMods.cs` | Ưu tiên NC > DT > HT |
+| `BB-148` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `NF + SD\|PF` | `NoFail \| SuddenDeath` và `NoFail \| Perfect` | `IsValid = false`; `RemoveInvalidMods` giữ `NoFail`, bỏ `SD`/`PF` | `bancho.py mods.py`; `osu! wiki` | Xung đột điều kiện thua |
+| `BB-149` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `RX + NF\|SD\|PF` | `Relax \| NoFail`, `Relax \| SuddenDeath`, `Relax \| Perfect` | `IsValid = false`; `RemoveInvalidMods` giữ `Relax` | `bancho.py mods.py`; `osu! wiki` | RX loại NF/SD/PF |
+| `BB-150` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `AP + NF\|SD\|PF` | `Autopilot \| NoFail`, `Autopilot \| SuddenDeath`, `Autopilot \| Perfect` | `IsValid = false`; `RemoveInvalidMods` giữ `Autopilot` | `bancho.py mods.py`; `osu! wiki` | AP loại NF/SD/PF |
+| `BB-151` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `AP + RX\|SO` | `Autopilot \| Relax` và `Autopilot \| SpunOut` | `IsValid = false`; `RemoveInvalidMods` bỏ `Autopilot`, giữ `Relax`/`SpunOut` | `bancho.py mods.py`; `osu! wiki` | Xung đột riêng Standard |
+| `BB-152` | `IsValid`, `RemoveInvalidMods` | `Standard` | `Không` | `AU\|CN + SD\|PF\|RX\|AP\|SO` | `Autoplay \| Cinema` kết hợp với `SD`, `PF`, `RX`, `AP`, hoặc `SO` | `IsValid = false`; `RemoveInvalidMods` giữ `Autoplay`/`Cinema`, bỏ mod xung đột | `osu! wiki - Summary`; `GameMods.cs` | `bancho.py` không có nhánh `AU \| CN` này |
+| `BB-153` | `IsValid` | `Standard` | `Không` | `Target` + mod khác | `Target \| HardRock` hoặc `Target` kèm bất kỳ mod nào khác | `IsValid = false` | `osu! wiki - Summary`: mọi mod khác huỷ `Target Practice` | `GameMods.cs` hiện giữ `Target` và xoá mod kia thay vì ngược lại |
+| `BB-154` | `IsValid`, `RemoveInvalidMods` | `Mania` | `Không` | `HD + FI` | `Hidden \| FadeIn` | `IsValid = false`; `RemoveInvalidMods(Mania)` giữ `Hidden`, bỏ `FadeIn` | `bancho.py mods.py`; `osu! wiki` | HD và FI không đi cùng nhau |
+| `BB-155` | `IsValid` | `Mania` | `Không` | `HD\|FI + FL` | `Hidden \| Flashlight` và `FadeIn \| Flashlight` | `IsValid = false` theo `osu! wiki` | `osu! wiki - Summary`; `GameMods.cs` | `bancho.py` không chặn `HD \| FL` và `FI \| FL`, còn `osu! wiki` và `Basil` có chặn |
+| `BB-156` | `IsValid`, `RemoveInvalidMods` | `Mania` | `Không` | Nhiều hơn 1 keymod | `Key4 \| Key7`, `Key1 \| Key2 \| Key3` | `IsValid = false`; giữ lại 1 keymod đầu theo thứ tự `4K..9K, 1K, 3K, 2K` | `osu! wiki - xK`; `bancho.py mods.py` | Tối đa 1 keymod |
+| `BB-157` | `ThrowIfInvalid(mode)` | `Standard` | `Không` | `Không` hoặc `EZ + HR` | Một tổ hợp hợp lệ và `EZ \| HR` | Hợp lệ không ném exception; `EZ \| HR` ném `InvalidModsException` | `GameMods` contract | Hai luật, bao phủ ngoại lệ |
+| `BB-158` | `ReduceToDifficulty(Standard)` | `-` | `-` | `-` | `HD \| NC \| NF \| SO` | Giữ `HD \| DT`, quy đổi `NC -> DT` và loại `NF`, `SO` | `GameModsGroups.Difficulty` | Dùng tính star rating |
+| `BB-159` | `ReduceToDifficulty(Mania)` | `-` | `-` | `-` | `Key5 \| KeyCoop \| Mirror \| Random \| SD` | Giữ `Key5 \| KeyCoop`, loại `Mirror`, `Random`, `SD` | `GameModsGroups.Difficulty` | Keymod và Co-op nằm trong Difficulty |
+| `BB-160` | `FromModString` | `-` | `-` | `-` | Chuỗi hợp lệ hoa/thường: `"HDDT"`, `"hdhr"`, `"EzFlV2"`, `""` | Trả bitmask tương ứng; `""` trả `NoMod` | `bancho.py mods.py` `from_modstr` | Case-insensitive |
+| `BB-161` | `FromModString` | `-` | `-` | `-` | Chuỗi chứa acronym lạ hoặc độ dài lẻ: `"HDXX"`, `"HDX"` | Bỏ qua phần không hợp lệ, vẫn giữ `Hidden` | `bancho.py mods.py` `from_modstr` | Hành vi lenient |
+| `BB-162` | `TryParseStrict` | `-` | `-` | `-` | Chuỗi hợp lệ: `"NM"`, `"HDDT"`, `"4kco"`, `""` | Trả `true`, `unknown = null`, `mods` tương ứng với `"NM"` -> `NoMod` | `ModsExtensions.TryParseStrict` | Strict parser nhận `NM` |
+| `BB-163` | `TryParseStrict` | `-` | `-` | `-` | Chuỗi chứa acronym sai hoặc độ dài lẻ: `"HDXX"`, `"X"`, `"12"` | `"HDXX"` -> `false`, `unknown = "XX"`, `mods = NoMod`; `"X"` -> `false`, `unknown = "X"` | `ModsExtensions.TryParseStrict` | Báo `unknown` đầu tiên bị sai |
+| `BB-164` | `FromNowPlayingString` | `-` | `-` | `-` | Chuỗi `/np`: `"+Hidden +DoubleTime"`, `"~Relax~ -NoFail"`, `"\|10K\|"` | Lọc hợp lệ theo mode: `"\|10K\|"` ở `Mania` -> `Key5 \| KeyCoop`, ở `Standard` -> `NoMod` | `bancho.py mods.py` `from_np` | Tự gọi `RemoveInvalidMods(mode)` |
+| `BB-165` | `IsValid` | `*` | `Có` | `*` | Giá trị cờ bit ngoài enum, ví dụ `1 << 31` | Không hợp lệ nếu truyền thẳng | `GameMods` bitmask bounds | Kiểm tra an toàn bitmask |
+| `BB-166` | `IsValid` | `Taiko` | `Có` | `*` | `KeyCoop` đứng một mình hoặc kèm `NoFail` | `IsValid(Taiko) = false` | `osu! wiki - Co-op` | `bancho.py` bỏ sót `KEYCOOP` khỏi `MANIA_SPECIFIC_MODS`, nhưng `Basil` đã sửa đúng |
+| `BB-167` | `IsValid` | `Standard` | `Không` | `Không` | `Autopilot \| Nightcore \| DoubleTime` | `IsValid = true` | `osu! wiki - Game modifier` | Tổ hợp hợp lệ không xung đột |
+| `BB-168` | `IsValid` | `Standard` | `Không` | `Không` | `NoFail \| Easy \| Hidden \| Flashlight \| SpunOut` | `IsValid = true` | `osu! wiki - Summary` | `NF` không xung đột `EZ` và `SO` |
+| `BB-169` | `IsValid` | `Mania` | `Không` | `Không` | `NoFail \| HardRock \| DoubleTime \| Key4 \| Mirror \| ScoreV2` | `IsValid = true` | `osu! wiki - Game modifier` | Tổ hợp hợp lệ đầy đủ của Mania |
+| `BB-170` | `IsValid` | `Standard` | `Không` | `Không` | `TouchScreen \| HardRock \| DoubleTime` | `IsValid = true` | `osu! wiki`; `bancho.py` | `TD` không xung đột với `HR/DT/HD` |
+| `BB-171` | `TryParseStrict` | `-` | `-` | `-` | `"NM"` đứng ghép cùng mod khác, mẫu `"NMHD"` | Chấp nhận `Hidden` do bỏ qua chunk `"NM"` từng cặp 2 ký tự | `ModsExtensions.TryParseStrict` | `NM` ghép với mod khác |
 
 ---
 
 ### 2.4 `OsuVersionExtensions` - `Parse`, `TryParse`, `ToText`
 
-Phân vùng spec từ `bancho.py` `app/constants/regexes.py::OSU_VERSION` và `OsuVersionExtensions.cs`:
+Quy tắc spec từ `bancho.py` `app/constants/regexes.py::OSU_VERSION` và `OsuVersionExtensions.cs`:
 - Format chuẩn trên osu! stable client và `bancho.py`: `^b(?<date>\d{8})(?:\.(?<revision>\d))?(?<stream>beta|cuttingedge|dev|tourney)?$`.
 - Điểm cần đối chiếu: `bancho.py` bắt buộc ký tự `'b'` ở đầu qua `^b`, trong khi regex hiện tại của `OsuVersionExtensions` dùng `^(?:b)?` nên cho qua chuỗi thiếu `'b'`.
 
-| ID | API | Lớp tương đương | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
-| --- | --- | --- | --- | --- | --- | --- |
-| `BB-172` | `Parse`, `TryParse` | Bản `Stable` không có revision | `"b20250101"` | `true`; `Date = 2025-01-01`, `Revision = null`, `Stream = Stable` | `bancho.py OSU_VERSION` | Dạng phổ biến nhất |
-| `BB-173` | `Parse`, `TryParse` | Bản `Stable` có revision `0-9` | `"b20250101.0"`, `"b20250101.9"` | `true`; `Revision = 0` hoặc `9`, `Stream = Stable` | `bancho.py OSU_VERSION` | Biên 1 chữ số `0` và `9` |
-| `BB-174` | `Parse`, `TryParse` | Stream `beta` có và không revision | `"b20250101beta"`, `"b20250101.2beta"` | `true`; `Stream = Beta` | `bancho.py OSU_VERSION` | |
-| `BB-175` | `Parse`, `TryParse` | Stream `cuttingedge` có và không revision | `"b20250101cuttingedge"`, `"b20250101.1cuttingedge"` | `true`; `Stream = CuttingEdge` | `bancho.py OSU_VERSION` | |
-| `BB-176` | `Parse`, `TryParse` | Stream `dev` | `"b20250101dev"`, `"b20250101.3dev"` | `true`; `Stream = Dev` | `bancho.py OSU_VERSION` | |
-| `BB-177` | `Parse`, `TryParse` | Stream `tourney` | `"b20250101tourney"`, `"b20250101.4tourney"` | `true`; `Stream = Tourney` | `bancho.py OSU_VERSION` | Dùng cho tourney client ở `ACC-5` |
-| `BB-178` | `Parse`, `TryParse` | Thiếu chữ `'b'` ở đầu | `"20250101"`, `"20250101.1tourney"` | Theo `bancho.py OSU_VERSION`: từ chối `false` / `FormatException` | `bancho.py regexes.py` `^b...` | `OsuVersionExtensions` dùng `(?:b)?` nên đang cho qua |
-| `BB-179` | `Parse`, `TryParse` | Ngày không tồn tại: `29/02` năm không nhuận | `"b20250229"` | `false`; `Parse` ném `FormatException` | Lịch Gregory `DateOnly` | Năm nhuận `"b20240229"` trả `true` |
-| `BB-180` | `Parse`, `TryParse` | Tháng `00`/`13` hoặc ngày `00`/`32` | `"b20250001"`, `"b20251301"`, `"b20250100"`, `"b20250132"` | `false` | Lịch Gregory `DateOnly` | Khớp 8 chữ số vẫn phải check lịch |
-| `BB-181` | `Parse`, `TryParse` | Sai số lượng chữ số ngày: 7 hoặc 9 chữ số | `"b2025011"`, `"b202501011"` | `false` | `bancho.py OSU_VERSION` `\d{8}` | Biên độ dài ngày |
-| `BB-182` | `Parse`, `TryParse` | Revision rỗng sau `.`, >= 2 chữ số, hoặc âm | `"b20250101."`, `"b20250101.10"`, `"b20250101.-1"` | `false` | `bancho.py OSU_VERSION` | Chỉ nhận đúng 1 chữ số sau dấu chấm |
-| `BB-183` | `Parse`, `TryParse` | Tên stream lạ hoặc ghi chữ `"stable"` | `"b20250101stable"`, `"b20250101lazer"`, `"b20250101test"` | `false` | `bancho.py OSU_VERSION` | `stable` không có hậu tố chữ |
-| `BB-184` | `Parse`, `TryParse` | Sai hoa/thường trên `'B'` hoặc tên stream | `"B20250101"`, `"b20250101BETA"`, `"b20250101Tourney"` | `false` | `bancho.py OSU_VERSION` | Regex phân biệt hoa/thường |
-| `BB-185` | `Parse`, `TryParse` | `null`, rỗng `""`, toàn khoảng trắng `"   "` | `null`, `""`, `"   "` | `TryParse = false`; `Parse` ném `FormatException` | API contract | |
-| `BB-186` | `Parse`, `TryParse` | Có khoảng trắng hoặc `\n` bao quanh | `" b20250101"`, `"b20250101 "`, `"b20250101\n"` | `false` | `bancho.py OSU_VERSION` neo `\z` | Neo `\z` chặn luôn `\n` ở cuối |
-| `BB-187` | `ToText` | Định dạng `Stable` không có revision | `OsuVersion(2025-01-01, null, Stable)` | `"b20250101"` | `OsuVersionExtensions` contract | Bắt đầu bằng `'b'`, không hậu tố |
-| `BB-188` | `ToText` | Định dạng stream có revision | `OsuVersion(2025-01-01, 2, CuttingEdge)` | `"b20250101.2cuttingedge"` | `OsuVersionExtensions` contract | Stream viết thường nối liền revision |
-| `BB-189` | `ToText` -> `Parse` | Round-trip mọi stream x có hoặc không revision | Mọi `OsuVersion` thuộc cả 5 stream | `OsuVersionExtensions.Parse(v.ToText()) == v` luôn `true` | Spec round-trip | Bảo toàn toàn bộ dữ liệu |
-| `BB-190` | `Parse`, `TryParse` | Tiền tố sai hoặc lặp `'b'` | `"build20250101"`, `"bb20250101"` | `TryParse = false`; `Parse` ném `FormatException` | `bancho.py OSU_VERSION` | |
-| `BB-191` | `Parse`, `TryParse` | Ngày cổ hợp lệ lịch | `"b20070916"` | `true`; `Date = 2007-09-16`, `Stream = Stable` | `bancho.py OSU_VERSION` | Không đặt mốc ngày tối thiểu |
+Điều kiện: C1 mở đầu bằng đúng một chữ `'b'` thường (`null`, chuỗi rỗng và chuỗi toàn khoảng trắng tính là `Không`); C2 phần ngày có đúng 8 chữ số; C3 ngày tồn tại trên lịch Gregory; C4 revision (`không có`, `1 chữ số`, `sai`); C5 stream (`không hậu tố`, một trong `beta`, `cuttingedge`, `dev`, `tourney` viết thường, `khác`); C6 có ký tự thừa ở đầu hoặc cuối chuỗi.
+
+| ID | API | C1 Tiền tố `b` | C2 8 chữ số | C3 Ngày có thật | C4 Revision | C5 Stream | C6 Ký tự thừa | Đầu vào mẫu | Expected value | Nguồn spec | Đối chiếu |
+| --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | --- | --- | --- | --- |
+| `BB-172` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | không có | không hậu tố | `Không` | `"b20250101"` | `true`; `Date = 2025-01-01`, `Revision = null`, `Stream = Stable` | `bancho.py OSU_VERSION` | Dạng phổ biến nhất |
+| `BB-173` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | 1 chữ số | không hậu tố | `Không` | `"b20250101.0"`, `"b20250101.9"` | `true`; `Revision = 0` hoặc `9`, `Stream = Stable` | `bancho.py OSU_VERSION` | Biên 1 chữ số `0` và `9` |
+| `BB-174` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | `*` | `beta` | `Không` | `"b20250101beta"`, `"b20250101.2beta"` | `true`; `Stream = Beta` | `bancho.py OSU_VERSION` | Có và không revision |
+| `BB-175` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | `*` | `cuttingedge` | `Không` | `"b20250101cuttingedge"`, `"b20250101.1cuttingedge"` | `true`; `Stream = CuttingEdge` | `bancho.py OSU_VERSION` | Có và không revision |
+| `BB-176` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | `*` | `dev` | `Không` | `"b20250101dev"`, `"b20250101.3dev"` | `true`; `Stream = Dev` | `bancho.py OSU_VERSION` | |
+| `BB-177` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | `*` | `tourney` | `Không` | `"b20250101tourney"`, `"b20250101.4tourney"` | `true`; `Stream = Tourney` | `bancho.py OSU_VERSION` | Dùng cho tourney client ở `ACC-5` |
+| `BB-178` | `Parse`, `TryParse` | `Không` | `Có` | `Có` | `*` | `*` | `Không` | `"20250101"`, `"20250101.1tourney"` | Theo `bancho.py OSU_VERSION`: từ chối `false` / `FormatException` | `bancho.py regexes.py` `^b...` | Thiếu chữ `'b'`; `OsuVersionExtensions` dùng `(?:b)?` nên đang cho qua |
+| `BB-179` | `Parse`, `TryParse` | `Có` | `Có` | `Không` | không có | không hậu tố | `Không` | `"b20250229"` | `false`; `Parse` ném `FormatException` | Lịch Gregory `DateOnly` | `29/02` năm không nhuận; năm nhuận `"b20240229"` trả `true` |
+| `BB-180` | `Parse`, `TryParse` | `Có` | `Có` | `Không` | không có | không hậu tố | `Không` | `"b20250001"`, `"b20251301"`, `"b20250100"`, `"b20250132"` | `false` | Lịch Gregory `DateOnly` | Tháng `00`/`13`, ngày `00`/`32`: khớp 8 chữ số vẫn phải check lịch |
+| `BB-181` | `Parse`, `TryParse` | `Có` | `Không` | `*` | `*` | `*` | `Không` | `"b2025011"`, `"b202501011"` | `false` | `bancho.py OSU_VERSION` `\d{8}` | Biên độ dài ngày 7 và 9 chữ số |
+| `BB-182` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | sai | `*` | `Không` | `"b20250101."`, `"b20250101.10"`, `"b20250101.-1"` | `false` | `bancho.py OSU_VERSION` | Revision rỗng, >= 2 chữ số hoặc âm; chỉ nhận đúng 1 chữ số sau dấu chấm |
+| `BB-183` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | `*` | khác | `Không` | `"b20250101stable"`, `"b20250101lazer"`, `"b20250101test"` | `false` | `bancho.py OSU_VERSION` | `stable` không có hậu tố chữ |
+| `BB-184` | `Parse`, `TryParse` | `Không` hoặc `Có` | `Có` | `Có` | không có | `*` hoặc khác | `Không` | `"B20250101"`, `"b20250101BETA"`, `"b20250101Tourney"` | `false` | `bancho.py OSU_VERSION` | Regex phân biệt hoa/thường: `"B20250101"` vi phạm C1, hai chuỗi còn lại vi phạm C5 |
+| `BB-185` | `Parse`, `TryParse` | `Không` | `*` | `*` | `*` | `*` | `*` | `null`, `""`, `"   "` | `TryParse = false`; `Parse` ném `FormatException` | API contract | |
+| `BB-186` | `Parse`, `TryParse` | `*` | `Có` | `Có` | không có | không hậu tố | `Có` | `" b20250101"`, `"b20250101 "`, `"b20250101\n"` | `false` | `bancho.py OSU_VERSION` neo `\z` | Neo `\z` chặn luôn `\n` ở cuối |
+| `BB-187` | `ToText` | `-` | `-` | `-` | `-` | `-` | `-` | `OsuVersion(2025-01-01, null, Stable)` | `"b20250101"` | `OsuVersionExtensions` contract | Bắt đầu bằng `'b'`, không hậu tố |
+| `BB-188` | `ToText` | `-` | `-` | `-` | `-` | `-` | `-` | `OsuVersion(2025-01-01, 2, CuttingEdge)` | `"b20250101.2cuttingedge"` | `OsuVersionExtensions` contract | Stream viết thường nối liền revision |
+| `BB-189` | `ToText` -> `Parse` | `-` | `-` | `-` | `-` | `-` | `-` | Mọi `OsuVersion` thuộc cả 5 stream, có hoặc không revision | `OsuVersionExtensions.Parse(v.ToText()) == v` luôn `true` | Spec round-trip | Bảo toàn toàn bộ dữ liệu |
+| `BB-190` | `Parse`, `TryParse` | `Không` | `*` | `*` | `*` | `*` | `*` | `"build20250101"`, `"bb20250101"` | `TryParse = false`; `Parse` ném `FormatException` | `bancho.py OSU_VERSION` | Tiền tố sai hoặc lặp `'b'` |
+| `BB-191` | `Parse`, `TryParse` | `Có` | `Có` | `Có` | không có | không hậu tố | `Không` | `"b20070916"` | `true`; `Date = 2007-09-16`, `Stream = Stable` | `bancho.py OSU_VERSION` | Ngày cũ hợp lệ: không đặt mốc ngày tối thiểu |
 
 ---
 

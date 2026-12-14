@@ -223,10 +223,10 @@ U1 lập một bảng case duy nhất cho các công việc U2–U6. Mỗi case 
 | 1.4 | BVA | `RoomMembers.AddReferee`, tối đa 8 referee | BB-44 – BB-50 | 7 |
 | 1.5 | BVA | `SessionRules` tại ngưỡng 10 s / 300 s / 8 h | BB-51 – BB-66 | 16 |
 | 1.6 | BVA | `PathValidation`: độ dài, ký tự điều khiển, tên thiết bị, traversal | BB-67 – BB-86 | 20 |
-| 2.1 | EP | `Md5Hash` / `Sha256Hash` parse | BB-87 – BB-102 | 16 |
-| 2.2 | EP | Tên user, tên channel | BB-103 – BB-133 | 31 |
-| 2.3 | EP | `GameMods` theo 4 mode và parse chuỗi mod | BB-134 – BB-171 | 38 |
-| 2.4 | EP | `OsuVersionExtensions` (`Parse`, `TryParse`, `ToText`) | BB-172 – BB-191 | 20 |
+| 2.1 | DT | `Md5Hash` / `Sha256Hash` parse | BB-87 – BB-102 | 16 |
+| 2.2 | DT | Tên user, tên channel | BB-103 – BB-133 | 31 |
+| 2.3 | DT | `GameMods` theo 4 mode và parse chuỗi mod | BB-134 – BB-171 | 38 |
+| 2.4 | DT | `OsuVersionExtensions` (`Parse`, `TryParse`, `ToText`) | BB-172 – BB-191 | 20 |
 | 3.1 | DT | `UserAuthority.Covers` và ma trận quyền USR-1..12 | BB-192 – BB-217 | 26 |
 | 3.2 | DT | `Room.Managers` theo kiểu phòng, vai trò, quyền tài khoản | BB-218 – BB-239 | 22 |
 | 3.3 | DT | `Grade` theo 4 mode | BB-240 – BB-281 | 42 |
@@ -234,8 +234,7 @@ U1 lập một bảng case duy nhất cho các công việc U2–U6. Mỗi case 
 
 Cách xây dựng:
 - **BVA**: với mỗi giới hạn trong spec, lấy giá trị ngay dưới, tại và ngay trên biên. Ví dụ dòng IRC: 512 byte gồm CRLF theo RFC 1459, kiểm tra 511, 512, 513 byte. Mật khẩu kiểm tra 7, 8, 128, 129 ký tự.
-- **EP**: chia miền đầu vào thành các lớp hợp lệ và không hợp lệ theo spec, mỗi lớp lấy một đại diện. Ví dụ `Md5Hash`: đúng 32 ký tự hex, sai độ dài, ký tự ngoài hex, chữ hoa.
-- **DT**: liệt kê các điều kiện (quyền của người thao tác × quyền của đối tượng, kiểu phòng × vai trò) và hành động mong đợi cho từng tổ hợp. Mỗi cột của bảng là một case.
+- **DT**: liệt kê các điều kiện theo spec và hành động mong đợi cho từng tổ hợp, đánh `*` cho điều kiện không ảnh hưởng tới kết quả. Mỗi dòng của bảng là một luật. Ví dụ `Md5Hash`: `null`, độ dài so với 32, toàn ký tự hex, có chữ hoa. Ví dụ quyền: quyền của người thao tác × quyền của đối tượng, kiểu phòng × vai trò.
 - **Thứ tự ưu tiên spec**: [`docs/user-stories.md`](https://github.com/thnhmai06/osuBasil/blob/acbf9343de92ff7fc442db8508cf7b57b5cd0a77/docs/user-stories.md) và `AGENTS.md` trước. Phần chưa quy định thì theo osu! stable, bancho.py, osu! wiki, hoặc RFC 1459, RFC 2812, IRCv3, Microsoft Learn.
 - **Cột "Đối chiếu"** ghi các chỗ code `develop` có thể lệch spec, để người viết test biết trước khả năng ra finding. Cột này không làm thay đổi expected value.
 
@@ -308,7 +307,7 @@ Nhận xét:
 
 | Kỹ thuật | Số lần gắn | Minh chứng thiết kế |
 |---|--:|---|
-| EP (phân hoạch tương đương) | 204 | [`design/black-box.md`](design/black-box.md) |
+| EP (phân hoạch tương đương) | 204 | [`design/protocol-bancho.md`](design/protocol-bancho.md) |
 | BVA (giá trị biên) | 93 (+1 `Boundary`) | [`design/black-box.md`](design/black-box.md) |
 | DT (bảng quyết định) | 37 | [`design/black-box.md`](design/black-box.md), [`design/U6-domain-tests.md`](design/U6-domain-tests.md) |
 | CFT (kiểm thử luồng điều khiển) | 68 (+21 `Branch`) | [`design/U4-whitebox-irc-proxy.md`](design/U4-whitebox-irc-proxy.md), [`design/U5-whitebox-login-score.md`](design/U5-whitebox-login-score.md) |
@@ -400,7 +399,7 @@ Nhận xét:
 | F-U2-05 | `BB_20_Pack_EntriesTotal401WithSeparatingSpace_SplitsIntoTwoLines` | `IrcText.Pack` | Không tách dòng khi tổng độ dài vượt giới hạn do khoảng trắng phân cách | BVA tại biên tổng độ dài; code quên tính khoảng trắng phân cách |
 | F-U2-06 | `TryDecodePlain_MismatchedAuthorizationIdentity_RejectsDelegation` | SASL `PLAIN` | Chấp nhận authorization identity khác authentication identity | Lỗi bảo mật: cho phép đăng nhập IRC dưới danh nghĩa người khác, trái quy tắc "không ủy quyền" của Basil |
 | F-U3-01 | `BP_67_UserStats_PpAboveTheU16Cap_IsSentAsRankedScoreWithZeroPp` (pp 65536, 70000) | `PacketWriter` user stats | Ném `OverflowException` khi pp vượt 65535 thay vì gửi pp = 0 kèm ranked score (issue [#55](https://github.com/thnhmai06/osuBasil/issues/55)) | Expected value lấy từ bancho.py; người chơi pp cao làm hỏng packet gửi cho mọi client |
-| F-U6-01 | `BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly` | `GameMods.RemoveInvalidMods` | Giữ cả HalfTime và Nightcore thay vì chỉ Nightcore | Tìm được nhờ EP: lớp tổ hợp mod tốc độ DT, NC, HT |
+| F-U6-01 | `BB_147_DoubleTimeNightcoreHalfTime_ResolvesToNightcoreOnly` | `GameMods.RemoveInvalidMods` | Giữ cả HalfTime và Nightcore thay vì chỉ Nightcore | Tìm được nhờ DT: luật xung đột mod tốc độ `DT\|NC + HT` |
 | F-U6-02 | `BB_165_UndefinedBitOutsideEnum_IsInvalid` | `GameMods.IsValid` | Coi bit mod không định nghĩa là hợp lệ | BVA: bit ngay ngoài miền enum đã định nghĩa; client có thể gửi mod không tồn tại |
 
 Nhận xét chung cho bảng: cả 9 lỗi đều có expected value lấy từ spec, và mỗi lỗi gắn với đúng kỹ thuật đã tìm ra nó. Bộ unit test kiểm tra theo đặc tả chứ không chép lại hành vi hiện tại của code. Hai lỗi (F-U2-01, F-U2-06) là lỗi bảo mật.

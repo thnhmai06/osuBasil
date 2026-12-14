@@ -70,7 +70,7 @@ Bảng~\ref{tab:tk-finding} gồm 9 finding từ unit testing và 1 từ system 
     \multicolumn{7}{@{}l}{\textit{Chức năng}} \\
     \finding{F-U2-03} & Unit & BVA & \texttt{IrcLines.\allowbreak ReadAsync} & 1 & Không coi dòng 8\,704 byte là vượt giới hạn & \issue{59} \\
     \finding{F-U2-05} & Unit & BVA & \texttt{IrcText.Pack} & 1 & Không tính khoảng trắng phân cách nên không tách dòng đúng giới hạn & \issue{61} \\
-    \finding{F-U6-01} & Unit & EP & \texttt{GameMods} & 1 & Giữ cả HalfTime và Nightcore & \issue{56} \\
+    \finding{F-U6-01} & Unit & DT & \texttt{GameMods} & 1 & Giữ cả HalfTime và Nightcore & \issue{56} \\
     \finding{F-U6-02} & Unit & BVA & \texttt{GameMods} & 1 & Coi bit mod ngoài enum là hợp lệ & \issue{57} \\
     \finding{F-S4-01} & System & Story USR-10 & \texttt{PATCH /v1/\allowbreak users/\{id\}} & 3 & Owner không có Moderator không thể cấp hoặc gỡ quyền staff qua REST & \issue{54} \\
     \midrule
@@ -80,7 +80,7 @@ Bảng~\ref{tab:tk-finding} gồm 9 finding từ unit testing và 1 từ system 
 \end{table}
 
 \begin{nhanxet}
-Cả 18 test đỏ (15 unit, 3 system) đều chỉ ra lỗi trong server; integration không có test đỏ. Cả 10 finding được phát hiện bằng kỹ thuật hộp đen (EP, BVA và kịch bản user story), trong đó kết quả mong đợi được lấy từ đặc tả. Kiểm thử hộp trắng xác nhận các đường đi đã thiết kế được thực thi, nhưng không tự xác nhận hành vi có đúng đặc tả hay không. Ba finding BVA của giao thức IRC đều phát sinh ở giới hạn độ dài.
+Cả 18 test đỏ (15 unit, 3 system) đều chỉ ra lỗi trong server; integration không có test đỏ. Cả 10 finding được phát hiện bằng kỹ thuật hộp đen (EP, BVA, DT và kịch bản user story), trong đó kết quả mong đợi được lấy từ đặc tả. Kiểm thử hộp trắng xác nhận các đường đi đã thiết kế được thực thi, nhưng không tự xác nhận hành vi có đúng đặc tả hay không. Ba finding BVA của giao thức IRC đều phát sinh ở giới hạn độ dài.
 \end{nhanxet}
 
 Kiểm thử hiệu năng không gắn F-id: NBomber đánh giá theo ngưỡng của cả lần chạy, không theo từng test. Hai điểm nghẽn được trình bày ở mục~\ref{sec:performance-6}.
