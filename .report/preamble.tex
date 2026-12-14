@@ -60,6 +60,8 @@
 \newcommand{\srcfile}[1]{\href{\repo/blob/main/#1}{\texttt{#1}}}
 \newcommand{\resultfile}[1]{\href{\repo/blob/test-result/#1}{\texttt{#1}}}
 \newcommand{\finding}[1]{\textbf{#1}}
+% Tên mã trong văn bản và bảng: font đánh máy, được phép ngắt dòng ở mọi chỗ (xurl); không dùng trong \caption.
+\DeclareUrlCommand\tn{\urlstyle{tt}}
 \newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 
 % Performance testing nằm trong chương System testing nên mục cấp ba cũng được đánh số.

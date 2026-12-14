@@ -1,111 +1,351 @@
 % Chương Integration testing. Việc: Report: Integration testing (Project 16).
-% Dàn ý và gợi ý: OUTLINE.md chương 5. Số liệu: README mục 6.1--6.5.
+% Phân tích phụ thuộc và điểm tích hợp (IP-xx): commit d7e529fa4 của nhánh main. Số liệu kết quả: README mục 6.1--6.5.
 \section{Integration testing}\label{sec:integration}
 
-{\emergencystretch=3em Kiểm thử tích hợp được thực hiện từ ngày 02/12 đến 05/12/2026 qua năm công việc từ I1 đến I5. Khác với unit test vốn cô lập từng lớp khỏi hạ tầng, giai đoạn này kiểm chứng các thành phần của osuBasil khi ghép nối với nhau, với PostgreSQL thật và với lớp giao tiếp HTTP bên ngoài.\par}
+Kiểm thử tích hợp được thực hiện từ ngày 02/12 đến 05/12/2026 qua năm công việc từ I1 đến I5. Khác với unit test vốn cô lập từng lớp khỏi hạ tầng, giai đoạn này kiểm chứng các thành phần của osuBasil khi ghép nối với nhau, với PostgreSQL thật và với lớp giao tiếp HTTP bên ngoài.
+
+Mục~\ref{sec:integration-1} nêu mục tiêu và tiêu chí. Mục~\ref{sec:int-deps} phân tích mọi phụ thuộc giữa các module. Từ phân tích đó, mục~\ref{sec:int-select} xác định điểm tích hợp nào cần kiểm thử và ở mức nào, mục~\ref{sec:integration-2} suy ra thứ tự ghép bottom-up từ các mức của đồ thị, và mục~\ref{sec:int-cases} thiết kế ca kiểm thử, mỗi ca truy về mã điểm tích hợp. Các mục~\ref{sec:integration-3} đến~\ref{sec:integration-7} trình bày quá trình thực hiện, cách chạy, kết quả, lỗi tìm được và đánh giá.
 
 \subsection{Mục tiêu và tiêu chí}\label{sec:integration-1}
 
-{\emergencystretch=3em Mục tiêu của kiểm thử tích hợp là xác nhận các tầng từ lưu trữ dữ liệu đến REST host vận hành khớp nhau trong môi trường thực tế, tập trung vào lược đồ cơ sở dữ liệu (\emph{schema}), thứ tự cập nhật lược đồ (\emph{migration}), hành vi truy vấn của Entity Framework Core (EF Core) và hợp đồng API.\par}
+Mục tiêu của kiểm thử tích hợp là xác nhận các tầng từ lưu trữ dữ liệu đến REST host vận hành khớp nhau trong môi trường thực tế, tập trung vào lược đồ cơ sở dữ liệu (schema), thứ tự cập nhật lược đồ (migration), hành vi truy vấn của Entity Framework Core (EF Core) và hợp đồng API.
 
 Ba tiêu chí đạt được đặt ra cho loại kiểm thử này:
 \begin{enumerate}
-  \item \textbf{100\% test pass trên container sạch:} toàn bộ bài test tích hợp chạy xanh trên một container PostgreSQL khởi tạo mới, không phụ thuộc dữ liệu tồn dư.
-  \item \textbf{Cô lập dữ liệu ở mức từng test:} mỗi bài test sở hữu một database riêng biệt để bảo đảm tính tất định và cho phép chạy song song không xung đột.
-  \item \textbf{Khớp hợp đồng OpenAPI:} cấu trúc JSON phản hồi thực tế của REST host khớp với đặc tả OpenAPI do chính server phát sinh.
+\item 100\% test pass trên container sạch: toàn bộ bài test tích hợp chạy xanh trên một container PostgreSQL khởi tạo mới, không phụ thuộc dữ liệu tồn dư.
+\item Cô lập dữ liệu ở mức từng test: mỗi bài test sở hữu một database riêng biệt để bảo đảm tính tất định và cho phép chạy song song không xung đột.
+\item Khớp hợp đồng OpenAPI: cấu trúc JSON phản hồi thực tế của REST host khớp với đặc tả OpenAPI do chính server phát sinh.
 \end{enumerate}
 
-\subsection{Hướng tiếp cận}\label{sec:integration-2}
+\subsection{Phân tích phụ thuộc giữa các module}\label{sec:int-deps}
 
-{\emergencystretch=3em Nhóm tích hợp theo chiến lược \textbf{bottom-up} (tích hợp từ dưới lên): xác nhận tầng thấp nhất là cơ sở dữ liệu và migration trước, sau đó ghép dần lên tầng repository, tầng REST host và cuối cùng mở rộng sang toàn hệ thống ở bước system test (S2). Trình tự năm bước được tóm tắt trong Bảng~\ref{tab:int-bottom-up} và minh họa ở Hình~\ref{fig:integration-bottom-up}.\par}
+\subsubsection{Phương pháp}
 
-\begin{table}[htbp]
-  \centering
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \caption{Trình tự tích hợp bottom-up các thành phần của osuBasil}\label{tab:int-bottom-up}
-  \begin{tabular}{@{}cl p{7.6cm} c@{}}
-    \toprule
-    Bước & Việc & Thành phần được ghép & Phụ thuộc \\
-    \midrule
-    1 & I1 & Khung project test, cấu hình package và solution & -- \\
-    2 & I2 & \texttt{PostgresFixture} và migration của toàn bộ 8 module trên PostgreSQL thật & I1 \\
-    3 & I5 & Repository EF Core (\texttt{User}, \texttt{Session}, \texttt{Score}) trên DB đã migrate; client GitHub Releases gọi HTTP thật tới WireMock.Net & I2 \\
-    4 & I4 & Toàn bộ REST host (routing, xác thực, Application, Infrastructure, PostgreSQL) qua \texttt{WebApplication\hspace{0pt}Factory} & I2 \\
-    5 & S2 & Toàn bộ server gồm mọi host, edge giả lập và bộ client giả lập (giai đoạn system test) & I1, I2 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
+Phân tích mã nguồn tại commit \tn{d7e529fa4} (nhánh \tn{main}) phân biệt năm loại cạnh phụ thuộc giữa các module Application, cộng với các hệ thống ngoài (Bảng~\ref{tab:int-method}). Phân tích chỉ đọc mã: không build và không chạy hệ thống, nên mọi kết luận dưới đây là kết luận từ nguồn.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\caption{Năm loại cạnh phụ thuộc, cách thu thập và giới hạn của cách thu thập}\label{tab:int-method}\\
+\toprule
+Ký hiệu & Loại cạnh & Cách thu thập & Giới hạn \\
+\midrule
+\endfirsthead
+\toprule
+Ký hiệu & Loại cạnh & Cách thu thập & Giới hạn \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C & Tham chiếu lúc biên dịch (\tn{ProjectReference}) & Trích mọi \tn{<ProjectReference>} trong \tn{src/*/*.csproj} (210 dòng cạnh), đối chiếu thủ công với \tn{docs/reference/development/project-graph.md} & Chỉ tham chiếu trực tiếp. C\# thấy cả tham chiếu bắc cầu nên so thêm với các \tn{using} thực tế \\
+E & Sự kiện & Script trên \tn{src/**/*.cs} liệt kê mọi \tn{INotificationHandler<T>} (301 đăng ký, gồm cả handler của request), xác định project khai báo \tn{T}, giữ lại khi module của handler khác module của \tn{T}. Nơi phát tìm bằng \tn{grep} \tn{new <Event>(} gần \tn{Publish} hoặc \tn{Emit} & Handler cho \tn{TEvent} generic (các luồng SSE của Host.Rest, \tn{RoomDelivery.cs} của Host.Stable) chưa được giải thành sự kiện cụ thể \\
+R & Request Mediator & Cùng script cho \tn{IRequestHandler<T>}, cộng quét \tn{Send(new X(...))} với \tn{X} khai báo ở project Application khác & Chỉ thấy \tn{new X(} nằm cùng dòng với từ khóa gửi. Gửi qua biến lưu sẵn sẽ bị sót; phân tích không gặp trường hợp nào nhưng không chứng minh là không có \\
+P & Port và đối tượng truyền qua DI & Đọc \tn{DependencyInjection.cs} của các module Application; đếm \tn{using Basil.Application.<Y>} trong \tn{Infrastructure.<X>} và \tn{Application.<X>} & So khớp theo tên, không dùng Roslyn. Từ phổ biến (\tn{Channel}, \tn{General}, \tn{Server}, \tn{Private}) cho dương tính giả và bị loại khi không có \tn{using} xác nhận \\
+D & Khóa ngoại cơ sở dữ liệu & \tn{grep} \tn{DbContext}, \tn{HasOne(ContextModel} và \tn{ExcludeFromMigrations} & Đọc mã ánh xạ, chưa đối chiếu schema thật \\
+Ngoài & Hệ thống ngoài & \tn{grep} \tn{DbContext}, \tn{HttpClient}, \tn{File.}, \tn{Directory.}, \tn{TimeProvider}, \tn{IOptions<}, \tn{ppy.osu}; đọc \tn{Directory.Packages.props}, \tn{DataPaths.cs}, \tn{docs/reference/servers/configuration.md} & Tìm \tn{ppy.sh}, \tn{nerinyan}, \tn{mirror}, \tn{catboy} không thấy lời gọi ra ngoài nào trong \tn{src/} \\
+\end{longtable}
+\endgroup
 
 \begin{nhanxet}
-{\emergencystretch=3em Lịch phụ thuộc của kế hoạch kiểm thử (\href{\repo/blob/test-result/plan/basil-testing-plan.md}{\texttt{plan/\hspace{0pt}basil-\hspace{0pt}testing-\hspace{0pt}plan\hspace{0pt}.md}}) buộc I2 hoàn thành trước I4, I5 và S2, trùng khớp với thứ tự tích hợp bottom-up từ tầng dữ liệu lên tầng giao tiếp.\par}
+{\emergencystretch=3em Bảng~\ref{tab:int-method} cho thấy mỗi loại cạnh có một giới hạn phát hiện riêng, nên đồ thị ở các mục sau là đồ thị mà cách thu thập này nhìn thấy, không phải bằng chứng về sự vắng mặt của cạnh khác. Ba điều chưa được kiểm tra: liệu \tn{tests/Basil.ArchitectureTests} cho phép hay cấm việc Infrastructure dùng kiểu của module khác (mục~\ref{sec:int-graph}); hành vi giao dịch bên trong \tn{DatabaseSession.TransactAsync}, chỉ đọc qua tài liệu; và các pipeline behavior của Mediator, chưa được tìm.\par}
 \end{nhanxet}
+
+Phân tích dựa trên các quy ước thiết kế sau (\tn{docs/explanation/development/architecture.md}, dòng 87 đến 150). Các module ngang hàng gọi nhau qua Mediator. Sự kiện đi qua một hàng đợi duy nhất với ba lane có thứ tự là \tn{Chat}, \tn{Presence}, \tn{Multiplayer}, cộng lane \tn{General}. Trong một lane, sự kiện được giao lần lượt từng cái theo thứ tự phát; giữa các lane không có thứ tự. Một handler lỗi chỉ bị ghi log và các handler còn lại vẫn chạy (dòng 144 đến 146).
+
+\subsubsection{Đồ thị phụ thuộc lúc biên dịch}\label{sec:int-graph}
+
+Mọi project Application đều tham chiếu thêm \tn{Domain} và \tn{Application.Shared}; hai project này được lược khỏi Hình~\ref{fig:int-module-graph}. Hình vẽ 12 module Application theo hàng, mỗi hàng là một mức (mức 0 là module không tham chiếu module nào khác), với đủ 34 cạnh \tn{ProjectReference}. Quy ước giống Hình~\ref{fig:tq-arch}: mũi tên đi từ project tham chiếu sang project được tham chiếu.
 
 \begin{figure}[htbp]
   \centering
-  \footnotesize
-  \begin{tikzpicture}[box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=1cm, fill=white},
-      edge/.style={-{Stealth[length=4pt]}, thick}]
-    \node[box, minimum width=10cm, fill=black!5] (i1) at (0,0)
-      {\textbf{Bước 1, I1:} khung project test, package, solution};
-    \node[box, minimum width=10cm] (i2) at (0,1.9)
-      {\textbf{Bước 2, I2:} \texttt{PostgresFixture} và migration\\ của mọi module trên PostgreSQL thật};
-    \node[box, text width=4.5cm] (i5) at (-2.75,4)
-      {\textbf{Bước 3, I5:} repository EF Core\\ và client GitHub Releases (WireMock.Net)};
-    \node[box, text width=4.5cm] (i4) at (2.75,4)
-      {\textbf{Bước 4, I4:} toàn bộ REST host\\ qua \texttt{WebApplication\hspace{0pt}Factory}};
-    \node[box, minimum width=10cm] (s2) at (0,6.1)
-      {\textbf{Bước 5, S2:} toàn server với mọi host,\\ edge giả lập và client giả lập (system test)};
-    \draw[edge] (i1) -- (i2);
-    \draw[edge] (i2.north -| i5) -- (i5);
-    \draw[edge] (i2.north -| i4) -- (i4);
-    \draw[edge] (i2.west) -- ++(-0.4,0) |- (s2.west);
-  \end{tikzpicture}
-  \caption{Thứ tự tích hợp bottom-up. Mũi tên đi từ bước được ghép trước sang bước phụ thuộc vào nó; S2 phụ thuộc I1 và I2}\label{fig:integration-bottom-up}
+  \resizebox{\linewidth}{!}{\input{figures/05-module-graph}}
+  \caption{Đồ thị phụ thuộc lúc biên dịch giữa 12 module Application tại commit d7e529fa4 (34 cạnh). Mũi tên đi từ project tham chiếu sang project được tham chiếu; cạnh xuất phát từ Bot màu đỏ, từ Servers màu xanh ngọc}\label{fig:int-module-graph}
 \end{figure}
 
+
 \begin{nhanxet}
-Hình~\ref{fig:integration-bottom-up} ghép từ tầng lưu trữ dữ liệu (Bước 2) lên repository và dịch vụ ngoài (Bước 3), rồi tới \texttt{Host.Rest} (Bước 4), trước khi mở rộng ra toàn bộ các host ở Bước 5.
+{\emergencystretch=3em Hình~\ref{fig:int-module-graph} cho thấy đồ thị là một đồ thị có hướng không chu trình với tám mức. Các cạnh dài nhất xuất phát từ \tn{Bot} và \tn{Servers}, hai module chiếm 16 trong 34 cạnh. Module \tn{Diagnostics} nằm ở mức 3 và không có module nào tham chiếu tới.\par}
 \end{nhanxet}
 
-{\emergencystretch=3em Nhóm chọn bottom-up thay vì top-down (tích hợp từ trên xuống) vì ba lý do kỹ thuật. Thứ nhất, schema PostgreSQL và migration là nền cho mọi nghiệp vụ phía trên; xác nhận tầng đáy trước giúp khoanh vùng lỗi ngay khi ghép lên REST host. Thứ hai, toàn bộ thành phần của osuBasil đã có sẵn và chạy được, nên ghép thành phần thật thay vì stub làm lộ ngay các lỗi tích hợp thật như kiểu cột, \texttt{citext} và thứ tự migration. Thứ ba, lịch phụ thuộc của kế hoạch (I2 trước I4, I5 và S2) chính là thứ tự bottom-up. Cách làm top-down buộc phải viết \emph{stub} (thành phần giả lập thay thế tầng dưới).\par}
+Các project còn lại có cấu trúc đơn giản hơn. Mỗi \tn{Infrastructure.<Module>} tham chiếu đúng bốn project: \tn{Domain}, \tn{Application.Shared}, \tn{Infrastructure.Shared} và \tn{Application} của chính module đó, không tham chiếu module khác. \tn{Infrastructure.Persistence} tham chiếu \tn{Infrastructure.Shared} và Infrastructure của bảy module (Sessions, Beatmaps, Chat, Content, Multiplayer, Scores, Users), chứa migration và các design-time factory, và chỉ project \tn{Basil} tham chiếu tới nó; Anticheat, Bot, Diagnostics, Rulesets và Servers không có bảng. \tn{Gateway} chỉ tham chiếu \tn{Application.Sessions}. Mỗi host (\tn{Host.Stable}, \tn{Host.Irc}, \tn{Host.Rest}, \tn{Host.Cli}) chỉ tham chiếu \tn{Host.Shared} và các module Application, không tham chiếu Infrastructure hay host khác. \tn{Basil} là composition root: tham chiếu cả 12 module Application, cả 12 Infrastructure, \tn{Infrastructure.Persistence} và bốn host, và chỉ project test tham chiếu ngược lại nó.
 
-{\emergencystretch=3em Trong toàn bộ bộ test tích hợp, chỉ có đúng hai yếu tố được thay thế: dịch vụ bên ngoài hệ thống (GitHub API, thay bằng \texttt{WireMock.Net}) và đồng hồ hệ thống (thay bằng \texttt{FakeTimeProvider}). Mọi thành phần nội bộ của osuBasil đều dùng bản cài đặt thật.\par}
+Bảng~\ref{tab:int-levels} tổng hợp mức, fan-out (số module nó tham chiếu) và fan-in (số module tham chiếu nó). Chỉ đếm tham chiếu trực tiếp giữa các module Application, không đếm Domain, Shared, Infrastructure và host.
 
-\subsection{Quá trình thực hiện}\label{sec:integration-3}
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\caption{Mức, fan-out và fan-in của 12 module Application}\label{tab:int-levels}
+\begin{tabular}{@{}lccp{5.6cm}@{}}
+\toprule
+Module & Mức & Fan-out & Fan-in (các module tham chiếu nó) \\
+\midrule
+\texttt{Content} & 0 & 0 & 2 (Users, Servers) \\
+\texttt{Rulesets} & 0 & 0 & 2 (Beatmaps, Scores) \\
+\texttt{Beatmaps} & 1 & 1 & 4 (Scores, Multiplayer, Servers, Bot) \\
+\texttt{Users} & 1 & 1 & 8 (Sessions, Anticheat, Diagnostics, Scores, Multiplayer, Chat, Servers, Bot) \\
+\texttt{Sessions} & 2 & 1 & 7 (Anticheat, Diagnostics, Scores, Multiplayer, Chat, Servers, Bot) \\
+\texttt{Anticheat} & 3 & 2 & 2 (Servers, Bot) \\
+\texttt{Diagnostics} & 3 & 2 & 0 \\
+\texttt{Scores} & 3 & 4 & 3 (Multiplayer, Servers, Bot) \\
+\texttt{Multiplayer} & 4 & 4 & 3 (Chat, Servers, Bot) \\
+\texttt{Chat} & 5 & 3 & 2 (Servers, Bot) \\
+\texttt{Servers} & 6 & 8 & 1 (Bot) \\
+\texttt{Bot} & 7 & 8 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Năm công việc tích hợp được triển khai theo đúng thứ tự phụ thuộc trên GitHub Project 16, mỗi công việc tương ứng với một issue và một pull request vào nhánh \texttt{develop}:
+\begin{nhanxet}
+{\emergencystretch=3em Không có chu trình lúc biên dịch giữa các project Application (tìm kiếm theo chiều sâu trên 12 module cho kết quả không có chu trình; MSBuild cũng đòi hỏi điều này để restore). Thứ tự nền móng là Shared, Domain, Application.Shared, Infrastructure.Shared; \tn{Infrastructure.Persistence} nằm trên các project Infrastructure của module. \tn{Users} có fan-in 8 và \tn{Sessions} có fan-in 7, nên một lỗi ở hai module này ảnh hưởng đến gần mọi module phía trên. \tn{Servers} và \tn{Bot} cùng có fan-out 8, tức là nơi nối dây rộng nhất. \tn{Infrastructure.Persistence} gộp migration của bảy module cùng \tn{SharedDbContext} (qua \tn{Infrastructure.Shared}), nên là project nhìn thấy schema của mọi module.\par}
+\end{nhanxet}
 
-\paragraph{I1: Khung project test.}
-{\emergencystretch=3em Công việc này được quản lý tại \issue{12} và hoàn thành qua \pr{10}. Nhóm khởi tạo các project test cho từng tầng và cấu hình phụ thuộc chung tại \href{\repo/blob/main/tests/Directory.Build.props}{\texttt{tests/\hspace{0pt}Directory.Build.props}}. Nhờ cấu hình này, mọi project có hậu tố \texttt{*.Tests} tự động trở thành project xUnit v3 tích hợp sẵn coverlet, NSubstitute, FluentAssertions và \texttt{FakeTimeProvider}, giúp các công việc sau chỉ cần khai báo tham chiếu tới project đích.\par}
+Hai phát hiện nhỏ bổ sung. Thứ nhất, một số tham chiếu được khai báo nhưng không có \tn{using} tương ứng trong mã của chính module (gợi ý cạnh thừa, chưa phải bằng chứng vì kiểu có thể được dùng qua tên đầy đủ): Anticheat không dùng Users; Diagnostics không dùng Users; Multiplayer không dùng Beatmaps; Servers không dùng Anticheat và Scores; Bot không dùng Anticheat, Beatmaps, Scores và Users. Các cạnh này vẫn được tính ở Bảng~\ref{tab:int-levels} vì là \tn{ProjectReference} thật. Thứ hai, Infrastructure chạm tới hợp đồng của module khác qua tham chiếu bắc cầu của Application: \tn{Infrastructure.Bot} dùng kiểu của Multiplayer (25 \tn{using}, khoảng 35 kiểu request, sự kiện và đối tượng), Chat, Servers, Sessions, Users, Anticheat, Beatmaps và Content; \tn{Infrastructure.Chat} dùng 13 kiểu của Multiplayer và các sự kiện phiên; \tn{Infrastructure.Multiplayer} dùng Scores, Beatmaps, Sessions và Users; \tn{Infrastructure.Scores} dùng Beatmaps, Users và Rulesets; \tn{Infrastructure.Sessions} dùng \tn{UserDeleted} và \tn{UserPrivilegesChanged} của Users. Điều này vẫn đúng với quy tắc ``chỉ tham chiếu project của chính module'' vì quy tắc nói về \tn{ProjectReference}, và cho thấy ranh giới thực tế giữa các module rộng hơn đồ thị biên dịch.
 
-\paragraph{I2: PostgreSQL và migration.}
-{\emergencystretch=3em Công việc này thuộc \issue{18}, \pr{20} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}}. Nhóm xây dựng \texttt{PostgresFixture} trong \srcfile{tests/Support}: fixture này khởi động một container PostgreSQL duy nhất bằng Testcontainers cho cả collection test; mỗi bài test gọi \texttt{CreateDatabaseAsync} để nhận một database rỗng riêng (\texttt{CREATE DATABASE}) kèm thư mục \texttt{Data/} tạm, và \texttt{TestDatabase} tự xóa sạch cả hai khi test kết thúc. Hai kịch bản migration gồm:\par}
-\begin{itemize}
-  \item {\emergencystretch=3em {\footnotesize\texttt{MG\_01\_MigrateAsync\_CreatesEveryModuleTablesOnEmptyDatabase}}: chạy migration của toàn bộ 8 module (Users, Sessions, Beatmaps, Content, Shared, Scores, Multiplayer, Chat) trên database rỗng và xác nhận mọi bảng đã được tạo đúng.\par}
-  \item {\emergencystretch=3em \texttt{MG\_02\_\hspace{0pt}MigrateAsync\_\hspace{0pt}Refuses\hspace{0pt}Unknown\hspace{0pt}Applied\hspace{0pt}Migration}: chèn vào bảng lịch sử một migration mà chương trình hiện tại không nhận diện, kiểm tra server từ chối khởi động theo yêu cầu F-119 nhằm ngăn ứng dụng chạy trên schema mới hơn chính nó.\par}
-\end{itemize}
+\subsubsection{Phụ thuộc lúc chạy}\label{sec:integration-4time}
 
-\paragraph{I3: Tự động hóa CI.}
-{\emergencystretch=3em Công việc này thuộc \issue{22} và \pr{23}. Nhóm thiết lập workflow GitHub Actions tại \href{\repo/blob/main/.github/workflows/development.yml}{\texttt{.github/\hspace{0pt}workflows/\hspace{0pt}development.yml}}: ở mỗi push và pull request, CI build bản Release, chạy lần lượt từng project test kèm cờ xuất TRX và Cobertura, gộp báo cáo coverage bằng ReportGenerator rồi lưu artifact \texttt{TestResults/\hspace{0pt}*.trx} và \texttt{coverage/}.\par}
+Đồ thị biên dịch bỏ sót những gì đi qua sự kiện, request và port. Bảng~\ref{tab:int-runtime-edges} liệt kê các cạnh lúc chạy giữa module; Hình~\ref{fig:int-runtime-graph} vẽ chúng trên cùng bố cục với Hình~\ref{fig:int-module-graph}.
 
-\paragraph{I4: REST host.}
-{\emergencystretch=3em Công việc này thuộc \issue{36}, được hợp nhất qua \pr{40} (thay thế \pr{34} đã đóng trước đó) với thiết kế chi tiết tại \href{\repo/blob/test-result/design/rest-host-envelope-openapi.md}{\texttt{design/\hspace{0pt}rest-\hspace{0pt}host-\hspace{0pt}envelope-\hspace{0pt}openapi\hspace{0pt}.md}}. Nhóm xây dựng \texttt{BasilRestFactory} kế thừa \texttt{WebApplication\hspace{0pt}Factory} của thư viện \texttt{Microsoft.\hspace{0pt}AspNetCore.\hspace{0pt}Mvc.\hspace{0pt}Testing} để dựng toàn bộ pipeline REST cùng các dịch vụ Application trên một database riêng, chỉ thay \texttt{TimeProvider} bằng \texttt{FakeTimeProvider} và đổi thư mục dữ liệu sang thư mục tạm. Ba nhóm kiểm tra được cài đặt trong \srcfile{tests/Hosts/Rest}:\par}
-\begin{itemize}
-  \item {\emergencystretch=3em \textbf{Envelope (\texttt{RestEnvelopeTests}):} xác nhận mọi phản hồi, thành công hay lỗi, đều chứa đủ 7 trường \texttt{success}, \texttt{code}, \texttt{message}, \texttt{data}, \texttt{meta}, \texttt{errors}, \texttt{timestamp}. Mỗi mã lỗi \texttt{400}, \texttt{401}, \texttt{403}, \texttt{404}, \texttt{409}, \texttt{422} có ít nhất một test; refusal \texttt{Denied} ánh xạ về \texttt{403 privilegeDenied}, còn thiếu hoặc sai bearer token trả về \texttt{401 unauthorized}.\par}
-  \item \textbf{Schema (\texttt{ResponseSchemaTests}):} kiểm tra kiểu dữ liệu, trường bắt buộc, không phát sinh trường ngoài khai báo và đúng định dạng \texttt{date-time}.
-  \item {\emergencystretch=3em \textbf{Hợp đồng OpenAPI} ({\footnotesize\texttt{OpenApiContractTests}}): gọi \texttt{GET /openapi/v1.json} trực tiếp từ server đang chạy, rồi đối chiếu phản hồi thực tế của các route chính với lược đồ OpenAPI về mã trạng thái, trường bắt buộc, kiểu dữ liệu và tập giá trị enum \texttt{errors.code}.\par}
-\end{itemize}
+Về sự kiện, mỗi sự kiện kế thừa từ \tn{Event} và đi qua \tn{IEventPublisher<T>}; có một publisher đăng ký cho mọi \tn{T}. Lane được gán bằng thuộc tính \tn{[EventLane]}: \tn{Chat} cho \tn{ChannelEvent} và \tn{ChatEvent}; \tn{Presence} cho \tn{SessionEvent} và \tn{UserEvent}; \tn{Multiplayer} cho \tn{LobbyEvent}, \tn{RoomEvent} và \tn{ScoreEvent}. \tn{AnticheatEvent}, \tn{BeatmapsetEvent} và \tn{RulesetEvent} không có thuộc tính nên thuộc lane \tn{General}. Trong 301 đăng ký handler đã quét, 194 nằm cùng module với kiểu nó xử lý và 107 nằm ở project thuộc họ khác; trong 107 đăng ký này có 3 request (Bảng~\ref{tab:int-runtime-edges}), phần còn lại là sự kiện mà phần lớn do các host tiêu thụ. Hình~\ref{fig:int-runtime-graph} chỉ vẽ cạnh giữa module, không vẽ cạnh tới host hay tới project \tn{Basil} (\tn{LifecycleLog}).
 
-\paragraph{I5: Repository và dịch vụ ngoài.}
-{\emergencystretch=3em Công việc này thuộc \issue{32}, \pr{33} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I5-repositories-and-external-clients.md}{\texttt{design/\hspace{0pt}I5-\hspace{0pt}repositories-\hspace{0pt}and-\hspace{0pt}external-\hspace{0pt}clients\hspace{0pt}.md}}. Phần repository nằm tại \href{\repo/blob/main/tests/Infrastructure/Persistence}{\texttt{tests/\hspace{0pt}Infrastructure/\hspace{0pt}Persistence}}, tham khảo cấu trúc từ \texttt{bancho.py/\hspace{0pt}tests/\hspace{0pt}integration/\hspace{0pt}repositories/*} (bỏ phần xếp hạng theo pp vì nằm ngoài phạm vi):\par}
-\begin{itemize}
-  \item {\emergencystretch=3em \texttt{UserRepository}: \texttt{UR\_01} ghi rồi đọc lại đúng dữ liệu; \texttt{UR\_02} đọc theo tên ngay sau khi ghi; \texttt{UR\_03} đối chiếu tên không phân biệt hoa thường (\texttt{citext}); \texttt{UR\_04} coi khoảng trắng tương đương dấu gạch dưới; \texttt{UR\_05} từ chối tạo tên chỉ khác chữ hoa/thường.\par}
-  \item \texttt{SessionRepository}: \texttt{SR\_01} ghi rồi đọc lại; \texttt{SR\_02} tìm phiên mở theo token ngay sau khi ghi; \texttt{SR\_03} tìm phiên mở theo người dùng.
-  \item \texttt{ScoreRepository}: \texttt{SC\_01} ghi rồi đọc lại; \texttt{SC\_02} liệt kê điểm theo người chơi ngay sau khi ghi.
-\end{itemize}
+\begingroup\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{7.5cm}@{}}
+\caption{Cạnh phụ thuộc lúc chạy giữa các module (sự kiện: từ module phát đến module xử lý; request: từ module gửi đến module xử lý; port: từ module dùng port đến module cài đặt)}\label{tab:int-runtime-edges}\\
+\toprule
+Loại & Từ $\rightarrow$ đến & Nội dung \\
+\midrule
+\endfirsthead
+\toprule
+Loại & Từ $\rightarrow$ đến & Nội dung \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sự kiện & Users $\rightarrow$ Sessions & \tn{UserDeleted}, \tn{UserPrivilegesChanged} \\
+Sự kiện & Sessions $\rightarrow$ Chat & \tn{SessionOpened}, \tn{SessionClosed}, \tn{SpectatorJoined}, \tn{SpectatorLeft} \\
+Sự kiện & Sessions $\rightarrow$ Multiplayer & \tn{SessionClosed} \\
+Sự kiện & Multiplayer $\rightarrow$ Chat & \tn{LobbyRoomOpened}, \tn{LobbyRoomClosed}, \tn{LobbyConnectionReleased}, \tn{RoomPlayerJoined}, \tn{RoomPlayerLeft}, \tn{RoomPlayerKicked}, \tn{RoomPlayerBanned}, \tn{RoomObserverJoined}, \tn{RoomObserverLeft}, \tn{RoomRefereeRemoved}, \tn{RoomSettingsChanged}, \tn{RoomSlotLockChanged} \\
+Sự kiện & Multiplayer $\rightarrow$ Bot & \tn{RoomPlayerJoined}, \tn{LobbyRoomClosingAnnounced}, \tn{LobbyRoomClosed}, \tn{RoomRoundStarted}, \tn{RoomRoundAborted}, \tn{RoomRoundEnded}, \tn{RoomRoundDecided}, \tn{RoomSettingsChanged} \\
+Sự kiện & Chat $\rightarrow$ Bot & \tn{ChannelMessagePosted} \\
+Sự kiện & Anticheat $\rightarrow$ Bot & \tn{AnticheatPlayerFlagged} \\
+Sự kiện & Scores $\rightarrow$ Multiplayer & \tn{ScoreSubmitted} \\
+Sự kiện & Rulesets $\rightarrow$ Beatmaps & \tn{BeatmapCalculated} \\
+Sự kiện & Rulesets $\rightarrow$ Scores & \tn{ScorePerformanceCalculated} \\
+Request & Beatmaps $\rightarrow$ Rulesets & \tn{CalculateBeatmap} (từ \tn{Beatmapsets.cs:114} và \tn{BeatmapReloader.cs:103}) \\
+Request & Scores $\rightarrow$ Rulesets & \tn{CalculateScorePerformance} \\
+Request & Multiplayer $\rightarrow$ Beatmaps & \tn{FindBeatmap} (\tn{SetRoomBeatmapHandler.cs:15}) \\
+Request & Bot $\rightarrow$ Multiplayer & \tn{CheckRoundStart}, \tn{CloseRoom}, \tn{AbortRound}, \tn{AddReferee}, \tn{BanPlayer}, \tn{KickPlayer}, \tn{InvitePlayer} (18 vị trí gọi) \\
+Request & Bot $\rightarrow$ Servers, Users & \tn{DeleteGeneralChannel}; \tn{MaySilenceUser} \\
+Request & Multiplayer $\rightarrow$ Bot & \tn{StartRoomCountdown}, \tn{CancelRoomCountdown}, \tn{HasRoomCountdown}: khai báo ở Multiplayer nhưng xử lý ở \tn{Infrastructure.Bot}; là ba request duy nhất trong 128 request đã quét có handler ở module khác \\
+Port & Scores $\rightarrow$ Multiplayer & \tn{IScoreBeatmapAcceptance} khai báo ở Scores, \tn{Lobby} của Multiplayer cài đặt \\
+Port & Rulesets $\rightarrow$ Beatmaps & \tn{IBeatmapFiles} khai báo ở Rulesets, cài đặt ở \tn{Infrastructure.Beatmaps} \\
+Port & Users, Servers $\rightarrow$ Content & \tn{IScreenshotInspector} khai báo ở Content, cài đặt bằng \tn{ImageSharpScreenshotInspector} \\
+Port & Multiplayer $\rightarrow$ Scores & \tn{IScoreRepository.GetManyAsync}, dùng bởi \tn{EfRoundScoreRepository} \\
+\end{longtable}
+\endgroup
 
-{\emergencystretch=3em Phần dịch vụ ngoài tại \href{\repo/blob/main/tests/Infrastructure/Servers}{\texttt{tests/\hspace{0pt}Infrastructure/\hspace{0pt}Servers}} kiểm thử client GitHub Releases thông qua \texttt{WireMock.Net}. Vì WireMock.Net dựng một máy chủ HTTP thật trên cổng nội bộ, client vẫn đi qua toàn bộ ngăn xếp HTTP, header và bộ giải mã JSON. Tám ca kiểm thử (Bảng~\ref{tab:int-gh}) cho thấy các kỹ thuật phân hoạch tương đương (EP), phân tích giá trị biên (BVA) và chuyển trạng thái (ST) vẫn được áp dụng trực tiếp cho các tình huống lỗi mạng ở tầng tích hợp.\par}
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/05-runtime-graph}}
+  \caption{Phụ thuộc lúc chạy giữa các module: sự kiện (xanh lam, nét liền), request (cam, nét đứt) và port (xanh lục, nét chấm). Sự kiện đi từ module phát đến module xử lý, request từ module gửi đến module xử lý, port từ module dùng đến module cài đặt}\label{fig:int-runtime-graph}
+\end{figure}
+
+
+\begin{nhanxet}
+{\emergencystretch=3em Bảng~\ref{tab:int-runtime-edges} và Hình~\ref{fig:int-runtime-graph} cho thấy cạnh sự kiện thường chạy từ module được tham chiếu sang module tham chiếu nó (Users $\rightarrow$ Sessions, Sessions $\rightarrow$ Chat và Multiplayer, Multiplayer $\rightarrow$ Chat và Bot, Rulesets $\rightarrow$ Beatmaps và Scores, Scores $\rightarrow$ Multiplayer), tức cùng chiều với đồ thị biên dịch. Hình không vẽ ba nhóm. Nhóm thứ nhất là \tn{CollectDiagnostics} của \tn{Application.Shared}, được xử lý trong Infrastructure của tám module (Beatmaps, Bot, Chat, Content, Multiplayer, Scores, Servers, Sessions) và trong \tn{DiagnosticsIntake}; vì vậy \tn{Diagnostics} không có cạnh nào trên hình. Nhóm thứ hai là các đối tượng và registry chia sẻ qua DI (\tn{IUserRepository}, \tn{UserRegistry}, \tn{RelationshipRegistry} của Users cho Sessions, Scores, Multiplayer và Servers; \tn{SessionRegistry} của Sessions cho Chat, Servers và Multiplayer; \tn{Lobby} của Multiplayer cho Chat và Servers; \tn{IBeatmapRepository} của Beatmaps cho Scores và Servers; \tn{ChannelContext}, \tn{PmChannels}, \tn{RoomChannels} của Chat cho Servers), vốn theo chiều đồ thị biên dịch. Nhóm thứ ba là hai trường hợp một module phát sự kiện thuộc module khác hoặc phát mà không ai xử lý: \tn{Servers} phát \tn{SessionNotificationSent} (kiểu của Sessions, chỉ Host.Stable xử lý), còn \tn{BeatmapsetImported} và \tn{BeatmapsetDeleted} không có handler nào.\par}
+\end{nhanxet}
+
+Năm cặp module có cạnh lúc chạy ngược chiều biên dịch (Bảng~\ref{tab:int-backedges}). Bốn trong năm cặp đảo chiều bằng port hoặc handler đặt ở module khác, nên phụ thuộc biên dịch vẫn hướng xuống nhưng lời gọi lúc chạy đi ngược lại; cặp Sessions và Users có chiều handler trùng chiều biên dịch và được liệt kê cho đủ, không phải một sự đảo chiều.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\caption{Năm cặp module có cạnh lúc chạy ngược chiều biên dịch}\label{tab:int-backedges}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{6.7cm}@{}}
+\toprule
+Cặp & Chiều biên dịch & Cạnh lúc chạy ngược chiều \\
+\midrule
+Multiplayer $\leftrightarrow$ Scores & Multiplayer $\rightarrow$ Scores & Scores gọi \tn{Lobby} qua port \tn{IScoreBeatmapAcceptance}; sự kiện \tn{ScoreSubmitted} của Scores do Multiplayer xử lý \\
+Beatmaps $\leftrightarrow$ Rulesets & Beatmaps $\rightarrow$ Rulesets & Rulesets lấy tệp beatmap qua port \tn{IBeatmapFiles} (cài đặt ở \tn{Infrastructure.Beatmaps}); \tn{BeatmapCalculated} do Beatmaps xử lý \\
+Scores $\leftrightarrow$ Rulesets & Scores $\rightarrow$ Rulesets & \tn{ScorePerformanceCalculated} do Scores xử lý \\
+Multiplayer $\leftrightarrow$ Bot & Bot $\rightarrow$ Multiplayer & Request \tn{StartRoomCountdown}, \tn{CancelRoomCountdown}, \tn{HasRoomCountdown} khai báo ở Multiplayer nhưng do \tn{Infrastructure.Bot} xử lý \\
+Sessions $\leftrightarrow$ Users & Sessions $\rightarrow$ Users & \tn{UserDeleted}, \tn{UserPrivilegesChanged} do Sessions xử lý (cùng chiều biên dịch) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{nhanxet}
+{\emergencystretch=3em Các cặp trong Bảng~\ref{tab:int-backedges} là chu trình về khái niệm mà không có chu trình biên dịch. Hệ quả là một số lỗi chỉ lộ ra lúc chạy. Ví dụ, \tn{StartRoomCountdown} khai báo ở Multiplayer và được xử lý ở \tn{Infrastructure.Bot}: nếu Infrastructure của Bot không được đăng ký, Mediator không có handler và request thất bại lúc chạy, không phải lúc biên dịch. Tương tự, Scores không thể được dựng nếu \tn{Lobby} của Multiplayer chưa được đăng ký, vì \tn{IScoreBeatmapAcceptance} do \tn{Lobby} cài đặt. Những điểm này được ghi lại thành IP-09, IP-15 và IP-28 ở mục~\ref{sec:int-select}.\par}
+\end{nhanxet}
+
+\subsubsection{Phụ thuộc vào hệ thống ngoài}
+
+Bảng~\ref{tab:int-external} liệt kê các hệ thống ngoài mà mã nguồn dùng, cùng cách module chạm tới chúng.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\caption{Hệ thống ngoài và module sử dụng}\label{tab:int-external}\\
+\toprule
+Hệ thống & Module & Cách dùng và cấu hình \\
+\midrule
+\endfirsthead
+\toprule
+Hệ thống & Module & Cách dùng và cấu hình \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+PostgreSQL (một database, EF Core và Npgsql 11) & Users, Sessions, Beatmaps, Content, Scores, Multiplayer, Chat, Shared (bảng \tn{settings}) & Mỗi module một \tn{DbContext} (\tn{UsersDbContext}, \tn{SessionsDbContext}, \tn{BeatmapsDbContext}, \tn{ContentDbContext}, \tn{ScoresDbContext}, \tn{MultiplayerDbContext}, \tn{ChatDbContext}, \tn{SharedDbContext}) với bảng lịch sử migration riêng \tn{__ef_migrations_<module>}; không có tên schema riêng cho từng module, mọi bảng nằm chung một database. Migration nằm ở \tn{Infrastructure.Persistence/Migrations/<Module>}; thứ tự áp dụng: Users, Sessions, Rulesets, Beatmaps, Content, Shared, Scores, Multiplayer, Chat (\tn{persistence.md}, dòng 142 đến 143). Anticheat, Bot, Diagnostics, Rulesets và Servers không có \tn{DbContext}. Cấu hình: \tn{ConnectionStrings:Write} (bắt buộc, dùng cả cho migration), \tn{ConnectionStrings:Read} (tùy chọn), \tn{Basil:Database:Write:PoolSize} = 8, \tn{Basil:Database:Read:PoolSize} = 0 \\
+Khóa ngoại liên module & Multiplayer $\rightarrow$ users, scores; Scores $\rightarrow$ users; Sessions $\rightarrow$ users & Bảng gốc được ánh xạ thành shared-type entity và loại khỏi migration của context phụ thuộc (\tn{ContextModel.MapUsersReference}, \tn{MapScoresReference}). Dùng ở \tn{MatchEventRow}, \tn{MatchRow}, \tn{RoundScoreRow} (Multiplayer), \tn{ScoreRow}, \tn{UserStatsRow} (Scores), \tn{CredentialRow}, \tn{SessionRow} (Sessions). Không có giao dịch nào trải qua hai module (\tn{persistence.md}, dòng 84 đến 85) \\
+Hệ thống tệp \tn{Data/} & Scores (\tn{Data/Replays}), Users (\tn{Data/Avatars}), Beatmaps (\tn{Data/Beatmapsets}, có theo dõi thư mục), Content (\tn{Data/Faqs}, \tn{Data/Menu/Banners}, \tn{Seasonals}, \tn{Icon}, \tn{Data/Screenshots}) & Đường dẫn lấy từ \tn{DataPaths}, luôn nằm cạnh tệp thực thi. Ngoài ra có \tn{Data/appsettings.json}, \tn{Data/Localizations/} và \tn{Data/metadata.json}. \tn{Basil:Server:Files:AccelPrefix} cho phép nginx phục vụ \tn{Data} và \tn{Cache} \\
+Bộ nhớ đệm \tn{Cache/} & Beatmaps (ảnh bìa, bản nghe thử), Rulesets (thuộc tính độ khó), Diagnostics (\tn{CacheCleaner}) & Dựng lại theo yêu cầu, có thể xóa khi server dừng; mặc định \tn{Basil:Assets:CacheDirectory} = \tn{Cache/Previews} \\
+GitHub releases (HTTP) & Servers & \tn{GET https://api.github.com/repos/<owner/repo>/releases/latest}, timeout 15 s, so tag với phiên bản đang chạy; là \tn{HttpClient} duy nhất trong \tn{src/} (\tn{GitHubReleases.cs:8-19}). Cấu hình \tn{Basil:Updates:CheckOnStartup} = true, \tn{Basil:Updates:Source} = \tn{https://github.com/thnhmai06/osuBasil} \\
+Thư viện osu! (trong process) & Rulesets & \tn{ppy.osu.Game} và bốn gói \tn{ppy.osu.Game.Rulesets.*} phiên bản 2026.1124.0 tính độ khó và hiệu suất \\
+Xử lý ảnh (trong process) & Content, Users, Beatmaps & SixLabors.ImageSharp 3.1.12 cho kiểm tra ảnh chụp, avatar và ảnh bìa \\
+Đồng hồ & Mọi module & \tn{TimeProvider} được tiêm; \tn{TimeProvider.System} đăng ký bằng \tn{TryAddSingleton} nên test có thể thay bằng \tn{FakeTimeProvider} \\
+Khác & Host.Cli, Host.Stable, Host.Rest, Host.Irc, mọi module & Unix socket \tn{Temp/basil.sock} giữa server và lệnh shell; Kestrel HTTP mặc định \tn{http://0.0.0.0:8080} sau nginx, IRC TCP cổng 6667 (qua nginx cổng 6697); Serilog và OpenTelemetry tùy chọn \\
+\end{longtable}
+\endgroup
+
+\begin{nhanxet}
+{\emergencystretch=3em Không có lời gọi ra osu! API hay mirror beatmap nào trong \tn{src/}: beatmap đến từ tệp đặt hoặc tải lên \tn{Data/Beatmapsets}, nên không có phụ thuộc mạng nào ngoài GitHub. GitHub là hệ thống ngoài duy nhất mà server gọi qua HTTP, và PostgreSQL là phụ thuộc ngoài duy nhất có trạng thái chung giữa các module. Thư viện osu! và ImageSharp chạy trong process nên không cần stub khi kiểm thử. Đồng hồ là điểm duy nhất của hệ thống ngoài mà mọi module cùng dùng và test thay thế được.\par}
+\end{nhanxet}
+
+\subsection{Xác định đối tượng cần kiểm thử tích hợp}\label{sec:int-select}
+
+Từ phân tích ở mục~\ref{sec:int-deps}, phân tích liệt kê 30 điểm tích hợp (IP-01 đến IP-30), mỗi điểm là một cạnh hoặc một nhóm cạnh cùng rủi ro. Quy tắc chọn mức kiểm thử như sau. Một điểm cần kiểm thử tích hợp khi rủi ro của nó nằm ở chỗ ghép và có thể được thực hiện mà không cần client giao thức: schema, khóa ngoại và thứ tự migration của cơ sở dữ liệu, ánh xạ repository, HTTP ra ngoài, composition của host (DI) và hợp đồng REST. Một điểm có rủi ro nằm ở thứ tự sự kiện giữa các lane, ở quyền của bot, hay ở luồng chat và phòng chơi cần cả server cùng client giả lập; điểm đó thuộc kiểm thử hệ thống (chương~\ref{sec:system}). Kiểu cạnh trong Bảng~\ref{tab:int-ip} dùng ký hiệu của Bảng~\ref{tab:int-method}.
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{0.7cm}@{}}
+\caption{Điểm tích hợp, rủi ro, mức kiểm thử được chọn và mục tiêu T1 đến T4}\label{tab:int-ip}\\
+\toprule
+Mã & Từ $\rightarrow$ đến & Loại & Rủi ro tại chỗ ghép & Mức chọn & Mục tiêu \\
+\midrule
+\endfirsthead
+\toprule
+Mã & Từ $\rightarrow$ đến & Loại & Rủi ro tại chỗ ghép & Mức chọn & Mục tiêu \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+IP-29 & Persistence $\rightarrow$ Infrastructure của 8 module & C, D & Thứ tự migration theo khóa ngoại chứ không theo project; server phải từ chối khởi động khi database có migration lạ & Tích hợp & T1 \\
+IP-14 & Multiplayer $\rightarrow$ Scores & D & \tn{round_scores.ScoreId} là khóa ngoại tới \tn{scores} qua hai \tn{DbContext}, không có giao dịch liên module; migration Scores phải đứng trước Multiplayer; xóa điểm đã có dòng round bị khóa ngoại chặn & Tích hợp (T1 mới kiểm tra bảng tồn tại) & T1 \\
+IP-20 & Scores $\rightarrow$ Users, Beatmaps & C, D & \tn{scores.UserId} là khóa ngoại tới \tn{users}; cập nhật \tn{UserStats} và chèn điểm là hai lần ghi & Tích hợp & T1, T2 \\
+IP-21 & Sessions $\rightarrow$ Users & C, D & \tn{sessions.UserId} và \tn{credentials.UserId} là khóa ngoại; đăng nhập tạo phiên từ bản ghi user; nhật ký kiểm duyệt được ghi trước vì không có giao dịch liên module & Tích hợp & T1, T2, T4 \\
+IP-30 & Servers $\rightarrow$ GitHub & HTTP & Lỗi mạng hoặc giới hạn tốc độ lúc khởi động; việc kiểm tra chỉ mang tính tư vấn & Tích hợp & T3 \\
+IP-27 & Host.* $\rightarrow$ Sessions, Chat, Multiplayer, Users và các module khác & R, E & Host không giữ luật; session sai hoặc thiếu chỉ cho kết quả từ chối; mỗi handler delivery của từng host phải được đăng ký & Tích hợp (REST); hệ thống (Stable, IRC, CLI) & T4 \\
+IP-28 & Application.* $\rightarrow$ Infrastructure.* (project Basil) & C & Mediator được thêm một lần; thiếu \tn{Add<Module>Infrastructure()} sinh ra request không có handler; vòng phụ thuộc DI hiện ra thành treo & Tích hợp & T4 \\
+IP-24 & Servers $\rightarrow$ Sessions, Chat, Content, Users, Beatmaps, Multiplayer & C & Fan-out 8, nối dây rộng; \tn{SessionNotificationSent} thuộc Sessions nhưng do Servers phát và chỉ Host.Stable xử lý & Tích hợp (Sessions, Users, Multiplayer qua REST); hệ thống (còn lại) & T4 \\
+IP-25 & Servers $\rightarrow$ Beatmaps & R & Tải beatmapset vừa ghi tệp vừa ghi DB; \tn{BeatmapsetImported} không có handler nên không có gì phản ứng phía sau & Hệ thống & -- \\
+IP-22 & Users $\rightarrow$ Content & C & Port \tn{IScreenshotInspector} (kiểm tra ảnh) cho avatar, lưu ở \tn{Data/Avatars} & Hệ thống & -- \\
+IP-01 & Users $\rightarrow$ Sessions & E & \tn{UserDeleted}, \tn{UserPrivilegesChanged}: handler chạy sau khi thay đổi user đã commit, phiên có thể hành động với quyền cũ trong chốc lát (lane Presence) & Hệ thống & -- \\
+IP-02, IP-03 & Sessions $\rightarrow$ Chat; Sessions $\rightarrow$ Multiplayer & E & Sự kiện lane Presence điều khiển trạng thái Chat và Multiplayer, không bảo đảm thứ tự với lane đích; đóng phiên có thể chạy đua với vào kênh hoặc lệnh phòng & Hệ thống & -- \\
+IP-04 & Sessions $\rightarrow$ Sessions (lưu trữ) & E & \tn{SessionEndHandler} lỗi chỉ bị ghi log và đếm (\tn{UpdateFailures}), dòng phiên có thể còn mở & Chưa kiểm thử (không có ca xác định) & -- \\
+IP-05, IP-23 & Multiplayer $\rightarrow$ Chat; Chat $\rightarrow$ Multiplayer & E, C & Sự kiện lane Multiplayer điều khiển kênh phòng của Chat, không có thứ tự; kênh có thể đóng trước khi sự kiện vào trễ tới; Chat giữ trực tiếp \tn{Lobby} & Hệ thống & -- \\
+IP-06, IP-09 & Multiplayer $\rightarrow$ Bot & E, R & Thứ tự handler trong lane; announcer lỗi bị nuốt; request đếm ngược khai báo ở Multiplayer nhưng xử lý ở \tn{Infrastructure.Bot}, thiếu đăng ký thì lỗi lúc chạy & Chưa kiểm thử (không có ca xác định) & -- \\
+IP-07, IP-08, IP-10 & Chat $\rightarrow$ Bot; Bot $\rightarrow$ Multiplayer, Servers, Users & E, R & Quyền: lệnh phải chạy với quyền người gõ chứ không phải của bot; vòng lặp nếu trả lời của bot quay lại \tn{ChannelMessagePosted} & Hệ thống & -- \\
+IP-11, IP-12 & Host.Stable $\rightarrow$ Anticheat; Anticheat $\rightarrow$ Bot & R, E & Cạnh biên dịch Anticheat $\rightarrow$ Sessions, Users không có \tn{using}; cờ cần \tn{StableSession}; thông báo vào kênh staff cần Chat và một phiên bot & Chưa kiểm thử & -- \\
+IP-13, IP-15 & Scores $\leftrightarrow$ Multiplayer & E, P & \tn{ScoreSubmitted} chỉ được phát sau khi \tn{Recorder.RecordAsync} lưu điểm để lần chèn khóa ngoại ở IP-14 thấy dòng; \tn{IScoreBeatmapAcceptance} do \tn{Lobby} cài đặt & Chưa kiểm thử (chưa xác minh) & -- \\
+IP-16 & Multiplayer $\rightarrow$ Beatmaps & R & \tn{FindBeatmap} khi chủ phòng đặt beatmap; beatmap có thể bị xóa giữa lúc kiểm tra và lúc dùng & Hệ thống & -- \\
+IP-17, IP-18, IP-19 & Beatmaps $\leftrightarrow$ Rulesets; Scores $\rightarrow$ Rulesets & R, E, P & Bất đồng bộ: beatmap có thể tồn tại mà chưa được phân tích; nộp điểm chờ tính hiệu suất nên trễ hoặc hết hạn làm chậm phản hồi & Hệ thống & -- \\
+IP-26 & Mọi Infrastructure $\rightarrow$ Diagnostics & E & \tn{CollectDiagnostics} phải không chặn lane General; thiếu collector chỉ báo cáo ít đi mà không báo lỗi & Hệ thống & -- \\
+\end{longtable}
+\endgroup
+
+\begin{nhanxet}
+{\emergencystretch=3em Bốn mục tiêu T1 đến T4 là phần của Bảng~\ref{tab:int-ip} thỏa quy tắc chọn. T1 là schema và migration của mọi module, gồm thứ tự khóa ngoại (IP-14, IP-20, IP-21, IP-29). T2 là repository của các module sở hữu bảng ở mức thấp nhất: Users (mức 1), Sessions (mức 2, khóa ngoại tới users) và Scores (mức 3, khóa ngoại tới users), tức IP-20 và IP-21. T3 là hệ thống ngoài GitHub (IP-30). T4 là composition và hợp đồng của REST host (IP-27, IP-28) cùng các cạnh với tới được qua REST, tức Servers $\rightarrow$ Sessions, Users và Multiplayer (IP-24). Hai mục tiêu đầu cần PostgreSQL thật, mục tiêu thứ ba cần HTTP thật tới một server giả, mục tiêu cuối cần cả hai và toàn bộ composition DI, nhưng không mục tiêu nào cần client osu!, IRC hay SSE.\par}
+\end{nhanxet}
+
+Các điểm còn lại không thuộc T1 đến T4. Mười lăm điểm (IP-01, 02, 03, 05, 07, 08, 10, 16, 17, 18, 19, 22, 23, 25, 26) có rủi ro ở thứ tự sự kiện giữa lane, quyền bot hoặc luồng chat và phòng, nên chuyển sang kiểm thử hệ thống ở chương~\ref{sec:system}. Tám điểm (IP-04, 06, 09, 11, 12, 13, 14, 15) hiện chưa có ca nào được xác định; trong đó IP-14 được gán mức tích hợp nhưng T1 chỉ chạm tới nó ở mức bảng tồn tại, chưa có test repository cho \tn{round_scores} (mục~\ref{sec:integration-7}). Một lưu ý về nguồn gốc của các mục tiêu: các tài liệu thiết kế của I2, I5 và REST ghi phạm vi theo issue (\issue{18}, \issue{32}, \issue{36}) và không ghi lý do chọn các mục tiêu này thay vì cặp module khác; phân tích ở trên cho thấy T1 đến T4 là phần kiểm thử được bằng tích hợp, và phạm vi này khớp với ba issue đó.
+
+\subsection{Thứ tự tích hợp bottom-up}\label{sec:integration-2}
+
+Nhóm tích hợp theo chiến lược bottom-up (tích hợp từ dưới lên): xác nhận tầng thấp nhất là cơ sở dữ liệu và migration trước, sau đó ghép dần lên tầng repository, tầng REST host và cuối cùng mở rộng sang toàn hệ thống ở bước system test (S2). Thứ tự này suy ra trực tiếp từ các mức của Hình~\ref{fig:int-module-graph}. Hạ tầng test (I1, và CI ở I3 chạy mọi bước) phải có trước. Schema của mọi module (T1) đứng thấp nhất vì mọi bảng do các module mức 0 đến 5 sở hữu và \tn{Infrastructure.Persistence} tập hợp migration của chúng. Repository (T2) được ghép theo mức của module: Users (mức 1), Sessions (mức 2), Scores (mức 3). Client GitHub (T3) chỉ cần HTTP nên ghép cùng đợt với repository. REST host (T4) dùng Servers ở mức 6 trên mọi mức thấp hơn, nên đứng sau. Toàn bộ server (S2) đứng cuối. Trình tự năm bước được tóm tắt trong Bảng~\ref{tab:int-bottom-up} và minh họa ở Hình~\ref{fig:integration-bottom-up}.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\caption{Trình tự tích hợp bottom-up các thành phần của osuBasil}\label{tab:int-bottom-up}
+\begin{tabular}{@{}c c >{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{3.2cm} c@{}}
+\toprule
+Bước & Việc & Thành phần được ghép & Điểm tích hợp, mức đồ thị & Phụ thuộc \\
+\midrule
+1 & I1 & Khung project test, cấu hình package và solution & không có (hạ tầng test) & -- \\
+2 & I2 & \tn{PostgresFixture} và migration của toàn bộ 8 module trên PostgreSQL thật & T1: IP-29, IP-14, IP-20, IP-21; các module sở hữu bảng ở mức 0 đến 5 & I1 \\
+3 & I5 & Repository EF Core (User, Session, Score) trên DB đã migrate; client GitHub Releases gọi HTTP thật tới WireMock.Net & T2: IP-20, IP-21; Users (1), Sessions (2), Scores (3). T3: IP-30; Servers (6) & I2 \\
+4 & I4 & Toàn bộ REST host (routing, xác thực, Application, Infrastructure, PostgreSQL) qua \tn{WebApplicationFactory} & T4: IP-27, IP-28, IP-24 (một phần); Servers (6) trên mọi mức thấp hơn & I2 \\
+5 & S2 & Toàn bộ server gồm mọi host, edge giả lập và bộ client giả lập (giai đoạn system test) & Các điểm mức hệ thống của Bảng~\ref{tab:int-ip} & I1, I2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/05-bottom-up}}
+  \caption{Thứ tự tích hợp bottom-up suy ra từ các mức của đồ thị. Mũi tên đi từ bước được ghép trước sang bước phụ thuộc vào nó; S2 phụ thuộc I1 và I2}\label{fig:integration-bottom-up}
+\end{figure}
+
+
+\begin{nhanxet}
+{\emergencystretch=3em Hình~\ref{fig:integration-bottom-up} ghép từ tầng lưu trữ dữ liệu (Bước 2) lên repository và dịch vụ ngoài (Bước 3), rồi tới \tn{Host.Rest} (Bước 4), trước khi mở rộng ra toàn bộ các host ở Bước 5. Lịch phụ thuộc của kế hoạch kiểm thử (\href{\repo/blob/test-result/plan/basil-testing-plan.md}{\texttt{plan/\hspace{0pt}basil-\hspace{0pt}testing-\hspace{0pt}plan\hspace{0pt}.md}}) buộc I2 hoàn thành trước I4, I5 và S2, trùng khớp với thứ tự này.\par}
+\end{nhanxet}
+
+Nhóm chọn bottom-up thay vì top-down (tích hợp từ trên xuống) vì ba lý do kỹ thuật, trong đó lý do thứ hai dựa vào đồ thị. Thứ nhất, schema PostgreSQL và migration là nền cho mọi nghiệp vụ phía trên; xác nhận tầng đáy trước giúp khoanh vùng lỗi ngay khi ghép lên REST host. Thứ hai, đồ thị không có chu trình biên dịch và các mức đã xác định, nên có thể làm xong mức thấp trước mà không cần thành phần của mức cao; toàn bộ thành phần của osuBasil đã có sẵn và chạy được, nên ghép thành phần thật thay vì stub làm lộ ngay các lỗi tích hợp thật như kiểu cột, \tn{citext} và thứ tự migration. Thứ ba, lịch phụ thuộc của kế hoạch (I2 trước I4, I5 và S2) chính là thứ tự bottom-up. Cách làm top-down buộc phải viết stub (thành phần giả lập thay thế tầng dưới).
+
+Trong toàn bộ bộ test tích hợp, chỉ có đúng hai yếu tố được thay thế: dịch vụ bên ngoài hệ thống (GitHub API, thay bằng WireMock.Net) và đồng hồ hệ thống (thay bằng \tn{FakeTimeProvider}). Mọi thành phần nội bộ của osuBasil đều dùng bản cài đặt thật. Hai yếu tố này trùng với hai hệ thống ngoài mà Bảng~\ref{tab:int-external} xác định là test thay thế được; PostgreSQL, hệ thống tệp và các thư viện chạy trong process đều là bản thật.
+
+\subsection{Thiết kế ca kiểm thử}\label{sec:int-cases}
+
+Mỗi mục tiêu T1 đến T4 có bộ ca riêng. Cột cuối của mỗi bảng ghi điểm tích hợp (IP) mà ca đó kiểm tra.
+
+\subsubsection{T1: schema và migration (I2)}
+
+Hai kịch bản migration được thiết kế cho \href{\repo/blob/main/tests/Infrastructure/Persistence}{\tn{tests/Infrastructure/Persistence}} (Bảng~\ref{tab:int-t1}). Mỗi ca nhận một database rỗng riêng từ \tn{PostgresFixture}.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\caption{Ca kiểm thử migration (T1)}\label{tab:int-t1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+ID & Tình huống và kết quả mong đợi & Điểm tích hợp \\
+\midrule
+\tn{MG_01_MigrateAsync_CreatesEveryModuleTablesOnEmptyDatabase} & Chạy migration của toàn bộ 8 module (Users, Sessions, Beatmaps, Content, Shared, Scores, Multiplayer, Chat) trên database rỗng; xác nhận mọi bảng đã được tạo (chỉ kiểm tra bảng tồn tại) & IP-29, IP-14, IP-20, IP-21 \\
+\tn{MG_02_MigrateAsync_RefusesUnknownAppliedMigration} & Chèn vào bảng lịch sử một migration mà chương trình hiện tại không nhận diện; kiểm tra server từ chối khởi động theo yêu cầu F-119, nhằm ngăn ứng dụng chạy trên schema mới hơn chính nó & IP-29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{nhanxet}
+{\emergencystretch=3em Vì MG\_01 chạy migration theo đúng thứ tự áp dụng, thứ tự khóa ngoại (Users trước Sessions, Scores trước Multiplayer) được thực thi; tuy nhiên ca chỉ khẳng định bảng tồn tại, nên chưa có ca nào kiểm tra hành vi của khóa ngoại (chẳng hạn chặn xóa điểm đang có dòng \tn{round_scores}). MG\_02 là ca duy nhất cho yêu cầu F-119.\par}
+\end{nhanxet}
+
+\subsubsection{T2: repository của Users, Sessions, Scores (I5)}
+
+Các ca được ghép theo mức của module (Bảng~\ref{tab:int-t2}), tham khảo cấu trúc từ \tn{bancho.py/tests/integration/repositories/*} (bỏ phần xếp hạng theo pp vì nằm ngoài phạm vi). Mỗi ca dùng một database rỗng đã migrate riêng.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\caption{Ca kiểm thử repository EF Core (T2) trong \texttt{tests/Infrastructure/Persistence}}\label{tab:int-t2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+ID & Repository & Tình huống & Điểm tích hợp \\
+\midrule
+UR\_01 & \tn{UserRepository} & Ghi rồi đọc lại đúng dữ liệu & IP-20, IP-21 (bảng \tn{users}) \\
+UR\_02 & \tn{UserRepository} & Đọc theo tên ngay sau khi ghi & như UR\_01 \\
+UR\_03 & \tn{UserRepository} & Đối chiếu tên không phân biệt hoa thường (\tn{citext}) & như UR\_01 \\
+UR\_04 & \tn{UserRepository} & Coi khoảng trắng tương đương dấu gạch dưới & như UR\_01 \\
+UR\_05 & \tn{UserRepository} & Từ chối tạo tên chỉ khác chữ hoa hoặc thường & như UR\_01 \\
+SR\_01 & \tn{SessionRepository} & Ghi rồi đọc lại (tạo user trước vì \tn{sessions.UserId} là khóa ngoại) & IP-21 \\
+SR\_02 & \tn{SessionRepository} & Tìm phiên mở theo token ngay sau khi ghi & IP-21 \\
+SR\_03 & \tn{SessionRepository} & Tìm phiên mở theo người dùng & IP-21 \\
+SC\_01 & \tn{ScoreRepository} & Ghi rồi đọc lại (tạo user trước; beatmap chỉ là giá trị MD5, không có dòng Beatmaps) & IP-20 \\
+SC\_02 & \tn{ScoreRepository} & Liệt kê điểm theo người chơi ngay sau khi ghi & IP-20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{nhanxet}
+{\emergencystretch=3em Bảng~\ref{tab:int-t2} đi từ Users (mức 1) đến Sessions (mức 2) và Scores (mức 3), và hai nhóm sau đều phải tạo user trước nên kiểm tra khóa ngoại tới \tn{users} thật. Vì \tn{SC_01} chỉ lưu MD5 của beatmap, cạnh Scores $\rightarrow$ Beatmaps của IP-20 chưa được kiểm tra ở mức tích hợp; chỉ cạnh tới Users được kiểm tra.\par}
+\end{nhanxet}
+
+\subsubsection{T3: client GitHub Releases (I5)}
+
+Phần dịch vụ ngoài tại \href{\repo/blob/main/tests/Infrastructure/Servers}{\tn{tests/Infrastructure/Servers}} kiểm thử client GitHub Releases thông qua WireMock.Net (IP-30). Vì WireMock.Net dựng một máy chủ HTTP thật trên cổng nội bộ, client vẫn đi qua toàn bộ ngăn xếp HTTP, header và bộ giải mã JSON. Tám ca kiểm thử (Bảng~\ref{tab:int-gh}) cho thấy các kỹ thuật phân hoạch tương đương (EP), phân tích giá trị biên (BVA) và chuyển trạng thái (ST) vẫn được áp dụng trực tiếp cho các tình huống lỗi mạng ở tầng tích hợp.
 
 \begin{table}[htbp]
   \centering
@@ -129,16 +369,67 @@ Năm công việc tích hợp được triển khai theo đúng thứ tự phụ
 \end{table}
 
 \begin{nhanxet}
-Bảng~\ref{tab:int-gh} bao phủ đủ cả đường thành công (GH-01), giá trị biên ở URL và payload (GH-02, GH-03), các lớp lỗi giao thức/dữ liệu (GH-04 đến GH-06, GH-08) và hành vi hủy tác vụ đang chờ (GH-07) mà không phụ thuộc vào kết nối tới GitHub thật.
+{\emergencystretch=3em Bảng~\ref{tab:int-gh} bao phủ đủ cả đường thành công (GH-01), giá trị biên ở URL và payload (GH-02, GH-03), các lớp lỗi giao thức hoặc dữ liệu (GH-04 đến GH-06, GH-08) và hành vi hủy tác vụ đang chờ (GH-07) mà không phụ thuộc vào kết nối tới GitHub thật. Mọi ca kiểm tra IP-30 và chỉ kiểm tra client; việc nối client vào tác vụ kiểm tra cập nhật của Servers chưa được kiểm thử, và host hệ thống không tắt \tn{CheckOnStartup} (mặc định true) nên chưa xác minh được liệu nó có gọi GitHub thật khi khởi động.\par}
+\end{nhanxet}
+
+\subsubsection{T4: REST host (I4)}
+
+Ba nhóm kiểm tra được thiết kế trong \href{\repo/blob/main/tests/Hosts/Rest}{\tn{tests/Hosts/Rest}} (Bảng~\ref{tab:int-t4}), mỗi nhóm đi qua toàn bộ pipeline REST và các dịch vụ Application trên một database riêng, chỉ thay \tn{TimeProvider} bằng \tn{FakeTimeProvider}. Nhóm Envelope (\tn{RestEnvelopeTests}) xác nhận mọi phản hồi, thành công hay lỗi, đều chứa đủ 7 trường \tn{success}, \tn{code}, \tn{message}, \tn{data}, \tn{meta}, \tn{errors}, \tn{timestamp}; mỗi mã lỗi 400, 401, 403, 404, 409, 422 có ít nhất một test; refusal \tn{Denied} ánh xạ về 403 \tn{privilegeDenied}, còn thiếu hoặc sai bearer token trả về 401 \tn{unauthorized}. Nhóm Schema (\tn{ResponseSchemaTests}) kiểm tra kiểu dữ liệu, trường bắt buộc, không phát sinh trường ngoài khai báo và đúng định dạng \tn{date-time}. Nhóm Hợp đồng OpenAPI (\tn{OpenApiContractTests}) gọi \tn{GET /openapi/v1.json} trực tiếp từ server đang chạy, rồi đối chiếu phản hồi thực tế của các route chính với lược đồ OpenAPI về mã trạng thái, trường bắt buộc, kiểu dữ liệu và tập giá trị enum \tn{errors.code}.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{3.3cm}@{}}
+\caption{Ca kiểm thử REST host (T4) theo nhóm, với số ca (41 ca: 26 Envelope, 14 Schema, 1 OpenAPI)}\label{tab:int-t4}\\
+\toprule
+Nhóm & ID (số ca) & Tình huống & Cạnh được kiểm tra \\
+\midrule
+\endfirsthead
+\toprule
+Nhóm & ID (số ca) & Tình huống & Cạnh được kiểm tra \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Envelope & RH\_00 (1) & Factory dùng thư mục dữ liệu riêng & IP-28 \\
+ & RH\_01 (1) & \tn{/health} & IP-28 \\
+ & RH\_02 (1) & Đăng nhập trả token, \tn{expiresAt} bằng đồng hồ giả cộng 8 giờ & IP-21, IP-27 (Servers $\rightarrow$ Sessions $\rightarrow$ Users, đồng hồ) \\
+ & RH\_03 (1), RH\_04 (1) & Liệt kê user có phân trang; đăng xuất & IP-24, IP-27 (Servers $\rightarrow$ Users, Sessions) \\
+ & RH\_05 (3), RH\_06 (3) & Thiếu token cho 401 (\tn{/auth/session}, \tn{/users/1}, \tn{POST /rooms}); \tn{Authorization} sai & IP-24 (Servers $\rightarrow$ Sessions; 401 trước logic module) \\
+ & RH\_07 (1) & Người chơi thường \tn{POST /rooms} cho 403 & IP-24, IP-27 (Sessions, Users, Multiplayer) \\
+ & RH\_08 (1), RH\_12 (1), RH\_14 (1) & Người chơi thường \tn{POST /users} cho 403; mật khẩu ngắn cho 422; tên trùng cho 409 & IP-24 (Servers $\rightarrow$ Sessions, Users) \\
+ & RH\_09 (4) & 404 cho route lạ, \tn{/users/999999}, \tn{/rooms/999999}, \tn{/matches/999999} & IP-24 (Sessions; Users hoặc Multiplayer) \\
+ & RH\_10 (3), RH\_11 (1), RH\_13 (1) & Path hoặc phân trang sai cho 422; thiếu trường đăng nhập; query sai định dạng cho 400 & IP-24 (kiểm tra đầu vào ở Users, Sessions) \\
+ & RH\_15 (2) & Tournament được \tn{POST /rooms}; Moderator được \tn{POST /users} & IP-24, IP-27 (Sessions, Users, Multiplayer) \\
+Schema & RH\_16 (5), RH\_17 (4), RH\_19 (4), RH\_20 (1) & Kiểu dữ liệu, trường bắt buộc, trường ngoài khai báo, định dạng \tn{date-time}; bộ kiểm tra schema thuần, không host, không DB & không có (không ghép module) \\
+OpenAPI & RH\_18 (1) & \tn{RH_18_OpenApi_MatchesRuntimeResponsesForPrimaryRoutes}: một test, khoảng 40 lần gọi route (auth, users, rooms, matches, channels, beatmapsets, scores, version, logout) & IP-24, IP-27 (Sessions, Users, Multiplayer, Chat, Beatmaps, Scores, Servers); các lần gọi liệt kê trả rỗng hoặc chỉ có user đã seed nên mỏng \\
+\end{longtable}
+\endgroup
+
+\begin{nhanxet}
+{\emergencystretch=3em Nhóm Envelope kiểm tra các cạnh có dữ liệu hai phía (đăng nhập, quyền quyết định 403, tạo phòng), còn \tn{RH_00} và \tn{RH_01} chỉ xác nhận composition dựng được mà không khẳng định tương tác giữa module nào. Nhóm Schema là bộ kiểm tra thuần nên đóng góp cho hợp đồng nhưng không cho điểm tích hợp nào. \tn{RH_18} chạm tới nhiều module nhưng hầu hết ở dạng trạng thái và hình dạng JSON trên danh sách rỗng, nên ở các cạnh Servers $\rightarrow$ Beatmaps, Chat và Scores nó chỉ là kiểm tra hình dạng, và luồng dữ liệu giữa module qua REST còn mỏng.\par}
+\end{nhanxet}
+
+\subsection{Quá trình thực hiện}\label{sec:integration-3}
+
+Năm công việc tích hợp được triển khai theo đúng thứ tự phụ thuộc ở Bảng~\ref{tab:int-bottom-up} trên GitHub Project 16, mỗi công việc tương ứng với một issue và một pull request vào nhánh \tn{develop}. Chi tiết các ca nằm ở mục~\ref{sec:int-cases}; mục này nêu phần dựng hạ tầng.
+
+\begin{itemize}
+\item I1: Khung project test. Công việc này được quản lý tại \issue{12} và hoàn thành qua \pr{10}. Nhóm khởi tạo các project test cho từng tầng và cấu hình phụ thuộc chung tại \href{\repo/blob/main/tests/Directory.Build.props}{\tn{tests/Directory.Build.props}}. Nhờ cấu hình này, mọi project có hậu tố \tn{*.Tests} tự động trở thành project xUnit v3 tích hợp sẵn coverlet, NSubstitute, FluentAssertions và \tn{FakeTimeProvider}, giúp các công việc sau chỉ cần khai báo tham chiếu tới project đích.
+\item I2: PostgreSQL và migration. Công việc này thuộc \issue{18}, \pr{20} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I2-postgres-migration.md}{\texttt{design/\hspace{0pt}I2-\hspace{0pt}postgres-\hspace{0pt}migration\hspace{0pt}.md}}. Nhóm xây dựng \tn{PostgresFixture} trong \srcfile{tests/Support}: fixture này khởi động một container PostgreSQL duy nhất bằng Testcontainers cho cả collection test; mỗi bài test gọi \tn{CreateDatabaseAsync} để nhận một database rỗng riêng (\tn{CREATE DATABASE}) kèm thư mục \tn{Data/} tạm, và \tn{TestDatabase} tự xóa sạch cả hai khi test kết thúc. Hai kịch bản migration là MG\_01 và MG\_02 (Bảng~\ref{tab:int-t1}).
+\item I3: Tự động hóa CI. Công việc này thuộc \issue{22} và \pr{23}. Nhóm thiết lập workflow GitHub Actions tại \href{\repo/blob/main/.github/workflows/development.yml}{\tn{.github/workflows/development.yml}}: ở mỗi push và pull request, CI build bản Release, chạy lần lượt từng project test kèm cờ xuất TRX và Cobertura, gộp báo cáo coverage bằng ReportGenerator rồi lưu artifact \tn{TestResults/*.trx} và \tn{coverage/}.
+\item {\emergencystretch=3em I4: REST host. Công việc này thuộc \issue{36}, được hợp nhất qua \pr{40} (thay thế \pr{34} đã đóng trước đó) với thiết kế chi tiết tại \href{\repo/blob/test-result/design/rest-host-envelope-openapi.md}{\texttt{design/\hspace{0pt}rest-\hspace{0pt}host-\hspace{0pt}envelope-\hspace{0pt}openapi\hspace{0pt}.md}}. Nhóm xây dựng \tn{BasilRestFactory} kế thừa \tn{WebApplicationFactory} của thư viện \tn{Microsoft.AspNetCore.Mvc.Testing} để dựng toàn bộ pipeline REST cùng các dịch vụ Application trên một database riêng, chỉ thay \tn{TimeProvider} bằng \tn{FakeTimeProvider} và đổi thư mục dữ liệu sang thư mục tạm. Ba nhóm kiểm tra (Envelope, Schema, OpenAPI) ở Bảng~\ref{tab:int-t4}.\par}
+\item {\emergencystretch=3em I5: Repository và dịch vụ ngoài. Công việc này thuộc \issue{32}, \pr{33} với tài liệu thiết kế tại \href{\repo/blob/test-result/design/I5-repositories-and-external-clients.md}{\texttt{design/\hspace{0pt}I5-\hspace{0pt}repositories-\hspace{0pt}and-\hspace{0pt}external-\hspace{0pt}clients\hspace{0pt}.md}}. Phần repository nằm tại \href{\repo/blob/main/tests/Infrastructure/Persistence}{\tn{tests/Infrastructure/Persistence}} (Bảng~\ref{tab:int-t2}); phần client GitHub Releases nằm tại \href{\repo/blob/main/tests/Infrastructure/Servers}{\tn{tests/Infrastructure/Servers}} và chạy qua WireMock.Net (Bảng~\ref{tab:int-gh}).\par}
+\end{itemize}
+
+\begin{nhanxet}
+{\emergencystretch=3em Thứ tự I1, I2, rồi I5 và I4, rồi S2 của quá trình thực hiện khớp với các bước ở Bảng~\ref{tab:int-bottom-up}. Hai chi tiết của quá trình: \pr{34} của I4 bị đóng và \pr{40} thay thế nó, và I3 là công việc không ghép thêm thành phần mà chạy lại mọi project test ở mỗi push và pull request.\par}
 \end{nhanxet}
 
 \subsection{Cách chạy}\label{sec:integration-4}
 
-{\emergencystretch=3em Các bài test tích hợp yêu cầu Docker đang hoạt động để Testcontainers tự khởi tạo container PostgreSQL sạch. Nếu muốn tái sử dụng một máy chủ PostgreSQL có sẵn trên máy (hoặc trên CI), chỉ cần khai báo chuỗi kết nối vào biến môi trường \texttt{BASIL\_\hspace{0pt}TEST\_\hspace{0pt}POSTGRES}; \texttt{PostgresFixture} sẽ tự động dùng máy chủ đó thay vì tạo container mới.\par}
+Các bài test tích hợp yêu cầu Docker đang hoạt động để Testcontainers tự khởi tạo container PostgreSQL sạch. Nếu muốn tái sử dụng một máy chủ PostgreSQL có sẵn trên máy (hoặc trên CI), chỉ cần khai báo chuỗi kết nối vào biến môi trường \tn{BASIL_TEST_POSTGRES}; \tn{PostgresFixture} sẽ tự động dùng máy chủ đó thay vì tạo container mới.
 
-Sau khi build bản Release (\texttt{dotnet build Basil.slnx -c Release}), từng project tích hợp được chạy độc lập bằng lệnh:
+Sau khi build bản Release (\tn{dotnet build Basil.slnx -c Release}), từng project tích hợp được chạy độc lập bằng lệnh:
 
-\vspace{4pt}
 \noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}
 dotnet test tests/Infrastructure/Persistence \
@@ -154,11 +445,11 @@ dotnet test tests/Hosts/Rest \
 \end{minipage}
 \vspace{4pt}
 
-{\emergencystretch=3em Mỗi lệnh xuất ra một file kết quả TRX (lưu tại \resultfile{raw-ci-local/trx/}) và một file độ phủ Cobertura (lưu tại \href{\repo/blob/test-result/raw-ci-local/coverage/}{\texttt{raw-\hspace{0pt}ci-\hspace{0pt}local/\hspace{0pt}coverage/\hspace{0pt}}}) để ReportGenerator gộp thành báo cáo HTML chung.\par}
+Mỗi lệnh xuất ra một file kết quả TRX (lưu tại \resultfile{raw-ci-local/trx/}) và một file độ phủ Cobertura (lưu tại \href{\repo/blob/test-result/raw-ci-local/coverage/}{\texttt{raw-\hspace{0pt}ci-\hspace{0pt}local/\hspace{0pt}coverage/\hspace{0pt}}}) để ReportGenerator gộp thành báo cáo HTML chung.
 
 \subsection{Kết quả}\label{sec:integration-5}
 
-Kết quả đo trên nhánh \texttt{main} tại commit \texttt{d7e529fa4} ngày 09/12/2026 được tổng hợp từ ba file TRX tại \resultfile{raw-ci-local/trx/} (Bảng~\ref{tab:int-results}).
+Kết quả đo trên nhánh \tn{main} tại commit \tn{d7e529fa4} ngày 09/12/2026 được tổng hợp từ ba file TRX tại \resultfile{raw-ci-local/trx/} (Bảng~\ref{tab:int-results}).
 
 \begin{table}[htbp]
   \centering
@@ -230,3 +521,50 @@ Kết quả đo trên nhánh \texttt{main} tại commit \texttt{d7e529fa4} ngày
 \begin{nhanxet}
 {\emergencystretch=3em Kiểm thử tích hợp đạt 3/3 tiêu chí đề ra (\issue{12}, \issue{18}, \issue{22}, \issue{32}, \issue{36}). Nền tảng PostgreSQL, các lớp repository, giao tiếp HTTP ngoài và lớp REST host đã được xác nhận khớp nhau, tạo điều kiện tin cậy để chuyển lên kiểm thử toàn hệ thống ở giai đoạn system test.\par}
 \end{nhanxet}
+
+{\emergencystretch=3em Ngoài ba tiêu chí, mức phủ của 30 điểm tích hợp ở Bảng~\ref{tab:int-ip} được đối chiếu với test thực tế ở Bảng~\ref{tab:int-ip-coverage}. Bảng này lập bằng cách đọc mã test; một cạnh chỉ được tính là có ca tích hợp khi một ca chạy cả hai phía bằng bản thật và khẳng định điều gì đó phụ thuộc vào tương tác giữa chúng. Cột test hệ thống ghi tên lớp hoặc ca theo mã nguồn, chưa đối chiếu kết quả chạy.\par}
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\caption{Phủ các điểm tích hợp bởi test tích hợp và test hệ thống}\label{tab:int-ip-coverage}\\
+\toprule
+Điểm tích hợp & Test tích hợp & Test hệ thống & Trạng thái \\
+\midrule
+\endfirsthead
+\toprule
+Điểm tích hợp & Test tích hợp & Test hệ thống & Trạng thái \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sessions $\rightarrow$ Users (IP-21) & RH\_02, RH\_03, RH\_04, RH\_07, RH\_08; SR\_01 đến SR\_03 & \tn{SessionTests}, \tn{AccountTests} & Có ca tích hợp \\
+Persistence $\rightarrow$ Users, Sessions, Scores (IP-20, 21, 29) & UR\_01 đến UR\_05, SR\_01 đến SR\_03, SC\_01, SC\_02, MG\_01 & \tn{ScoreSubmissionStoryTests}, \tn{SessionTests} & Có ca tích hợp (mức repository; SC chỉ phủ cạnh tới Users) \\
+Persistence $\rightarrow$ Beatmaps, Chat, Content, Multiplayer (IP-29) & MG\_01 (chỉ bảng tồn tại) & \tn{BeatmapAndDirectTests}, \tn{ChatTests}, \tn{MenuBannerTests}, \tn{NormalRoomTests} & Chỉ hệ thống (không có test repository) \\
+Servers $\rightarrow$ Sessions, Users (IP-24, 27) & RH\_02, RH\_05, RH\_06; RH\_03, RH\_08, RH\_12, RH\_14 & \tn{SessionTests}; \tn{AccountTests}, \tn{UserAuthorityTests} & Có ca tích hợp \\
+Servers $\rightarrow$ Multiplayer; Multiplayer $\rightarrow$ Sessions, Users (IP-24, 27) & RH\_07, RH\_09, RH\_15, RH\_18 & \tn{TournamentRoomTests}, \tn{ApiStreamTests}, \tn{NormalRoomTests} & Có ca tích hợp, mỏng (một mã trạng thái); host Stable và IRC chỉ hệ thống \\
+Servers $\rightarrow$ Beatmaps, Chat, Scores (IP-24, 25) & RH\_18 (chỉ hình dạng, danh sách rỗng) & \tn{MAP_1} đến \tn{MAP_8}, \tn{ChatTests}, \tn{ScoreSubmissionStoryTests} & Chỉ hệ thống \\
+Servers $\rightarrow$ Content (IP-24) & không có & \tn{CONTENT_1} đến \tn{CONTENT_4}, \tn{MenuBannerTests} & Chỉ hệ thống \\
+Users $\rightarrow$ Content (IP-22) & không có & \tn{USR_3} (avatar; phía Content chưa xác nhận) & Chỉ hệ thống, chưa xác minh \\
+Users $\rightarrow$ Sessions (IP-01) & không có & \tn{ACC_9}, \tn{ACC_10} & Chỉ hệ thống \\
+Scores $\rightarrow$ Beatmaps, Sessions (IP-20) & không có (SC\_01 chỉ lưu MD5) & \tn{SCORE_1}, \tn{SCORE_3}, \tn{MAP_2}; \tn{SCORE_4} & Chỉ hệ thống \\
+Beatmaps, Scores $\rightarrow$ Rulesets (IP-17, 18, 19) & không có & \tn{BeatmapAndDirectTests}, \tn{ScoreSubmissionStoryTests} (gián tiếp, ruleset không được khẳng định) & Chỉ hệ thống, yếu \\
+Multiplayer $\rightarrow$ Beatmaps (IP-16) & không có & \tn{MAP_7} & Chỉ hệ thống \\
+Chat $\rightarrow$ Multiplayer, Sessions, Users (IP-02, 05, 23) & không có (RH\_18 \tn{GET /channels} chỉ hình dạng) & \tn{NR_7}, \tn{TR_12}, \tn{CHAT_6}; \tn{CHAT_2}; \tn{CHAT_3}, \tn{CHAT_4} & Chỉ hệ thống \\
+Bot $\rightarrow$ Chat, Multiplayer, Sessions, Users (IP-07, 08, 10) & không có (\tn{BotSessions} chỉ là tác nhân seed) & \tn{BOT_1}, \tn{BOT_2}; \tn{NR_5}, \tn{TR_9}; \tn{BOT_4}; \tn{BOT_3} & Chỉ hệ thống \\
+Diagnostics $\rightarrow$ Sessions, Users (IP-26) & không có & \tn{SYS_1} & Chỉ hệ thống \\
+Multiplayer $\rightarrow$ Scores (IP-13, 14, 15) & không có & \tn{NR_6} chỉ gửi score frame, không tạo Score từ trận & Chưa có ca, chưa xác minh \\
+Anticheat $\rightarrow$ Sessions, Users; Bot $\rightarrow$ Anticheat; Servers $\rightarrow$ Anticheat (IP-11, 12) & không có & không có (\tn{SCORE_5} là từ chối, không phải báo cáo Anticheat) & Chưa kiểm thử \\
+Bot $\rightarrow$ Scores & không có & không có & Chưa kiểm thử \\
+Bot $\rightarrow$ Beatmaps, Servers (IP-10) & không có & \tn{BOT_1} có thể phủ \tn{!help}, \tn{!faq}; chưa xác minh & Chưa xác minh \\
+IP-04, IP-06, IP-09 & không có & không có ca xác định & Chưa có ca \\
+GitHub HTTP (IP-30) & GH-01 đến GH-08 (WireMock, không phải GitHub thật) & không có & Có ca tích hợp, chỉ client \\
+Hệ thống tệp & không có (RH\_00 chỉ cấp thư mục dữ liệu riêng) & \tn{SCORE_1} (replay), \tn{MenuBannerTests}, \tn{BeatmapAndDirectTests} (.osz), \tn{UserAuthorityTests} (avatar) & Chỉ hệ thống \\
+Đồng hồ & RH\_02 (\tn{expiresAt} bằng đồng hồ giả cộng 8 giờ), timestamp trong envelope & \tn{SessionTests} (hết hạn 300 s, 10 s, 8 giờ), \tn{TR_11}, \tn{ACC_10} & Có ca tích hợp \\
+\end{longtable}
+\endgroup
+
+\begin{nhanxet}
+{\emergencystretch=3em Trong 30 điểm, 7 điểm có ca tích hợp (IP-20, 21, 24, 27, 28, 29, 30), tập trung ở cơ sở dữ liệu, repository, client GitHub và REST host, đúng bốn mục tiêu T1 đến T4. Mười lăm điểm chỉ được thử ở mức hệ thống, đúng theo quy tắc chọn. Tám điểm còn lại (IP-04, 06, 09, 11, 12, 13, 14, 15) chưa có ca ở mức nào. Xét theo cạnh lúc biên dịch, Anticheat $\rightarrow$ Sessions và Users, Bot $\rightarrow$ Anticheat, Bot $\rightarrow$ Scores và Servers $\rightarrow$ Anticheat không có test nào; Multiplayer $\rightarrow$ Scores, Bot $\rightarrow$ Beatmaps và Bot $\rightarrow$ Servers chưa tìm thấy test. Mức phủ tích hợp còn mỏng ở hai chỗ: ca REST \tn{RH_18} chỉ kiểm tra hình dạng trên danh sách rỗng, và \tn{MG_01} chỉ kiểm tra bảng tồn tại cho Beatmaps, Chat, Content và Multiplayer.\par}
+\end{nhanxet}
+
+{\emergencystretch=3em Từ các khoảng trống trên có bốn ca bổ sung cụ thể. Thứ nhất, một test repository cho \tn{round_scores} và khóa ngoại tới \tn{scores} (IP-14): tạo điểm bằng \tn{ScoreRepository}, ghi dòng round bằng \tn{EfRoundScoreRepository}, đọc lại bằng \tn{GetManyAsync} và khẳng định việc xóa điểm bị chặn. Thứ hai, một ca cho cờ Anticheat đến kênh staff (IP-11, IP-12): \tn{ReportClientFlags} dẫn tới \tn{AnticheatPlayerFlagged} và thông báo của bot; ca này cần Chat và một phiên bot nên thuộc mức hệ thống. Thứ ba, một ca duyệt mọi request đã khai báo và khẳng định đều có handler đăng ký (IP-09, IP-28), bắt lỗi thiếu \tn{Add<Module>Infrastructure()} lúc test thay vì lúc chạy. Thứ tư, thay danh sách rỗng trong \tn{RH_18} bằng dữ liệu đã seed cho Servers $\rightarrow$ Beatmaps và Scores, để các cạnh này đi từ kiểm tra hình dạng thành kiểm tra phụ thuộc vào dữ liệu.\par}
