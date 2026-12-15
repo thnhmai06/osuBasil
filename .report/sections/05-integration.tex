@@ -25,32 +25,28 @@ Nhóm đi từ cấu trúc của hệ thống đến ca kiểm thử qua ba bư�
 Phân tích mã nguồn tại commit \tn{d7e529fa4} (nhánh \tn{main}) phân biệt năm loại cạnh giữa các module Application, cộng với các hệ thống ngoài (Bảng~\ref{tab:int-method}). Module A phụ thuộc module B khi có ít nhất một cạnh C, E, R hoặc P từ A tới B: A tham chiếu project của B, xử lý sự kiện do B phát, gửi request do B xử lý, hoặc dùng port do B cung cấp. Định nghĩa không phân biệt cạnh có từ lúc biên dịch hay chỉ lộ ra lúc chạy, và không phân biệt loại cạnh. Khóa ngoại (D) là phụ thuộc ở tầng dữ liệu; các khóa ngoại đã đọc (IP-14, IP-20, IP-21) đều trùng một cạnh C nên không thêm cạnh. Phân tích chỉ đọc mã: không build và không chạy hệ thống, nên mọi kết luận dưới đây là kết luận từ nguồn.
 
 \begingroup\footnotesize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.2}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
-\caption{Năm loại cạnh phụ thuộc, cách thu thập và giới hạn của cách thu thập}\label{tab:int-method}\\
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{8.0cm}@{}}
+\caption{Năm loại cạnh phụ thuộc và cách thu thập}\label{tab:int-method}\\
 \toprule
-Ký hiệu & Loại cạnh & Cách thu thập & Giới hạn \\
+Ký hiệu & Loại cạnh & Cách thu thập \\
 \midrule
 \endfirsthead
 \toprule
-Ký hiệu & Loại cạnh & Cách thu thập & Giới hạn \\
+Ký hiệu & Loại cạnh & Cách thu thập \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-C & Tham chiếu lúc biên dịch (\tn{ProjectReference}) & Trích mọi \tn{<ProjectReference>} trong \tn{src/*/*.csproj} (210 dòng cạnh) & Chỉ tham chiếu trực tiếp. C\# thấy cả tham chiếu bắc cầu nên so thêm với các \tn{using} thực tế \\
-E & Sự kiện & Script trên \tn{src/**/*.cs} liệt kê mọi \tn{INotificationHandler<T>} (301 đăng ký, gồm cả handler của request), xác định project khai báo \tn{T}, giữ lại khi module của handler khác module của \tn{T}. Nơi phát tìm bằng \tn{grep} \tn{new <Event>(} gần \tn{Publish} hoặc \tn{Emit} & Handler cho \tn{TEvent} generic (các luồng SSE của Host.Rest, \tn{RoomDelivery.cs} của Host.Stable) chưa được giải thành sự kiện cụ thể \\
-R & Request Mediator & Cùng script cho \tn{IRequestHandler<T>}, cộng quét \tn{Send(new X(...))} với \tn{X} khai báo ở project Application khác & Chỉ thấy \tn{new X(} nằm cùng dòng với từ khóa gửi. Gửi qua biến lưu sẵn sẽ bị sót; phân tích không gặp trường hợp nào nhưng không chứng minh là không có \\
-P & Port và đối tượng truyền qua DI & Đọc \tn{DependencyInjection.cs} của các module Application; đếm \tn{using Basil.Application.<Y>} trong \tn{Infrastructure.<X>} và \tn{Application.<X>} & So khớp theo tên, không dùng Roslyn. Từ phổ biến (\tn{Channel}, \tn{General}, \tn{Server}, \tn{Private}) cho dương tính giả và bị loại khi không có \tn{using} xác nhận \\
-D & Khóa ngoại cơ sở dữ liệu & \tn{grep} \tn{DbContext}, \tn{HasOne(ContextModel} và \tn{ExcludeFromMigrations} & Đọc mã ánh xạ, chưa đối chiếu schema thật \\
-Ngoài & Hệ thống ngoài & \tn{grep} \tn{DbContext}, \tn{HttpClient}, \tn{File.}, \tn{Directory.}, \tn{TimeProvider}, \tn{IOptions<}, \tn{ppy.osu}; đọc \tn{Directory.Packages.props}, \tn{DataPaths.cs} & Tìm \tn{ppy.sh}, \tn{nerinyan}, \tn{mirror}, \tn{catboy} không thấy lời gọi ra ngoài nào trong \tn{src/} \\
+C & Tham chiếu lúc biên dịch (\tn{ProjectReference}) & Trích mọi \tn{<ProjectReference>} trong \tn{src/*/*.csproj} (210 dòng cạnh) \\
+E & Sự kiện & Script trên \tn{src/**/*.cs} liệt kê mọi \tn{INotificationHandler<T>} (301 đăng ký, gồm cả handler của request), xác định project khai báo \tn{T}, giữ lại khi module của handler khác module của \tn{T}. Nơi phát tìm bằng \tn{grep} \tn{new <Event>(} gần \tn{Publish} hoặc \tn{Emit} \\
+R & Request Mediator & Cùng script cho \tn{IRequestHandler<T>}, cộng quét \tn{Send(new X(...))} với \tn{X} khai báo ở project Application khác \\
+P & Port và đối tượng truyền qua DI & Đọc \tn{DependencyInjection.cs} của các module Application; đếm \tn{using Basil.Application.<Y>} trong \tn{Infrastructure.<X>} và \tn{Application.<X>} \\
+D & Khóa ngoại cơ sở dữ liệu & \tn{grep} \tn{DbContext}, \tn{HasOne(ContextModel} và \tn{ExcludeFromMigrations} \\
+Ngoài & Hệ thống ngoài & \tn{grep} \tn{DbContext}, \tn{HttpClient}, \tn{File.}, \tn{Directory.}, \tn{TimeProvider}, \tn{IOptions<}, \tn{ppy.osu}; đọc \tn{Directory.Packages.props}, \tn{DataPaths.cs} \\
 \end{longtable}
 \endgroup
 
-\begin{nhanxet}
-{\emergencystretch=3em Bảng~\ref{tab:int-method} cho thấy mỗi loại cạnh có một giới hạn phát hiện riêng, nên đồ thị ở mục sau là đồ thị mà cách thu thập này nhìn thấy, không phải bằng chứng về sự vắng mặt của cạnh khác. Ba điều chưa được kiểm tra: liệu \tn{tests/Basil.ArchitectureTests} cho phép hay cấm việc Infrastructure dùng kiểu của module khác (xem đoạn về đồ thị phụ thuộc); hành vi giao dịch bên trong \tn{DatabaseSession.TransactAsync}, chỉ đọc qua tài liệu; và các pipeline behavior của Mediator, chưa được tìm.\par}
-\end{nhanxet}
-
-Phân tích dựa trên các quy ước thiết kế sau. Các module ngang hàng gọi nhau qua Mediator. Sự kiện đi qua một hàng đợi duy nhất với ba lane có thứ tự là \tn{Chat}, \tn{Presence}, \tn{Multiplayer}, cộng lane \tn{General}. Trong một lane, sự kiện được giao lần lượt từng cái theo thứ tự phát; giữa các lane không có thứ tự. Một handler lỗi chỉ bị ghi log và các handler còn lại vẫn chạy (dòng 144 đến 146).
+Phân tích dựa trên các quy ước thiết kế sau. Các module ngang hàng gọi nhau qua Mediator. Sự kiện đi qua một hàng đợi duy nhất với ba lane có thứ tự là \tn{Chat}, \tn{Presence}, \tn{Multiplayer}, cộng lane \tn{General}. Trong một lane, sự kiện được giao lần lượt từng cái theo thứ tự phát; giữa các lane không có thứ tự. Một handler lỗi chỉ bị ghi log và các handler còn lại vẫn chạy.
 
 \paragraph{Đồ thị phụ thuộc.}
 

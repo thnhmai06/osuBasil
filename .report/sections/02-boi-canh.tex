@@ -22,7 +22,7 @@ Kết quả chính của bài đó:
 \begin{itemize}
   \item Trần theo SLO là 1\,200 phiên với Basil 4 luồng; nhóm chọn N $=$ 1\,000 phiên, bằng 83\% trần, để chạy load. Khi tăng số luồng CPU của Basil từ 1 lên 2 rồi 4, trần lần lượt là 375, 600 và 1\,200 phiên.
   \item Server không sập ở mọi lượt đo: không restart, không hết bộ nhớ. Quá tải thể hiện bằng phản hồi 503, không phải lỗi hay độ trễ lớn; ngay ở trần 1\,200 phiên, 16\% request getscores bị từ chối.
-  \item Soak 6 giờ ở 700 phiên trượt SLO: độ trễ nộp điểm tăng đều theo giờ và vượt 1 giây từ giờ thứ 4. Nguyên nhân chưa xác định, ứng viên mạnh nhất là server đọc lại toàn bộ báo cáo trận mỗi giây cho mỗi trận có người xem.
+  \item Soak 6 giờ ở 700 phiên trượt SLO: độ trễ nộp điểm tăng đều theo giờ và vượt 1 giây từ giờ thứ 4.
 \end{itemize}
 
 Bài để lại ba thứ mà bài hiện tại dùng lại:
