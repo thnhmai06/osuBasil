@@ -1,4 +1,5 @@
 % Chương Performance testing. Việc: Report: Performance testing (Project 16).
+% Dàn ý và gợi ý: OUTLINE.md chương 8. Số liệu: README mục 8.1--8.12.
 \subsection{Performance testing}\label{sec:performance}
 
 Performance testing là phần phi chức năng của system testing: hệ thống được đo như một khối hoàn chỉnh dưới tải.
@@ -7,7 +8,7 @@ Performance testing là phần phi chức năng của system testing: hệ thố
 
 \subsubsection{Mục tiêu và tiêu chí}\label{sec:performance-1}
 
-Mục tiêu của kiểm thử hiệu năng là xác định ngưỡng tải đồng thời mà osuBasil đáp ứng được cam kết chất lượng dịch vụ (\emph{Service Level Objective}, SLO) ở Bảng~\ref{tab:perf-slo} trên toàn bộ các kênh giao tiếp (Bancho HTTP polling, osu!web, REST, SSE và IRC), đồng thời phát hiện sớm các điểm nghẽn tài nguyên hoặc rò rỉ bộ nhớ.
+Mục tiêu của kiểm thử hiệu năng là xác định ngưỡng tải đồng thời mà osuBasil đáp ứng được cam kết chất lượng dịch vụ (\emph{Service Level Objective}, SLO) theo đặc tả tại \srcfile{plans/spec/load-testing.md} trên toàn bộ các kênh giao tiếp (Bancho HTTP polling, osu!web, REST, SSE và IRC), đồng thời phát hiện sớm các điểm nghẽn tài nguyên hoặc rò rỉ bộ nhớ.
 
 Hai tiêu chí đạt được đặt ra cho giai đoạn này:
 \begin{enumerate}
@@ -19,7 +20,7 @@ Ngoài hai tiêu chí này, nhóm theo dõi thêm tài nguyên của server: CPU
 \begin{table}[htbp]
   \centering
   \footnotesize
-  \caption{Ngưỡng chỉ số hiệu năng và tài nguyên (\texttt{Slo\allowbreak Thresholds})}\label{tab:perf-slo}
+  \caption{Ngưỡng chỉ số hiệu năng và tài nguyên (\texttt{Slo\allowbreak Thresholds}, \srcfile{plans/spec/load-testing.md})}\label{tab:perf-slo}
   \begin{tabular}{@{}lc@{}}
     \toprule
     Chỉ số đo & Ngưỡng đạt \\
@@ -41,7 +42,7 @@ Bảng~\ref{tab:perf-slo} tách riêng ngưỡng độ trễ theo đặc thù t�
 
 \subsubsection{Hướng tiếp cận}\label{sec:performance-2}
 
-Thay vì bắn request đơn lẻ vào từng endpoint riêng biệt, nhóm kế thừa khung kiểm thử hiệu năng bằng NBomber và đặc tả tải từ bài kiểm thử phi chức năng thực hiện 3 tuần trước để mô phỏng tải hỗn hợp đa giao thức sát với hành vi thực tế của một giải đấu osu!. So với lần thực hiện 3 tuần trước, đợt kiểm thử này có hai điểm mới:
+Thay vì bắn request đơn lẻ vào từng endpoint riêng biệt, nhóm kế thừa khung kiểm thử hiệu năng bằng NBomber và đặc tả tải (\srcfile{plans/spec/load-testing.md}) từ bài kiểm thử phi chức năng thực hiện 3 tuần trước để mô phỏng tải hỗn hợp đa giao thức sát với hành vi thực tế của một giải đấu osu!. So với lần thực hiện 3 tuần trước, đợt kiểm thử này có hai điểm mới:
 \begin{enumerate}
   \item Chạy trên phiên bản mã nguồn hiện tại: toàn bộ kịch bản được thực thi trên phiên bản tại commit \texttt{d83212dc4} sau khi hệ thống đã hoàn thiện các tính năng và bản sửa lỗi mới nhất.
   \item {\emergencystretch=3em Dùng chung bộ client với system test: các persona tải tái sử dụng bộ client tại \href{\repo/blob/main/tests/Basil.Tests.Shared.Clients}{\texttt{tests/\allowbreak Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}} (\texttt{StableClient}, \texttt{OsuWebClient}, \texttt{AssetClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}). Khác với system test, lưu lượng đo tải đi qua container nginx thật trong Docker (\href{\repo/blob/main/docker/loadtests/compose.yaml}{\texttt{docker/\allowbreak loadtests/\allowbreak compose.\allowbreak yaml}}).\par}

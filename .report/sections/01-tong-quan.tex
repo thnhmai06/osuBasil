@@ -1,4 +1,5 @@
 % Chương Tổng quan. Việc: Report: Tổng quan, bối cảnh và tổ chức thực hiện (Project 16).
+% Dàn ý và gợi ý: OUTLINE.md chương 1. Số liệu: README mục 2.1, 2.2.
 \section{Tổng quan}\label{sec:tong-quan}
 
 \subsection{osuBasil}\label{sec:tong-quan-1}
@@ -12,7 +13,7 @@ Nhu cầu này đến từ các giải osu! LAN (Hình~\ref{fig:tq-lan}). Khi v�
   \caption{Thi đấu tại một giải osu! LAN. Ảnh: gallery Kuina}\label{fig:tq-lan}
 \end{figure}
 
-{\emergencystretch=2em Basil khởi đầu từ \href{https://github.com/osuAkatsuki/bancho.py}{bancho.py}, một server osu! mã nguồn mở~\cite{banchopy}, và bám cách bancho.py nói chuyện với client osu!, nhưng cố ý làm nhỏ hơn: không mang theo bảng xếp hạng, clan hay giao diện web của một server osu! đa dụng. Một tính năng của bancho.py chỉ được đưa vào Basil khi một trận hay một giải đấu cần đến nó. Hình~\ref{fig:tq-endpoints} cho thấy các loại client kết nối tới Basil.\par}
+{\emergencystretch=2em Basil khởi đầu từ \href{https://github.com/osuAkatsuki/bancho.py}{bancho.py}, một server osu! mã nguồn mở~\cite{banchopy}, và bám cách bancho.py nói chuyện với client osu!, nhưng cố ý làm nhỏ hơn: không mang theo bảng xếp hạng, clan hay giao diện web của một server osu! đa dụng. Một tính năng của bancho.py chỉ được đưa vào Basil khi một trận hay một giải đấu cần đến nó (\href{\repo/blob/main/docs/explanation/servers/what-basil-is.md}{\texttt{what-\allowbreak basil-\allowbreak is.\allowbreak md}}). Hình~\ref{fig:tq-endpoints} cho thấy các loại client kết nối tới Basil.\par}
 
 \begin{figure}[htbp]
   \centering
@@ -21,7 +22,7 @@ Nhu cầu này đến từ các giải osu! LAN (Hình~\ref{fig:tq-lan}). Khi v�
 \end{figure}
 
 \subsection{Chức năng}\label{sec:tong-quan-2}
-Basil cung cấp các chức năng của một server nhiều người chơi: tài khoản và phiên đăng nhập, quyền hạn, phòng thường và phòng giải đấu, chat và kênh, điểm số và replay, beatmap kèm osu!direct (tìm và tải beatmap ngay trong game), cùng bot BasilBot nhận lệnh \texttt{!mp} để điều khiển phòng. Quyền hạn gồm sáu cờ \texttt{Player}, \texttt{Supporter}, \texttt{Moderator}, \texttt{Developer}, \texttt{Tournament} và \texttt{Owner}. Bảng~\ref{tab:tq-chucnang} ghép mỗi nhóm chức năng với loại người dùng dùng nó. Năm loại người dùng này cũng là cách chia 95 user story ở chương~\ref{sec:system}: người chơi 36 story, moderator và admin 22, referee giải đấu 9, spectator và tourney client 13, tool API và quy tắc hệ thống 15.
+Basil cung cấp các chức năng của một server nhiều người chơi: tài khoản và phiên đăng nhập, quyền hạn, phòng thường và phòng giải đấu, chat và kênh, điểm số và replay, beatmap kèm osu!direct (tìm và tải beatmap ngay trong game), cùng bot BasilBot nhận lệnh \texttt{!mp} để điều khiển phòng. Quyền hạn gồm sáu cờ \texttt{Player}, \texttt{Supporter}, \texttt{Moderator}, \texttt{Developer}, \texttt{Tournament} và \texttt{Owner} (\href{\repo/blob/main/docs/explanation/users/identity-and-privileges.md}{tài liệu danh tính và quyền hạn}). Bảng~\ref{tab:tq-chucnang} ghép mỗi nhóm chức năng với loại người dùng dùng nó. Năm loại người dùng này cũng là cách chia 95 user story ở chương~\ref{sec:system}: người chơi 36 story, moderator và admin 22, referee giải đấu 9, spectator và tourney client 13, tool API và quy tắc hệ thống 15.
 
 \begin{table}[htbp]
   \centering
@@ -42,7 +43,7 @@ Basil cung cấp các chức năng của một server nhiều người chơi: t�
 \end{table}
 
 \subsection{Kiến trúc}\label{sec:tong-quan-3}
-Mã nguồn chia thành bảy tầng: Shared, Protocol, Domain, Application, Infrastructure, Gateway và Host, cộng project \texttt{Basil} ghép chúng thành server. Bảng~\ref{tab:tq-tang} nêu vai trò từng tầng và Hình~\ref{fig:tq-arch} vẽ chiều phụ thuộc giữa các project: mũi tên đi từ project tham chiếu sang project được tham chiếu, nên các tầng nghiệp vụ nằm ở đáy.
+Mã nguồn chia thành bảy tầng: Shared, Protocol, Domain, Application, Infrastructure, Gateway và Host, cộng project \texttt{Basil} ghép chúng thành server (README mục 2.1). Bảng~\ref{tab:tq-tang} nêu vai trò từng tầng và Hình~\ref{fig:tq-arch} vẽ chiều phụ thuộc giữa các project: mũi tên đi từ project tham chiếu sang project được tham chiếu, nên các tầng nghiệp vụ nằm ở đáy.
 
 \begin{table}[htbp]
   \centering
@@ -75,7 +76,7 @@ Mã nguồn chia thành bảy tầng: Shared, Protocol, Domain, Application, Inf
 Hình này được dùng lại ở chương~\ref{sec:unit}, nơi unit test kiểm tra các project đáy cô lập, và ở chương~\ref{sec:integration}, nơi integration test ghép dần từ dưới lên.
 
 \subsection{Endpoint}\label{sec:tong-quan-4}
-Một server Basil phục vụ sáu đường vào cùng lúc (Bảng~\ref{tab:tq-endpoint}). Mỗi đường vào có giao thức riêng, nên kiểm thử phải đi qua từng giao thức thay vì chỉ gọi vào tầng Application.
+Một server Basil phục vụ sáu đường vào cùng lúc (Bảng~\ref{tab:tq-endpoint}, theo \resultfile{README.md} mục 2.2). Mỗi đường vào có giao thức riêng, nên kiểm thử phải đi qua từng giao thức thay vì chỉ gọi vào tầng Application.
 
 \begin{table}[htbp]
   \centering
@@ -95,7 +96,7 @@ Một server Basil phục vụ sáu đường vào cùng lúc (Bảng~\ref{tab:t
 \end{table}
 
 \subsection{Thách thức kiểm thử}\label{sec:tong-quan-5}
-Chủ đề của dự án gồm năm đặc điểm: game, backend, cơ sở dữ liệu, container và tải đồng thời cao kèm tính năng real-time. Mỗi đặc điểm đặt ra một thách thức riêng và nhóm trả lời bằng một kỹ thuật riêng, như Bảng~\ref{tab:tq-thachthuc}.
+Chủ đề của dự án gồm năm đặc điểm: game, backend, cơ sở dữ liệu, container và tải đồng thời cao kèm tính năng real-time (\resultfile{README.md}, mục 1). Mỗi đặc điểm đặt ra một thách thức riêng và nhóm trả lời bằng một kỹ thuật riêng, như Bảng~\ref{tab:tq-thachthuc}.
 
 \begin{table}[htbp]
   \centering

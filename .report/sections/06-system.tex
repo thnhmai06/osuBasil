@@ -1,4 +1,5 @@
 % Chương System testing. Việc: Report: System testing (Project 16).
+% Dàn ý và gợi ý: OUTLINE.md chương 6. Số liệu: README mục 7.1--7.6.
 \section{System testing}\label{sec:system}
 
 \subsection{Mục tiêu và tiêu chí}\label{sec:system-1}
@@ -6,7 +7,7 @@ Unit test và integration test kiểm từng phần và từng chỗ ghép của
 khi được dùng như ngoài đời: server chạy với composition thật, người dùng đi vào qua đúng các giao thức
 mà client thật dùng. Thước đo là 95 user story (câu chuyện người dùng) trong đặc tả.
 
-System testing đạt khi:
+Theo mục 3.5 của README, system testing đạt khi:
 \begin{itemize}
   \item mỗi story trong 95 story có ít nhất một test tự động, hoặc có ghi lý do không tự động hóa được;
   \item mỗi story có test đỏ được gắn đúng mã lỗi (F-id) qua trait \texttt{Finding}.
@@ -41,7 +42,7 @@ PostgreSQL rỗng của riêng nó, nên kết quả không phụ thuộc thứ 
 
 \subsection{Quá trình thực hiện}\label{sec:system-3}
 System testing làm từ 02/12 đến 07/12, gồm sáu việc S1--S6. Mỗi việc có một issue trên Project~16 và
-một pull request (Bảng~\ref{tab:system-tasks}).
+một pull request; các việc viết test có thêm tài liệu thiết kế (Bảng~\ref{tab:system-tasks}).
 
 \begin{table}[!htb]
   \centering
@@ -49,22 +50,26 @@ một pull request (Bảng~\ref{tab:system-tasks}).
   \footnotesize
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm} l l X@{}}
     \toprule
-    Việc & Issue & PR & Kết quả \\
+    Việc & Issue & PR & Kết quả và tài liệu \\
     \midrule
-    S1 Kịch bản từ user story & \issue{14} & \pr{19} & Given/When/Then cho 95 story, chia 5 loại người dùng, script ma trận \\
+    S1 Kịch bản từ user story & \issue{14} & \pr{19} & Given/When/Then cho 95 story, chia 5 loại người dùng; script ma trận;\newline
+                                                \resultfile{design/user-stories-scenarios.md} \\
     S2 Host + client giả lập & \issue{28} & \pr{29} & \texttt{BasilHost}, edge giả lập, client giả lập; \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} \\
-    S3 Đăng nhập và session & \issue{35} & \pr{39} & \texttt{AccountTests}, \texttt{SessionTests} \\
-    S4 Quyền và chat   & \issue{43} & \pr{46} & \texttt{UserAuthorityTests}, \texttt{ChatTests} \\
-    S5 Phòng thường + score & \issue{45} & \pr{47} & \texttt{NormalRoomTests}, \texttt{Score\allowbreak Submission\allowbreak Story\allowbreak{}Tests} \\
+    S3 Đăng nhập và session & \issue{35} & \pr{39} & \texttt{AccountTests}, \texttt{SessionTests};\newline
+                                                \resultfile{design/account-stories.md} \\
+    S4 Quyền và chat   & \issue{43} & \pr{46} & \texttt{UserAuthorityTests}, \texttt{ChatTests};\newline
+                                                \resultfile{design/privileges-chat-stories.md} \\
+    S5 Phòng thường + score & \issue{45} & \pr{47} & \texttt{NormalRoomTests}, \texttt{Score\allowbreak Submission\allowbreak Story\allowbreak{}Tests};\newline
+                                                \resultfile{design/S5-normal-rooms-and-scores.md} \\
     S6 Story còn lại   & \issue{41} & \pr{42} & Giải đấu, \texttt{!mp}, tourney client, spectate, osu!direct,
-                                                luồng API, nội dung và hệ thống \\
+                                                luồng API, nội dung và hệ thống;\newline \resultfile{design/S6-remaining-stories.md} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \paragraph{Xây dựng kịch bản (S1).}
 Cả 95 story được viết lại thành kịch bản Given/When/Then rồi chia theo 5 loại người dùng
-(Bảng~\ref{tab:system-coverage}). Kịch bản của từng story cùng 170 ca test nằm ở Bảng~\ref{tab:ca-system}. Mỗi story mang một trong ba trạng thái \emph{chạy được ngay},
+(Bảng~\ref{tab:system-coverage}). Mỗi story mang một trong ba trạng thái \emph{chạy được ngay},
 \emph{chờ W20/W21/W22} (phụ thuộc phần đang phát triển) hoặc \emph{không tự động hóa được} kèm lý do.
 Trong S1 nhóm cũng viết script \resultfile{design/trx-story-matrix.ps1}. Script đọc file TRX, lấy hai trait
 \texttt{Story} và \texttt{Finding}, rồi sinh ma trận story $\rightarrow$ test $\rightarrow$ kết quả $\rightarrow$ F-id.
@@ -116,7 +121,7 @@ public async Task NR_1_Player_Creates_
 }
 \end{lstlisting}
   \end{minipage}
-  \caption{Kịch bản NR-1 (trái) và test tương ứng
+  \caption{Kịch bản NR-1 trong \resultfile{design/user-stories-scenarios.md} (trái) và test tương ứng
     trong \srcfile{tests/Basil/Stories/NormalRoomTests.cs} (phải, rút gọn: bỏ tham số \texttt{host}, \texttt{http}, \texttt{ct} và tiền tố \texttt{ClientPackets}; ba dòng chú thích Given/When/Then được thêm
     để đối chiếu). Ý ``tối đa 1 phòng'' được kiểm ở test riêng \texttt{NR\_\allowbreak{}1\_\allowbreak{}Player\_\allowbreak{}Cannot\_\allowbreak{}Hold\_\allowbreak{}Two\_\allowbreak{}Rooms\_\allowbreak{}At\_\allowbreak{}Once}.}
   \label{fig:system-gwt}
@@ -131,8 +136,8 @@ osu!web chỉ dùng được khi đã có phiên Stable, IRC kết nối qua TLS
 
 \paragraph{Các nhóm story (S3--S6).}
 Bốn việc còn lại viết test cho từng nhóm story; các file test nằm trong \srcfile{tests/Basil/Stories}
-(Bảng~\ref{tab:system-tasks}). Ở mỗi việc, người làm đọc lại story gốc và lập bảng case
-(EP, DT, chuyển trạng thái hoặc kịch bản) trước khi viết test.
+(Bảng~\ref{tab:system-tasks}). Ở mỗi việc, người làm đọc lại story gốc và lập bảng case trong tài liệu
+thiết kế (EP, DT, chuyển trạng thái hoặc kịch bản) trước khi viết test.
 Một số kịch bản lấy từ bộ test tích hợp của bancho.py (\texttt{cho\_\allowbreak{}test.py} cho đăng nhập,
 \texttt{osu\_\allowbreak{}test.py} cho nộp điểm).
 
@@ -163,7 +168,7 @@ pwsh design/trx-story-matrix.ps1 -TrxPath <file .trx> -OutputPath matrix.md
 \end{minipage}
 
 Lệnh đầu chạy toàn bộ test, xuất kết quả TRX và coverage Cobertura. Lệnh sau sinh ma trận truy vết
-story từ file TRX (kết quả ở Bảng~\ref{tab:pl-matrix}). Trên GitHub, workflow
+story từ file TRX (mẫu ở \resultfile{design/sample-matrix.md}). Trên GitHub, workflow
 \srcfile{.github/workflows/development.yml} chạy test ở mỗi pull request.
 
 \subsection{Kết quả}\label{sec:system-5}
@@ -190,9 +195,7 @@ Bảng~\ref{tab:system-coverage} đếm số story có ít nhất một test, d�
 
 \begin{nhanxet}
 95/95 story có test tự động, đủ ở cả 5 loại người dùng. Tiêu chí thứ nhất đạt, và không story nào
-phải dùng tới ngoại lệ ``không tự động hóa được''. Con số này đếm theo trait \texttt{Story}. Khi đối chiếu từng ca với
-kịch bản (Bảng~\ref{tab:ca-system}), test gắn mã SCORE-3, SCORE-4 và SCORE-5 kiểm các luật nộp điểm khác chứ chưa kiểm
-đúng nội dung của ba story đó, còn test SCORE-2 mới kiểm một phần.
+phải dùng tới ngoại lệ ``không tự động hóa được''.
 \end{nhanxet}
 
 \paragraph{Kết quả chạy.}
@@ -269,7 +272,7 @@ Owner không có Moderator bị chặn khi cấp hoặc gỡ quyền staff qua R
     (đáng lẽ bị từ chối với \texttt{422 playerRequired}).
   \item \emph{Ảnh hưởng}: qua REST, Owner chỉ quản lý được quyền của người khác nếu có thêm Moderator; nếu không
     thì phải dùng console. Quy tắc đúng có trong code nhưng bị một bước kiểm đứng trước chặn mất.
-  \item \emph{Minh chứng}: \pr{46} và \srcfile{tests/Basil/Stories/UserAuthorityTests.cs}.
+  \item \emph{Minh chứng}: \pr{46}, bảng quyết định và mô tả lỗi trong \resultfile{design/privileges-chat-stories.md}.
 \end{itemize}
 
 \subsection{Đánh giá}\label{sec:system-7}

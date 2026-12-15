@@ -1,4 +1,5 @@
 % Chương Bối cảnh. Việc: Report: Tổng quan, bối cảnh và tổ chức thực hiện (Project 16).
+% Dàn ý và gợi ý: OUTLINE.md chương 2. Số liệu: tài liệu bài LLM, load-test-results.zip, README mục 3.5.
 \section{Bối cảnh}\label{sec:boi-canh}
 
 \subsection{Vấn đề chung}\label{sec:boi-canh-1}
@@ -9,16 +10,16 @@ Bài đầu tiên, làm cách đây bốn tuần, hỏi: mô hình ngôn ngữ l
 
 Bài học là LLM viết được bản nháp test với tốc độ cao, nhưng nó không biết hệ thống phải làm gì ngoài những gì nó đọc được. Nếu để LLM chạy code rồi ghi kết quả đó làm expected value (giá trị kỳ vọng), test sẽ xanh ngay cả khi code sai, vì test chỉ lặp lại hành vi hiện có. Expected value phải lấy từ đặc tả, và người nhận việc phải tự đối chiếu bản nháp với đặc tả đó.
 
-Bài học này đã thành hai quy tắc chung của bài hiện tại:
+Bài học này đã thành hai quy tắc chung của bài hiện tại (\resultfile{README.md}, mục 3.2):
 \begin{itemize}
-  \item Quy tắc \#2: expected value lấy từ đặc tả (user story của Basil, bancho.py, osu! wiki, RFC của giao thức); không chạy code rồi chép kết quả vào test.
-  \item Quy tắc \#6: trước khi dùng AI phải cung cấp quy ước code và quy ước test của dự án cho AI; người nhận việc chịu trách nhiệm kiểm tra lại.
+  \item Quy tắc \#2: expected value lấy từ đặc tả (\texttt{docs/user-stories.md}, bancho.py, osu! wiki, RFC của giao thức); không chạy code rồi chép kết quả vào test.
+  \item Quy tắc \#6: trước khi dùng AI phải đưa \srcfile{AGENTS.md} và tài liệu testing của dự án cho AI; người nhận việc chịu trách nhiệm kiểm tra lại.
 \end{itemize}
 
 \subsection{Kiểm thử phi chức năng}\label{sec:boi-canh-3}
 Bài thứ hai, làm cách đây ba tuần, chọn một yêu cầu phi chức năng là khả năng chịu tải và kiểm thử nó bằng NBomber~\cite{nbomber}, trên chính osuBasil. Phát biểu của bài: Basil phục vụ N phiên online đồng thời trong một giải đấu trực tiếp mà vẫn đạt các ngưỡng mức dịch vụ (SLO, service level objective). Bài chạy sáu loại test (load, stress, spike, soak, capacity, scalability) trên một máy, với phần cứng cố định và phần mềm là biến duy nhất.
 
-Kết quả chính của bài đó:
+Kết quả chính theo \texttt{02-results.md} và \texttt{03-findings-\allowbreak and-\allowbreak hypotheses.md} của bài đó:
 \begin{itemize}
   \item Trần theo SLO là 1\,200 phiên với Basil 4 luồng; nhóm chọn N $=$ 1\,000 phiên, bằng 83\% trần, để chạy load. Khi tăng số luồng CPU của Basil từ 1 lên 2 rồi 4, trần lần lượt là 375, 600 và 1\,200 phiên.
   \item Server không sập ở mọi lượt đo: không restart, không hết bộ nhớ. Quá tải thể hiện bằng phản hồi 503, không phải lỗi hay độ trễ lớn; ngay ở trần 1\,200 phiên, 16\% request getscores bị từ chối.
@@ -36,12 +37,12 @@ Vì system test và performance test dùng chung một bộ client, performance 
 \subsection{Kiểm thử toàn diện}\label{sec:boi-canh-4}
 Bài thứ ba, từ 30/11 đến 13/12/2026, áp dụng toàn bộ quy trình kiểm thử cho một dự án lớn. Đề bài yêu cầu: kiểm thử đơn vị (đủ hộp đen và hộp trắng), kiểm thử tích hợp và kiểm thử hệ thống đóng vai người dùng theo user story; mọi bước tự động hóa hoàn toàn, có tiêu chí đạt cho từng loại và có minh chứng cho mọi kết luận.
 
-Phạm vi là toàn bộ osuBasil, trừ hai phần:
+Phạm vi là toàn bộ osuBasil, trừ hai phần (\resultfile{README.md}, mục 2.3):
 \begin{itemize}
   \item phần hiển thị của CLI dashboard, vì đây là giao diện vẽ trên terminal, đúng ngoại lệ ``logic không thể test được như hiển thị'' của đề bài;
   \item pp, vì trong Basil pp chỉ để hiển thị, nên nhóm không chuyển các test xếp hạng theo pp từ bancho.py.
 \end{itemize}
-Ngoài ba loại bắt buộc, nhóm thêm hai loại để đo chất lượng của chính bộ test: mutation testing (cố ý chèn lỗi vào code để xem test có bắt được không) và performance testing, kế thừa từ bài trước. Bảng~\ref{tab:bc-tieuchi} là tiêu chí đạt của năm loại; mỗi chương sau quay lại đối chiếu với bảng này.
+Ngoài ba loại bắt buộc, nhóm thêm hai loại để đo chất lượng của chính bộ test: mutation testing (cố ý chèn lỗi vào code để xem test có bắt được không) và performance testing, kế thừa từ bài trước. Bảng~\ref{tab:bc-tieuchi} là tiêu chí đạt của năm loại (\resultfile{README.md}, mục 3.5); mỗi chương sau quay lại đối chiếu với bảng này.
 
 \begin{table}[htbp]
   \centering
