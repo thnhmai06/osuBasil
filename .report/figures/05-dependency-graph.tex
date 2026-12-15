@@ -1,0 +1,78 @@
+\begin{tikzpicture}[
+  mod/.style={draw=black!70, rounded corners=3pt, fill=blue!6, minimum width=2.3cm, minimum height=0.6cm, inner sep=2pt, font=\footnotesize},
+  lvl/.style={anchor=east, font=\footnotesize\itshape, text=black!70},
+  lvlline/.style={densely dotted, black!25, line width=0.3pt},
+  dep/.style={-{Stealth[length=4pt,width=3pt]}, black!55, line width=0.4pt}]
+\draw[draw=black!30, fill=black!3, rounded corners=4pt] (-0.3,7.2) rectangle (12.3,10.8);
+\draw[draw=black!30, fill=black!3, rounded corners=4pt] (-0.5,-0.55) rectangle (6.5,0.55);
+\node[mod] (Rulesets) at (1.5,0) {\texttt{Rulesets}};
+\node[mod] (Beatmaps) at (5.0,0) {\texttt{Beatmaps}};
+\node[mod] (Content) at (9.2,0) {\texttt{Content}};
+\node[mod] (Users) at (8.2,1.9) {\texttt{Users}};
+\node[mod] (Sessions) at (13.7,3.8) {\texttt{Sessions}};
+\node[mod] (Anticheat) at (5.7,5.7) {\texttt{Anticheat}};
+\node[mod] (Diagnostics) at (14.7,5.7) {\texttt{Diagnostics}};
+\node[mod] (Scores) at (1.2,7.9) {\texttt{Scores}};
+\node[mod] (Multiplayer) at (6.0,7.9) {\texttt{Multiplayer}};
+\node[mod] (Chat) at (10.8,7.9) {\texttt{Chat}};
+\node[mod] (Servers) at (3.6,10.0) {\texttt{Servers}};
+\node[mod] (Bot) at (8.4,10.0) {\texttt{Bot}};
+\node[lvl] at (-0.7,0) {Mức 0};
+\node[lvl] at (-0.7,1.9) {Mức 1};
+\node[lvl] at (-0.7,3.8) {Mức 2};
+\node[lvl] at (-0.7,5.7) {Mức 3};
+\node[lvl] at (-0.7,8.95) {Mức 4};
+\draw[lvlline] (-0.6,0.95) -- (15.4,0.95);
+\draw[lvlline] (-0.6,2.8499999999999996) -- (15.4,2.8499999999999996);
+\draw[lvlline] (-0.6,4.75) -- (15.4,4.75);
+\draw[lvlline] (-0.6,4.75) -- (15.4,4.75);
+\draw[dep] (Anticheat) to (Sessions);
+\draw[dep] (Anticheat) to (Users);
+\draw[dep] (Beatmaps) to[bend left=14] (Rulesets);
+\draw[dep] (Bot) to (Anticheat);
+\draw[dep] (Bot) to (Beatmaps);
+\draw[dep] (Bot) to (Chat);
+\draw[dep] (Bot) to[bend left=14] (Multiplayer);
+\draw[dep] (Bot) to (Scores);
+\draw[dep] (Bot) to (Servers);
+\draw[dep] (Bot) to (Sessions);
+\draw[dep] (Bot) to (Users);
+\draw[dep] (Chat) to (Multiplayer);
+\draw[dep] (Chat) to (Sessions);
+\draw[dep] (Chat) to (Users);
+\draw[dep] (Diagnostics) to (Sessions);
+\draw[dep] (Diagnostics) to (Users);
+\draw[dep] (Multiplayer) to (Beatmaps);
+\draw[dep] (Multiplayer) to[bend left=14] (Bot);
+\draw[dep] (Multiplayer) to[bend left=14] (Scores);
+\draw[dep] (Multiplayer) to (Sessions);
+\draw[dep] (Multiplayer) to (Users);
+\draw[dep] (Rulesets) to[bend left=14] (Beatmaps);
+\draw[dep] (Scores) to (Beatmaps);
+\draw[dep] (Scores) to[bend left=14] (Multiplayer);
+\draw[dep] (Scores) to (Rulesets);
+\draw[dep] (Scores) to (Sessions);
+\draw[dep] (Scores) to (Users);
+\draw[dep] (Servers) to (Anticheat);
+\draw[dep] (Servers) to (Beatmaps);
+\draw[dep] (Servers) to (Chat);
+\draw[dep] (Servers) to (Content);
+\draw[dep] (Servers) to (Multiplayer);
+\draw[dep] (Servers) to (Scores);
+\draw[dep] (Servers) to (Sessions);
+\draw[dep] (Servers) to (Users);
+\draw[dep] (Sessions) to (Users);
+\draw[dep] (Users) to (Content);
+\node[mod] at (1.5,0) {\texttt{Rulesets}};
+\node[mod] at (5.0,0) {\texttt{Beatmaps}};
+\node[mod] at (9.2,0) {\texttt{Content}};
+\node[mod] at (8.2,1.9) {\texttt{Users}};
+\node[mod] at (13.7,3.8) {\texttt{Sessions}};
+\node[mod] at (5.7,5.7) {\texttt{Anticheat}};
+\node[mod] at (14.7,5.7) {\texttt{Diagnostics}};
+\node[mod] at (1.2,7.9) {\texttt{Scores}};
+\node[mod] at (6.0,7.9) {\texttt{Multiplayer}};
+\node[mod] at (10.8,7.9) {\texttt{Chat}};
+\node[mod] at (3.6,10.0) {\texttt{Servers}};
+\node[mod] at (8.4,10.0) {\texttt{Bot}};
+\end{tikzpicture}

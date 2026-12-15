@@ -2,8 +2,8 @@
   stp/.style={draw=black!70, rounded corners=3pt, fill=blue!6, align=center, font=\footnotesize, inner sep=4pt, minimum height=1.15cm},
   dep/.style={-{Stealth[length=5pt,width=4pt]}, black!60, line width=0.6pt}]
 \node[stp, minimum width=12cm] (s1) at (0,0) {\textbf{Bước 1, I1}: khung project test, package, solution\\[-1pt]\scriptsize hạ tầng test; I3 (CI) chạy lại mọi bước};
-\node[stp, minimum width=12cm] (s2) at (0,2.1) {\textbf{Bước 2, I2}: \texttt{PostgresFixture} và migration của mọi module trên PostgreSQL thật\\[-1pt]\scriptsize T1: IP-29, IP-14, IP-20, IP-21; module sở hữu bảng ở mức 0 đến 5};
-\node[stp, minimum width=5.9cm] (s3) at (-3.05,4.2) {\textbf{Bước 3, I5}: repository EF Core và\\client GitHub Releases (WireMock.Net)\\[-1pt]\scriptsize T2: IP-20, IP-21 (mức 1, 2, 3); T3: IP-30};
+\node[stp, minimum width=12cm] (s2) at (0,2.1) {\textbf{Bước 2, I2}: \texttt{PostgresFixture} và migration của mọi module trên PostgreSQL thật\\[-1pt]\scriptsize T1: IP-29, IP-14, IP-20, IP-21; module sở hữu bảng ở mức 0 đến 4};
+\node[stp, minimum width=5.9cm] (s3) at (-3.05,4.2) {\textbf{Bước 3, I5}: repository EF Core và\\client GitHub Releases (WireMock.Net)\\[-1pt]\scriptsize T2: IP-20, IP-21 (mức 1, 2, 4); T3: IP-30};
 \node[stp, minimum width=5.9cm] (s4) at (3.05,4.2) {\textbf{Bước 4, I4}: toàn bộ REST host qua\\\texttt{WebApplicationFactory}\\[-1pt]\scriptsize T4: IP-27, IP-28, IP-24 (một phần)};
 \node[stp, minimum width=12cm, fill=orange!10] (s5) at (0,6.3) {\textbf{Bước 5, S2}: toàn server với mọi host, edge giả lập và client giả lập (system test)\\[-1pt]\scriptsize các điểm mức hệ thống của bảng điểm tích hợp};
 \draw[dep] (s1) -- (s2);
