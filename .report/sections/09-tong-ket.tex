@@ -1,5 +1,4 @@
 % Chương Tổng kết. Việc: Report: Tổng kết (Project 16).
-% Dàn ý và gợi ý: OUTLINE.md chương 9. Số liệu: các chương 4--8 (không lấy thẳng từ README).
 \section{Tổng kết}\label{sec:tong-ket}
 
 
@@ -177,8 +176,8 @@ Không cần viết lại bộ test hiện có. Các finding và vấn đề đ�
 \subsection{Bài học}\label{sec:tong-ket-6}
 
 \begin{enumerate}
-  \item \textbf{Thiết kế case trước khi viết test.} U1 lập 281 case black-box từ đặc tả trước khi viết test (\resultfile{design/black-box.md}). Ba lỗi BVA ở Bảng~\ref{tab:tk-finding} nằm đúng ở các biên mà bảng case đã chọn.
-  \item \textbf{Tài liệu thiết kế giúp review.} Bảng case, CFG, bảng def-use và kịch bản được lưu tại \resultfile{design/}; reviewer có thể đối chiếu test với thiết kế.
+  \item \textbf{Thiết kế case trước khi viết test.} U1 lập 281 case black-box từ đặc tả trước khi viết test (Bảng~\ref{tab:unit-u1-13}). Ba lỗi BVA ở Bảng~\ref{tab:tk-finding} nằm đúng ở các biên mà bảng case đã chọn.
+  \item \textbf{Thiết kế ca kiểm thử giúp review.} Reviewer đối chiếu được từng test với bảng case, CFG, bảng def-use hoặc kịch bản của nó.
   \item \textbf{Trait giữ đường truy vết.} Script đọc các trait \texttt{Story}, \texttt{Finding}, \texttt{Technique}, \texttt{Source} trong TRX để sinh ma trận 95/95 story (\rfile{design/trx-story-matrix.ps1}{design/\allowbreak trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1}).
   \item \textbf{Dùng chung hạ tầng.} \texttt{BasilHost}, edge giả lập và client giả lập được dựng ở S2 rồi dùng lại cho PF1.
   \item \textbf{CI cần phát hiện test đỏ không có finding.} Job test trên \texttt{main} hiện đỏ vì 18 test gắn finding; một test đỏ không gắn finding sẽ báo hiệu sai lệch cần xử lý.
