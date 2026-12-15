@@ -1,6 +1,5 @@
 \begingroup\emergencystretch=3em % cho phép giãn dòng ở đoạn có nhiều tên mã, chỉ trong chương này
 % Chương Mutation testing. Việc: Report: Mutation testing, #71, Project 16.
-% Dàn ý: OUTLINE.md chương 7. Số liệu: README mục 9.1 đến 9.5.
 \section{Mutation testing}\label{sec:mutation}
 
 Nhóm thực hiện kiểm thử đột biến vào ngày 07/12/2026 trong công việc M1, thuộc \issue{53} và hợp nhất qua \pr{64}, để đo khả năng phát hiện lỗi của chính bộ unit test ở Chương~\ref{sec:unit}.
@@ -9,13 +8,13 @@ Nhóm thực hiện kiểm thử đột biến vào ngày 07/12/2026 trong công
 
 Coverage cao có nghĩa là test tốt không? Độ phủ dòng và nhánh chỉ chứng minh mã nguồn đã được chạy qua, chưa chứng minh các câu khẳng định đủ chặt để bắt lỗi khi code bị sửa sai. Mutation testing kiểm tra trực tiếp khả năng này trên bốn project đích gồm \texttt{Basil.Domain}, \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable}, \texttt{Basil.\allowbreak Protocol.\allowbreak Irc} và \texttt{Basil.Shared}.
 
-Tiêu chí đạt cho mutation testing là mutation score $\ge 60\%$ trên từng project đích, theo \resultfile{README.md} mục 3.5 và 9.1.
+Tiêu chí đạt cho mutation testing là mutation score $\ge 60\%$ trên từng project đích
 
 \subsection{Hướng tiếp cận}\label{sec:mutation-2}
 
 Nhóm dùng Stryker.NET 5.2~\cite{stryker}. Với mỗi tệp nguồn trong phạm vi đo, Stryker.NET tự tạo các bản đột biến gọi là mutant bằng cách sửa một chi tiết nhỏ trong mã nguồn như đổi \texttt{<} thành \texttt{<=}, bỏ một câu lệnh, đổi hằng chuỗi hoặc gỡ khối \texttt{checked}, rồi chạy lại bộ unit test cho từng mutant. Mutant chuyển sang trạng thái \emph{Killed} khi có ít nhất một bài test đỏ, ở trạng thái \emph{Survived} khi mọi test vẫn xanh, và ở trạng thái \emph{NoCoverage} khi không có test nào đi qua dòng bị sửa.
 
-Hai chỉ số đánh giá chính tính theo công thức trong \href{\repo/blob/test-result/design/M1-mutation-testing.md}{\texttt{design/\allowbreak M1-\allowbreak mutation-\allowbreak testing.md}}:
+Hai chỉ số đánh giá chính tính theo hai công thức sau:
 \[
   \text{Mutation score} = \frac{\text{Killed} + \text{Timeout}}{\text{Killed} + \text{Timeout} + \text{Survived} + \text{NoCoverage}}
 \]
@@ -61,21 +60,21 @@ Hình~\ref{fig:mutation-example} trích một mutant của \texttt{Basil.Domain}
 
 \subsection{Quá trình thực hiện}\label{sec:mutation-3}
 
-Công việc M1 quản lý tại \issue{53}, hợp nhất qua \pr{64} và ghi chi tiết phân loại mutant tại \href{\repo/blob/test-result/design/M1-mutation-testing.md}{\texttt{design/\allowbreak M1-\allowbreak mutation-\allowbreak testing.md}}.
+Công việc M1 quản lý tại \issue{53}, hợp nhất qua \pr{64}.
 
 \paragraph{Cấu hình Stryker.NET.}
-Mỗi project đích có một tệp \texttt{stryker-\allowbreak config.\allowbreak json} đặt cạnh project test trong \srcfile{tests/Domain}, \srcfile{tests/Shared}, \srcfile{tests/Protocol/Irc} và \srcfile{tests/Protocol/Game.Stable}, dùng chung các tham số từ \resultfile{README.md} mục 9.2: \texttt{test-runner} đặt là \texttt{mtp} để chạy trên Microsoft.Testing.Platform giống bộ test chính; ngưỡng \texttt{high} là 80, \texttt{low} là 60 và \texttt{break} là 50 để đánh trượt lần chạy nếu tụt dưới 50\%; bộ reporter gồm \texttt{html}, \texttt{json}, \texttt{progress} và \texttt{cleartext}.
+Mỗi project đích có một tệp \texttt{stryker-\allowbreak config.\allowbreak json} đặt cạnh project test trong \srcfile{tests/Domain}, \srcfile{tests/Shared}, \srcfile{tests/Protocol/Irc} và \srcfile{tests/Protocol/Game.Stable}, dùng chung các tham số: \texttt{test-runner} đặt là \texttt{mtp} để chạy trên Microsoft.Testing.Platform giống bộ test chính; ngưỡng \texttt{high} là 80, \texttt{low} là 60 và \texttt{break} là 50 để đánh trượt lần chạy nếu tụt dưới 50\%; bộ reporter gồm \texttt{html}, \texttt{json}, \texttt{progress} và \texttt{cleartext}.
 
-Ba project \texttt{Basil.Shared}, \texttt{Basil.\allowbreak Protocol.\allowbreak Irc} và \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable} được đột biến toàn bộ. Với \texttt{Basil.Domain}, danh sách \texttt{mutate} giới hạn vào các tệp luật nghiệp vụ đã thiết kế ở U6 gồm \texttt{UserAuthority}, \texttt{UserPrivileges}, \texttt{PasswordRules}, \texttt{UserRecord}, \texttt{SessionRules}, toàn bộ \texttt{Multiplayer/\allowbreak Room/}, \texttt{GameMods}, \texttt{Grade} và \texttt{HitCounts}. Khi đo, 15 test gắn finding từ Chương~\ref{sec:unit} vẫn giữ nguyên trạng thái đỏ theo quy tắc \#3; Stryker chạy tiếp và ghi cảnh báo theo \href{\repo/blob/test-result/design/M1-mutation-testing.md}{\texttt{design/\allowbreak M1-\allowbreak mutation-\allowbreak testing.md}}.
+Ba project \texttt{Basil.Shared}, \texttt{Basil.\allowbreak Protocol.\allowbreak Irc} và \texttt{Basil.\allowbreak Protocol.\allowbreak Game.\allowbreak Stable} được đột biến toàn bộ. Với \texttt{Basil.Domain}, danh sách \texttt{mutate} giới hạn vào các tệp luật nghiệp vụ đã thiết kế ở U6 gồm \texttt{UserAuthority}, \texttt{UserPrivileges}, \texttt{PasswordRules}, \texttt{UserRecord}, \texttt{SessionRules}, toàn bộ \texttt{Multiplayer/\allowbreak Room/}, \texttt{GameMods}, \texttt{Grade} và \texttt{HitCounts}. Khi đo, 15 test gắn finding từ Chương~\ref{sec:unit} vẫn giữ nguyên trạng thái đỏ theo quy tắc \#3; Stryker chạy tiếp và ghi cảnh báo.
 
 \paragraph{Quy trình thực hiện.}
-Nhóm thực hiện M1 qua năm bước theo \resultfile{README.md} mục 9.3:
+Nhóm thực hiện M1 qua năm bước:
 \begin{enumerate}
   \item Chạy baseline trên bộ unit test sau U2 đến U6 và lưu báo cáo tại \href{\repo/blob/test-result/mutation/baseline/}{\texttt{mutation/\allowbreak baseline/}}.
   \item Đọc từng mutant còn sống trong báo cáo HTML để tìm hành vi nghiệp vụ hoặc điều kiện biên mà bộ test chưa khẳng định.
   \item Viết thêm 43 test diệt mutant mang tên dạng \texttt{M1\_DOM\_01\_...} và \texttt{M1\_GS\_54\_...}, gắn trait \texttt{Mutation} cho \texttt{Domain} và \texttt{Protocol.\allowbreak Game.\allowbreak Stable}; expected value vẫn lấy từ đặc tả.
   \item Chạy lại lần cuối, lưu báo cáo tại \href{\repo/blob/test-result/mutation/final/}{\texttt{mutation/\allowbreak final/}} và lập bảng so sánh trước và sau.
-  \item Phân loại mutant còn sống trong \href{\repo/blob/test-result/design/M1-mutation-testing.md}{\texttt{design/\allowbreak M1-\allowbreak mutation-\allowbreak testing.md}} thành hai nhóm:
+  \item Phân loại mutant còn sống thành hai nhóm:
   \begin{itemize}
     \item Mutant tương đương là thay đổi không làm đổi hành vi quan sát được nên không có test nào phân biệt được, ví dụ đổi \texttt{|=} thành \texttt{\^{}=} trên các nhóm 7 bit không chồng nhau ở \texttt{BinaryReader\allowbreak Extensions.cs:48}, điều kiện trùng lặp ở \texttt{RoomSlot.cs:50--69} do mọi nơi gọi đã kiểm tra trước, hoặc giới hạn ở \texttt{PacketWriter.cs:33} chỉ khác khi payload vượt 2 GiB. Nhóm giữ nguyên chúng ở trạng thái Survived, không tắt trong code hay cấu hình.
     \item Mutant không đáng diệt gồm đổi chuỗi thông điệp của exception vì test không khóa cứng chuỗi nội bộ, một số mutant gỡ \texttt{checked} ở \texttt{Protocol.\allowbreak Game.\allowbreak Stable} và các giá trị mặc định chưa có đặc tả tại \texttt{RoomSettings\allowbreak Change.cs:36}.
@@ -84,24 +83,24 @@ Nhóm thực hiện M1 qua năm bước theo \resultfile{README.md} mục 9.3:
 
 \subsection{Cách chạy}\label{sec:mutation-4}
 
-Trên máy cục bộ, nhóm khôi phục tool và chạy Stryker trong thư mục từng project test theo \resultfile{README.md} mục 9.3 và 11.2:
+Trên máy cục bộ, nhóm khôi phục tool và chạy Stryker trong thư mục từng project test:
 
 \begin{lstlisting}
 dotnet tool restore
 cd tests/<Project> && dotnet stryker --test-runner mtp
 \end{lstlisting}
 
-Trên GitHub Actions tại \href{\repo/blob/main/.github/workflows/development.yml}{\texttt{.github/\allowbreak workflows/\allowbreak development.yml}}, job \texttt{stryker} kích hoạt qua \texttt{workflow\_\allowbreak dispatch} với tùy chọn \texttt{stryker}, tự tìm mọi \texttt{stryker-\allowbreak config.\allowbreak json} dưới \srcfile{tests/}, chạy từng project và xuất báo cáo vào artifact \texttt{stryker-\allowbreak reports}, theo \resultfile{README.md} mục 10.
+Trên GitHub Actions tại \href{\repo/blob/main/.github/workflows/development.yml}{\texttt{.github/\allowbreak workflows/\allowbreak development.yml}}, job \texttt{stryker} kích hoạt qua \texttt{workflow\_\allowbreak dispatch} với tùy chọn \texttt{stryker}, tự tìm mọi \texttt{stryker-\allowbreak config.\allowbreak json} dưới \srcfile{tests/}, chạy từng project và xuất báo cáo vào artifact \texttt{stryker-\allowbreak reports}
 
 \subsection{Kết quả}\label{sec:mutation-5}
 
-Bảng~\ref{tab:mutation-before-after} và Hình~\ref{fig:mutation-chart} so sánh mutation score trước và sau đợt M1 trên bốn project đích, trích từ \resultfile{README.md} mục 9.4 cùng báo cáo tại \href{\repo/blob/test-result/mutation/baseline/}{\texttt{mutation/\allowbreak baseline/}} và \href{\repo/blob/test-result/mutation/final/}{\texttt{mutation/\allowbreak final/}}.
+Bảng~\ref{tab:mutation-before-after} và Hình~\ref{fig:mutation-chart} so sánh mutation score trước và sau đợt M1 trên bốn project đích, trích từ báo cáo Stryker tại \href{\repo/blob/test-result/mutation/baseline/}{\texttt{mutation/\allowbreak baseline/}} và \href{\repo/blob/test-result/mutation/final/}{\texttt{mutation/\allowbreak final/}}.
 
 \begin{table}[htbp]
   \centering
   \footnotesize
   \setlength{\tabcolsep}{4pt}
-  \caption{So sánh mutation score giữa baseline và final sau M1, nguồn \resultfile{README.md} mục 9.4}\label{tab:mutation-before-after}
+  \caption{So sánh mutation score giữa baseline và final sau M1}\label{tab:mutation-before-after}
   \begin{tabular}{@{}lrrrcc@{}}
     \toprule
     Project & Baseline & Final & Thay đổi & NoCoverage & Survived \\
@@ -158,13 +157,13 @@ Bảng~\ref{tab:mutation-before-after} và Hình~\ref{fig:mutation-chart} so sá
 Cả bốn project sau M1 đều vượt xa đường ngưỡng 60\%: ba project đạt trên 89\%, còn \texttt{Shared} thấp nhất vẫn đạt 78.4\%, cao hơn ngưỡng 18.4 điểm.
 \end{nhanxet}
 
-Bảng~\ref{tab:mutation-final} phân rã kết quả lần chạy cuối theo từng trạng thái mutant và Covered score, trích từ \resultfile{README.md} mục 9.5.
+Bảng~\ref{tab:mutation-final} phân rã kết quả lần chạy cuối theo từng trạng thái mutant và Covered score
 
 \begin{table}[htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3pt}
-  \caption{Chi tiết kết quả mutation testing cuối cùng của bốn project đích, nguồn \resultfile{README.md} mục 9.5}\label{tab:mutation-final}
+  \caption{Chi tiết kết quả mutation testing cuối cùng của bốn project đích}\label{tab:mutation-final}
   \begin{tabular}{@{}lrrrrrrc@{}}
     \toprule
     Project & Score & \makecell[r]{Covered\\score} & Killed & Timeout & Survived & \makecell[r]{No\\Coverage} & \makecell{Đạt\\$\ge 60\%$} \\
@@ -183,7 +182,7 @@ Covered score của cả bốn project đều từ 90.0\% trở lên, gồm \tex
 
 \subsection{Liên hệ với finding}\label{sec:mutation-6}
 
-Các cụm mutant chưa bị diệt gồm Survived và NoCoverage tập trung đúng vào những vùng mã nguồn đang có finding ở Chương~\ref{sec:unit}, theo \resultfile{README.md} mục 5.11 và 9.5:
+Các cụm mutant chưa bị diệt gồm Survived và NoCoverage tập trung đúng vào những vùng mã nguồn đang có finding ở Chương~\ref{sec:unit}:
 
 \begin{itemize}
   \item \texttt{GameMods} liên hệ trực tiếp với \finding{F-U6-01} và \finding{F-U6-02}. Trong \texttt{Basil.Domain}, mutant chưa bị diệt tập trung nhiều nhất ở \texttt{GameMods} với 18 mutant, cao hơn \texttt{RoomSlot} có 13 mutant và \texttt{UserRecord} có 10 mutant. Chính lớp này phát sinh \finding{F-U6-01} khi \texttt{RemoveInvalid\allowbreak Mods} giữ đồng thời HalfTime và Nightcore, cùng \finding{F-U6-02} khi \texttt{IsValid} chấp nhận bit mod ngoài enum. Logic xử lý mod là vùng yếu nhất của \texttt{Domain} cả về độ đúng theo đặc tả lẫn độ chặt của test.

@@ -1,11 +1,10 @@
 % Chương Phụ lục. Việc: Report: Ghép bài và chốt bản cuối (Project 16).
-% Dàn ý và gợi ý: OUTLINE.md chương Phụ lục. Số liệu: README mục 3.3, 11.1, 11.2.
 \begingroup\emergencystretch=3em
 \section{Phụ lục}\label{sec:phu-luc}
 
 \subsection{Cấu trúc branch test-result}\label{sec:phu-luc-1}
 
-Mọi minh chứng của báo cáo nằm trong branch \texttt{test-\allowbreak result} của repository (\rlink{README.md}{README.\allowbreak md}, mục 11.1). Bảng~\ref{tab:pl-branch} cho biết mỗi thư mục chứa gì và chương nào dùng nó.
+Dữ liệu kết quả của báo cáo nằm trong branch \texttt{test-\allowbreak result} của repository. Bảng~\ref{tab:pl-branch} cho biết mỗi thư mục chứa gì.
 
 \begin{table}[htbp]
   \centering
@@ -15,23 +14,22 @@ Mọi minh chứng của báo cáo nằm trong branch \texttt{test-\allowbreak r
     \toprule
     Thư mục hoặc file & Nội dung \\
     \midrule
-    \rlink{test-results-summary.md}{test-\allowbreak results-\allowbreak summary.\allowbreak md} & Tổng hợp TRX từng project và danh sách test đỏ \\
     \rlink{raw-ci-local/trx/}{raw-ci-local/\allowbreak trx/} & TRX và console log của 8 project test \\
     \rlink{raw-ci-local/coverage/}{raw-ci-local/\allowbreak coverage/} & Cobertura (line và branch) của 8 project, từ coverlet \\
-    \rlink{coverage-html/}{coverage-\allowbreak html/} & Báo cáo ReportGenerator gộp 8 project (\texttt{index.html}, \texttt{Summary.json}, \texttt{SummaryGithub.md}) \\
-    \rlink{coverage-roslyn/}{coverage-\allowbreak roslyn/} & Phân tích Roslyn: branch point và $V(G)$ của từng member, ghép với Cobertura (\texttt{branch-coverage-report.md}, \texttt{.csv}, \texttt{.json}) \\
+    \rlink{coverage-html/}{coverage-\allowbreak html/} & Báo cáo ReportGenerator gộp 8 project (\texttt{index.html}, \texttt{Summary.json}) \\
+    \rlink{coverage-roslyn/}{coverage-\allowbreak roslyn/} & Phân tích Roslyn: branch point và $V(G)$ của từng member, ghép với Cobertura (\texttt{.csv}, \texttt{.json}) \\
     \rlink{coverage-rider/}{coverage-\allowbreak rider/} & dotCover trong Rider trên bộ unit test (\texttt{coverresults.html}, \texttt{.xml}, \texttt{.json}) \\
     \rlink{test-cases/}{test-\allowbreak cases/} & Phiên test của Rider (\texttt{testresults.testsession}, \texttt{testcases.testsession}) \\
     \rlink{mutation/}{mutation/} & Stryker.NET \texttt{baseline/} và \texttt{final/} của 4 project, HTML và JSON \\
-    \rlink{performance/}{performance/} & NBomber, 10 lần chạy: báo cáo \texttt{.md}, \texttt{run-meta.json}, \texttt{server-summary.json} \\
-    \rlink{design/}{design/} & Bảng thiết kế: case black-box, CFG và DFG, def-use, kịch bản user story, ma trận story, tài liệu I2, I5, REST, M1 \\
+    \rlink{performance/}{performance/} & NBomber, 10 lần chạy: \texttt{run-meta.json}, \texttt{server-summary.json} \\
+    \rlink{design/trx-story-matrix.ps1}{trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1} & Script sinh ma trận story từ TRX \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \subsection{Lệnh tái lập}\label{sec:phu-luc-2}
 
-Các lệnh dưới đây tái lập từng nhóm số liệu (\rlink{README.md}{README.\allowbreak md}, mục 11.2). Unit, integration và system test cần Docker để khởi động PostgreSQL. Performance chạy trên máy bench. Ma trận story ở mục~\ref{sec:phu-luc-4} sinh bằng lệnh cuối cùng.
+Các lệnh dưới đây tái lập từng nhóm số liệu. Unit, integration và system test cần Docker để khởi động PostgreSQL. Performance chạy trên máy bench. Ma trận story ở mục~\ref{sec:phu-luc-4} sinh bằng lệnh cuối cùng.
 
 \begin{lstlisting}
 # Build
@@ -55,44 +53,44 @@ pwsh design/trx-story-matrix.ps1 -TrxPath raw-ci-local/trx/Basil.Tests.trx -Outp
 
 \subsection{Danh sách công việc}\label{sec:phu-luc-3}
 
-Bảng~\ref{tab:pl-viec} liệt kê 19 công việc của Project 16 cùng issue, pull request và tài liệu thiết kế (\rlink{README.md}{README.\allowbreak md}, mục 3.3). Cả 19 công việc đều ở trạng thái Done.
+Bảng~\ref{tab:pl-viec} liệt kê 19 công việc của Project 16 cùng issue và pull request. Cả 19 công việc đều ở trạng thái Done.
 
 \begin{table}[htbp]
   \centering
   \footnotesize
   \caption{19 công việc của GitHub Project 16}\label{tab:pl-viec}
-  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{40mm}ccY@{}}
+  \begin{tabular}{@{}llcc@{}}
     \toprule
-    Nhóm & Công việc & Issue & PR & Tài liệu thiết kế \\
+    Nhóm & Công việc & Issue & PR \\
     \midrule
-    Unit & U1 Bảng case black-box & \issue{13} & \pr{15} & \rlink{design/black-box.md}{black-\allowbreak box.\allowbreak md} \\
-    Unit & U2 Unit Shared + IRC & \issue{17} & \pr{21} & -- \\
-    Unit & U3 Protocol osu! từ bancho.py & \issue{26} & \pr{27} & \rlink{design/protocol-bancho.md}{protocol-\allowbreak bancho.\allowbreak md} \\
-    Unit & U4 White-box IRC + PROXY & \issue{24} & \pr{25} & \rlink{design/U4-whitebox-irc-proxy.md}{U4-\allowbreak whitebox-\allowbreak irc-\allowbreak proxy.\allowbreak md} \\
-    Unit & U5 White-box Login + Score & \issue{30} & \pr{31} & \rlink{design/U5-whitebox-login-score.md}{U5-\allowbreak whitebox-\allowbreak login-\allowbreak score.\allowbreak md} \\
-    Unit & U6 Domain & \issue{52} & \pr{50} & \rlink{design/U6-domain-tests.md}{U6-\allowbreak domain-\allowbreak tests.\allowbreak md} \\
-    Integration & I1 Khung project test & \issue{12} & \pr{10} & -- \\
-    Integration & I2 PostgreSQL + migration & \issue{18} & \pr{20} & \rlink{design/I2-postgres-migration.md}{I2-\allowbreak postgres-\allowbreak migration.\allowbreak md} \\
-    Integration & I3 CI chạy test & \issue{22} & \pr{23} & -- \\
-    Integration & I4 REST API & \issue{36} & \pr{40} & \rlink{design/rest-host-envelope-openapi.md}{rest-\allowbreak host-\allowbreak envelope-\allowbreak openapi.\allowbreak md} \\
-    Integration & I5 Repository + dịch vụ ngoài & \issue{32} & \pr{33} & \rlink{design/I5-repositories-and-external-clients.md}{I5-\allowbreak repositories-\allowbreak and-\allowbreak external-\allowbreak clients.\allowbreak md} \\
-    System & S1 Kịch bản từ user story & \issue{14} & \pr{19} & \rlink{design/user-stories-scenarios.md}{user-\allowbreak stories-\allowbreak scenarios.\allowbreak md} \\
-    System & S2 Host + client giả lập & \issue{28} & \pr{29} & -- \\
-    System & S3 Đăng nhập và session & \issue{35} & \pr{39} & \rlink{design/account-stories.md}{account-\allowbreak stories.\allowbreak md} \\
-    System & S4 Quyền và chat & \issue{43} & \pr{46} & \rlink{design/privileges-chat-stories.md}{privileges-\allowbreak chat-\allowbreak stories.\allowbreak md} \\
-    System & S5 Phòng thường + score & \issue{45} & \pr{47} & \rlink{design/S5-normal-rooms-and-scores.md}{S5-\allowbreak normal-\allowbreak rooms-\allowbreak and-\allowbreak scores.\allowbreak md} \\
-    System & S6 Story còn lại & \issue{41} & \pr{42} & \rlink{design/S6-remaining-stories.md}{S6-\allowbreak remaining-\allowbreak stories.\allowbreak md} \\
-    Chất lượng & M1 Mutation testing (Stryker.NET) & \issue{53} & \pr{64} & \rlink{design/M1-mutation-testing.md}{M1-\allowbreak mutation-\allowbreak testing.\allowbreak md} \\
-    Chất lượng & PF1 Performance NBomber & \issue{37} & \pr{8} & -- \\
+    Unit & U1 Bảng case black-box & \issue{13} & \pr{15} \\
+    Unit & U2 Unit Shared + IRC & \issue{17} & \pr{21} \\
+    Unit & U3 Protocol osu! từ bancho.py & \issue{26} & \pr{27} \\
+    Unit & U4 White-box IRC + PROXY & \issue{24} & \pr{25} \\
+    Unit & U5 White-box Login + Score & \issue{30} & \pr{31} \\
+    Unit & U6 Domain & \issue{52} & \pr{50} \\
+    Integration & I1 Khung project test & \issue{12} & \pr{10} \\
+    Integration & I2 PostgreSQL + migration & \issue{18} & \pr{20} \\
+    Integration & I3 CI chạy test & \issue{22} & \pr{23} \\
+    Integration & I4 REST API & \issue{36} & \pr{40} \\
+    Integration & I5 Repository + dịch vụ ngoài & \issue{32} & \pr{33} \\
+    System & S1 Kịch bản từ user story & \issue{14} & \pr{19} \\
+    System & S2 Host + client giả lập & \issue{28} & \pr{29} \\
+    System & S3 Đăng nhập và session & \issue{35} & \pr{39} \\
+    System & S4 Quyền và chat & \issue{43} & \pr{46} \\
+    System & S5 Phòng thường + score & \issue{45} & \pr{47} \\
+    System & S6 Story còn lại & \issue{41} & \pr{42} \\
+    Chất lượng & M1 Mutation testing (Stryker.NET) & \issue{53} & \pr{64} \\
+    Chất lượng & PF1 Performance NBomber & \issue{37} & \pr{8} \\
     \bottomrule
-  \end{tabularx}
+  \end{tabular}
 \end{table}
 
 Hai pull request bị đóng là \pr{38} của PF1 và \pr{34} của I4; kết quả NBomber vào qua \pr{8}, và bản I4 được merge là \pr{40}.
 
 \subsection{Ma trận story và test}\label{sec:phu-luc-4}
 
-Ma trận truy vết từng user story trong \href{https://github.com/thnhmai06/osuBasil/blob/acbf9343de92ff7fc442db8508cf7b57b5cd0a77/docs/user-stories.md}{\texttt{docs/\allowbreak user-\allowbreak stories.\allowbreak md}}~\cite{userstories} tới test và kết quả. Nguồn là file TRX của system test \rlink{raw-ci-local/trx/Basil.Tests.trx}{raw-ci-local/\allowbreak trx/\allowbreak Basil.\allowbreak Tests.\allowbreak trx} (170 kết quả: 167 pass, 3 đỏ), xử lý bằng \rlink{design/trx-story-matrix.ps1}{design/\allowbreak trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1}.
+Ma trận truy vết từng user story của Basil tới test và kết quả; cột Nội dung tóm tắt ai làm gì trong story. Nguồn là file TRX của system test \rlink{raw-ci-local/trx/Basil.Tests.trx}{raw-ci-local/\allowbreak trx/\allowbreak Basil.\allowbreak Tests.\allowbreak trx} (170 kết quả: 167 pass, 3 đỏ), xử lý bằng \rlink{design/trx-story-matrix.ps1}{design/\allowbreak trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1}.
 
 TRX do xUnit v3 sinh ra không mang trait, nên script gán cả 170 dòng vào \texttt{(No Story trait)} và cột F-id trống. Để có ma trận dùng được, nhóm lấy mã story từ tên test theo quy tắc 4 (\texttt{ACC\_1\_\ldots} thành \texttt{ACC-1}) và gộp theo story. Test \texttt{USR\_11\_12\_\ldots} thuộc hai story, USR-11 và USR-12, nên được tính cho cả hai. F-id lấy từ danh sách test đỏ: 3 kết quả đỏ đều thuộc \texttt{USR\_\allowbreak 10\_\allowbreak Owner\_\allowbreak Without\_\allowbreak Moderator\_\allowbreak \ldots} và gắn F-S4-01 (chương~\ref{sec:system}). Hai test \texttt{BN\_01} và \texttt{BN\_02} (banner menu) và 10 test hạ tầng (\texttt{Host\allowbreak Clients\allowbreak Connectivity\allowbreak Tests}, \texttt{Stable\allowbreak Login\allowbreak Tests}) không thuộc story nào trong 95 story. Tất cả đều xanh.
 
@@ -100,119 +98,119 @@ Bảng~\ref{tab:pl-matrix} có 95 story, 158 test và 3 kết quả đỏ. Cột
 
 {\footnotesize
 \setlength{\tabcolsep}{6pt}
-\begin{longtable}{@{}lrrrl@{}}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{5.8cm}rrrl@{}}
   \caption{Ma trận story, số test, kết quả và F-id của system test}\label{tab:pl-matrix}\\
   \toprule
-  Story & Test & Pass & Đỏ & F-id \\
+  Story & Nội dung & Test & Pass & Đỏ & F-id \\
   \midrule
   \endfirsthead
   \toprule
-  Story & Test & Pass & Đỏ & F-id \\
+  Story & Nội dung & Test & Pass & Đỏ & F-id \\
   \midrule
   \endhead
   \bottomrule
   \endfoot
-  \texttt{ACC-1} & 4 & 4 & 0 & -- \\
-  \texttt{ACC-2} & 2 & 2 & 0 & -- \\
-  \texttt{ACC-3} & 8 & 8 & 0 & -- \\
-  \texttt{ACC-4} & 4 & 4 & 0 & -- \\
-  \texttt{ACC-5} & 3 & 3 & 0 & -- \\
-  \texttt{ACC-6} & 7 & 7 & 0 & -- \\
-  \texttt{ACC-7} & 3 & 3 & 0 & -- \\
-  \texttt{ACC-8} & 1 & 1 & 0 & -- \\
-  \texttt{ACC-9} & 6 & 6 & 0 & -- \\
-  \texttt{ACC-10} & 3 & 3 & 0 & -- \\
-  \texttt{USR-1} & 1 & 1 & 0 & -- \\
-  \texttt{USR-2} & 2 & 2 & 0 & -- \\
-  \texttt{USR-3} & 3 & 3 & 0 & -- \\
-  \texttt{USR-4} & 1 & 1 & 0 & -- \\
-  \texttt{USR-5} & 1 & 1 & 0 & -- \\
-  \texttt{USR-6} & 4 & 4 & 0 & -- \\
-  \texttt{USR-7} & 4 & 4 & 0 & -- \\
-  \texttt{USR-8} & 3 & 3 & 0 & -- \\
-  \texttt{USR-9} & 4 & 4 & 0 & -- \\
-  \texttt{USR-10} & 8 & 5 & 3 & F-S4-01 \\
-  \texttt{USR-11} & 2 & 2 & 0 & -- \\
-  \texttt{USR-12} & 2 & 2 & 0 & -- \\
-  \texttt{CHAT-1} & 2 & 2 & 0 & -- \\
-  \texttt{CHAT-2} & 3 & 3 & 0 & -- \\
-  \texttt{CHAT-3} & 6 & 6 & 0 & -- \\
-  \texttt{CHAT-4} & 2 & 2 & 0 & -- \\
-  \texttt{CHAT-5} & 1 & 1 & 0 & -- \\
-  \texttt{CHAT-6} & 1 & 1 & 0 & -- \\
-  \texttt{CHAT-7} & 1 & 1 & 0 & -- \\
-  \texttt{BOT-1} & 1 & 1 & 0 & -- \\
-  \texttt{BOT-2} & 1 & 1 & 0 & -- \\
-  \texttt{BOT-3} & 1 & 1 & 0 & -- \\
-  \texttt{BOT-4} & 1 & 1 & 0 & -- \\
-  \texttt{NR-1} & 2 & 2 & 0 & -- \\
-  \texttt{NR-2} & 1 & 1 & 0 & -- \\
-  \texttt{NR-3} & 1 & 1 & 0 & -- \\
-  \texttt{NR-4} & 1 & 1 & 0 & -- \\
-  \texttt{NR-5} & 1 & 1 & 0 & -- \\
-  \texttt{NR-6} & 2 & 2 & 0 & -- \\
-  \texttt{NR-7} & 1 & 1 & 0 & -- \\
-  \texttt{NR-8} & 1 & 1 & 0 & -- \\
-  \texttt{NR-9} & 1 & 1 & 0 & -- \\
-  \texttt{TR-1} & 1 & 1 & 0 & -- \\
-  \texttt{TR-2} & 1 & 1 & 0 & -- \\
-  \texttt{TR-3} & 1 & 1 & 0 & -- \\
-  \texttt{TR-4} & 1 & 1 & 0 & -- \\
-  \texttt{TR-5} & 1 & 1 & 0 & -- \\
-  \texttt{TR-6} & 1 & 1 & 0 & -- \\
-  \texttt{TR-7} & 1 & 1 & 0 & -- \\
-  \texttt{TR-7a} & 1 & 1 & 0 & -- \\
-  \texttt{TR-8} & 1 & 1 & 0 & -- \\
-  \texttt{TR-9} & 1 & 1 & 0 & -- \\
-  \texttt{TR-10} & 1 & 1 & 0 & -- \\
-  \texttt{TR-11} & 1 & 1 & 0 & -- \\
-  \texttt{TR-12} & 1 & 1 & 0 & -- \\
-  \texttt{TR-13} & 1 & 1 & 0 & -- \\
-  \texttt{TR-14} & 1 & 1 & 0 & -- \\
-  \texttt{TC-1} & 1 & 1 & 0 & -- \\
-  \texttt{TC-2} & 1 & 1 & 0 & -- \\
-  \texttt{TC-3} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-1} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-2} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-3} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-4} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-5} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-6} & 1 & 1 & 0 & -- \\
-  \texttt{SPEC-7} & 1 & 1 & 0 & -- \\
-  \texttt{SCORE-1} & 1 & 1 & 0 & -- \\
-  \texttt{SCORE-2} & 1 & 1 & 0 & -- \\
-  \texttt{SCORE-3} & 1 & 1 & 0 & -- \\
-  \texttt{SCORE-4} & 1 & 1 & 0 & -- \\
-  \texttt{SCORE-5} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-1} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-2} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-3} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-4} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-5} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-6} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-7} & 1 & 1 & 0 & -- \\
-  \texttt{MAP-8} & 1 & 1 & 0 & -- \\
-  \texttt{CONTENT-1} & 1 & 1 & 0 & -- \\
-  \texttt{CONTENT-2} & 1 & 1 & 0 & -- \\
-  \texttt{CONTENT-3} & 1 & 1 & 0 & -- \\
-  \texttt{CONTENT-4} & 1 & 1 & 0 & -- \\
-  \texttt{API-1} & 1 & 1 & 0 & -- \\
-  \texttt{API-2} & 1 & 1 & 0 & -- \\
-  \texttt{API-3} & 1 & 1 & 0 & -- \\
-  \texttt{API-4} & 1 & 1 & 0 & -- \\
-  \texttt{API-5} & 1 & 1 & 0 & -- \\
-  \texttt{API-6} & 1 & 1 & 0 & -- \\
-  \texttt{SYS-1} & 1 & 1 & 0 & -- \\
-  \texttt{SYS-2} & 1 & 1 & 0 & -- \\
-  \texttt{SYS-3} & 1 & 1 & 0 & -- \\
-  \texttt{SYS-4} & 1 & 1 & 0 & -- \\
-  \texttt{SYS-5} & 1 & 1 & 0 & -- \\
+  \texttt{ACC-1} & Người chơi đăng ký tài khoản từ osu! client & 4 & 4 & 0 & -- \\
+  \texttt{ACC-2} & Developer mở hoặc đóng đăng ký & 2 & 2 & 0 & -- \\
+  \texttt{ACC-3} & Moderator hoặc console tạo tài khoản với quyền chọn trước & 8 & 8 & 0 & -- \\
+  \texttt{ACC-4} & Người chơi đăng nhập bằng osu! client & 4 & 4 & 0 & -- \\
+  \texttt{ACC-5} & Người có quyền Tournament đăng nhập bằng tourney client & 3 & 3 & 0 & -- \\
+  \texttt{ACC-6} & Người chơi đăng nhập IRC và API song song với osu! client & 7 & 7 & 0 & -- \\
+  \texttt{ACC-7} & Người chơi đổi mật khẩu của mình & 3 & 3 & 0 & -- \\
+  \texttt{ACC-8} & Người chơi đăng xuất ở mọi nơi & 1 & 1 & 0 & -- \\
+  \texttt{ACC-9} & Moderator hoặc console xóa tài khoản & 6 & 6 & 0 & -- \\
+  \texttt{ACC-10} & Hệ thống kiểm tra mật khẩu khi đăng nhập & 3 & 3 & 0 & -- \\
+  \texttt{USR-1} & Người đã đăng nhập đọc hồ sơ công khai & 1 & 1 & 0 & -- \\
+  \texttt{USR-2} & Người chơi đổi tên và quốc gia của mình & 2 & 2 & 0 & -- \\
+  \texttt{USR-3} & Người chơi đặt hoặc gỡ avatar của mình & 3 & 3 & 0 & -- \\
+  \texttt{USR-4} & Người chơi đặt lời nhắn vắng mặt và chế độ chỉ nhận tin từ bạn bè & 1 & 1 & 0 & -- \\
+  \texttt{USR-5} & Người chơi thêm, gỡ và đọc danh sách bạn bè, danh sách chặn & 1 & 1 & 0 & -- \\
+  \texttt{USR-6} & Moderator đổi tên, quốc gia, avatar hoặc mật khẩu của người khác & 4 & 4 & 0 & -- \\
+  \texttt{USR-7} & Moderator cấm chat và gỡ cấm chat; đối tượng là staff thì cần thêm Owner & 4 & 4 & 0 & -- \\
+  \texttt{USR-8} & Moderator buộc một người đăng xuất & 3 & 3 & 0 & -- \\
+  \texttt{USR-9} & Moderator cấp hoặc gỡ Supporter & 4 & 4 & 0 & -- \\
+  \texttt{USR-10} & Owner hoặc console cấp và gỡ quyền staff trên mọi tài khoản & 8 & 5 & 3 & F-S4-01 \\
+  \texttt{USR-11} & Developer không có quyền gì trên người dùng & 2 & 2 & 0 & -- \\
+  \texttt{USR-12} & Tournament không có quyền trên tài khoản, chỉ tác động tới người trong phòng & 2 & 2 & 0 & -- \\
+  \texttt{CHAT-1} & Moderator tạo, cấu hình và xóa kênh chung & 2 & 2 & 0 & -- \\
+  \texttt{CHAT-2} & Người chơi được đưa vào các kênh tự vào khi đăng nhập & 3 & 3 & 0 & -- \\
+  \texttt{CHAT-3} & Người chơi gửi tin nhắn riêng & 6 & 6 & 0 & -- \\
+  \texttt{CHAT-4} & Người bị cấm chat gửi tin nhắn & 2 & 2 & 0 & -- \\
+  \texttt{CHAT-5} & Người chơi vào kênh muộn & 1 & 1 & 0 & -- \\
+  \texttt{CHAT-6} & Người chơi chat trong \texttt{\#spectator} & 1 & 1 & 0 & -- \\
+  \texttt{CHAT-7} & Người dùng IRC làm các việc trên qua IRC & 1 & 1 & 0 & -- \\
+  \texttt{BOT-1} & Người đã đăng nhập dùng \texttt{!help}, \texttt{!roll}, \texttt{!where}, \texttt{!faq} & 1 & 1 & 0 & -- \\
+  \texttt{BOT-2} & Moderator sửa FAQ và quản lý kênh bằng \texttt{!channel} & 1 & 1 & 0 & -- \\
+  \texttt{BOT-3} & Moderator cấm chat và gỡ cấm chat bằng lệnh bot & 1 & 1 & 0 & -- \\
+  \texttt{BOT-4} & Người đã đăng nhập chạy một lệnh bất kỳ & 1 & 1 & 0 & -- \\
+  \texttt{NR-1} & Người chơi mở phòng từ màn hình multiplayer & 2 & 2 & 0 & -- \\
+  \texttt{NR-2} & Người chơi vào phòng từ lobby & 1 & 1 & 0 & -- \\
+  \texttt{NR-3} & Host đổi beatmap, mod, kiểu đội, điều kiện thắng, kích thước, tên, mật khẩu & 1 & 1 & 0 & -- \\
+  \texttt{NR-4} & Người chơi đổi mod của mình khi bật freemod & 1 & 1 & 0 & -- \\
+  \texttt{NR-5} & Host dùng các lệnh \texttt{!mp}, trừ nhóm lệnh referee & 1 & 1 & 0 & -- \\
+  \texttt{NR-6} & Host kick, ban, chuyển slot, chuyển host, mời, khóa và đóng phòng & 2 & 2 & 0 & -- \\
+  \texttt{NR-7} & Người chơi chat trong \texttt{\#multiplayer} & 1 & 1 & 0 & -- \\
+  \texttt{NR-8} & Hệ thống giải phóng phòng khi người cuối cùng rời đi & 1 & 1 & 0 & -- \\
+  \texttt{NR-9} & Người ngoài chỉ thấy phòng trong danh sách lobby & 1 & 1 & 0 & -- \\
+  \texttt{TR-1} & Người có quyền Tournament tạo phòng bằng \texttt{!mp make} hoặc REST & 1 & 1 & 0 & -- \\
+  \texttt{TR-2} & Người có quyền Tournament tạo phòng riêng tư & 1 & 1 & 0 & -- \\
+  \texttt{TR-3} & Người chơi không có quyền Tournament thử tạo phòng giải đấu & 1 & 1 & 0 & -- \\
+  \texttt{TR-4} & Hệ thống xếp người tạo làm host khi họ đang online và chưa ở phòng nào & 1 & 1 & 0 & -- \\
+  \texttt{TR-5} & Hệ thống đặt mật khẩu cho mọi phòng giải đấu & 1 & 1 & 0 & -- \\
+  \texttt{TR-6} & Referee đặt mật khẩu bằng \texttt{!mp password} & 1 & 1 & 0 & -- \\
+  \texttt{TR-7} & Người chơi vào phòng bằng link mời & 1 & 1 & 0 & -- \\
+  \texttt{TR-7a} & Người tạo, referee hoặc Tournament vào lại phòng bằng \texttt{!mp join} & 1 & 1 & 0 & -- \\
+  \texttt{TR-8} & Người tạo phòng thêm và gỡ referee & 1 & 1 & 0 & -- \\
+  \texttt{TR-9} & Referee quản lý phòng bằng mọi lệnh \texttt{!mp} và lệnh phòng qua API & 1 & 1 & 0 & -- \\
+  \texttt{TR-10} & Người chơi mất kết nối hoặc rời giữa round rồi quay lại bằng link & 1 & 1 & 0 & -- \\
+  \texttt{TR-11} & Hệ thống giữ phòng trống 15 phút và cảnh báo trước khi đóng & 1 & 1 & 0 & -- \\
+  \texttt{TR-12} & Người xem đọc bản ghi phòng, báo cáo trận và kênh của phòng công khai & 1 & 1 & 0 & -- \\
+  \texttt{TR-13} & Người xem tìm một phòng riêng tư & 1 & 1 & 0 & -- \\
+  \texttt{TR-14} & Người bị cấm chat chơi trong phòng giải đấu & 1 & 1 & 0 & -- \\
+  \texttt{TC-1} & Người có quyền Tournament xem phòng giải đấu bằng tourney client & 1 & 1 & 0 & -- \\
+  \texttt{TC-2} & Người có quyền Tournament hỏi một phòng thường & 1 & 1 & 0 & -- \\
+  \texttt{TC-3} & Người có quyền Tournament đọc và viết kênh phòng từ tourney client & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-1} & Người đã đăng nhập xem người khác chơi qua osu! client hoặc API & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-2} & Người chơi chuyển sang xem người thứ hai khi đang xem một người & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-3} & Người có quyền Tournament xem nhiều người cùng lúc & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-4} & Người đã đăng nhập mở luồng API của người đang offline & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-5} & Người chơi tự xem mình qua API & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-6} & Người chơi bị người mình muốn xem chặn & 1 & 1 & 0 & -- \\
+  \texttt{SPEC-7} & Hệ thống chuyển tiếp mọi gói dữ liệu spectate & 1 & 1 & 0 & -- \\
+  \texttt{SCORE-1} & Người chơi nộp điểm chơi đơn hoặc multiplayer & 1 & 1 & 0 & -- \\
+  \texttt{SCORE-2} & Người chơi đọc bảng xếp hạng trong game & 1 & 1 & 0 & -- \\
+  \texttt{SCORE-3} & Referee đọc kết quả một round & 1 & 1 & 0 & -- \\
+  \texttt{SCORE-4} & Người đã đăng nhập đọc thống kê của một người & 1 & 1 & 0 & -- \\
+  \texttt{SCORE-5} & Hệ thống kiểm tra lượt nộp điểm (hash client, cờ) & 1 & 1 & 0 & -- \\
+  \texttt{MAP-1} & Moderator tải lên tệp \texttt{.osz}, hoặc người vận hành thả tệp rồi quét & 1 & 1 & 0 & -- \\
+  \texttt{MAP-2} & Moderator đặt trạng thái của beatmapset & 1 & 1 & 0 & -- \\
+  \texttt{MAP-3} & Moderator ẩn một beatmapset & 1 & 1 & 0 & -- \\
+  \texttt{MAP-4} & Supporter duyệt osu!direct & 1 & 1 & 0 & -- \\
+  \texttt{MAP-5} & Người chơi tải một beatmapset & 1 & 1 & 0 & -- \\
+  \texttt{MAP-6} & Supporter đọc các dòng thông tin osu!direct & 1 & 1 & 0 & -- \\
+  \texttt{MAP-7} & Host chọn beatmap mà server không có & 1 & 1 & 0 & -- \\
+  \texttt{MAP-8} & Developer tính lại số sao và pp & 1 & 1 & 0 & -- \\
+  \texttt{CONTENT-1} & Moderator gửi thông báo cho mọi người hoặc người được chọn & 1 & 1 & 0 & -- \\
+  \texttt{CONTENT-2} & Moderator đổi menu client (banner, ảnh nền theo mùa, icon) & 1 & 1 & 0 & -- \\
+  \texttt{CONTENT-3} & Moderator liệt kê và xóa ảnh chụp màn hình & 1 & 1 & 0 & -- \\
+  \texttt{CONTENT-4} & Người chơi tải ảnh chụp màn hình lên từ client & 1 & 1 & 0 & -- \\
+  \texttt{API-1} & Người xem đọc báo cáo trận \texttt{/v1/matches/\{MatchId\}} & 1 & 1 & 0 & -- \\
+  \texttt{API-2} & Người xem đọc bản ghi phòng \texttt{/v1/rooms/\{MatchId\}} & 1 & 1 & 0 & -- \\
+  \texttt{API-3} & Người xem hỏi một phòng thường trên hai route trên & 1 & 1 & 0 & -- \\
+  \texttt{API-4} & Người đã đăng nhập mở một luồng SSE & 1 & 1 & 0 & -- \\
+  \texttt{API-5} & Hệ thống cấp dữ liệu cho các luồng SSE & 1 & 1 & 0 & -- \\
+  \texttt{API-6} & Người đã đăng nhập đọc \texttt{/v1/users/\{id\}} & 1 & 1 & 0 & -- \\
+  \texttt{SYS-1} & Developer đọc chẩn đoán, dọn bộ nhớ, xóa cache, đặt lại bảng exception & 1 & 1 & 0 & -- \\
+  \texttt{SYS-2} & Bộ ruleset cố định theo phiên bản Basil, không có chức năng quản lý & 1 & 1 & 0 & -- \\
+  \texttt{SYS-3} & Developer đổi cấu hình và các khóa & 1 & 1 & 0 & -- \\
+  \texttt{SYS-4} & Developer hoặc console tắt hay khởi động lại server, có báo cho client & 1 & 1 & 0 & -- \\
+  \texttt{SYS-5} & osu! client dùng các chức năng còn lại (presence, thống kê, replay, menu) & 1 & 1 & 0 & -- \\
 \end{longtable}
 }
 
 \subsection{Tham chiếu}\label{sec:phu-luc-5}
 
-Bảng~\ref{tab:pl-thamchieu} tổng hợp mọi tham chiếu của báo cáo: mã nguồn, quản lý công việc, kết quả kiểm thử, nguồn của expected value và công cụ. Đường dẫn tới file trong \texttt{main} trỏ tới bản mới nhất; đặc tả user story trỏ tới đúng commit mà nhóm dùng khi kiểm thử.
+Bảng~\ref{tab:pl-thamchieu} tổng hợp mọi tham chiếu của báo cáo: mã nguồn, quản lý công việc, kết quả kiểm thử, nguồn của expected value và công cụ. Đường dẫn tới file trong \texttt{main} trỏ tới bản mới nhất.
 
 {\footnotesize
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
@@ -228,25 +226,18 @@ Bảng~\ref{tab:pl-thamchieu} tổng hợp mọi tham chiếu của báo cáo: m
   \bottomrule
   \endfoot
   Dự án & Repository osuBasil~\cite{osubasil} & \url{https://github.com/thnhmai06/osuBasil} \\
-   & Đặc tả user story (bản dùng khi kiểm thử)~\cite{userstories} & \url{https://github.com/thnhmai06/osuBasil/blob/acbf9343de92ff7fc442db8508cf7b57b5cd0a77/docs/user-stories.md} \\
-   & Phạm vi của Basil (\texttt{what-basil-is.md}) & \url{https://github.com/thnhmai06/osuBasil/blob/main/docs/explanation/servers/what-basil-is.md} \\
-   & Quy ước cho agent và người phát triển (\texttt{AGENTS.md}) & \url{https://github.com/thnhmai06/osuBasil/blob/main/AGENTS.md} \\
   \midrule
   Quản lý & GitHub Project 16 ``osuBasil testing plan''~\cite{project16} & \url{https://github.com/users/thnhmai06/projects/16} \\
-   & Kế hoạch kiểm thử & \url{https://github.com/thnhmai06/osuBasil/blob/test-result/plan/basil-testing-plan.md} \\
    & Danh sách issue & \url{https://github.com/thnhmai06/osuBasil/issues?q=is\%3Aissue} \\
    & Danh sách pull request & \url{https://github.com/thnhmai06/osuBasil/pulls?q=is\%3Apr} \\
   \midrule
   Kết quả & Branch \texttt{test-result}~\cite{testresult} & \url{https://github.com/thnhmai06/osuBasil/tree/test-result} \\
-   & Báo cáo tổng hợp (\texttt{README.md}) & \url{https://github.com/thnhmai06/osuBasil/blob/test-result/README.md} \\
-   & Tài liệu thiết kế test (\texttt{design/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/design} \\
    & Kết quả chạy test, TRX (\texttt{raw-ci-local/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/raw-ci-local} \\
    & Coverage (\texttt{coverage-html/}, \texttt{coverage-rider/}, \texttt{coverage-roslyn/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/coverage-html} \\
    & Báo cáo Stryker (\texttt{mutation/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/mutation} \\
    & Kết quả NBomber (\texttt{performance/}) & \url{https://github.com/thnhmai06/osuBasil/tree/test-result/performance} \\
   \midrule
   Mã nguồn test & Thư mục test (\texttt{tests/}) & \url{https://github.com/thnhmai06/osuBasil/tree/main/tests} \\
-   & Đặc tả kiểm thử tải & \url{https://github.com/thnhmai06/osuBasil/blob/main/plans/spec/load-testing.md} \\
    & Workflow CI & \url{https://github.com/thnhmai06/osuBasil/blob/main/.github/workflows/development.yml} \\
   \midrule
   Nguồn expected value & bancho.py~\cite{banchopy} & \url{https://github.com/osuAkatsuki/bancho.py} \\

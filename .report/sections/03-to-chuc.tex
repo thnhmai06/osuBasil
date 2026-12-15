@@ -1,20 +1,18 @@
 % Chương Tổ chức thực hiện. Việc: Report: Tổng quan, bối cảnh và tổ chức thực hiện (Project 16).
-% Dàn ý và gợi ý: OUTLINE.md chương 3. Số liệu: README mục 3.1--3.5, 4, 10.
 \newcommand{\rlink}[2]{\href{\repo/blob/test-result/#1}{\texttt{#2}}}% như \resultfile nhưng cho phép ngắt dòng
 \newcommand{\slink}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \begingroup\emergencystretch=3em % cho phép ngắt dòng ở tên mã dài, chỉ trong chương này
 \section{Tổ chức thực hiện}\label{sec:to-chuc}
 
-Nhóm làm việc từ ngày 30/11 đến 13/12/2026, phần viết test nằm gọn trong sáu ngày từ 02/12 đến 07/12. Mọi công việc đi qua một bảng quản lý chung, một bộ quy tắc chung và một đường CI chung. Nhờ đó từng sản phẩm đều truy ngược được về một issue, một pull request và một tài liệu thiết kế trong nhánh \texttt{test-result}.
+Nhóm làm việc từ ngày 30/11 đến 13/12/2026, phần viết test nằm gọn trong sáu ngày từ 02/12 đến 07/12. Mọi công việc đi qua một bảng quản lý chung, một bộ quy tắc chung và một đường CI chung. Nhờ đó từng sản phẩm đều truy ngược được về một issue và một pull request.
 
 \subsection{Quản lý công việc}\label{sec:to-chuc-1}
 
-Việc được chia và theo dõi trên GitHub Project 16 \cite{project16} với 19 công việc, mỗi công việc có một issue và một pull request (\rlink{README.md}{README.\allowbreak md}, mục 3.1). Quy trình có ba bước:
+Việc được chia và theo dõi trên GitHub Project 16 \cite{project16} với 19 công việc, mỗi công việc có một issue và một pull request. Quy trình có hai bước:
 \begin{enumerate}
   \item Nhận việc. Thành viên chọn một item đang ở trạng thái Ready, tự gán mình và chuyển sang In progress. Item còn là draft thì được chuyển thành issue. Mỗi người chỉ cầm một việc tại một thời điểm, và mỗi việc có tối đa 24 giờ theo cặp Start date và Target date.
   \item Nộp sản phẩm. Mỗi sản phẩm là một pull request vào \texttt{develop}, liên kết với issue tương ứng. Làm xong thì chuyển item sang In review để trưởng nhóm review.
-  \item Trao đổi. Tài liệu nội bộ giữa các thành viên nằm trong mục TESTING của nhóm.
 \end{enumerate}
 
 Hình~\ref{fig:to-chuc-workflow} vẽ vòng đời của một công việc. Nếu trưởng nhóm yêu cầu sửa, item quay về In progress.
@@ -47,7 +45,7 @@ Cả 19 công việc đều ở trạng thái Done, và 19 issue đều có pull
 
 \subsection{Quy tắc chung}\label{sec:to-chuc-2}
 
-Tám quy tắc dưới đây áp dụng cho mọi thành viên (\rlink{README.md}{README.\allowbreak md}, mục 3.2; \rlink{plan/basil-testing-plan.md}{plan/\allowbreak basil-\allowbreak testing-\allowbreak plan.\allowbreak md}). Cột thứ ba nêu việc mỗi quy tắc bảo đảm.
+Tám quy tắc dưới đây áp dụng cho mọi thành viên. Cột thứ ba nêu việc mỗi quy tắc bảo đảm.
 
 \begin{table}[htbp]
   \centering
@@ -58,24 +56,24 @@ Tám quy tắc dưới đây áp dụng cho mọi thành viên (\rlink{README.md
     \# & Quy tắc & Mục đích \\
     \midrule
     1 & Chỉ thêm file dưới \srcfile{tests}, không sửa code server. Thấy lỗi thì báo, không tự sửa & Bộ test đo đúng code đang có \\
-    2 & Expected value lấy từ đặc tả: \texttt{docs/user-stories.md}, bancho.py, osu! wiki, RFC của giao thức. Không chạy code rồi chép kết quả vào test & Test phát hiện được chỗ code lệch đặc tả \\
+    2 & Expected value lấy từ đặc tả: user story của Basil, bancho.py, osu! wiki, RFC của giao thức. Không chạy code rồi chép kết quả vào test & Test phát hiện được chỗ code lệch đặc tả \\
     3 & Test đỏ vì code sai đặc tả thì giữ nguyên và gắn \texttt{[Trait("Finding", "F-xxx")]}. Không sửa test cho xanh & Trưởng nhóm cố ý cấy lỗi vào project để kiểm tra cách làm của nhóm \\
     4 & Tên test chứa mã case hoặc mã story (\texttt{BB\_12\_\ldots}, \texttt{TR\_5\_\ldots}); gắn trait \texttt{Technique}, \texttt{Story}, \texttt{Source} & Truy vết test về bảng thiết kế, story và nguồn expected \\
     5 & Không \texttt{Thread.Sleep}; thời gian dùng \texttt{FakeTimeProvider}. Mỗi test có database riêng & Test tất định, không phụ thuộc thứ tự \\
-    6 & Trước khi dùng AI phải đưa \slink{AGENTS.md}{AGENTS.\allowbreak md} và tài liệu testing của dự án cho AI. Người nhận việc chịu trách nhiệm kiểm tra lại & Code test theo đúng quy ước của dự án \\
-    7 & Bảng thiết kế (case, CFG/DFG, kịch bản) lưu trong \srcfile{tests/Design} & Có minh chứng thiết kế cho từng test \\
+    6 & Trước khi dùng AI phải cung cấp quy ước code và quy ước test của dự án cho AI. Người nhận việc chịu trách nhiệm kiểm tra lại & Code test theo đúng quy ước của dự án \\
+    7 & Lập bảng thiết kế (case, CFG/DFG, kịch bản) trước khi viết test & Có minh chứng thiết kế cho từng test \\
     8 & Chỉ trưởng nhóm sửa \texttt{Basil.\allowbreak slnx} và \texttt{Directory.\allowbreak Packages.\allowbreak props} & Tránh xung đột phụ thuộc giữa các pull request \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-Quy tắc 3 quyết định cách đọc kết quả của cả báo cáo. Trưởng nhóm cố ý cấy lỗi vào project, nên một test đỏ vì code lệch đặc tả là kết quả đúng của bộ test, không phải lỗi của test. Nhóm giữ test đỏ và gắn mã finding để nó trỏ tới chỗ code sai. Hệ quả là job test trên \texttt{main} luôn đỏ: 18 kết quả đỏ thuộc 10 finding (15 kết quả ở unit test, 3 ở system test), và cả 18 kết quả đỏ đều gắn finding (\rlink{README.md}{README.\allowbreak md}, mục 10). Khi server được sửa theo đặc tả, các test này tự chuyển xanh mà không cần sửa test.
+Quy tắc 3 quyết định cách đọc kết quả của cả báo cáo. Trưởng nhóm cố ý cấy lỗi vào project, nên một test đỏ vì code lệch đặc tả là kết quả đúng của bộ test, không phải lỗi của test. Nhóm giữ test đỏ và gắn mã finding để nó trỏ tới chỗ code sai. Hệ quả là job test trên \texttt{main} luôn đỏ: 18 kết quả đỏ thuộc 10 finding (15 kết quả ở unit test, 3 ở system test), và cả 18 kết quả đỏ đều gắn finding. Khi server được sửa theo đặc tả, các test này tự chuyển xanh mà không cần sửa test.
 
-Quy tắc 2 và 6 đến từ bài học của bài kiểm thử bằng LLM (mục~\ref{sec:boi-canh-2}). AI viết nhanh nhưng dễ chép lại hành vi của code, và khi đó test luôn xanh dù code sai. Quy tắc 2 chặn cách làm đó bằng cách buộc expected value đến từ đặc tả. Quy tắc 6 buộc AI đọc \slink{AGENTS.md}{AGENTS.\allowbreak md} trước khi viết, và người nhận việc phải tự kiểm tra lại đầu ra.
+Quy tắc 2 và 6 đến từ bài học của bài kiểm thử bằng LLM (mục~\ref{sec:boi-canh-2}). AI viết nhanh nhưng dễ chép lại hành vi của code, và khi đó test luôn xanh dù code sai. Quy tắc 2 chặn cách làm đó bằng cách buộc expected value đến từ đặc tả. Quy tắc 6 buộc AI nhận đủ quy ước của dự án trước khi viết, và người nhận việc phải tự kiểm tra lại đầu ra.
 
 \subsection{Lịch thực hiện}\label{sec:to-chuc-3}
 
-Kế hoạch (\rlink{plan/basil-testing-plan.md}{plan/\allowbreak basil-\allowbreak testing-\allowbreak plan.\allowbreak md}) chia công việc theo ngày từ 02/12 đến 07/12, thường ba việc chạy song song, riêng Chủ nhật 06/12 có bốn việc. Mức ưu tiên P0 là thiếu thì trượt yêu cầu, P1 là cần cho đủ điểm. Hình~\ref{fig:to-chuc-lich} đặt các công việc theo ngày và vẽ phụ thuộc giữa chúng.
+Kế hoạch chia công việc theo ngày từ 02/12 đến 07/12, thường ba việc chạy song song, riêng Chủ nhật 06/12 có bốn việc. Mức ưu tiên P0 là thiếu thì trượt yêu cầu, P1 là cần cho đủ điểm. Hình~\ref{fig:to-chuc-lich} đặt các công việc theo ngày và vẽ phụ thuộc giữa chúng.
 
 \begin{figure}[htbp]
   \centering
@@ -98,7 +96,7 @@ Nhánh I1, I2, rồi I4, I5 và S2 là thứ tự ghép từ tầng thấp lên 
 
 \subsection{Công cụ và hạ tầng}\label{sec:to-chuc-4}
 
-Bảng~\ref{tab:to-chuc-congcu} liệt kê công cụ theo mục đích (\rlink{README.md}{README.\allowbreak md}, mục 3.4).
+Bảng~\ref{tab:to-chuc-congcu} liệt kê công cụ theo mục đích.
 
 \begin{table}[htbp]
   \centering
@@ -149,7 +147,7 @@ Bộ test gồm các project dưới \srcfile{tests}, mỗi project phục vụ 
   \end{tabularx}
 \end{table}
 
-Bốn thành phần hạ tầng dùng chung cho các project này (\rlink{README.md}{README.\allowbreak md}, mục 4.2 đến 4.5):
+Bốn thành phần hạ tầng dùng chung cho các project này:
 \begin{itemize}
   \item \texttt{PostgresFixture} khởi động một container PostgreSQL bằng Testcontainers cho cả collection test. Mỗi test gọi \texttt{Create\allowbreak Database\allowbreak Async} để nhận một database rỗng và một thư mục \texttt{Data/} tạm, cả hai bị xóa khi test kết thúc. Nhờ đó mỗi test có trạng thái sạch mà cả bộ chỉ tốn một container. Nếu biến môi trường \texttt{BASIL\_\allowbreak TEST\_\allowbreak POSTGRES} có giá trị, fixture dùng server đó thay vì tạo container.
   \item \texttt{BasilHost} dựng nguyên server Basil trong tiến trình test, dùng composition thật và không thay service nào bằng mock. Cổng HTTP và IRC được chọn ngẫu nhiên nên nhiều test chạy song song không đụng nhau. Đồng hồ là \texttt{FakeTimeProvider}, nên test điều khiển được thời gian (session hết hạn sau 300 giây và 8 giờ, timeout 60 giây) mà không phải chờ.
