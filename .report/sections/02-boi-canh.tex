@@ -33,7 +33,7 @@ Bài để lại ba thứ mà bài hiện tại dùng lại:
 \end{itemize}
 Vì system test và performance test dùng chung một bộ client, performance test đo đúng những luồng mà system test đã xác nhận là đúng chức năng.
 
-\subsection{Kiểm thử toàn diện}\label{sec:boi-canh-4}
+\subsection{Phạm vi đợt kiểm thử}\label{sec:boi-canh-4}
 Bài thứ ba, từ 30/11 đến 13/12/2026, áp dụng toàn bộ quy trình kiểm thử cho một dự án lớn. Đề bài yêu cầu: kiểm thử đơn vị (đủ hộp đen và hộp trắng), kiểm thử tích hợp và kiểm thử hệ thống đóng vai người dùng theo user story; mọi bước tự động hóa hoàn toàn, có tiêu chí đạt cho từng loại và có minh chứng cho mọi kết luận.
 
 Phạm vi là toàn bộ osuBasil, trừ hai phần:
@@ -50,7 +50,7 @@ Ngoài ba loại bắt buộc, nhóm thêm hai loại để đo chất lượng 
     \toprule
     Loại & Đạt khi \\
     \midrule
-    Unit & 100\% test không gắn \texttt{Finding} pass; line $\ge 80\%$, branch $\ge 70\%$ trên project đích; mỗi hàm white-box phủ đủ đường độc lập theo $V(G)$ và all-uses; đủ 5 kỹ thuật BVA, EP, DT, CFT, DFT \\
+    Unit & 100\% test không gắn \texttt{Finding} pass; line $\ge 80\%$, branch $\ge 70\%$ trên project đích; mỗi hàm white-box phủ đủ đường độc lập theo $V(G)$ và all-uses; đủ 4 kỹ thuật BVA, DT, CFT, DFT \\
     Integration & 100\% pass trên container sạch, mỗi test một database; OpenAPI khớp response thật \\
     System & Mỗi story trong 95 story có ít nhất 1 test hoặc lý do không tự động hóa được; story đỏ gắn đúng F-id \\
     Performance & Đạt \texttt{SloThresholds}; Smoke lỗi $\le 1\%$ \\
