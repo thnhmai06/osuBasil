@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>osuBasil Web Console</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="view-login" class="login-screen" aria-label="Đăng nhập">
+    <div class="login-layout">
+      <div class="login-context">
+        <div class="brand-row">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <span class="brand-name">osuBasil Web Console</span>
+        </div>
+        <h1 class="login-title">Giao diện quản trị REST và luồng SSE cho osuBasil</h1>
+        <p class="login-subtitle">Quản lý tài khoản, phân quyền staff, phòng giải đấu và theo dõi luồng sự kiện trực tiếp từ một cửa sổ trình duyệt.</p>
+        <div class="endpoint-strip">
+          <span class="mono-pill">POST /v1/auth/login</span>
+          <span class="mono-pill">PATCH /v1/users/{id}</span>
+          <span class="mono-pill">POST /v1/rooms</span>
+          <span class="mono-pill">GET /v1/matches/{id}</span>
+        </div>
+      </div>
+
+      <div class="login-card">
+        <div class="card-head">
+          <h2>Đăng nhập hệ thống</h2>
+          <span class="mono-meta" id="health-indicator">Đang kiểm tra kết nối</span>
+        </div>
+
+        <form id="login-form" class="stack-md">
+          <div class="field">
+            <label for="login-username">Tên đăng nhập</label>
+            <input id="login-username" name="username" type="text" autocomplete="username" placeholder="owner_only" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Mật khẩu</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu" required>
+          </div>
+
+          <div id="login-error" class="alert-box alert-error hidden" role="alert"></div>
+
+          <button id="login-submit" type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
+        </form>
+
+        <div class="quick-accounts">
+          <div class="quick-label">Tài khoản thử nghiệm nhanh</div>
+          <div class="quick-grid">
+            <button type="button" class="btn btn-ghost quick-fill" data-user="owner_only" data-pass="basil1234">
+              <span>owner_only</span>
+              <span class="mono-meta">Owner</span>
+            </button>
+            <button type="button" class="btn btn-ghost quick-fill" data-user="admin_mod" data-pass="basil1234">
+              <span>admin_mod</span>
+              <span class="mono-meta">Admin + Mod</span>
+            </button>
+            <button type="button" class="btn btn-ghost quick-fill" data-user="ref_nam" data-pass="basil1234">
+              <span>ref_nam</span>
+              <span class="mono-meta">Tournament</span>
+            </button>
+            <button type="button" class="btn btn-ghost quick-fill" data-user="dev_ops" data-pass="basil1234">
+              <span>dev_ops</span>
+              <span class="mono-meta">Developer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name">osuBasil</div>
+          <div class="sidebar-sub">Web Console</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-item active" data-view="users">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Tài khoản và quyền</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="rooms">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 10h18"></path>
+            <path d="M9 4v16"></path>
+          </svg>
+          <span>Phòng giải đấu</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="sse">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12h4l3-7 6 14 3-7h4"></path>
+          </svg>
+          <span>Luồng SSE trực tiếp</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="system">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="9" x2="20" y2="9"></line>
+            <line x1="4" y1="15" x2="20" y2="15"></line>
+            <line x1="10" y1="3" x2="8" y2="21"></line>
+            <line x1="16" y1="3" x2="14" y2="21"></line>
+          </svg>
+          <span>Kênh chat và hệ thống</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-card">
+          <div class="session-label">Phiên hiện tại</div>
+          <div id="session-user" class="session-name">--</div>
+          <div id="session-privs" class="tag-row"></div>
+        </div>
+        <button id="logout-btn" type="button" class="btn btn-secondary btn-full">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title" class="page-title">Tài khoản và quyền</h1>
+          <div id="page-subtitle" class="page-subtitle">Quản lý phân quyền staff, trạng thái câm lặng và xác thực qua REST API</div>
+        </div>
+        <div class="topbar-meta">
+          <span class="status-pill"><span class="dot dot-live"></span>Local REST API</span>
+          <span id="actor-badge" class="mono-pill">--</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section id="panel-users" class="view-panel">
+          <div class="split-60-40">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Danh sách tài khoản</h2>
+                  <p class="panel-meta">Chọn một dòng để chỉnh sửa quyền hoặc câm lặng tài khoản</p>
+                </div>
+                <span id="users-count" class="mono-meta">0 tài khoản</span>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Tên đăng nhập</th>
+                      <th>Quyền hiện tại</th>
+                      <th>Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 id="user-editor-title">Chỉnh sửa tài khoản</h2>
+                  <p class="panel-meta" id="user-editor-endpoint">PATCH /v1/users/{id}</p>
+                </div>
+                <span id="selected-user-id" class="mono-pill">#--</span>
+              </div>
+
+              <div class="priv-grid" id="priv-checkboxes"></div>
+
+              <div class="action-row">
+                <button id="save-privs-btn" type="button" class="btn btn-primary">Lưu quyền</button>
+                <button id="silence-user-btn" type="button" class="btn btn-secondary">Câm lặng 600 giây</button>
+              </div>
+
+              <div id="user-http-box" class="http-box hidden" aria-live="polite">
+                <div class="http-box-head">
+                  <span id="user-http-route" class="mono-meta">PATCH /v1/users/104</span>
+                  <span id="user-http-status" class="http-badge">200 OK</span>
+                </div>
+                <div id="user-http-code" class="http-code"></div>
+                <div id="user-http-msg" class="http-msg"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-rooms" class="view-panel hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Tạo phòng giải đấu mới</h2>
+                <p class="panel-meta">Khởi tạo phòng trực tiếp qua POST /v1/rooms với mật khẩu tự sinh nếu bỏ trống</p>
+              </div>
+              <span class="mono-pill">POST /v1/rooms</span>
+            </div>
+
+            <form id="create-room-form" class="inline-form">
+              <div class="field">
+                <label for="room-name-input">Tên phòng</label>
+                <input id="room-name-input" type="text" placeholder="VNMO Qualifier Lobby #1" required>
+              </div>
+              <div class="field">
+                <label for="room-pass-input">Mật khẩu tùy chọn</label>
+                <input id="room-pass-input" type="text" placeholder="Để trống sẽ tự sinh">
+              </div>
+              <div class="field field-narrow">
+                <label for="room-slots-input">Số slot</label>
+                <input id="room-slots-input" type="number" min="2" max="16" value="8">
+              </div>
+              <div class="field-btn">
+                <button id="create-room-btn" type="submit" class="btn btn-primary">Tạo phòng</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="split-60-40">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Danh sách phòng giải đấu</h2>
+                  <p class="panel-meta">Theo dõi trạng thái, mật khẩu và số referee trên mỗi phòng</p>
+                </div>
+                <span id="rooms-count" class="mono-meta">0 phòng</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Tên phòng</th>
+                      <th>Mật khẩu</th>
+                      <th>Slot</th>
+                      <th>Referee</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rooms-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 id="ref-panel-title">Điều hành referee</h2>
+                  <p class="panel-meta" id="ref-panel-endpoint">POST /v1/rooms/401/addref</p>
+                </div>
+                <span id="ref-limit-badge" class="mono-pill">0 / 8</span>
+              </div>
+
+              <form id="add-ref-form" class="ref-form">
+                <input id="add-ref-input" type="text" placeholder="Nhập tên referee" required>
+                <button id="add-ref-btn" type="submit" class="btn btn-primary">Thêm referee</button>
+              </form>
+
+              <div id="ref-list" class="ref-list"></div>
+
+              <div class="action-row">
+                <button id="close-room-btn" type="button" class="btn btn-secondary">Đóng phòng</button>
+              </div>
+
+              <div id="room-http-box" class="http-box hidden" aria-live="polite">
+                <div class="http-box-head">
+                  <span id="room-http-route" class="mono-meta">--</span>
+                  <span id="room-http-status" class="http-badge">--</span>
+                </div>
+                <div id="room-http-code" class="http-code"></div>
+                <div id="room-http-msg" class="http-msg"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-sse" class="view-panel hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Điều khiển luồng Server-Sent Events</h2>
+                <p class="panel-meta">Kết nối trực tiếp tới luồng sự kiện trận đấu, phòng chơi hoặc người chơi đang spectate</p>
+              </div>
+              <div id="sse-status-pill" class="status-pill"><span class="dot"></span>Chưa kết nối</div>
+            </div>
+
+            <div class="sse-controls">
+              <div class="field field-grow">
+                <label for="sse-endpoint-select">Đường dẫn SSE</label>
+                <select id="sse-endpoint-select">
+                  <option value="/v1/matches/401">GET /v1/matches/401 — Báo cáo trận đấu VNMO 2026</option>
+                  <option value="/v1/rooms/401">GET /v1/rooms/401 — Bản ghi phòng 401</option>
+                  <option value="/v1/users/104/spectate">GET /v1/users/104/spectate — Luồng spectate player_an</option>
+                </select>
+              </div>
+              <div class="field-btn row-gap">
+                <button id="sse-connect-btn" type="button" class="btn btn-primary">Kết nối SSE</button>
+                <button id="sse-disconnect-btn" type="button" class="btn btn-secondary" disabled>Ngắt kết nối</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-40-60">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Trạng thái trận đấu</h2>
+                  <p class="panel-meta" id="sse-match-subtitle">Cập nhật theo snapshot mới nhất</p>
+                </div>
+                <span id="sse-event-count" class="mono-pill">0 sự kiện</span>
+              </div>
+
+              <div class="kv-list">
+                <div class="kv-row">
+                  <span class="kv-key">Trận đấu</span>
+                  <span id="sse-match-name" class="kv-val">--</span>
+                </div>
+                <div class="kv-row">
+                  <span class="kv-key">Beatmap</span>
+                  <span id="sse-beatmap-name" class="kv-val">--</span>
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Người chơi</th>
+                      <th>Đội</th>
+                      <th class="num">Điểm</th>
+                      <th class="num">Combo</th>
+                      <th class="num">Chính xác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sse-players-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Nhật ký sự kiện SSE</h2>
+                  <p class="panel-meta">Mỗi dòng tương ứng một gói sự kiện nhận từ trình duyệt</p>
+                </div>
+                <button id="sse-clear-btn" type="button" class="btn btn-ghost">Xóa nhật ký</button>
+              </div>
+
+              <div id="sse-log" class="sse-log" role="log" aria-live="polite">
+                <div class="empty-state">Bấm Kết nối SSE để nhận gói snapshot và các sự kiện trực tiếp.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="panel-system" class="view-panel hidden">
+          <div class="split-60-40">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Kênh chat</h2>
+                  <p class="panel-meta">Tạo hoặc quản lý danh sách kênh qua /v1/channels</p>
+                </div>
+                <span class="mono-pill">POST /v1/channels</span>
+              </div>
+
+              <form id="create-channel-form" class="inline-form">
+                <div class="field">
+                  <label for="channel-name-input">Tên kênh</label>
+                  <input id="channel-name-input" type="text" placeholder="#tourney-staff" required>
+                </div>
+                <div class="field field-grow">
+                  <label for="channel-topic-input">Chủ đề</label>
+                  <input id="channel-topic-input" type="text" placeholder="Điều phối trọng tài vòng loại">
+                </div>
+                <div class="field-btn">
+                  <button id="create-channel-btn" type="submit" class="btn btn-primary">Tạo kênh</button>
+                </div>
+              </form>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Kênh</th>
+                      <th>Chủ đề</th>
+                      <th class="num">Đang mở</th>
+                    </tr>
+                  </thead>
+                  <tbody id="channels-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2>Khóa vận hành hệ thống</h2>
+                  <p class="panel-meta">Cấu hình trực tiếp qua PATCH /v1/settings/locks</p>
+                </div>
+                <span class="mono-pill">SYS-3</span>
+              </div>
+
+              <div id="locks-list" class="locks-list"></div>
+              <div id="system-http-box" class="http-box hidden"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>Tra cứu Beatmapset</h2>
+                <p class="panel-meta">Tìm kiếm kho beatmap nội bộ qua GET /v1/beatmapsets</p>
+              </div>
+              <form id="beatmap-search-form" class="search-form">
+                <input id="beatmap-search-input" type="search" placeholder="Tìm tên map hoặc tác giả">
+                <button id="beatmap-search-btn" type="submit" class="btn btn-secondary">Tìm kiếm</button>
+              </form>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Tựa bài</th>
+                    <th>Mapper</th>
+                    <th class="num">BPM</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="beatmaps-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
