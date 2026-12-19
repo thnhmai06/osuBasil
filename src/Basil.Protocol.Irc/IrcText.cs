@@ -30,10 +30,15 @@ public static class IrcText
 		}
 	}
 
-	/// <summary>Cuts a chat message to <see cref="IrcWire.MaxMessageLength"/> characters.</summary>
+	/// <summary>Cuts a chat message to <see cref="IrcWire.MaxMessageLength"/> characters without splitting a surrogate pair.</summary>
 	public static string Limit(string text)
 	{
-		return text.Length > IrcWire.MaxMessageLength ? text[..IrcWire.MaxMessageLength] : text;
+		if (text.Length <= IrcWire.MaxMessageLength) return text;
+
+		var end = char.IsHighSurrogate(text[IrcWire.MaxMessageLength - 1])
+			? IrcWire.MaxMessageLength - 1
+			: IrcWire.MaxMessageLength;
+		return text[..end];
 	}
 
 	/// <summary>Packs entries, such as the names of a channel, into space-separated lines of at most <see cref="IrcWire.MaxChunkBytes"/> characters.</summary>
