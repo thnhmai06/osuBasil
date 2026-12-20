@@ -34,7 +34,7 @@ Tiêu chí đạt của unit testing gồm bốn yêu cầu:
 
 \subsection{Hướng tiếp cận}\label{sec:unit-2}
 
-Nhóm áp dụng song song hai họ phương pháp kiểm thử hộp đen và hộp trắng Ở kiểm thử hộp đen, các ca test được thiết kế từ đặc tả mà không dựa vào mã nguồn cài đặt, sử dụng BVA, DT và kiểm thử chuyển trạng thái cho các đối tượng có vòng đời. Ở kiểm thử hộp trắng, các ca test được dựng từ cấu trúc lệnh của hàm, sử dụng CFT dựa trên đồ thị luồng điều khiển (CFG) cùng chỉ số $V(G)$, và DFT dựa trên đồ thị luồng dữ liệu (DFG) cùng bảng định nghĩa và sử dụng biến (def-use).
+Nhóm áp dụng song song hai họ phương pháp kiểm thử hộp đen và hộp trắng. Ở kiểm thử hộp đen, các ca test được thiết kế từ đặc tả mà không dựa vào mã nguồn cài đặt, sử dụng BVA, DT và kiểm thử chuyển trạng thái cho các đối tượng có vòng đời. Ở kiểm thử hộp trắng, các ca test được dựng từ cấu trúc lệnh của hàm, sử dụng CFT dựa trên đồ thị luồng điều khiển (CFG) cùng chỉ số $V(G)$, và DFT dựa trên đồ thị luồng dữ liệu (DFG) cùng bảng định nghĩa và sử dụng biến (def-use).
 
 Các hàm được chọn cho hộp trắng đều là bộ phân tích dữ liệu mạng, gồm \texttt{Proxy\allowbreak Protocol}, khung IRC, gói tin đăng nhập và nộp điểm. Mọi nhánh rẽ trong các hàm này nhận chuỗi byte không tin cậy từ bên ngoài; một nhánh xử lý sai hoặc bỏ sót điều kiện bảo vệ có thể gây lỗi bảo mật hoặc làm hỏng phiên kết nối.
 
@@ -313,29 +313,52 @@ Toàn bộ kết quả chạy unit test đo trên nhánh \texttt{main} tại com
 Cả 15 kết quả đỏ đều gắn trait \texttt{Finding}, và 944/944 test không gắn finding đều xanh. Phiên chạy độc lập bằng Rider tại \rfile{test-cases/testresults.testsession}{test-\allowbreak cases/\allowbreak testresults.\allowbreak testsession} cho đúng 959 test và 15 test đỏ với phân bố giống hệt theo từng project, nên kết quả ổn định và không phụ thuộc runner. Mỗi project chạy xong trong dưới 1 giây.
 \end{nhanxet}
 
-Bảng~\ref{tab:unit-techniques} ghi cách lập ca theo từng kỹ thuật. Với DT, mỗi luật kết hợp điều kiện đầu vào với kết quả mong đợi.
+Bảng~\ref{tab:unit-techniques} ghi số ca và cách lập ca theo từng kỹ thuật. Với DT, mỗi luật kết hợp một tổ hợp giá trị điều kiện với hành động hoặc kết quả mong đợi.
 
 \begin{table}[htbp]
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3.5pt}
-  \caption{Phân loại test case theo kỹ thuật trong báo cáo}\label{tab:unit-techniques}
-  \begin{tabularx}{\textwidth}{@{}llX@{}}
+  \caption{Số ca kiểm thử theo kỹ thuật thiết kế trong mã nguồn test}\label{tab:unit-techniques}
+  \begin{tabularx}{\textwidth}{@{}llXX@{}}
     \toprule
-    Kỹ thuật & Cách hình thành ca kiểm thử & Vị trí \\
+    Kỹ thuật & Số ca & Cách hình thành ca kiểm thử & Vị trí \\
     \midrule
-    DT (bảng quyết định) & Điều kiện đầu vào và tổ hợp giá trị được nối với byte hoặc kết quả kỳ vọng & Vector giao thức tại \sfile{tests/Protocol/Game.Stable}{tests/\allowbreak Protocol/\allowbreak Game.\allowbreak Stable}; bảng U1, mục 2.1 đến 3.3; Bảng~\ref{tab:unit-dt-covers} \\
-    BVA (giá trị biên)         & Chọn các giá trị ngay dưới, tại và ngay trên ngưỡng & Bảng~\ref{tab:unit-u1-13}, mục 1.1 đến 1.6 \\
-    CFT (luồng điều khiển)     & Từ nhánh rẽ và đường độc lập trong CFG & Hình~\ref{fig:unit-cfg-proxy}, Bảng~\ref{tab:unit-proxy-paths}, Bảng~\ref{tab:unit-vg} \\
-    DFT (luồng dữ liệu)        & Từ các cặp định nghĩa và sử dụng biến & Bảng~\ref{tab:unit-proxy-du} \\
-    Chuyển trạng thái            & Theo trạng thái và sự kiện làm đổi trạng thái & \sfile{tests/Domain}{tests/\allowbreak Domain} \\
+    DT (bảng quyết định) & 241 (204 vector giao thức và 37 DT) & Điều kiện đầu vào và tổ hợp giá trị được nối với byte hoặc kết quả kỳ vọng & Vector giao thức tại \sfile{tests/Protocol/Game.Stable}{tests/\allowbreak Protocol/\allowbreak Game.\allowbreak Stable}; bảng U1, mục 2.1 đến 3.3; Bảng~\ref{tab:unit-dt-packet}, \ref{tab:unit-dt-sasl}, \ref{tab:unit-dt-set}, \ref{tab:unit-dt-covers} \\
+    BVA (giá trị biên)         & 93 và 1 \texttt{Boundary} & Chọn các giá trị ngay dưới, tại và ngay trên ngưỡng & Bảng~\ref{tab:unit-u1-13}, mục 1.1 đến 1.6 \\
+    CFT (luồng điều khiển)     & 68 và 21 \texttt{Branch} & Từ nhánh rẽ và đường độc lập trong CFG & Hình~\ref{fig:unit-cfg-proxy}, Bảng~\ref{tab:unit-proxy-paths}, Bảng~\ref{tab:unit-vg} \\
+    DFT (luồng dữ liệu)        & 5 & Từ các cặp định nghĩa và sử dụng biến & Bảng~\ref{tab:unit-proxy-du} \\
+    Chuyển trạng thái            & 8 & Theo trạng thái và sự kiện làm đổi trạng thái & \sfile{tests/Domain}{tests/\allowbreak Domain} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \begin{nhanxet}
-Ở kiểm thử giao thức, nhóm đối chiếu tổ hợp trường đầu vào với mảng byte chuẩn từ \texttt{bancho.\allowbreak py}. Bảng U1 dùng DT cho điều kiện parse, quyền và luật nghiệp vụ; BVA đặt giá trị dưới, tại và trên ngưỡng. Với hộp trắng, CFT đi theo đường điều khiển, còn DFT theo cặp def-use.
+DT chiếm đa số với 241 ca vì phần lớn đối tượng unit là hàm parse và hàm kiểm tra điều kiện: mỗi hàm nhận một tổ hợp điều kiện trên các trường đầu vào (tiền tố, hậu tố, số đoạn, giá trị rỗng) và trả về một mảng byte hoặc một kết quả xác định, nên mỗi tổ hợp là một luật của bảng quyết định. Bảng~\ref{tab:unit-dt-packet} minh họa cách đọc một vector giao thức thành bảng điều kiện và hành động. BVA có 93 ca và 1 \texttt{Boundary}, đặt giá trị dưới, tại và trên ngưỡng như tên, độ dài dòng IRC, slot và mod. CFT có 68 ca và 21 \texttt{Branch}, đi theo đường điều khiển của các hàm white-box. DFT có 5 ca vì chỉ áp dụng cho các hàm có biến gán và dùng qua nhiều nhánh như \texttt{Proxy\allowbreak Protocol} và \texttt{Score\allowbreak Submission}; mọi cặp def-use trong bảng U4 và U5 đều có test phủ. Ở kiểm thử giao thức, nhóm đối chiếu tổ hợp trường đầu vào với mảng byte chuẩn từ \texttt{bancho.\allowbreak py}; 468 test gắn trait \texttt{Source} truy vết về bộ test gốc của \texttt{bancho.\allowbreak py}.
 \end{nhanxet}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Bảng quyết định của \texttt{Osu\allowbreak Version\allowbreak Extensions.\allowbreak Try\allowbreak Parse}, dựng từ các test \texttt{BP\_\allowbreak 58\_\allowbreak Try\allowbreak Parse\_\allowbreak Reads\allowbreak Date\allowbreak Revision\allowbreak And\allowbreak Stream} (ba dòng dữ liệu) và \texttt{BP\_\allowbreak 59\_\allowbreak Try\allowbreak Parse\_\allowbreak Rejects\allowbreak Text\allowbreak That\allowbreak Is\allowbreak Not\allowbreak A\allowbreak Build}}\label{tab:unit-dt-packet}
+  \begin{tabularx}{\textwidth}{@{}lcccc@{}}
+    \toprule
+    & R1 & R2 & R3 & R4 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Điều kiện}} \\
+    Chuỗi có dạng \texttt{b} và ngày \texttt{yyyyMMdd}    & Có & Có & Có & Không \\
+    Có hậu tố revision \texttt{.N}                        & Không & Có (\texttt{.2}) & Không & -- \\
+    Hậu tố luồng                                          & Không có & \texttt{cuttingedge} & \texttt{beta} & -- \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Hành động}} \\
+    Kết quả \texttt{Try\allowbreak Parse}                 & \texttt{true} & \texttt{true} & \texttt{true} & \texttt{false} \\
+    Ngày                                                  & 2023-08-14 & 2023-08-14 & 2023-08-14 & -- \\
+    Revision                                              & \texttt{null} & 2 & \texttt{null} & -- \\
+    Luồng                                                 & \texttt{Stable} & \texttt{Cutting\allowbreak Edge} & \texttt{Beta} & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 Độ phức tạp chu trình $V(G)$ của toàn bộ hàm kiểm thử hộp trắng ở U4 và U5 nằm ở Bảng~\ref{tab:unit-vg}
 
@@ -478,12 +501,61 @@ Bộ unit test phát hiện 9 finding thật trên mã nguồn server từ \find
 Cả 9 finding đều có expected value bắt nguồn từ đặc tả và gắn trực tiếp với kỹ thuật thiết kế đã tìm ra chúng, gồm hai lỗi bảo mật \finding{F-U2-01}, \finding{F-U2-06} và hai lỗi đã mở issue riêng tại \issue{55} và \issue{60}.
 \end{nhanxet}
 
+Với \finding{F-U2-02}, Bảng~\ref{tab:unit-dt-set} xét từng phần tử $x$ theo ba điều kiện: có thuộc tập hiện tại hay không, có thuộc tập kia hay không, và có lặp trong tập kia hay không.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{Bảng quyết định của \texttt{Concurrent\allowbreak Set.\allowbreak Symmetric\allowbreak Except\allowbreak With}, dựng từ các test \texttt{Symmetric\allowbreak Except\allowbreak With\_\allowbreak Unique\allowbreak Other\_\allowbreak Keeps\allowbreak Elements\allowbreak In\allowbreak Exactly\allowbreak One\allowbreak Set} và \texttt{Symmetric\allowbreak Except\allowbreak With\_\allowbreak Duplicate\allowbreak Elements\allowbreak In\allowbreak Other\_\allowbreak Are\allowbreak Ignored}}\label{tab:unit-dt-set}
+  \begin{tabularx}{\textwidth}{@{}Xcccc@{}}
+    \toprule
+    & R1 & R2 & R3 & R4 \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Điều kiện}} \\
+    $x$ thuộc tập hiện tại                  & Có & Có & Không & Có \\
+    $x$ thuộc tập kia                       & Không & Có & Có & Có \\
+    $x$ lặp trong tập kia                   & -- & Không & Không & Có \\
+    \midrule
+    \multicolumn{5}{@{}l}{\textit{Hành động}} \\
+    Kết quả cho $x$                         & Giữ lại & Bị loại & Được thêm & Bị loại \\
+    Ví dụ trong test                        & $x=1$ (hai test) & $x=2,3$ & $x=4$ & $x=2$, tập kia $\{2,2\}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Ở R4, hợp đồng \texttt{ISet<T>} coi phần tử lặp như một phần tử, nên tập $\{1,2\}$ hợp với $\{2,2\}$ phải còn $\{1\}$. Test này đỏ vì \texttt{Concurrent\allowbreak Set} xử lý phần tử lặp hai lần.
+
 Ba lỗi tiêu biểu gắn rõ từng kỹ thuật với lỗi tìm được:
 \begin{enumerate}
-  \item \finding{F-U2-06}: lỗi bảo mật xác thực SASL \texttt{PLAIN}, tìm ra bằng bảng quyết định. Test \texttt{Try\allowbreak Decode\allowbreak Plain\_\allowbreak Mismatched\allowbreak Authorization\allowbreak Identity\_\allowbreak Rejects\allowbreak Delegation} trong \texttt{Basil.\allowbreak Protocol.\allowbreak Irc.\allowbreak Tests} kiểm tra lớp đầu vào có \texttt{authzid} khác \texttt{authcid}. Theo quy tắc không ủy quyền của osuBasil, server phải từ chối mọi yêu cầu SASL \texttt{PLAIN} mượn danh tính khác; mã nguồn hiện tại lại chấp nhận, cho phép đăng nhập IRC dưới danh nghĩa người chơi khác.
+  \item \finding{F-U2-06}: lỗi bảo mật xác thực SASL \texttt{PLAIN}, tìm ra bằng bảng quyết định. Test \texttt{Try\allowbreak Decode\allowbreak Plain\_\allowbreak Mismatched\allowbreak Authorization\allowbreak Identity\_\allowbreak Rejects\allowbreak Delegation} trong \texttt{Basil.\allowbreak Protocol.\allowbreak Irc.\allowbreak Tests} ứng với luật R6 của Bảng~\ref{tab:unit-dt-sasl}: payload hợp lệ về định dạng, nhưng \texttt{authzid} khác \texttt{authcid} (\texttt{victim} và \texttt{attacker}). Theo quy tắc không ủy quyền của osuBasil, server phải từ chối mọi yêu cầu SASL \texttt{PLAIN} mượn danh tính khác; mã nguồn hiện tại lại chấp nhận, cho phép đăng nhập IRC dưới danh nghĩa người chơi khác.
   \item \finding{F-U3-01}: tràn số nguyên khi ghi thống kê người chơi, tìm ra bằng kỹ thuật BVA tại biên kiểu \texttt{ushort}, xem \issue{55}. Test \texttt{BP\_\allowbreak 67\_\allowbreak User\allowbreak Stats\_\allowbreak Pp\allowbreak Above\allowbreak The\allowbreak U16\allowbreak Cap\_\allowbreak Is\allowbreak Sent\allowbreak As\allowbreak Ranked\allowbreak Score\allowbreak With\allowbreak Zero\allowbreak Pp} với hai giá trị pp bằng 65\,536 và 70\,000 chuyển từ \texttt{bancho.\allowbreak py} yêu cầu khi pp vượt trần 16 bit là 65\,535, server gửi pp $= 0$ kèm ranked score thay vì ném ngoại lệ. Mã nguồn \texttt{Packet\allowbreak Writer} hiện tại ném \texttt{Overflow\allowbreak Exception}, làm hỏng gói tin user stats gửi tới mọi client đang kết nối khi có người chơi vượt mốc pp này.
   \item \finding{F-U2-03}: lỗi off-by-one tại trần khung dây IRC, tìm ra bằng kỹ thuật BVA. Test \texttt{BB\_\allowbreak 07\_\allowbreak Read\allowbreak Async\_\allowbreak Line\allowbreak Total8704\allowbreak Wire\allowbreak Bytes\allowbreak Including\allowbreak Cr\allowbreak Lf\_\allowbreak Returns\allowbreak Null\allowbreak Overflow} đặt đầu vào đúng tại điểm biên $8\,703 + 1 = 8\,704$ byte gồm \texttt{\textbackslash r\textbackslash n} theo IRCv3 \texttt{message-\allowbreak tags}. Mã nguồn \texttt{Irc\allowbreak Lines.\allowbreak Read\allowbreak Async} không coi dòng 8\,704 byte là tràn khung, để lọt lỗi off-by-one đúng tại giá trị $\max + 1$.
 \end{enumerate}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
+  \caption{Bảng quyết định của \texttt{Irc\allowbreak Capabilities.\allowbreak Try\allowbreak Decode\allowbreak Plain}, dựng từ các test \texttt{Try\allowbreak Decode\allowbreak Plain\_\allowbreak Malformed\allowbreak Base64\allowbreak Payload\_\allowbreak Returns\allowbreak False}, \texttt{Try\allowbreak Decode\allowbreak Plain\_\allowbreak Invalid\allowbreak Segment\allowbreak Count\allowbreak Or\allowbreak Empty\allowbreak Credentials\_\allowbreak Returns\allowbreak False}, \texttt{Try\allowbreak Decode\allowbreak Plain\_\allowbreak Valid\allowbreak Rfc4616\allowbreak Payload\_\allowbreak Extracts\allowbreak Account\allowbreak And\allowbreak Key} và \texttt{Try\allowbreak Decode\allowbreak Plain\_\allowbreak Mismatched\allowbreak Authorization\allowbreak Identity\_\allowbreak Rejects\allowbreak Delegation}}\label{tab:unit-dt-sasl}
+  \begin{tabularx}{\textwidth}{@{}Xcccccc@{}}
+    \toprule
+    & R1 & R2 & R3 & R4 & R5 & R6 \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Điều kiện}} \\
+    Payload là Base64 hợp lệ                         & Không & Có & Có & Có & Có & Có \\
+    Giải mã ra đúng ba đoạn \texttt{authzid\textbackslash 0authcid\textbackslash 0passwd} & -- & Không & Có & Có & Có & Có \\
+    \texttt{authcid} và mật khẩu đều khác rỗng       & -- & -- & Không & Có & Có & Có \\
+    \texttt{authzid} so với \texttt{authcid}         & -- & -- & -- & Rỗng & Bằng nhau & Khác nhau \\
+    \midrule
+    \multicolumn{7}{@{}l}{\textit{Hành động theo đặc tả}} \\
+    Trả về \texttt{false}, từ chối                   & X & X & X &  &  & X \\
+    Trả về \texttt{true}, lấy \texttt{authcid} làm tài khoản và mật khẩu làm khóa &  &  &  & X & X &  \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Các luật lấy từ dữ liệu test: R1 gồm \texttt{""}, \texttt{"   "}, \texttt{not-base64!} và \texttt{===}; R2 gồm \texttt{alice}, \texttt{alice\textbackslash 0secret} và \texttt{\textbackslash 0alice\textbackslash 0sec\textbackslash 0ret}; R3 gồm \texttt{\textbackslash 0\textbackslash 0secret}, \texttt{alice\textbackslash 0\textbackslash 0secret}, \texttt{\textbackslash 0alice\textbackslash 0} và \texttt{alice\textbackslash 0alice\textbackslash 0}; R4 lấy từ ba dòng dữ liệu hợp lệ có \texttt{authzid} rỗng, R5 từ dòng \texttt{alice}, \texttt{alice}, \texttt{secret}; R6 là payload \texttt{victim\textbackslash 0attacker\textbackslash 0attackerPass}. Test R6 đỏ vì mã nguồn trả về \texttt{true} ở luật này.
 
 \subsection{Đánh giá}\label{sec:unit-7}
 
