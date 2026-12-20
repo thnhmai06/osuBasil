@@ -407,7 +407,7 @@ Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \caption{Đánh giá mức độ đạt tiêu chí của kiểm thử hiệu năng (\issue{37}, \pr{8})}\label{tab:perf-eval}
-  \begin{tabular}{@{}p{2.6cm} p{4.2cm} p{1.9cm} p{3.0cm}@{}}
+  \begin{tabular}{@{}p{2.6cm} p{4.0cm} p{1.9cm} p{3.0cm}@{}}
     \toprule
     Tiêu chí & Kết quả thực đo & Trạng thái & Minh chứng \\
     \midrule
@@ -418,5 +418,5 @@ Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch
 \end{table}
 
 \begin{nhanxet}
-Theo Bảng~\ref{tab:perf-eval} và bộ minh chứng tại \resultfile{performance/} (\issue{37}, \pr{8}), \texttt{Smoke} đạt với tỷ lệ lỗi 0\%. Các lần chạy ngắn không quá 1000 session (\texttt{load-500}, \texttt{load-1000}, \texttt{spike}) đạt toàn bộ \texttt{Slo\allowbreak Thresholds}; \texttt{stress} cũng có 0 threshold hỏng. Các kịch bản vượt tải (\texttt{load-2000}, \texttt{capacity} và \texttt{scalability}) trượt SLO về độ trễ. \texttt{soak} ở 700 session trong 6 giờ trượt SLO về độ trễ (17 threshold hỏng) nhưng đạt về độ ổn định và tài nguyên: working set tối đa 448~MB, CPU p95 40.3\%--45.5\%, không khởi động lại.
+{\emergencystretch=3em Theo Bảng~\ref{tab:perf-eval} và bộ minh chứng tại \resultfile{performance/} (\issue{37}, \pr{8}), \texttt{Smoke} đạt với tỷ lệ lỗi 0\%. Các lần chạy ngắn không quá 1\,000 session (\texttt{load-500}, \texttt{load-1000}, \texttt{spike}) đạt toàn bộ \texttt{Slo\allowbreak Thresholds}; \texttt{stress} cũng có 0 threshold hỏng. Các kịch bản vượt tải (\texttt{load-2000}, \texttt{capacity} và \texttt{scalability}) trượt SLO về độ trễ. \texttt{soak} ở 700 session trong 6 giờ trượt SLO về độ trễ (17 threshold hỏng) nhưng đạt về độ ổn định và tài nguyên: working set tối đa 448~MB, CPU p95 40.3\%--45.5\%, không khởi động lại.\par}
 \end{nhanxet}
