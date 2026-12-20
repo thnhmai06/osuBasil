@@ -195,7 +195,7 @@ Khác & Host.Cli, Host.Stable, Host.Rest, Host.Irc & Unix socket \tn{Temp/basil.
 Từ đồ thị phụ thuộc và các biên hệ thống ngoài, nhóm định danh 30 điểm tích hợp (IP-01 đến IP-30), mỗi điểm đại diện cho một cạnh hoặc một nhóm cạnh cùng bản chất rủi ro (Bảng~\ref{tab:int-ip}). Quy tắc phân tầng kiểm thử được áp dụng nhất quán:
 \begin{itemize}
 \item Tầng kiểm thử tích hợp (T1 đến T4): các điểm có rủi ro nằm ngay tại biên ghép hạ tầng và có thể kiểm chứng trực tiếp bằng thành phần thật mà không cần client giao thức game hay IRC — gồm lược đồ, khóa ngoại và thứ tự migration PostgreSQL (T1), ánh xạ và ràng buộc truy vấn của repository EF Core (T2), giao tiếp HTTP ra hệ thống ngoài (T3), và lắp ráp DI cùng hợp đồng REST/OpenAPI của \tn{Host.Rest} (T4).
-\item Tầng kiểm thử hệ thống (Chương~\ref{sec:system}): các điểm có rủi ro gắn với thứ tự sự kiện giữa các lane (\tn{Presence}, \tn{Chat}, \tn{Multiplayer}, \tn{General}), quyền thực thi lệnh của BasilBot, giao thức nhị phân osu! stable/IRC hoặc luồng nghiệp vụ nhiều người dùng cần chạy toàn bộ server và client giả lập.
+\item Tầng kiểm thử hệ thống (Chương~\ref{sec:system}): các điểm có rủi ro gắn với thứ tự sự kiện giữa các lane (\tn{Presence}, \tn{Chat}, \tn{Multiplayer}, \tn{General}), quyền thực thi lệnh của BasilBot, giao thức nhị phân osu! stable/IRC hoặc luồng nghiệp vụ nhiều người dùng cần chạy toàn bộ server và bộ client kiểm thử.
 \end{itemize}
 
 \begingroup\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.15}
@@ -387,7 +387,7 @@ Bước & Việc & Thành phần được ghép & Điểm tích hợp, mức đ�
 2 & I2 & \tn{PostgresFixture} và migration của toàn bộ 8 module trên PostgreSQL thật & T1: IP-29, IP-14, IP-20, IP-21; các module sở hữu bảng ở mức 0 đến 4 & I1 \\
 3 & I5 & Repository EF Core (User, Session, Score) trên DB đã migrate; client GitHub Releases gọi HTTP thật tới WireMock.Net & T2: IP-20, IP-21; Users (1), Sessions (2), Scores (4). T3: IP-30; Servers (4) & I2 \\
 4 & I4 & Toàn bộ REST host (routing, xác thực, Application, Infrastructure, PostgreSQL) qua \tn{WebApplicationFactory} & T4: IP-27, IP-28, IP-24, IP-21; Servers (mức 4, cùng nhóm chu trình) trên mọi mức thấp hơn & I2 \\
-5 & S2 & Toàn bộ server gồm mọi host, edge giả lập và bộ client giả lập (giai đoạn system test) & Các điểm mức hệ thống của Bảng~\ref{tab:int-ip} & I1, I2 \\
+5 & S2 & Toàn bộ server gồm mọi host, edge giả lập và bộ client kiểm thử (giai đoạn system test) & Các điểm mức hệ thống của Bảng~\ref{tab:int-ip} & I1, I2 \\
 \bottomrule
 \end{tabular}
 \end{table}
