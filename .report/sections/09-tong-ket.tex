@@ -24,7 +24,7 @@ Bảng~\ref{tab:tk-tieuchi} đối chiếu tiêu chí với kết quả ở các
     \multirow{3}{*}{Integration}
       & 100\% test đạt trên container sạch & 63/63 đạt & Đạt & Bảng~\ref{tab:int-results} \\
       & Mỗi test một database & \texttt{PostgresFixture} tạo database riêng & Đạt & Bảng~\ref{tab:int-eval} \\
-      & OpenAPI khớp phản hồi REST thực tế & 41/41 test REST đạt & Đạt & Bảng~\ref{tab:int-eval} \\
+      & OpenAPI khớp phản hồi REST thực tế & \texttt{RH\_18} đạt trên 9 nhóm route & Đạt & Bảng~\ref{tab:int-eval} \\
     \midrule
     \multirow{2}{*}{System}
       & Mỗi story có $\ge 1$ test & 95/95 story & Đạt & Bảng~\ref{tab:system-coverage} \\
@@ -32,7 +32,7 @@ Bảng~\ref{tab:tk-tieuchi} đối chiếu tiêu chí với kết quả ở các
     \midrule
     \multirow{2}{*}{Performance}
       & Smoke lỗi $\le 1\%$ & 0/5\,348 lỗi (0\%); 261/261 score lưu đúng & Đạt & Bảng~\ref{tab:perf-smoke-metrics} \\
-      & Đạt \texttt{SloThresholds} ở tải thiết kế ($\le 1000$ session) & Không ngưỡng nào hỏng ở \texttt{load-500}, \texttt{load-1000}, \texttt{spike}, \texttt{stress}; hỏng 4 ở \texttt{load-2000}, 8 ở \texttt{capacity} (cũng là dòng 4 CPU của \texttt{scalability}), 20/17 ở \texttt{scalability} (1/2 CPU), 17 ở \texttt{soak} & Đạt ở tải thiết kế và \texttt{stress}; trượt ở tải cao và \texttt{soak} & Bảng~\ref{tab:perf-load}, \ref{tab:perf-scalability}, \ref{tab:perf-soak-summary} \\
+      & Đạt \texttt{SloThresholds} ở tải thiết kế ($\le 1000$ session) & Không ngưỡng nào hỏng ở \texttt{load-500}, \texttt{load-1000}, \texttt{spike}, \texttt{stress}; hỏng 4 ở \texttt{load-2000}, 8 ở \texttt{capacity} (cũng là dòng 4 CPU của \texttt{scalability}), 20/17 ở \texttt{scalability} (1/2 CPU), 17 ở \texttt{soak} & Chưa đạt & Bảng~\ref{tab:perf-load}, \ref{tab:perf-scalability}, \ref{tab:perf-soak-summary} \\
     \midrule
     Mutation
       & Score $\ge 60\%$ & Từ 78.4\% (\texttt{Shared}) đến 93.3\% (\texttt{Irc}) & Đạt 4/4 project & Bảng~\ref{tab:mutation-final} \\
@@ -41,7 +41,7 @@ Bảng~\ref{tab:tk-tieuchi} đối chiếu tiêu chí với kết quả ở các
 \end{table}
 
 \begin{nhanxet}
-10/12 tiêu chí đạt đầy đủ. \texttt{Basil.Domain} ghi nhận 79.7\% line coverage và 69.8\% branch coverage, cách ngưỡng lần lượt 0.3 và 0.2 điểm phần trăm. Kiểm thử hiệu năng đạt ở tải thiết kế và trong lần chạy \texttt{stress}; \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} và \texttt{soak} vượt ngưỡng độ trễ. Trong unit, integration và system, mọi test đỏ đều gắn finding.
+10/12 tiêu chí đạt đầy đủ. \texttt{Basil.Domain} ghi nhận 79.7\% line coverage và 69.8\% branch coverage, cách ngưỡng lần lượt 0.3 và 0.2 điểm phần trăm. Tiêu chí SLO của kiểm thử hiệu năng chưa đạt: các lần chạy ngắn tới 1\,000 session và \texttt{stress} đạt, nhưng \texttt{soak} chạy 6 giờ ở 700 session, dưới tải thiết kế, vẫn vượt ngưỡng độ trễ; \texttt{load-2000}, \texttt{capacity} và \texttt{scalability} cũng vượt. Trong unit, integration và system, mọi test đỏ đều gắn finding.
 \end{nhanxet}
 
 \subsection{Finding}\label{sec:tong-ket-2}

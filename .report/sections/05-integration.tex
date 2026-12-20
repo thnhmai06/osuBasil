@@ -657,11 +657,11 @@ T4 (I4) & IP-28, IP-27, IP-24, IP-21 & \tn{Host.Rest} $\rightarrow$ Servers $\ri
     \midrule
     100\% pass trên container sạch & 63/63 pass, 0 lỗi & Đạt & \resultfile{raw-ci-local/trx/} (3 tệp TRX của Rest, Persistence, Servers) \\
     Mỗi test có database riêng & Tách DB + thư mục \texttt{Data/} cho từng test & Đạt & \texttt{PostgresFixture} trong \srcfile{tests/Support} \\
-    OpenAPI khớp response thật & 41/41 test REST pass, khớp \texttt{/openapi/\hspace{0pt}v1.json} & Đạt & \texttt{OpenApi\hspace{0pt}Contract\hspace{0pt}Tests} \\
+    OpenAPI khớp response thật & \texttt{RH\_18} pass: phản hồi của 9 nhóm route khớp \texttt{/openapi/\hspace{0pt}v1.json} & Đạt & \texttt{RH\_18\_\hspace{0pt}OpenApi\_\hspace{0pt}Matches\hspace{0pt}Runtime\hspace{0pt}Responses\hspace{0pt}For\hspace{0pt}Primary\hspace{0pt}Routes} \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-{\emergencystretch=3em Kiểm thử tích hợp đạt trọn 3/3 tiêu chí đề ra (\issue{12}, \issue{18}, \issue{22}, \issue{32}, \issue{36}). Quy trình đi từ đồ thị phụ thuộc, quản lý phân tích bên trong từng cạnh theo năm trục, đến dẫn xuất ca kiểm thử và ghép bottom-up đã xác nhận nền tảng PostgreSQL, các lớp repository, giao tiếp HTTP ngoài và toàn bộ pipeline REST host vận hành khớp nhau, tạo cơ sở tin cậy để chuyển lên kiểm thử toàn hệ thống ở giai đoạn system test.\par}
+{\emergencystretch=3em Kiểm thử tích hợp đạt 3/3 tiêu chí (\issue{12}, \issue{18}, \issue{22}, \issue{32}, \issue{36}). Cả 63 test chạy đạt trên PostgreSQL thật, mỗi test một database riêng qua \texttt{PostgresFixture}, nên kết quả không phụ thuộc thứ tự chạy. Test \texttt{RH\_18} đối chiếu \texttt{/openapi/v1.json} với phản hồi thật của 9 nhóm route qua các mã 200 đến 422, và \texttt{MG\_02} xác nhận server từ chối khởi động khi gặp migration lạ. Integration không có test đỏ: các lỗi sai đặc tả đã lộ ra ở mức unit, còn ở mức ghép nối giữa EF Core, PostgreSQL, HTTP và REST host, nhóm không tìm thấy chỗ lệch nào.\par}
 \end{nhanxet}
