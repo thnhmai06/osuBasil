@@ -11,10 +11,10 @@ Mục tiêu của kiểm thử hiệu năng là xác định ngưỡng tải đ�
 
 Hai tiêu chí đạt được đặt ra cho giai đoạn này:
 \begin{enumerate}
-  \item Tỷ lệ lỗi Smoke $\le 1\%$: kịch bản tải nhẹ (Smoke) không phát sinh quá $1\%$ lỗi request, không vi phạm ngưỡng SLO và giữ nguyên dữ liệu sau khi kết thúc.
-  \item Đạt toàn bộ \texttt{Slo\allowbreak Thresholds} ở tải thiết kế ($\le 1000$ session): độ trễ phân vị 95 (p95) và 99 (p99) của từng kênh giao tiếp và tỷ lệ lỗi request nằm trong ngưỡng quy định (Bảng~\ref{tab:perf-slo}).
+  \item Smoke lỗi $\le 1\%$: kịch bản tải nhẹ (Smoke) không phát sinh quá $1\%$ lỗi request, không vi phạm ngưỡng SLO và giữ nguyên dữ liệu sau khi kết thúc.
+  \item Đạt \texttt{Slo\allowbreak Thresholds} ở tải thiết kế ($\le 1000$ session): độ trễ phân vị 95 (p95), phân vị 99 (p99) theo từng kênh, tỷ lệ lỗi request và mức CPU p95 ở giai đoạn tải ổn định nằm trong các ngưỡng quy định ở Bảng~\ref{tab:perf-slo}.
 \end{enumerate}
-Ngoài hai tiêu chí này, nhóm theo dõi thêm tài nguyên của server: CPU p95 ở trạng thái tải ổn định không vượt $80\%$, bộ nhớ làm việc (\emph{working set}) không tăng bất thường theo thời gian và server không tự khởi động lại (\texttt{restartDetected: false}).
+Bên cạnh hai tiêu chí này, nhóm theo dõi bộ nhớ làm việc (\emph{working set}) theo thời gian và việc server không tự khởi động lại (\texttt{restartDetected: false}).
 
 \begin{table}[htbp]
   \centering
@@ -353,7 +353,7 @@ Từ Bảng~\ref{tab:perf-scalability} và Hình~\ref{fig:perf-scalability-shed}
 \end{figure}
 
 \begin{nhanxet}
-Theo Bảng~\ref{tab:perf-soak-hourly}, Bảng~\ref{tab:perf-soak-summary} và Hình~\ref{fig:perf-soak-cpu}, CPU p95 ổn định trong khoảng $40.3\%$--$45.5\%$ suốt 6 giờ và giảm nhẹ ở các giờ cuối; working set tối đa chỉ đạt 448~MB (thấp hơn cả \texttt{load-500}), khẳng định server \textbf{không rò rỉ tài nguyên} sau 6 giờ. Với 19 lỗi trên 13.3 triệu request, 0 event lỗi và không khởi động lại, hệ thống bền vững khi chạy liên tục. Tuy nhiên, Soak vi phạm 17 threshold về độ trễ (p95/p99 poll, p95 submit, p95 REST ở \texttt{free\_player}, \texttt{casual\_room}, \texttt{background}, \texttt{churn}) do chạy càng lâu càng tích lũy nhiều đỉnh độ trễ ngắn vào phép tính phân vị toàn phiên 6 giờ. Vì vậy, Soak \textbf{trượt SLO về độ trễ}, nhưng đạt về độ ổn định và tài nguyên.
+Theo Bảng~\ref{tab:perf-soak-hourly}, Bảng~\ref{tab:perf-soak-summary} và Hình~\ref{fig:perf-soak-cpu}, CPU p95 ổn định trong khoảng $40.3\%$--$45.5\%$ suốt 6 giờ và giảm nhẹ ở các giờ cuối; working set tối đa chỉ đạt 448~MB (thấp hơn cả \texttt{load-500}), cho thấy working set không tăng theo thời gian trong 6 giờ. Với 19 lỗi trên 13.3 triệu request, 0 event lỗi và không khởi động lại, hệ thống giữ được độ ổn định khi chạy liên tục. Soak vi phạm 17 threshold về độ trễ (p95/p99 poll, p95 submit, p95 REST ở \texttt{free\_player}, \texttt{casual\_room}, \texttt{background}, \texttt{churn}) trong khi các phân vị được tính trên toàn bộ phiên 6 giờ. Vì vậy, Soak trượt SLO về độ trễ nhưng đạt về độ ổn định và tài nguyên.
 \end{nhanxet}
 
 \paragraph{Phân tích điểm nghẽn độ trễ.}
@@ -386,16 +386,16 @@ Theo Bảng~\ref{tab:perf-soak-hourly}, Bảng~\ref{tab:perf-soak-summary} và H
 \end{figure}
 
 \begin{nhanxet}
-Từ Bảng~\ref{tab:perf-bottleneck} và Hình~\ref{fig:perf-db-vs-stable}, p95 truy vấn cơ sở dữ liệu tăng từ 2.8~ms (\texttt{smoke}) lên hàng trăm ms ở mọi lần chạy có tải, biến thiên cùng nhịp với p95 của Stable và IRC: các lần có đỉnh DB cao nhất (\texttt{load-500} đạt 698~ms, \texttt{load-2000} đạt 658~ms, \texttt{soak} đạt 497~ms) cũng là các lần có đỉnh Stable cao nhất ($1\,050$--$1\,531$~ms). Đồng thời, hàng đợi event tăng theo tải và đạt đỉnh 10\,605 ở cấu hình 2 CPU khi thiếu tài nguyên tính toán, kéo theo độ trễ thông báo real-time. Đây là hai điểm nghẽn cần ưu tiên tối ưu đầu tiên để kéo độ trễ về trong SLO ở tải cao và tải kéo dài.
+Từ Bảng~\ref{tab:perf-bottleneck} và Hình~\ref{fig:perf-db-vs-stable}, p95 truy vấn cơ sở dữ liệu tăng từ 2.8~ms (\texttt{smoke}) lên 126--698~ms ở mọi lần chạy có tải, diễn ra cùng lúc với mức tăng p95 của Stable và IRC: các lần có đỉnh DB cao nhất (\texttt{load-500} đạt 698~ms, \texttt{load-2000} đạt 658~ms, \texttt{soak} đạt 497~ms) cũng là các lần có đỉnh Stable cao nhất ($1\,050$--$1\,531$~ms). Hàng đợi event tăng theo tải (\texttt{smoke}: 1, \texttt{load-500}: 348, \texttt{soak}: 529, \texttt{load-1000}: 944, \texttt{load-2000}: 1\,372, \texttt{capacity}: 1\,740) và cao nhất ở cấu hình 2 CPU (10\,605), đi kèm độ trễ của các thông báo real-time. Hai chỉ số này là các điểm cần theo dõi trước tiên khi xét độ trễ ở tải cao và tải kéo dài.
 \end{nhanxet}
 
 \subsubsection{Lỗi tìm được}\label{sec:performance-6}
 
-Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch dữ liệu hay sập tiến trình (0 score mất/trùng trong Smoke, 0 \texttt{totalEventFailures} trong Soak, server không khởi động lại ngay cả khi CPU chạm $100.75\%$ trong Stress). Tuy nhiên, dữ liệu đo trong \resultfile{performance/} đã xác định hai điểm nghẽn hiệu năng khiến hệ thống trượt SLO khi vượt tải thiết kế và trong soak:
+Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch dữ liệu hay sập tiến trình (0 score mất/trùng trong Smoke, 0 \texttt{totalEventFailures} trong Soak, server không khởi động lại ngay cả khi CPU chạm $100.75\%$ trong Stress). Về mặt hiệu năng, dữ liệu đo trong \resultfile{performance/} ghi nhận hai chỉ số nội bộ tăng cao đi kèm độ trễ vượt ngưỡng SLO khi tải vượt mức thiết kế và trong soak:
 
 \begin{enumerate}
-  \item Độ trễ truy vấn cơ sở dữ liệu tăng cao dưới tải: p95 truy vấn PostgreSQL tăng từ 2.8~ms (Smoke) lên 126--698~ms ở các kịch bản có tải, cùng lúc với p95 kênh Bancho polling vượt ngưỡng 200~ms ở \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} và \texttt{soak}. Độ trễ của endpoint đi theo độ trễ của cơ sở dữ liệu.
-  \item {\emergencystretch=3em Dồn ứ hàng đợi event real-time khi thiếu CPU: số event chờ xử lý đạt 348--1\,740 ở 4 CPU (\texttt{load-500} 348, \texttt{load-1000} 944, \texttt{soak} 529, \texttt{load-2000} 1\,372, \texttt{capacity} 1\,740) và 10\,605 ở 2 CPU, làm chậm các thông báo real-time.\par}
+  \item Độ trễ truy vấn cơ sở dữ liệu tăng cao dưới tải: p95 truy vấn PostgreSQL tăng từ 2.8~ms (Smoke) lên 126--698~ms ở các kịch bản có tải, cùng lúc với p95 kênh Bancho polling vượt ngưỡng 200~ms ở \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} và \texttt{soak}.
+  \item {\emergencystretch=3em Hàng đợi event real-time dài ra khi ít CPU: số event chờ xử lý đạt 348--1\,740 ở 4 CPU (\texttt{load-500} 348, \texttt{load-1000} 944, \texttt{soak} 529, \texttt{load-2000} 1\,372, \texttt{capacity} 1\,740) và 10\,605 ở 2 CPU, đi kèm độ trễ của các thông báo real-time.\par}
 \end{enumerate}
 
 \subsubsection{Đánh giá}\label{sec:performance-7}
@@ -407,16 +407,16 @@ Về mặt chức năng dưới tải, kiểm thử không ghi nhận sai lệch
   \footnotesize
   \setlength{\tabcolsep}{3pt}
   \caption{Đánh giá mức độ đạt tiêu chí của kiểm thử hiệu năng (\issue{37}, \pr{8})}\label{tab:perf-eval}
-  \begin{tabular}{@{}p{2.6cm} p{3.3cm} p{1.6cm} p{3.9cm}@{}}
+  \begin{tabular}{@{}p{2.6cm} p{4.0cm} p{1.9cm} p{3.0cm}@{}}
     \toprule
     Tiêu chí & Kết quả thực đo & Trạng thái & Minh chứng \\
     \midrule
     Smoke lỗi $\le 1\%$ & 0/5\,348 lỗi ($0\%$), 0 threshold hỏng, 261/261 score lưu đúng & Đạt & \resultfile{performance/} (báo cáo và \texttt{run-\allowbreak meta.\allowbreak json} của \texttt{smoke}) \\
-    Đạt \texttt{Slo\allowbreak Thresholds} ở tải thiết kế ($\le 1000$ session) & 0 threshold hỏng ở \texttt{load-500}, \texttt{load-1000}, \texttt{spike}; \texttt{soak} (700 session) trượt độ trễ, 17 threshold hỏng & Đạt ở các lần chạy ngắn, trượt ở \texttt{soak} & \resultfile{performance/} (\texttt{load-500}, \texttt{load-1000}, \texttt{spike}, \texttt{soak}) \\
+    Đạt \texttt{Slo\allowbreak Thresholds} ở tải thiết kế ($\le 1000$ session) & Các lần chạy ngắn $\le 1\,000$ session (\texttt{load-500}, \texttt{load-1000}, \texttt{spike}) đạt SLO và \texttt{stress} có 0 threshold hỏng; \texttt{load-2000}, \texttt{capacity}, \texttt{scalability} trượt SLO độ trễ; \texttt{soak} (700 session, 6 giờ) trượt SLO độ trễ (17 threshold hỏng) nhưng đạt ổn định và tài nguyên & Đạt ở tải thiết kế; trượt ở vượt tải và \texttt{soak} & \resultfile{performance/} (\texttt{load-*}, \texttt{spike}, \texttt{stress}, \texttt{capacity}, \texttt{scalability}, \texttt{soak}) \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \begin{nhanxet}
-Theo Bảng~\ref{tab:perf-eval} và bộ minh chứng tại \resultfile{performance/} (\issue{37}, \pr{8}), kiểm thử hiệu năng \textbf{đạt ở tải thiết kế}. Smoke có 0\% lỗi (\textbf{đạt}). Các lần chạy ngắn không quá 1000 session (\texttt{load-500}, \texttt{load-1000}, \texttt{spike}) đạt toàn bộ \texttt{Slo\allowbreak Thresholds}; \texttt{stress} cũng có 0 threshold hỏng. \texttt{load-2000}, \texttt{capacity} và \texttt{scalability} \textbf{trượt} về độ trễ. \texttt{soak} ở 700 session \textbf{trượt} SLO về độ trễ nhưng giữ được độ ổn định và tài nguyên: working set tối đa 448~MB, CPU p95 40.3\%--45.5\%, không khởi động lại.
+{\emergencystretch=3em Theo Bảng~\ref{tab:perf-eval} và bộ minh chứng tại \resultfile{performance/} (\issue{37}, \pr{8}), \texttt{Smoke} đạt với tỷ lệ lỗi 0\%. Các lần chạy ngắn không quá 1\,000 session (\texttt{load-500}, \texttt{load-1000}, \texttt{spike}) đạt toàn bộ \texttt{Slo\allowbreak Thresholds}; \texttt{stress} cũng có 0 threshold hỏng. Các kịch bản vượt tải (\texttt{load-2000}, \texttt{capacity} và \texttt{scalability}) trượt SLO về độ trễ. \texttt{soak} ở 700 session trong 6 giờ trượt SLO về độ trễ (17 threshold hỏng) nhưng đạt về độ ổn định và tài nguyên: working set tối đa 448~MB, CPU p95 40.3\%--45.5\%, không khởi động lại.\par}
 \end{nhanxet}
