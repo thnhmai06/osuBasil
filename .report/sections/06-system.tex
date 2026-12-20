@@ -16,8 +16,8 @@ System testing đạt khi:
 \subsection{Hướng tiếp cận}\label{sec:system-2}
 {\emergencystretch=2em
 Nhóm thực hiện kiểm thử black-box đầu-cuối theo user story. Mỗi kịch bản đóng vai một hoặc nhiều người
-dùng thao tác trên giao diện tương ứng: nhóm luồng chơi game và trò chuyện đi qua client osu! hoặc IRC
-qua lớp \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, còn toàn bộ nhóm luồng
+dùng thao tác trên giao diện tương ứng: luồng chơi game và trò chuyện đi qua osu! client và IRC
+(\texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}); các luồng
 quản trị, phân quyền, phòng giải đấu, theo dõi trận đấu trực tiếp và cấu hình hệ thống đi qua giao diện
 web \texttt{osuBasil Web Console} tại \resultfile{web-client/} bằng Playwright~\cite{playwright}. Lưu
 lượng từ giao diện đi qua edge giả lập \texttt{Simulated\allowbreak EdgeFront} với TLS, header
@@ -67,7 +67,7 @@ và kịch bản Playwright. Mỗi việc gắn với một issue trên Project~
     Việc & Issue & PR & Kết quả \\
     \midrule
     S1 Kịch bản từ user story & \issue{14} & \pr{19} & Given/When/Then cho 95 story, chia 5 loại người dùng, script ma trận \\
-    S2 Host + client giả lập, Web Console & \issue{28} & \pr{29} & \texttt{BasilHost}, edge giả lập, client giả lập; \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} \\
+    S2 Host, bộ client kiểm thử và Web Console & \issue{28} & \pr{29} & \texttt{BasilHost}, edge giả lập, bộ client kiểm thử; \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} \\
     S3 Đăng nhập và session & \issue{35} & \pr{39} & \texttt{AccountTests}, \texttt{SessionTests} và luồng đăng nhập trên Web Console \\
     S4 Quyền và chat   & \issue{43} & \pr{46} & \texttt{UserAuthorityTests}, \texttt{ChatTests} và màn hình phân quyền trên Web Console \\
     S5 Phòng thường + score & \issue{45} & \pr{47} & \texttt{NormalRoomTests}, \texttt{Score\allowbreak Submission\allowbreak Story\allowbreak{}Tests} \\

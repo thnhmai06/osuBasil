@@ -5,7 +5,7 @@
 \node[stp, minimum width=12cm] (s2) at (0,2.1) {\textbf{Bước 2, I2}: \texttt{PostgresFixture} và migration của mọi module trên PostgreSQL thật\\[-1pt]\scriptsize T1: IP-29, IP-14, IP-20, IP-21; module sở hữu bảng ở mức 0 đến 4};
 \node[stp, minimum width=5.9cm] (s3) at (-3.05,4.2) {\textbf{Bước 3, I5}: repository EF Core và\\client GitHub Releases (WireMock.Net)\\[-1pt]\scriptsize T2: IP-20, IP-21 (mức 1, 2, 4); T3: IP-30};
 \node[stp, minimum width=5.9cm] (s4) at (3.05,4.2) {\textbf{Bước 4, I4}: toàn bộ REST host qua\\\texttt{WebApplicationFactory}\\[-1pt]\scriptsize T4: IP-27, IP-28, IP-24 (một phần)};
-\node[stp, minimum width=12cm, fill=orange!10] (s5) at (0,6.3) {\textbf{Bước 5, S2}: toàn server với mọi host, edge giả lập và client giả lập (system test)\\[-1pt]\scriptsize các điểm mức hệ thống của bảng điểm tích hợp};
+\node[stp, minimum width=12cm, fill=orange!10] (s5) at (0,6.3) {\textbf{Bước 5, S2}: toàn server với mọi host, edge giả lập và bộ client kiểm thử (system test)\\[-1pt]\scriptsize các điểm mức hệ thống của bảng điểm tích hợp};
 \draw[dep] (s1) -- (s2);
 \draw[dep] (s2.north) ++(-3.05,0) -- (s3.south);
 \draw[dep] (s2.north) ++(3.05,0) -- (s4.south);
