@@ -87,7 +87,7 @@ Các phụ thuộc chính theo kế hoạch:
   \item I2 (PostgreSQL và migration) là điều kiện của I4, I5 và S2.
   \item S3 (đăng nhập và session) là điều kiện của S4, S5 và S6.
   \item U2, U3, U4, U5 và U6 phải xong trước M1, vì mutation testing chạy trên bộ unit test đã hoàn chỉnh.
-  \item PF1 chờ S2, vì performance test dùng lại host và client giả lập của system test.
+  \item PF1 chờ S2, vì performance test dùng lại host và client giả lập của system test (phần REST/SSE của system test đi qua giao diện web bằng Playwright).
 \end{itemize}
 
 \begin{nhanxet}
@@ -152,16 +152,16 @@ Bốn thành phần hạ tầng dùng chung cho các project này:
   \item \texttt{PostgresFixture} khởi động một container PostgreSQL bằng Testcontainers cho cả collection test. Mỗi test gọi \texttt{Create\allowbreak Database\allowbreak Async} để nhận một database rỗng và một thư mục \texttt{Data/} tạm, cả hai bị xóa khi test kết thúc. Nhờ đó mỗi test có trạng thái sạch mà cả bộ chỉ tốn một container. Nếu biến môi trường \texttt{BASIL\_\allowbreak TEST\_\allowbreak POSTGRES} có giá trị, fixture dùng server đó thay vì tạo container.
   \item \texttt{BasilHost} dựng nguyên server Basil trong tiến trình test, dùng composition thật và không thay service nào bằng mock. Cổng HTTP và IRC được chọn ngẫu nhiên nên nhiều test chạy song song không đụng nhau. Đồng hồ là \texttt{FakeTimeProvider}, nên test điều khiển được thời gian (session hết hạn sau 300 giây và 8 giờ, timeout 60 giây) mà không phải chờ.
   \item \texttt{SimulatedEdgeFront} thay nginx của môi trường thật: kết thúc TLS, chuyển tiếp HTTP kèm \texttt{X-Real-IP} và IRC kèm PROXY protocol v1, trên cổng loopback ngẫu nhiên. Gateway và các luật dựa trên địa chỉ IP được kiểm thử như trong production.
-  \item Client giả lập trong \texttt{Basil.Tests.Shared.Clients}: \texttt{StableClient}, \texttt{OsuWebClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}. Cùng một bộ client phục vụ system test (chương~\ref{sec:system}) và performance test (mục~\ref{sec:performance}).
+  \item Client giả lập trong \texttt{Basil.Tests.Shared.Clients}: \texttt{StableClient}, \texttt{OsuWebClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}. Bộ client này phục vụ system test của các story Stable, osu!web và IRC (chương~\ref{sec:system}) và performance test (mục~\ref{sec:performance}); các story REST/SSE của system test đi qua giao diện web \texttt{osuBasil Web Console} bằng Playwright.
 \end{itemize}
 
 \begin{figure}[htbp]
   \centering
   \resizebox{\textwidth}{!}{\input{figures/03-test-infra}}
-  \caption{Hạ tầng test dùng chung: client giả lập đi qua edge giả lập vào server thật, mỗi test có một database riêng}\label{fig:to-chuc-infra}
+  \caption{Hạ tầng test dùng chung: client giả lập hoặc giao diện web (Playwright) đi qua edge giả lập vào server thật, mỗi test có một database riêng}\label{fig:to-chuc-infra}
 \end{figure}
 
-Hình~\ref{fig:to-chuc-infra} tóm tắt đường đi này. Chương~\ref{sec:system}, kể cả mục~\ref{sec:performance}, dùng lại đúng hạ tầng ấy, nên kết quả performance phản ánh các luồng mà system test đã xác nhận là đúng.
+Hình~\ref{fig:to-chuc-infra} tóm tắt đường đi này. Chương~\ref{sec:system} (với các story Stable và IRC) và mục~\ref{sec:performance} dùng lại đúng hạ tầng ấy, nên kết quả performance phản ánh các luồng mà system test đã xác nhận là đúng.
 
 \subsection{Tự động hóa và CI}\label{sec:to-chuc-5}
 

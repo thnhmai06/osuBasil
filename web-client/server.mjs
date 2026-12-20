@@ -429,7 +429,6 @@ async function handleApi(req, res, urlObj) {
         return;
       }
 
-      // Reproduce F-S4-01: ScopedUser.MayUpdate requires self or moderator, blocking Owner-without-Moderator.
       const isSelf = actor.id === target.id;
       if (!isSelf && !hasPriv(actor, 'moderator')) {
         sendErr(

@@ -146,7 +146,7 @@ Mục~\ref{sec:boi-canh-1} đặt câu hỏi: làm sao để kiểm thử theo k
 
 \paragraph{Bài kiểm thử bằng LLM.} Nguyên tắc được giữ lại là dùng AI để soạn nháp, lấy giá trị mong đợi từ đặc tả và để người nhận việc kiểm tra lại (quy tắc \#2, \#6 tại mục~\ref{sec:to-chuc-2}). Ở dự án này, nhóm đối chiếu giao thức với test gốc của \texttt{bancho.py}; riêng U3 chuyển 56 cặp byte từ \texttt{packets\_test.py} (mục~\ref{sec:unit-3}). Nhờ lấy kết quả mong đợi độc lập với mã nguồn đang kiểm thử, nhóm giữ được 18 test đỏ và phân loại chúng thành 10 finding.
 
-\paragraph{Bài kiểm thử phi chức năng.} Nhóm dùng lại bộ client giả lập \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, mô hình persona và \texttt{SloThresholds}. Client này phục vụ cả system test (S2) lẫn performance test (PF1), nên hai loại kiểm thử đi qua cùng các luồng giao tiếp.
+\paragraph{Bài kiểm thử phi chức năng.} Nhóm dùng lại bộ client giả lập \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, mô hình persona và \texttt{SloThresholds}. Client này phục vụ system test các story Stable và IRC (S2) lẫn performance test (PF1), nên hai loại kiểm thử đi qua cùng các luồng giao tiếp; các story REST/SSE của system test đi qua giao diện web bằng Playwright.
 
 \paragraph{Đợt kiểm thử này.} Trong hai tuần, nhóm hoàn thành 19 công việc, chạy 1\,192 test tự động (959 unit, 63 integration, 170 system), 10 lần chạy NBomber thuộc 7 loại kịch bản, và Stryker trên 4 project; mọi bước đều chạy tự động. Kết quả cho thấy vai trò của người kiểm thử vẫn nằm ở việc đọc đặc tả, thiết kế ca kiểm thử và xác định test đỏ bắt lỗi trong server hay trong chính test.
 

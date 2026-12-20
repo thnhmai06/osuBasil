@@ -67,7 +67,7 @@ và kịch bản Playwright. Mỗi việc gắn với một issue trên Project~
     Việc & Issue & PR & Kết quả \\
     \midrule
     S1 Kịch bản từ user story & \issue{14} & \pr{19} & Given/When/Then cho 95 story, chia 5 loại người dùng, script ma trận \\
-    S2 Host + hạ tầng client & \issue{28} & \pr{29} & \texttt{BasilHost}, edge giả lập, client giả lập; \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} \\
+    S2 Host + client giả lập, Web Console & \issue{28} & \pr{29} & \texttt{BasilHost}, edge giả lập, client giả lập; \texttt{HostClients\allowbreak{}Connectivity\allowbreak{}Tests} \\
     S3 Đăng nhập và session & \issue{35} & \pr{39} & \texttt{AccountTests}, \texttt{SessionTests} và luồng đăng nhập trên Web Console \\
     S4 Quyền và chat   & \issue{43} & \pr{46} & \texttt{UserAuthorityTests}, \texttt{ChatTests} và màn hình phân quyền trên Web Console \\
     S5 Phòng thường + score & \issue{45} & \pr{47} & \texttt{NormalRoomTests}, \texttt{Score\allowbreak Submission\allowbreak Story\allowbreak{}Tests} \\
@@ -144,7 +144,7 @@ tương tác qua REST và SSE, nhóm xây dựng ứng dụng web \texttt{osuBas
 \resultfile{web-client/} cùng máy chủ \href{\repo/blob/test-result/web-client/server.mjs}{\texttt{web-client/\allowbreak server.mjs}} hỗ trợ cả chế độ chạy cục bộ
 và chế độ chuyển tiếp tới backend thật qua biến \texttt{BASIL\_\allowbreak{}API\_\allowbreak{}URL}. Các
 luồng giao diện được tự động hóa bằng Playwright trong \href{\repo/blob/test-result/web-client/tests/system-gui.spec.mjs}{\texttt{web-client/\allowbreak tests/\allowbreak system-gui.\allowbreak spec.\allowbreak mjs}},
-giúp tái lập thao tác người dùng thật trên trình duyệt cho đăng nhập, quản lý quyền, tạo phòng giải đấu,
+cho đăng nhập, quản lý quyền, tạo phòng giải đấu,
 thêm referee, theo dõi SSE, tạo kênh chat, tra cứu beatmap và đóng mở khóa hệ thống.\par}
 
 \paragraph{Các nhóm story (S3--S6).}
@@ -152,7 +152,7 @@ thêm referee, theo dõi SSE, tạo kênh chat, tra cứu beatmap và đóng m�
 Bốn việc S3--S6 triển khai kiểm thử cho toàn bộ các nhóm story trong \srcfile{tests/Basil/Stories} và bộ
 kịch bản Playwright ở \href{\repo/blob/test-result/web-client/tests/system-gui.spec.mjs}{\texttt{web-client/\allowbreak tests/\allowbreak system-gui.\allowbreak spec.\allowbreak mjs}}. Trước khi cài đặt, mỗi nhóm
 story đều phân tích điều kiện bằng bảng quyết định DT, bảng chuyển trạng thái hoặc kịch bản người dùng để
-tránh bỏ sót tổ hợp điều kiện. Một số kịch bản đăng nhập và nộp điểm tham chiếu thêm từ
+xác định các tổ hợp điều kiện cần kiểm. Một số kịch bản đăng nhập và nộp điểm tham chiếu thêm từ
 \texttt{cho\_\allowbreak{}test.py} và \texttt{osu\_\allowbreak{}test.py} của bancho.py.\par}
 
 Đoạn mã Playwright dưới đây minh họa cách điều khiển giao diện \texttt{osuBasil Web Console} cho kịch bản
@@ -233,7 +233,7 @@ npx playwright test
 Playwright tự động khởi chạy \href{\repo/blob/test-result/web-client/server.mjs}{\texttt{web-client/\allowbreak server.mjs}}, thực thi 6 kịch bản trình duyệt trong
 \href{\repo/blob/test-result/web-client/tests/system-gui.spec.mjs}{\texttt{web-client/\allowbreak tests/\allowbreak system-gui.\allowbreak spec.\allowbreak mjs}} và hỗ trợ chuyển tiếp request sang server Basil thật
 khi cấu hình biến \texttt{BASIL\_\allowbreak{}API\_\allowbreak{}URL}. Trên GitHub, workflow
-\srcfile{.github/workflows/development.yml} chạy tự động bộ test ở mỗi pull request.\par}
+\srcfile{.github/workflows/development.yml} chạy bộ system test .NET (\texttt{Basil.\allowbreak{}Tests}) ở mỗi pull request; bộ Playwright chạy bằng lệnh \texttt{npx playwright test} ở trên.\par}
 
 \subsection{Kết quả}\label{sec:system-5}
 \paragraph{Độ phủ user story.}
@@ -259,8 +259,8 @@ trên trait \texttt{Story}.
 \end{table}
 
 \begin{nhanxet}
-95/95 story đều có test tự động trên cả 5 loại người dùng, đạt 100\% độ phủ đặc tả và không story nào
-phải dùng ngoại lệ không tự động hóa được.
+95/95 story đều có test tự động trên cả 5 loại người dùng, không story nào phải dùng ngoại lệ
+không tự động hóa được.
 \end{nhanxet}
 
 \paragraph{Kết quả chạy.}
@@ -283,9 +283,8 @@ Bảng~\ref{tab:system-run} ghi nhận lần chạy \texttt{Basil.\allowbreak{}T
 \begin{nhanxet}\raggedright
 Cả 3 test đỏ thuộc cùng một phép thử dữ liệu của
 \texttt{USR\_\allowbreak{}10\_\allowbreak{}Owner\_\allowbreak{}Without\_\allowbreak{}Moderator\_\allowbreak{}Grants\_\allowbreak{}And\_\allowbreak{}Removes\_\allowbreak{}Staff\_\allowbreak{}Privileges}
-và đều gắn \finding{F-S4-01} ở mục~\ref{sec:system-6}, đáp ứng đầy đủ tiêu chí thứ hai. Toàn bộ 167 test
-còn lại xanh, bao phủ trọn vẹn các luồng game client, IRC và giao diện web trong dưới 4~phút chạy cả
-khởi động PostgreSQL.
+và đều gắn \finding{F-S4-01} ở mục~\ref{sec:system-6}, đáp ứng tiêu chí thứ hai. 167 test còn lại đều xanh,
+gồm các luồng game client, IRC và giao diện web, chạy trong dưới 4~phút cả khởi động PostgreSQL.
 \end{nhanxet}
 
 \paragraph{Coverage.}
@@ -362,7 +361,7 @@ System testing \textbf{đạt} cả hai tiêu chí ở mục~\ref{sec:system-1}:
     \href{\repo/blob/test-result/raw-ci-local/trx/Basil.Tests.trx}{\texttt{raw-ci-local/\allowbreak trx/\allowbreak Basil.Tests.trx}} cùng 6/6 kịch bản Playwright trên
     \texttt{osuBasil Web Console}.
 \end{itemize}
-Nhờ kiểm thử đồng thời trên giao diện web Playwright và các client game, IRC qua TLS, header địa chỉ,
-PROXY protocol v1 và đồng hồ giả \texttt{FakeTimeProvider}, toàn bộ đường đi đầu-cuối từ thao tác người
-dùng tới cơ sở dữ liệu PostgreSQL đều được xác nhận nhất quán theo đặc tả. Hành vi hệ thống dưới tải đồng
+Các test chạy qua giao diện web Playwright và các client game, IRC, đi qua TLS, header địa chỉ,
+PROXY protocol v1 và đồng hồ giả \texttt{FakeTimeProvider}, từ thao tác người dùng tới cơ sở dữ liệu
+PostgreSQL, và kết quả khớp đặc tả. Hành vi hệ thống dưới tải đồng
 thời nhiều người dùng trong thời gian dài được đánh giá tiếp ở mục~\ref{sec:performance}.
