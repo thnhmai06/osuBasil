@@ -1,0 +1,48 @@
+\begin{tikzpicture}[
+  stage/.style={draw=black!75, rounded corners=3pt, fill=blue!7, align=center, font=\scriptsize, inner sep=4pt, minimum width=3.1cm, minimum height=0.88cm},
+  tc/.style={draw=black!65, rounded corners=2pt, fill=green!7, align=left, font=\scriptsize, inner sep=3.5pt, text width=5.9cm},
+  ext/.style={draw=black!65, dashed, rounded corners=3pt, fill=orange!10, align=center, font=\scriptsize, inner sep=3.5pt, minimum width=2.2cm},
+  flow/.style={-{Stealth[length=4.5pt,width=3pt]}, black!70, line width=0.6pt},
+  derive/.style={-{Stealth[length=4pt,width=2.8pt]}, black!55, densely dashed, line width=0.5pt}]
+
+% Six checkpoints along the complex REST multi-hop edge chain
+\node[stage] (c1) at (0,0) {\textbf{1. Lắp ráp DI \& cô lập}\\ \texttt{BasilRestFactory} (\texttt{AddBasil})};
+\node[stage] (c2) at (0,-1.45) {\textbf{2. Xác thực Bearer \& phiên}\\ \texttt{Host.Rest} $\rightarrow$ \texttt{Sessions}};
+\node[stage] (c3) at (0,-2.9) {\textbf{3. Định tuyến \& kiểm tra biên}\\ Query, Path, JSON Body};
+\node[stage] (c4) at (0,-4.35) {\textbf{4. Mediator \& phân quyền}\\ \texttt{Users}, \texttt{Multiplayer} (\texttt{UserPrivileges})};
+\node[stage] (c5) at (0,-5.8) {\textbf{5. Lưu trữ DB \& đồng hồ}\\ PostgreSQL + \texttt{FakeTimeProvider}};
+\node[stage] (c6) at (0,-7.25) {\textbf{6. Envelope 7 trường \& OpenAPI}\\ \texttt{/openapi/v1.json} + \texttt{ResponseSchema}};
+
+% External dependencies on the left
+\node[ext] (e1) at (-3.15,-0.55) {\texttt{DataPaths}\\ thư mục tạm};
+\node[ext] (e2) at (-3.15,-5.3) {PostgreSQL thật\\ (DB riêng/test)};
+\node[ext] (e3) at (-3.15,-6.4) {\texttt{FakeTimeProvider}\\ \texttt{2026-12-05T00:00Z}};
+
+% Derived test case families on the right
+\node[tc] (t1) at (5.3,0) {\textbf{Cô lập \& sức khỏe host (EP):} \texttt{RH\_00} (thư mục dữ liệu riêng), \texttt{RH\_01} (\texttt{GET /health})};
+\node[tc] (t2) at (5.3,-1.45) {\textbf{Phiên \& kiểm soát truy cập 401 (EP):} \texttt{RH\_02} (login + hạn 8h), \texttt{RH\_04} (logout), \texttt{RH\_05}, \texttt{RH\_06} (thiếu/sai token)};
+\node[tc] (t3) at (5.3,-2.9) {\textbf{Biên đầu vào 400/422 \& 404 (BVA, EP):} \texttt{RH\_09} (404), \texttt{RH\_10} (tràn \texttt{int}, \texttt{offset=-1}, \texttt{limit=101}), \texttt{RH\_11}, \texttt{RH\_13}};
+\node[tc] (t4) at (5.3,-4.35) {\textbf{Bảng quyết định quyền 403/201 (DT):} \texttt{RH\_07}, \texttt{RH\_08} (\texttt{Denied}$\rightarrow$403 \texttt{privilegeDenied}), \texttt{RH\_15} (kiểm chứng dương 201)};
+\node[tc] (t5) at (5.3,-5.8) {\textbf{Luật miền, trùng khóa \& phân trang (BVA, EP):} \texttt{RH\_03} (\texttt{PageMeta}), \texttt{RH\_12} (422 \texttt{passwordTooShort}), \texttt{RH\_14} (409 \texttt{nameTaken})};
+\node[tc] (t6) at (5.3,-7.25) {\textbf{Lược đồ \& hợp đồng sống (EP):} \texttt{RH\_16}, \texttt{RH\_17}, \texttt{RH\_19}, \texttt{RH\_20} (\texttt{ResponseSchema}), \texttt{RH\_18} (đối chiếu \texttt{/openapi/v1.json})};
+
+% Main vertical pipeline
+\draw[flow] (c1) -- (c2);
+\draw[flow] (c2) -- (c3);
+\draw[flow] (c3) -- (c4);
+\draw[flow] (c4) -- (c5);
+\draw[flow] (c5) -- (c6);
+
+% External links
+\draw[derive] (e1.east) -- (c1.west);
+\draw[derive] (e2.east) -- (c5.west);
+\draw[derive] (e3.east) -- (c5.west);
+
+% Derivation arrows to test case families
+\draw[derive] (c1.east) -- (t1.west);
+\draw[derive] (c2.east) -- (t2.west);
+\draw[derive] (c3.east) -- (t3.west);
+\draw[derive] (c4.east) -- (t4.west);
+\draw[derive] (c5.east) -- (t5.west);
+\draw[derive] (c6.east) -- (t6.west);
+\end{tikzpicture}
