@@ -3,7 +3,7 @@
 
 Performance testing là phần phi chức năng của system testing: hệ thống được đo như một khối hoàn chỉnh dưới tải.
 
-{\emergencystretch=2em Kiểm thử hiệu năng (\emph{performance testing}) được thực hiện từ ngày 07/12 đến 08/12/2026 trên phiên bản mã nguồn tại commit \texttt{d83212dc4} (công việc PF1, \issue{37}, \pr{8}). Giai đoạn này đo năng lực chịu tải, độ ổn định khi vận hành liên tục, khả năng hồi phục sau quá tải và giới hạn tài nguyên của osuBasil dưới kịch bản mô phỏng một giải đấu thật đang diễn ra.\par}
+{\emergencystretch=2em Kiểm thử hiệu năng (\emph{performance testing}) được thực hiện từ ngày 07/12 đến 08/12/2026 trên phiên bản mã nguồn tại commit \texttt{d7e529fa4} (công việc PF1, \issue{37}, \pr{8}). Giai đoạn này đo năng lực chịu tải, độ ổn định khi vận hành liên tục, khả năng hồi phục sau quá tải và giới hạn tài nguyên của osuBasil dưới kịch bản mô phỏng một giải đấu thật đang diễn ra.\par}
 
 \subsubsection{Mục tiêu và tiêu chí}\label{sec:performance-1}
 
@@ -43,7 +43,7 @@ Bảng~\ref{tab:perf-slo} tách riêng ngưỡng độ trễ theo đặc thù t�
 
 Thay vì bắn request đơn lẻ vào từng endpoint riêng biệt, nhóm kế thừa khung kiểm thử hiệu năng bằng NBomber và đặc tả tải từ bài kiểm thử phi chức năng thực hiện 3 tuần trước để mô phỏng tải hỗn hợp đa giao thức sát với hành vi thực tế của một giải đấu osu!. So với lần thực hiện 3 tuần trước, đợt kiểm thử này có hai điểm mới:
 \begin{enumerate}
-  \item Chạy trên phiên bản mã nguồn hiện tại: toàn bộ kịch bản được thực thi trên phiên bản tại commit \texttt{d83212dc4} sau khi hệ thống đã hoàn thiện các tính năng và bản sửa lỗi mới nhất.
+  \item Chạy trên phiên bản mã nguồn hiện tại: toàn bộ kịch bản được thực thi trên phiên bản tại commit \texttt{d7e529fa4} sau khi hệ thống đã hoàn thiện các tính năng và bản sửa lỗi mới nhất.
   \item {\emergencystretch=3em Dùng chung bộ client với system test: các persona tải tái sử dụng bộ client tại \href{\repo/blob/main/tests/Basil.Tests.Shared.Clients}{\texttt{tests/\allowbreak Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}} (\texttt{StableClient}, \texttt{OsuWebClient}, \texttt{AssetClient}, \texttt{IrcClient}, \texttt{RestClient}, \texttt{SseStream}). Khác với system test, lưu lượng đo tải đi qua container nginx thật trong Docker (\href{\repo/blob/main/docker/loadtests/compose.yaml}{\texttt{docker/\allowbreak loadtests/\allowbreak compose.\allowbreak yaml}}).\par}
 \end{enumerate}
 
