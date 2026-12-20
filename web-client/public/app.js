@@ -81,6 +81,10 @@ function renderPrivilegeTags(container, privs) {
 async function checkHealth() {
   const indicator = el('health-indicator');
   try {
+    const cfg = await (await fetch('/config.json')).json();
+    el('api-url').textContent = `Basil REST API · ${cfg.apiUrl}`;
+  } catch { /* giữ nhãn mặc định */ }
+  try {
     const { status, payload } = await apiRequest('GET', '/health');
     indicator.textContent = status === 200 && payload.ok ? 'Server sẵn sàng' : 'Không phản hồi';
   } catch {

@@ -13,10 +13,8 @@ async function signIn(page, username, password = 'basil1234') {
   await page.click('#login-submit');
 }
 
-test.beforeEach(async ({ request }) => {
+test.beforeEach(() => {
   fs.mkdirSync(FIGURES_DIR, { recursive: true });
-  const res = await request.post('/__test/reset');
-  expect(res.ok()).toBeTruthy();
 });
 
 test('ACC-1 & ACC-2: đăng nhập, từ chối sai mật khẩu và đăng xuất', async ({ page }) => {

@@ -15,6 +15,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'node server.mjs',
+    env: { BASIL_API_URL: process.env.BASIL_API_URL || 'http://127.0.0.1:5000' },
     url: 'http://127.0.0.1:4173/health',
     reuseExistingServer: !process.env.CI,
     timeout: 15000
