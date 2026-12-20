@@ -146,7 +146,7 @@ Mục~\ref{sec:boi-canh-1} nêu câu hỏi về cách kiểm chứng mã khi AI 
 
 \paragraph{Bài kiểm thử bằng LLM.} Nguyên tắc được giữ lại là dùng AI để soạn nháp, lấy giá trị mong đợi từ đặc tả và để người nhận việc kiểm tra lại (quy tắc \#2, \#6 tại mục~\ref{sec:to-chuc-2}). Ở dự án này, nhóm đối chiếu giao thức với test gốc của \texttt{bancho.py}; riêng U3 chuyển 56 cặp byte từ \texttt{packets\_test.py} (mục~\ref{sec:unit-3}). Expected value được đối chiếu với đặc tả thay vì lấy từ mã đang kiểm thử. Kết quả là 18 test đỏ được giữ lại và phân loại thành 10 finding.
 
-\paragraph{Bài kiểm thử phi chức năng.} Nhóm dùng lại bộ client giả lập \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, mô hình persona và \texttt{SloThresholds}. Client này phục vụ cả system test (S2) lẫn performance test (PF1), nên hai loại kiểm thử đi qua cùng các luồng giao tiếp.
+\paragraph{Bài kiểm thử phi chức năng.} Nhóm dùng lại bộ client kiểm thử \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, mô hình persona và \texttt{SloThresholds}. Client này phục vụ cả system test (S2) lẫn performance test (PF1), nên hai loại kiểm thử đi qua cùng các luồng giao tiếp.
 
 \paragraph{Đợt kiểm thử này.} Trong hai tuần, nhóm hoàn thành 19 công việc, chạy 1\,192 test tự động (959 unit, 63 integration, 170 system), 10 lần chạy NBomber thuộc 7 loại kịch bản, và Stryker trên 4 project; mọi bước đều chạy tự động. Người kiểm thử đối chiếu expected value với đặc tả, thiết kế ca kiểm thử và xác định nguyên nhân của test đỏ.
 
@@ -178,5 +178,5 @@ Các finding unit được liên kết với issue tương ứng. Số liệu co
   \item \textbf{Thiết kế case trước khi viết test.} U1 lập 281 case black-box từ đặc tả trước khi viết test (Bảng~\ref{tab:unit-u1-13}). Ba lỗi BVA ở Bảng~\ref{tab:tk-finding} nằm đúng ở các biên mà bảng case đã chọn.
   \item \textbf{Thiết kế ca kiểm thử giúp review.} Reviewer đối chiếu được từng test với bảng case, CFG, bảng def-use hoặc kịch bản của nó.
   \item \textbf{Trait giữ đường truy vết.} Script đọc các trait \texttt{Story}, \texttt{Finding}, \texttt{Technique}, \texttt{Source} trong TRX để sinh ma trận 95/95 story (\rfile{design/trx-story-matrix.ps1}{design/\allowbreak trx-\allowbreak story-\allowbreak matrix.\allowbreak ps1}).
-  \item \textbf{Dùng chung hạ tầng.} \texttt{BasilHost}, edge giả lập và client giả lập được dựng ở S2 rồi dùng lại cho PF1.
+  \item \textbf{Dùng chung hạ tầng.} \texttt{BasilHost}, edge giả lập và bộ client kiểm thử được dựng ở S2 rồi dùng lại cho PF1.
 \end{enumerate}

@@ -104,7 +104,7 @@ Chủ đề của dự án gồm năm đặc điểm: game, backend, cơ sở d�
     \toprule
     Đặc điểm & Thách thức kiểm thử & Cách giải quyết \\
     \midrule
-    Game & Giao thức nhị phân riêng của osu! stable, không có đặc tả chính thức; expected value phải lấy từ bancho.py~\cite{banchopy} và osu! wiki~\cite{osuwiki} & Unit test hộp đen và hộp trắng cho parser (chương~\ref{sec:unit}); client giả lập nói đúng giao thức (chương~\ref{sec:system}) \\
+    Game & Giao thức nhị phân riêng của osu! stable, không có đặc tả chính thức; expected value phải lấy từ bancho.py~\cite{banchopy} và osu! wiki~\cite{osuwiki} & Unit test hộp đen và hộp trắng cho parser (chương~\ref{sec:unit}); bộ client kiểm thử nói đúng giao thức (chương~\ref{sec:system}) \\
     Backend & Sáu đường vào, nhiều tầng, luật quyền hạn chồng nhau & Integration test ghép dần từ dưới lên (chương~\ref{sec:integration}); system test theo user story \\
     Cơ sở dữ liệu & Hành vi thật của PostgreSQL và migration không giả lập được bằng mock & Mỗi test một database PostgreSQL thật, chạy bằng Testcontainers (chương~\ref{sec:integration}) \\
     Container & Server chạy sau nginx, TLS và PROXY header; môi trường phải dựng lại được & Edge giả lập trong process; chạy trên container sạch ở CI (chương~\ref{sec:to-chuc}) \\

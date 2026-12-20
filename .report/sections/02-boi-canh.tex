@@ -27,11 +27,11 @@ Kết quả chính của bài đó:
 
 Bài để lại ba thứ mà bài hiện tại dùng lại:
 \begin{itemize}
-  \item bộ client giả lập \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients}, dùng lại cho system test (chương~\ref{sec:system});
+  \item bộ client kiểm thử \texttt{Basil.\allowbreak Tests.\allowbreak Shared.\allowbreak Clients} nói đúng giao thức osu! và IRC, dùng lại cho system test (chương~\ref{sec:system});
   \item mô hình persona (mỗi persona là một vai người dùng làm đúng chuỗi thao tác của vai đó) và hàm \texttt{SloThresholds}, dùng lại cho công việc PF1 ở mục~\ref{sec:performance};
   \item hạ tầng Docker và phương pháp đo, với các số liệu của bài đó làm mốc so sánh.
 \end{itemize}
-Vì system test và performance test dùng chung một bộ client, performance test đo đúng những luồng mà system test đã xác nhận là đúng chức năng.
+Vì system test và performance test dùng chung bộ client này, performance test đo đúng những luồng mà system test đã xác nhận là đúng chức năng.
 
 \subsection{Kiểm thử toàn diện}\label{sec:boi-canh-4}
 Bài thứ ba, từ 30/11 đến 13/12/2026, áp dụng toàn bộ quy trình kiểm thử cho một dự án lớn. Đề bài yêu cầu: kiểm thử đơn vị (đủ hộp đen và hộp trắng), kiểm thử tích hợp và kiểm thử hệ thống đóng vai người dùng theo user story; mọi bước tự động hóa hoàn toàn, có tiêu chí đạt cho từng loại và có minh chứng cho mọi kết luận.
