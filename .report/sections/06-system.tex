@@ -141,8 +141,8 @@ public async Task NR_1_Player_Creates_
 {\emergencystretch=2em
 S2 dựng \texttt{BasilHost}, \texttt{Simulated\allowbreak EdgeFront} và bộ client cho game và IRC. Đối với các story
 tương tác qua REST và SSE, nhóm xây dựng ứng dụng web \texttt{osuBasil Web Console} tại thư mục
-\resultfile{web-client/} cùng máy chủ \href{\repo/blob/test-result/web-client/server.mjs}{\texttt{web-client/\allowbreak server.mjs}} hỗ trợ cả chế độ chạy cục bộ
-và chế độ chuyển tiếp tới backend thật qua biến \texttt{BASIL\_\allowbreak{}API\_\allowbreak{}URL}. Các
+\resultfile{web-client/} cùng máy chủ \href{\repo/blob/test-result/web-client/server.mjs}{\texttt{web-client/\allowbreak server.mjs}} phục vụ giao diện và chuyển tiếp mọi request REST và SSE
+tới server Basil qua biến \texttt{BASIL\_\allowbreak{}API\_\allowbreak{}URL}. Các
 luồng giao diện được tự động hóa bằng Playwright trong \href{\repo/blob/test-result/web-client/tests/system-gui.spec.mjs}{\texttt{web-client/\allowbreak tests/\allowbreak system-gui.\allowbreak spec.\allowbreak mjs}},
 cho đăng nhập, quản lý quyền, tạo phòng giải đấu,
 thêm referee, theo dõi SSE, tạo kênh chat, tra cứu beatmap và đóng mở khóa hệ thống.\par}
@@ -230,9 +230,9 @@ npx playwright test
 \end{minipage}
 
 {\emergencystretch=2em
-Playwright tự động khởi chạy \href{\repo/blob/test-result/web-client/server.mjs}{\texttt{web-client/\allowbreak server.mjs}}, thực thi 6 kịch bản trình duyệt trong
-\href{\repo/blob/test-result/web-client/tests/system-gui.spec.mjs}{\texttt{web-client/\allowbreak tests/\allowbreak system-gui.\allowbreak spec.\allowbreak mjs}} và hỗ trợ chuyển tiếp request sang server Basil thật
-khi cấu hình biến \texttt{BASIL\_\allowbreak{}API\_\allowbreak{}URL}. Trên GitHub, workflow
+Playwright tự động khởi chạy \href{\repo/blob/test-result/web-client/server.mjs}{\texttt{web-client/\allowbreak server.mjs}} và thực thi 6 kịch bản trình duyệt trong
+\href{\repo/blob/test-result/web-client/tests/system-gui.spec.mjs}{\texttt{web-client/\allowbreak tests/\allowbreak system-gui.\allowbreak spec.\allowbreak mjs}} trên server Basil mà biến
+\texttt{BASIL\_\allowbreak{}API\_\allowbreak{}URL} trỏ tới (mặc định \texttt{http://127.0.0.1:5000}). Trên GitHub, workflow
 \srcfile{.github/workflows/development.yml} chạy bộ system test .NET (\texttt{Basil.\allowbreak{}Tests}) ở mỗi pull request; bộ Playwright chạy bằng lệnh \texttt{npx playwright test} ở trên.\par}
 
 \subsection{Kết quả}\label{sec:system-5}
