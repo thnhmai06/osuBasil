@@ -164,8 +164,8 @@ public sealed class GameModsTests
 		(GameMods.Target | GameMods.HardRock).IsValid(GameMode.Standard).Should().BeFalse();
 	}
 
-	// Finding F-U6-01: ResolveSpeedConflicts uses `else if` so DT|NC|HT drops DT but fails to strip HT,
-	// leaving Nightcore|HalfTime which is still an invalid speed conflict.
+	// Finding F-U6-01: with DT|NC|HT set, dropping DT must not stop HT from being dropped too,
+	// because Nightcore|HalfTime is still an invalid speed conflict.
 	[Fact]
 	[Trait("Technique", "EP")]
 	[Trait("Story", "U6")]

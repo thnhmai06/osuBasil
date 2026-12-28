@@ -304,7 +304,7 @@ public static class ModsExtensions
 		// 1. mode-specific mod conflictions
 		var dtNc = result & (GameMods.DoubleTime | GameMods.Nightcore);
 		if (dtNc == (GameMods.DoubleTime | GameMods.Nightcore)) result &= ~GameMods.DoubleTime; // DTNC
-		else if (dtNc != GameMods.NoMod && (result & GameMods.HalfTime) != GameMods.NoMod)
+		if (dtNc != GameMods.NoMod && (result & GameMods.HalfTime) != GameMods.NoMod)
 			result &= ~GameMods.HalfTime; // (DT|NC)HT
 
 		if ((result & GameMods.Easy) != GameMods.NoMod && (result & GameMods.HardRock) != GameMods.NoMod)
